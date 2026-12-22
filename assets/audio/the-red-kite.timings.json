@@ -1,0 +1,439 @@
+{
+ "storyId": "the-red-kite",
+ "duration": 33.62,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 7.94,
+   "words": [
+    {
+     "word": "Nico",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "word": "and",
+     "start": 0.36,
+     "end": 0.82
+    },
+    {
+     "word": "his",
+     "start": 0.82,
+     "end": 1.04
+    },
+    {
+     "word": "grandma,",
+     "start": 1.04,
+     "end": 1.48
+    },
+    {
+     "word": "Abuela,",
+     "start": 1.78,
+     "end": 2.08
+    },
+    {
+     "word": "take",
+     "start": 2.7,
+     "end": 2.82
+    },
+    {
+     "word": "a",
+     "start": 2.82,
+     "end": 3.0
+    },
+    {
+     "word": "red",
+     "start": 3.0,
+     "end": 3.26
+    },
+    {
+     "word": "kite",
+     "start": 3.26,
+     "end": 3.56
+    },
+    {
+     "word": "to",
+     "start": 3.56,
+     "end": 3.88
+    },
+    {
+     "word": "a",
+     "start": 3.88,
+     "end": 4.02
+    },
+    {
+     "word": "park",
+     "start": 4.02,
+     "end": 4.26
+    },
+    {
+     "word": "in",
+     "start": 4.26,
+     "end": 4.48
+    },
+    {
+     "word": "San",
+     "start": 4.48,
+     "end": 4.74
+    },
+    {
+     "word": "Antonio.",
+     "start": 4.74,
+     "end": 5.22
+    },
+    {
+     "word": "A",
+     "start": 6.18,
+     "end": 6.38
+    },
+    {
+     "word": "rip",
+     "start": 6.38,
+     "end": 6.58
+    },
+    {
+     "word": "runs",
+     "start": 6.58,
+     "end": 7.04
+    },
+    {
+     "word": "along",
+     "start": 7.04,
+     "end": 7.36
+    },
+    {
+     "word": "one",
+     "start": 7.36,
+     "end": 7.62
+    },
+    {
+     "word": "edge.",
+     "start": 7.62,
+     "end": 7.94
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 8.66,
+   "end": 16.72,
+   "words": [
+    {
+     "word": "\u201cWe",
+     "start": 8.66,
+     "end": 8.86
+    },
+    {
+     "word": "can",
+     "start": 8.86,
+     "end": 9.08
+    },
+    {
+     "word": "mend",
+     "start": 9.08,
+     "end": 9.42
+    },
+    {
+     "word": "it,\u201d",
+     "start": 9.42,
+     "end": 9.7
+    },
+    {
+     "word": "Abuela",
+     "start": 9.94,
+     "end": 10.26
+    },
+    {
+     "word": "says.",
+     "start": 10.26,
+     "end": 10.64
+    },
+    {
+     "word": "Nico",
+     "start": 11.56,
+     "end": 11.96
+    },
+    {
+     "word": "holds",
+     "start": 11.96,
+     "end": 12.36
+    },
+    {
+     "word": "the",
+     "start": 12.36,
+     "end": 12.56
+    },
+    {
+     "word": "kite",
+     "start": 12.56,
+     "end": 12.76
+    },
+    {
+     "word": "flat",
+     "start": 12.76,
+     "end": 13.18
+    },
+    {
+     "word": "while",
+     "start": 13.18,
+     "end": 13.5
+    },
+    {
+     "word": "she",
+     "start": 13.5,
+     "end": 13.74
+    },
+    {
+     "word": "adds",
+     "start": 13.74,
+     "end": 13.98
+    },
+    {
+     "word": "a",
+     "start": 13.98,
+     "end": 14.12
+    },
+    {
+     "word": "patch.",
+     "start": 14.12,
+     "end": 14.4
+    },
+    {
+     "word": "He",
+     "start": 15.12,
+     "end": 15.28
+    },
+    {
+     "word": "ties",
+     "start": 15.28,
+     "end": 15.62
+    },
+    {
+     "word": "its",
+     "start": 15.62,
+     "end": 15.88
+    },
+    {
+     "word": "long",
+     "start": 15.88,
+     "end": 16.34
+    },
+    {
+     "word": "tail.",
+     "start": 16.34,
+     "end": 16.72
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 17.74,
+   "end": 24.66,
+   "words": [
+    {
+     "word": "His",
+     "start": 17.74,
+     "end": 17.9
+    },
+    {
+     "word": "friend",
+     "start": 17.9,
+     "end": 18.14
+    },
+    {
+     "word": "Jo",
+     "start": 18.14,
+     "end": 18.46
+    },
+    {
+     "word": "holds",
+     "start": 18.46,
+     "end": 18.94
+    },
+    {
+     "word": "the",
+     "start": 18.94,
+     "end": 19.1
+    },
+    {
+     "word": "kite",
+     "start": 19.1,
+     "end": 19.3
+    },
+    {
+     "word": "up.",
+     "start": 19.3,
+     "end": 19.56
+    },
+    {
+     "word": "Nico",
+     "start": 20.1,
+     "end": 20.4
+    },
+    {
+     "word": "takes",
+     "start": 20.4,
+     "end": 20.82
+    },
+    {
+     "word": "the",
+     "start": 20.82,
+     "end": 21.04
+    },
+    {
+     "word": "string.",
+     "start": 21.04,
+     "end": 21.32
+    },
+    {
+     "word": "A",
+     "start": 22.1,
+     "end": 22.26
+    },
+    {
+     "word": "gust",
+     "start": 22.26,
+     "end": 22.66
+    },
+    {
+     "word": "lifts",
+     "start": 22.66,
+     "end": 23.12
+    },
+    {
+     "word": "the",
+     "start": 23.12,
+     "end": 23.46
+    },
+    {
+     "word": "kite",
+     "start": 23.46,
+     "end": 23.72
+    },
+    {
+     "word": "into",
+     "start": 23.72,
+     "end": 23.94
+    },
+    {
+     "word": "the",
+     "start": 23.94,
+     "end": 24.12
+    },
+    {
+     "word": "blue",
+     "start": 24.12,
+     "end": 24.34
+    },
+    {
+     "word": "sky.",
+     "start": 24.34,
+     "end": 24.66
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 25.62,
+   "end": 33.62,
+   "words": [
+    {
+     "word": "Nico",
+     "start": 25.62,
+     "end": 25.98
+    },
+    {
+     "word": "feels",
+     "start": 25.98,
+     "end": 26.32
+    },
+    {
+     "word": "a",
+     "start": 26.32,
+     "end": 26.48
+    },
+    {
+     "word": "tug.",
+     "start": 26.48,
+     "end": 26.8
+    },
+    {
+     "word": "The",
+     "start": 26.8,
+     "end": 27.5
+    },
+    {
+     "word": "red",
+     "start": 27.5,
+     "end": 27.78
+    },
+    {
+     "word": "tail",
+     "start": 27.78,
+     "end": 28.06
+    },
+    {
+     "word": "dances",
+     "start": 28.06,
+     "end": 28.62
+    },
+    {
+     "word": "over",
+     "start": 28.62,
+     "end": 28.94
+    },
+    {
+     "word": "the",
+     "start": 28.94,
+     "end": 29.08
+    },
+    {
+     "word": "grass.",
+     "start": 29.08,
+     "end": 29.34
+    },
+    {
+     "word": "\u201cIt",
+     "start": 30.02,
+     "end": 30.16
+    },
+    {
+     "word": "flies!\u201d",
+     "start": 30.16,
+     "end": 30.66
+    },
+    {
+     "word": "he",
+     "start": 30.98,
+     "end": 31.08
+    },
+    {
+     "word": "calls.",
+     "start": 31.08,
+     "end": 31.44
+    },
+    {
+     "word": "Abuela",
+     "start": 32.2,
+     "end": 32.58
+    },
+    {
+     "word": "and",
+     "start": 32.58,
+     "end": 32.88
+    },
+    {
+     "word": "Jo",
+     "start": 32.88,
+     "end": 33.2
+    },
+    {
+     "word": "clap.",
+     "start": 33.2,
+     "end": 33.62
+    }
+   ]
+  }
+ ]
+}
