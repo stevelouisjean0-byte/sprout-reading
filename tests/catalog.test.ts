@@ -7,14 +7,14 @@ const read=(path:string)=>JSON.parse(readFileSync(new URL(path,import.meta.url),
 const stories:Story[]=['stories.json','stories-starting.json','stories-growing.json','stories-stretching.json'].flatMap(file=>read('../src/'+file));
 const manifest=read('../src/catalog-expansion.json') as {id:string;level:string;setting:string;region:string;genre:string}[];
 
-test('the multicultural catalog contains exactly60 distinct stories and20 in each group',()=>{
- assert.equal(stories.length,60);assert.equal(new Set(stories.map(s=>s.id)).size,60);
- for(const level of ['Starting','Growing','Stretching'])assert.equal(stories.filter(s=>s.level===level).length,20,level);
+test('the multicultural catalog contains exactly61 distinct stories, with21 Starting and20 in each of the other groups',()=>{
+ assert.equal(stories.length,61);assert.equal(new Set(stories.map(s=>s.id)).size,61);
+ for(const level of ['Growing','Stretching'])assert.equal(stories.filter(s=>s.level===level).length,20,level);assert.equal(stories.filter(s=>s.level==='Starting').length,21,'Starting');
  assert.equal(manifest.length,54);
  for(const m of manifest){const found=stories.find(s=>s.id===m.id);assert.ok(found,m.id);assert.equal(found.level,m.level,m.id);assert.ok(m.setting&&m.region&&m.genre,m.id);}
 });
 
-test('all180 questions have distinct choices, valid answers, and supporting text from their passage',()=>{
+test('all183 questions have distinct choices, valid answers, and supporting text from their passage',()=>{
  let count=0;
  for(const s of stories){
   assert.equal(s.questions.length,3,s.id);
@@ -28,10 +28,10 @@ test('all180 questions have distinct choices, valid answers, and supporting text
    assert.ok(q.explanation.trim().length>15,`${s.id}: explanation`);
   }
  }
- assert.equal(count,180);
+ assert.equal(count,183);
 });
 
-test('all240 vocabulary entries occur in their story and include a definition and help',()=>{
+test('all244 vocabulary entries occur in their story and include a definition and help',()=>{
  let count=0;
  for(const s of stories){
   assert.equal(s.vocabulary.length,4,s.id);
@@ -39,7 +39,7 @@ test('all240 vocabulary entries occur in their story and include a definition an
   assert.equal(new Set(s.vocabulary.map(v=>normalize(v.word))).size,4,s.id);
   for(const v of s.vocabulary){count++;assert.ok(words.has(normalize(v.word)),`${s.id}: ${v.word}`);assert.ok(v.definition.trim().length>=4&&v.hint.trim().length>=8,`${s.id}: ${v.word}`);}
  }
- assert.equal(count,240);
+ assert.equal(count,244);
 });
 
 test('story word counts, estimated minutes and bounded pages match actual content',()=>{
@@ -52,7 +52,7 @@ test('story word counts, estimated minutes and bounded pages match actual conten
  }
 });
 
-test('all60 stories have their own packaged cover asset',()=>{
+test('all61 stories have their own packaged cover asset',()=>{
  const covers=readFileSync(new URL('../src/story-covers.ts',import.meta.url),'utf8');
  for(const s of stories){
   assert.ok(covers.includes(`'${s.id}': require(`),s.id);

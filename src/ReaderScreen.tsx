@@ -3,6 +3,7 @@ import { AppState, Platform, Pressable, ScrollView, View, useWindowDimensions, t
 import type { Story, Settings, Session, Vocabulary, ReadingComfort } from './types';
 import { alignReading, normalize } from './reading-engine';
 import { useReadingVoice } from './useReadingVoice';
+import { useStoryNarration } from './useStoryNarration';
 import { Icon, StoryArt } from './Artwork';
 import { readingSentences, readingStep, pagePosition, sentenceAt } from './reading-flow';
 import { C, F, R, BuddyBadge, Text } from './ui';
@@ -55,6 +56,7 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
   const [dismissedError, setDismissedError] = useState('');
   const [audioAttempted, setAudioAttempted] = useState(false);
   const voice = useReadingVoice(`${story.id}:${page}:${mode}:${questionIndex}:${settings.sentenceFocus ? sentenceIndex : 'page'}`);
+  const narration = useStoryNarration(story.id);
   const busyRef = useRef(false);
   const mounted = useRef(true);
   const usedListening = useRef(false);
@@ -71,6 +73,8 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
   const words = useMemo(() => [...readingText.matchAll(/\S+/gu)].map(word => ({ text: word[0], start: word.index ?? 0, end: (word.index ?? 0) + word[0].length })), [readingText]);
   const alignment = useMemo(() => alignReading(readingText, voice.transcript), [readingText, voice.transcript]);
   const matched = new Set(alignment.matchedIndices);
+  const anySpeaking = voice.speaking || narration.speaking;
+  const spokenCharIndex = narration.speaking ? narration.spokenCharIndex : voice.spokenCharIndex;
   const correct = answers.reduce((sum, a, i) => sum + (a === story.questions[i].correctIndex ? 1 : 0), 0);
   const suspended = paused || comfortOpen || takingBreak || !active;
   const showError = voice.error !== '' && voice.error !== dismissedError && (settings.voiceEnabled || audioAttempted);
@@ -101,17 +105,19 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
     return () => { sub.remove(); if (Platform.OS === 'web' && typeof document !== 'undefined') document.removeEventListener('visibilitychange', visibility); };
   }, []);
   useEffect(() => {
-    if (mode !== 'reading' || suspended || voice.speaking || busy) return;
+    if (mode !== 'reading' || suspended || anySpeaking || busy) return;
     const timer = setInterval(() => setSeconds(value => Math.min(86400, value + 1)), 1000);
     return () => clearInterval(timer);
-  }, [mode, suspended, voice.speaking, busy]);
+  }, [mode, suspended, anySpeaking, busy]);
   useEffect(() => { if (suspended) void voice.stop(); }, [suspended, voice.stop]);
+  useEffect(() => { if (suspended) narration.stop(); }, [suspended, narration]);
+  useEffect(() => { narration.stop(); }, [page, story.id]);
   useEffect(() => { if (voice.status === 'listening') usedListening.current = true; }, [voice.status]);
 
   const transition = async (action: () => void) => {
     if (busyRef.current || !mounted.current) return;
     busyRef.current = true; setBusy(true);
-    try { await voice.stop(); if (mounted.current) action(); }
+    try { narration.stop(); await voice.stop(); if (mounted.current) action(); }
     finally { if (mounted.current) { busyRef.current = false; setBusy(false); } }
   };
   const move = (step: ReturnType<typeof readingStep>) => transition(() => {
@@ -146,7 +152,7 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
       }
     });
   };
-  const hearText = () => { setAudioAttempted(true); setDismissedError(''); if (voice.speaking) void voice.stop(); else void voice.speak(readingText, settings.speechRate); };
+  const hearText = () => { setAudioAttempted(true); setDismissedError(''); if (narration.available && !focus) narration.toggle(pageText, page); else if (voice.speaking) void voice.stop(); else void voice.speak(readingText, settings.speechRate); };
   const listen = () => {
     setAudioAttempted(true); setDismissedError('');
     if (!settings.voiceEnabled) onParent();
@@ -192,6 +198,7 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
                   <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>{story.category.toUpperCase()}</Text>
                   <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: 36, lineHeight: 43, color: palette.ink }}>{story.title}</Text>
                   <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted }}>{story.subtitle}</Text>
+                  {story.gradeLevel && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 21, fontWeight: '700', color: palette.accent }}>{story.level} · {story.gradeLevel}{story.benchmarks ? ` · Practices ${story.benchmarks.join(', ')}` : ''}{story.narrator ? ` · Narrated by ${story.narrator}` : ''}</Text>}
                 </View>}
               </View>}
               <View style={{ flex: showSpread ? 1 : undefined, paddingTop: showSpread ? 8 : 0 }}>
@@ -201,16 +208,16 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
                 <Text style={{ fontSize: settings.textSize, lineHeight: settings.textSize * (settings.lineSpacing ?? 1.7), color: palette.ink, fontFamily, letterSpacing: settings.letterSpacing ?? .2 }}>
                   {words.map((word, i) => {
                     if (!normalize(word.text)) return <Text key={i}>{word.text}{i === words.length - 1 ? '' : ' '}</Text>;
-                    const narrated = voice.speaking && voice.spokenCharIndex !== null && voice.spokenCharIndex >= word.start && voice.spokenCharIndex < word.end;
+                    const narrated = anySpeaking && spokenCharIndex !== null && spokenCharIndex >= word.start && spokenCharIndex < word.end;
                     const recognized = !voice.speaking && matched.has(i);
-                    return <Text key={`${page}:${focusedIndex}:${i}`} accessibilityRole="button" accessibilityLabel={`Word help for ${word.text}`} onPress={() => { if (!busy) void wordHelp(word.text, word.start); }}
+                    return <Text key={`${page}:${focusedIndex}:${i}`} accessibilityRole="button" accessibilityLabel={`Word help for ${word.text}`} onPress={() => { if (busy) return; if (narration.speaking) narration.seekToChar(pageText, page, word.start); else void wordHelp(word.text, word.start); }}
                       style={{ backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink }}>{word.text}{i === words.length - 1 ? '' : ' '}</Text>;
                   })}
                 </Text>
                 <View style={{ marginTop: 22, gap: 12 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.soft, borderRadius: R.md, paddingVertical: 9, paddingLeft: 12, paddingRight: 14 }}>
-                    <Icon name={voice.status === 'listening' ? 'mic' : voice.speaking ? 'volume' : 'book'} color={palette.accent} size={18} weight={2.3}/>
-                    <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 21, fontWeight: '700', color: palette.ink, flex: 1 }}>{voice.status === 'listening' ? 'I’m listening. Take your time.' : voice.speaking ? 'Listen, then give it a try.' : 'Tap any word for a little help.'}</Text>
+                    <Icon name={voice.status === 'listening' ? 'mic' : anySpeaking ? 'volume' : 'book'} color={palette.accent} size={18} weight={2.3}/>
+                    <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 21, fontWeight: '700', color: palette.ink, flex: 1 }}>{voice.status === 'listening' ? 'I’m listening. Take your time.' : anySpeaking ? 'Listen, then give it a try.' : 'Tap any word for a little help.'}</Text>
                     <Text accessibilityLabel={`${Math.floor(seconds / 60)} minutes ${seconds % 60} seconds of reading practice`} style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', color: palette.accent }}>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</Text>
                   </View>
                   {!settings.voiceEnabled && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>Read on your own, or ask a grown-up to turn on listening.</Text>}
@@ -223,7 +230,7 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
                 <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, fontWeight: '600', color: palette.noticeInk }}>You can try again, hear the words, or keep reading at your own pace.</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5 }}>
                   {settings.voiceEnabled && voice.supported && <ReaderControl label="Try listening again" icon="mic" palette={palette} small disabled={busy || voice.status === 'requesting'} onPress={() => { setDismissedError(''); setAudioAttempted(true); void voice.start(); }} style={{ paddingHorizontal: 0, marginRight: 14 }}/>}
-                  <ReaderControl label="Hear it first" icon="volume" palette={palette} small disabled={busy} onPress={() => { setAudioAttempted(true); void voice.speak(readingText, settings.speechRate); }} style={{ paddingHorizontal: 0, marginRight: 14 }}/>
+                  <ReaderControl label="Hear it first" icon="volume" palette={palette} small disabled={busy} onPress={hearText} style={{ paddingHorizontal: 0, marginRight: 14 }}/>
                   <ReaderControl label="Keep reading myself" palette={palette} small disabled={busy} onPress={() => { setDismissedError(voice.error); void voice.stop(); }} style={{ paddingHorizontal: 0 }}/>
                 </View>
               </View>}
@@ -308,7 +315,7 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
           : <View style={{ flexDirection: wideToolbar ? 'row' : 'column', alignItems: wideToolbar ? 'center' : 'stretch', gap: wideToolbar ? 22 : 8 }}>
             <View style={{ flexDirection: 'row', gap: 10, flex: wideToolbar ? 1 : undefined }}>
               <ReaderControl label={voice.status === 'requesting' ? 'Getting ready…' : voice.status === 'listening' ? 'Stop listening' : settings.voiceEnabled ? 'Listen to me' : 'Ask a grown-up'} accessibilityLabel={voice.status === 'requesting' ? 'Getting ready' : voice.status === 'listening' ? 'Stop listening' : settings.voiceEnabled ? 'Listen as I read' : 'Ask a grown-up to turn on listening'} icon={voice.status === 'listening' ? 'pause' : 'mic'} variant="secondary" small={compact} palette={palette} disabled={voice.status === 'requesting' || busy} onPress={listen} style={{ flex: 1, paddingHorizontal: 5 }}/>
-              <ReaderControl label={voice.speaking ? 'Stop reading' : settings.sentenceFocus ? 'Hear sentence' : 'Read to me'} accessibilityLabel={voice.speaking ? 'Stop reading to me' : settings.sentenceFocus ? 'Hear this sentence' : 'Hear this page'} icon="volume" variant="secondary" small={compact} palette={palette} disabled={busy} onPress={hearText} style={{ flex: 1, paddingHorizontal: 5 }}/>
+              <ReaderControl label={anySpeaking ? 'Stop reading' : settings.sentenceFocus ? 'Hear sentence' : 'Read to me'} accessibilityLabel={anySpeaking ? 'Stop reading to me' : settings.sentenceFocus ? 'Hear this sentence' : 'Hear this page'} icon="volume" variant="secondary" small={compact} palette={palette} disabled={busy} onPress={hearText} style={{ flex: 1, paddingHorizontal: 5 }}/>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9, justifyContent: 'space-between' }}>
               <ReaderControl label={wideToolbar ? previous.label : undefined} accessibilityLabel={previous.label} icon="chevron-left" palette={palette} disabled={previous.disabled || busy} onPress={() => void move(previous)} style={{ minWidth: 44, paddingHorizontal: wideToolbar ? 10 : 0 }}/>
