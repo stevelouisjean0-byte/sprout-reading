@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.2.R.1.1",
+    "ELA.2.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Standing Up",
+  "fleschKincaid": 3.5,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 2",
+  "id": "stand-beside-jay",
+  "level": "Growing",
+  "narrator": 1,
+  "paragraphs": [
+    "Jay was the new student in Milo's class. On his first day, he brought a lunch that smelled like garlic and warm spices from home. He sat alone at the end of the long cafeteria table. He felt nervous and quiet.",
+    "A boy named Rex wrinkled his nose and pointed. \"That lunch smells really weird,\" Rex announced loudly. Several kids giggled behind their hands. Jay stared down at his food. He wished he could disappear.",
+    "Milo picked up his tray and carried it over. He sat down beside Jay with a friendly smile. \"Can I sit with you?\" Milo asked. \"Your lunch looks delicious. What is it?\" Jay's eyes lit up with surprise.",
+    "\"It is rice and beans with plantains, the way my grandma always makes it,\" Jay explained proudly. Then Milo turned and looked at Rex. \"Jay is my friend,\" Milo said in a calm, steady voice. \"Please do not tease him about his lunch.\"",
+    "Rex shrugged and went back to eating his own sandwich. Soon Luna and Bibi sat down beside them too. Jay shared a warm bite with Milo. It tasted truly delicious. Sometimes a brand-new friendship begins with one simple, brave seat."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.2.R.1.1",
+      "correctIndex": 0,
+      "evidence": "\"That lunch smells really weird,\" Rex announced loudly.",
+      "explanation": "Rex made fun of Jay because Jay's lunch smelled different to him.",
+      "options": [
+        "He thought Jay's lunch smelled weird.",
+        "Jay would not share his food.",
+        "Jay sat in Rex's seat.",
+        "Jay laughed at Rex first."
+      ],
+      "question": "Why did Rex tease Jay?"
+    },
+    {
+      "benchmark": "ELA.2.R.2.2",
+      "correctIndex": 0,
+      "evidence": "\"Jay is my friend,\" Milo said in a calm, steady voice.",
+      "explanation": "Milo sat with Jay and calmly told Rex not to tease his friend.",
+      "options": [
+        "He sat beside Jay and said Jay was his friend.",
+        "He yelled at Rex and pushed him.",
+        "He took Jay's lunch away.",
+        "He told Jay to eat alone."
+      ],
+      "question": "What did Milo do to stand up for Jay?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "\"Please do not tease him about his lunch.\"",
+      "explanation": "Rex was teasing Jay by making fun of his lunch in front of everyone.",
+      "options": [
+        "To make fun of someone in a mean way",
+        "To share food with a friend",
+        "To ask a kind question",
+        "To sit beside someone"
+      ],
+      "question": "What does the word tease mean?"
+    }
+  ],
+  "readingMinutes": 4,
+  "region": "Florida",
+  "setting": "The school lunchroom",
+  "subtitle": "Milo finds the courage to sit with a new friend.",
+  "themeColor": "#606C38",
+  "title": "Stand Beside Jay",
+  "vocabulary": [
+    {
+      "definition": "To make fun of someone in a mean way.",
+      "word": "tease"
+    },
+    {
+      "definition": "Right next to someone or something.",
+      "word": "beside"
+    },
+    {
+      "definition": "Someone you like, trust, and are kind to.",
+      "word": "friend"
+    },
+    {
+      "definition": "Tasting very, very good.",
+      "word": "delicious"
+    }
+  ],
+  "wordCount": 196
+}
