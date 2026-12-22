@@ -35,11 +35,12 @@ test('sight words fill exactly one gap and preserve the original sentence', () =
     assert.equal(gap(item).replace('____', item.word).toLowerCase(), item.example.toLowerCase());
   }
 });
-test('vocabulary lessons include all 240 entries in their reading groups', () => {
+test('vocabulary lessons include all 244 entries in their reading groups', () => {
   for (const level of ['Starting', 'Growing', 'Stretching'] as const) {
     const pool = lessons('builder', catalog, level);
-    assert.equal(pool.length, 80);
-    assert.equal(new Set(pool.map((x) => x.key)).size, 80);
+    const expected = level === 'Starting' ? 84 : 80;
+    assert.equal(pool.length, expected);
+    assert.equal(new Set(pool.map((x) => x.key)).size, expected);
     for (const x of pool) assert(x.source && x.hint && x.example && x.word);
   }
 });
