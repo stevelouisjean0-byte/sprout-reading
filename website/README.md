@@ -1,16 +1,17 @@
 # Sprout Reading website
 
-The marketing site for Sprout Reading. It is plain HTML, CSS and JavaScript: no build step, no
-framework, no cookies, no analytics, and no requests to other companies. Fonts, pictures, the story
-narration and the welcome film are all in this folder.
+The marketing site for Sprout Reading, built for https://sproutreadingai.com. It is plain HTML, CSS
+and JavaScript: no build step, no framework, no cookies, no analytics, and no requests to other
+companies. Fonts, pictures, the story narration and the welcome film are all in this folder.
 
 ## Pages
 
 | File | What it is |
 | --- | --- |
 | `index.html` | Home page: stories, read-along demo, practice, garden, grown-ups, privacy, questions |
-| `privacy.html` | Privacy policy (a plain-language draft; review it before the app is released) |
+| `privacy.html` | Privacy policy. **Draft.** It carries a visible draft notice until it has been reviewed |
 | `support.html` | Help for grown-ups |
+| `404.html` | Shown for any address that does not exist |
 | `downloads/Sprout-Reading-at-home.pdf` | The free printable pages linked from the home page |
 
 ## Two settings to fill in
@@ -27,26 +28,59 @@ window.SPROUT_SITE = {
 1. **`appStoreUrl`**: leave it empty until the app is on the App Store. While it is empty, the site
    says "Coming soon to iPhone and iPad". Paste the App Store link (it must start with `https://`)
    and every button switches to "Get the app" and the wording changes to "Now on iPhone and iPad".
-2. **`supportEmail`**: the address families should write to. It appears on the Support and Privacy
-   pages. While it is empty, those pages say contact details will be added before release.
+2. **`supportEmail`**: the address families should write to. The intended address is
+   `support@sproutreadingai.com`. It is **not switched on yet**, because mail for the domain was
+   still being set up on December 22, 2026. While the line is empty, the Support and Privacy pages
+   say contact details will be added before release. Send a test message to the address first.
+   When it arrives, paste the address between the quotes.
+
+## Before the privacy policy is final
+
+`privacy.html` was written from how the app behaves in its code. It has not had a legal review.
+When the review is done, update the wording and the "Last updated" date, then delete the one line
+in `privacy.html` that starts with `<p class="draft-note"`.
 
 ## Preview it on your computer
 
 Double-click `index.html`. Everything works from the file, including the read-along demo.
+(`404.html` is the exception: its links start from the site's root, so it only looks right online.)
 
-## Put it online
+## Put it online with Cloudflare
 
-Upload the contents of this folder to any static host. Nothing needs to be installed or built.
+Nothing needs to be installed or built. These settings follow Cloudflare's guide for plain HTML
+sites; check them against the first preview build, because they have not been run on a real
+Cloudflare account yet. In a Cloudflare Pages project connected to this repository:
 
-- **Cloudflare Pages**: create a project, connect this repository, set the build command to empty
-  and the output directory to `website`.
-- **GitHub Pages**: in the repository settings, publish from a branch that contains these files at
-  its root, or use a Pages workflow that uploads the `website` folder.
-- **Netlify or any web host**: drag the folder in, or copy the files to the web root.
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Root directory | leave empty (the repository itself) |
+| Build command | `exit 0` |
+| Build output directory | `website` |
+| Environment variable | `SKIP_DEPENDENCY_INSTALL` = `1`, so Cloudflare does not install the app's packages |
+| Build watch paths | include `website/*`, so app changes do not rebuild the site |
 
-After the site has a real address, change the `og:image` line near the top of each page to the full
-address of `og.jpg` (for example `https://your-domain/og.jpg`). Link previews in messages and social
-apps need the full address.
+Then add `sproutreadingai.com` as the project's custom domain, and point `www` to it.
+
+Three things in this folder exist because of how Cloudflare serves files:
+
+- **`404.html`**: without it, Cloudflare answers every wrong address with the home page. Its links
+  start with `/`, so the site must be served from the top of the domain, not from a subfolder.
+- **Sound and video**: Cloudflare sends the whole file even when a browser asks for one part of it.
+  Safari will not play media from a host that does that, and other browsers cannot skip ahead. So
+  `assets/js/site.js` loads the narration (0.3 MB) and the welcome film (0.8 MB) completely and
+  plays them from memory. Keep any sound or video added later small, or host it somewhere that
+  supports partial requests.
+- **Page addresses**: Cloudflare drops `.html` from addresses, so the pages live at `/privacy` and
+  `/support`. The links inside the site keep `.html` so the folder also works from a file; Cloudflare
+  redirects them.
+
+## The site's address
+
+`https://sproutreadingai.com` is written into the top of `index.html`, `privacy.html` and
+`support.html` (the `canonical`, `og:url`, `og:image` and `twitter:image` lines) and into the small
+data block in `index.html`. Link previews in messages and social apps need the full address. If the
+domain ever changes, search this folder for `sproutreadingai.com` and replace it.
 
 ## Where the content comes from
 

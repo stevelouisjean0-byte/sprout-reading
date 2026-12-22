@@ -1,4 +1,4 @@
-/* Sprout Reading website. Plain JavaScript, no dependencies, no network requests. */
+/* Sprout Reading website. Plain JavaScript, no dependencies, no requests to other sites. */
 (function () {
   'use strict';
   var doc = document;
@@ -92,6 +92,37 @@
     }
   }
 
+  /* ---------- Sound and video files ----------
+     Some web hosts, Cloudflare among them, answer a request for one part of a file by sending
+     the whole file. Safari will not play sound or video from such a host, and other browsers
+     cannot jump to a new spot in it. The narration and the welcome film are small, so the site
+     loads each one completely and plays it from memory, which works on every host. If that
+     download fails, or the page is opened straight from a folder, the plain file is used. */
+  var canHold = typeof window.fetch === 'function' && typeof window.Blob === 'function' && !!window.URL &&
+    typeof window.URL.createObjectURL === 'function' && /^https?:$/.test(window.location.protocol);
+  var holdWhole = function (url, type) {
+    if (!canHold || !url) return Promise.resolve(url);
+    return window.fetch(url).then(function (res) {
+      if (!res.ok) throw new Error('missing');
+      return res.blob();
+    }).then(function (blob) {
+      if (!blob.size || /^text\//.test(blob.type)) throw new Error('not a media file');
+      return window.URL.createObjectURL(blob.type === type ? blob : blob.slice(0, blob.size, type));
+    }).catch(function () { return url; });
+  };
+  /* Runs fn once, when el is close to the screen or is first touched, focused or pointed at. */
+  var whenNear = function (el, fn) {
+    var done = false;
+    var go = function () { if (done) return; done = true; fn(); };
+    ['pointerenter', 'touchstart', 'focusin'].forEach(function (name) { el.addEventListener(name, go, { passive: true }); });
+    if ('IntersectionObserver' in window) {
+      var watch = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) { watch.disconnect(); go(); }
+      }, { rootMargin: '700px 0px' });
+      watch.observe(el);
+    }
+  };
+
   /* ---------- Welcome film ---------- */
   var film = $('.film');
   if (film) {
@@ -102,18 +133,38 @@
       if (filmBtn) filmBtn.setAttribute('aria-label', playing ? 'Pause the welcome film' : 'Play the welcome film');
     };
     if (video) {
+      var filmSource = $('source', video);
+      var filmUrl = filmSource ? filmSource.getAttribute('src') : video.getAttribute('src');
+      var filmJob = null, filmWanted = false, userPaused = false;
+      var getFilm = function () {
+        if (!filmJob) filmJob = holdWhole(filmUrl, 'video/mp4').then(function (src) {
+          if (src === filmUrl) return;
+          // If the copy held in memory will not play, go back to the plain file.
+          var back = function () { video.removeEventListener('error', back); video.removeAttribute('src'); video.load(); };
+          video.addEventListener('error', back);
+          video.src = src;
+        });
+        return filmJob;
+      };
+      var playFilm = function () {
+        filmWanted = true;
+        getFilm().then(function () {
+          if (!filmWanted) return;
+          var p = video.play(); if (p && p.catch) p.catch(function () {});
+        });
+      };
+      var stopFilm = function () { filmWanted = false; video.pause(); };
       video.addEventListener('play', function () { setFilm(true); });
       video.addEventListener('pause', function () { setFilm(false); });
       if (filmBtn) filmBtn.addEventListener('click', function () {
-        if (video.paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else video.pause();
+        if (video.paused && !filmWanted) { userPaused = false; playFilm(); } else { userPaused = true; stopFilm(); }
       });
+      whenNear(film, getFilm);
       if (!reduceMotion && 'IntersectionObserver' in window) {
-        var userPaused = false;
-        if (filmBtn) filmBtn.addEventListener('click', function () { userPaused = !video.paused; });
         new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting && !userPaused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
-            else if (!entry.isIntersecting) video.pause();
+            if (entry.isIntersecting && !userPaused) playFilm();
+            else if (!entry.isIntersecting) stopFilm();
           });
         }, { threshold: 0.35 }).observe(film);
       }
@@ -134,8 +185,9 @@
     var clock = $('time', reader);
     var status = $('[data-status]', reader);
     var audio = new Audio();
-    audio.preload = 'none';
-    audio.src = reader.getAttribute('data-audio');
+    audio.preload = 'auto';
+    var audioUrl = reader.getAttribute('data-audio');
+    var audioJob = null, audioSet = false, wantPlay = false;
     var page = 0, spans = [], current = -1, raf = 0, stopAt = null, rate = 1, pendingSeek = null;
 
     var renderPage = function (focus) {
@@ -189,16 +241,45 @@
       if (pendingSeek !== null) { try { audio.currentTime = pendingSeek; } catch (e) {} pendingSeek = null; }
       audio.playbackRate = rate;
     });
-    var start = function (from) {
-      if (typeof from === 'number') seek(from);
+    /* The narration is fetched once, when the demo comes near the screen (see holdWhole above). */
+    var getAudio = function () {
+      if (!audioJob) audioJob = holdWhole(audioUrl, 'audio/mpeg').then(function (src) {
+        if (src !== audioUrl) {
+          // If the copy held in memory will not play, go back to the plain file.
+          var back = function () {
+            audio.removeEventListener('error', back);
+            audio.src = audioUrl;
+            setPlaying(false);
+            if (status) status.textContent = 'Press Read to me again.';
+          };
+          audio.addEventListener('error', back);
+        }
+        audio.src = src;
+        audioSet = true;
+      });
+      return audioJob;
+    };
+    var playNow = function (waited) {
       audio.playbackRate = rate;
       var p = audio.play();
-      if (p && p.catch) p.catch(function () { setPlaying(false); if (status) status.textContent = 'Sound could not start here. Try again, or open the site in your browser.'; });
+      if (p && p.catch) p.catch(function () {
+        setPlaying(false);
+        if (status) status.textContent = waited ? 'The story is ready. Press Read to me.' : 'Sound could not start here. Try again, or open the site in your browser.';
+      });
+    };
+    var start = function (from) {
+      if (typeof from === 'number') seek(from);
+      if (audioSet) { playNow(false); return; }
+      // Rare: the button was pressed before the narration finished loading.
+      wantPlay = true;
+      if (status) status.textContent = 'Getting the story ready.';
+      getAudio().then(function () { if (wantPlay) { wantPlay = false; playNow(true); } });
     };
     audio.addEventListener('play', function () { setPlaying(true); window.cancelAnimationFrame(raf); raf = window.requestAnimationFrame(tick); });
     audio.addEventListener('pause', function () { setPlaying(false); });
     audio.addEventListener('ended', function () { mark(-1); setPlaying(false); playLabel.textContent = 'Read it again'; if (status) status.textContent = 'The end. Every story in the app reads along like this.'; });
     playBtn.addEventListener('click', function () {
+      if (wantPlay) { wantPlay = false; setPlaying(false); return; }
       if (!audio.paused) { audio.pause(); return; }
       stopAt = null;
       if (audio.ended || audio.currentTime >= demo.duration - 0.2) { page = 0; renderPage(false); start(0); return; }
@@ -238,6 +319,8 @@
     renderPage(false);
     setPlaying(false);
     reader.classList.add('is-ready');
+    whenNear(reader, getAudio);
+    $$('a[href="#read-along"]').forEach(function (a) { a.addEventListener('click', getAudio); });
   }
 
   /* ---------- Garden ---------- */

@@ -81,7 +81,3 @@ Clearing app/browser data removes local records. CSV is a summary, not a restora
 Development stays in this Git-backed project. Start with `App.tsx`, `src/ReaderScreen.tsx`, `src/PracticeScreen.tsx`, `src/learning-plan.ts`, and `src/useAppData.ts`; the full file guide is in the handoff.
 
 The library displays twelve covers per page to bound image loading. Search scans all sixty passages and ignores accent marks. All artwork is packaged with the native source; the browser preview still requires a connection.
-
-## Website
-
-The marketing site lives in [`website/`](website/README.md). It is plain HTML, CSS and JavaScript with no build step, and it is not part of the app build (`.easignore` skips it). It describes the version 9 candidate (`integration/sprout-v9`), so publish it once that version is the one families will get. Two settings in `website/assets/js/config.js` control the App Store link and the support email.
