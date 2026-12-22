@@ -24,7 +24,7 @@ export function SectionHeading({title,detail,action,onAction}:{title:string;deta
 export function LevelMeta({story,light=false}:{story:Story;light?:boolean}) {
   return <View style={[styles.row,{gap:7}]}>
     <View style={{width:9,height:9,borderRadius:5,backgroundColor:LEVEL[story.level].dot,borderWidth:light?1:0,borderColor:'#FFFFFFAA'}}/>
-    <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:19,color:light?'#EEF3EE':C.muted,flexShrink:1}}>{story.level} · {story.wordCount} words</Text>
+    <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:19,color:light?'#EEF3EE':C.muted,flexShrink:1}}>{story.level} · {story.wordCount} words{story.gradeLevel ? ` · ${story.gradeLevel}` : ''}</Text>
   </View>;
 }
 
