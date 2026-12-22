@@ -43,7 +43,17 @@
     var target = $('[data-label]', a) || a;
     if (label) target.textContent = label;
   });
-  $$('[data-when]').forEach(function (el) { el.hidden = el.getAttribute('data-when') !== (live ? 'live' : 'soon'); });
+  var isUrl = function (v) { return typeof v === 'string' && /^https:\/\//.test(v); };
+  var web = isUrl(cfg.webAppUrl);
+  $$('[data-web-link]').forEach(function (a) { if (web) a.href = cfg.webAppUrl; });
+  $$('[data-plans-link]').forEach(function (a) { a.hidden = !isUrl(cfg.plansUrl); if (!a.hidden) a.href = cfg.plansUrl; });
+  // data-when follows the App Store, data-web follows the web version, data-any is live when either is.
+  // An element with more than one of these shows only when all of them match.
+  $$('[data-when], [data-web], [data-any]').forEach(function (el) {
+    var ok = function (name, on) { var v = el.getAttribute(name); return !v || v === (on ? 'live' : 'soon'); };
+    el.hidden = !(ok('data-when', live) && ok('data-web', web) && ok('data-any', live || web));
+  });
+  $$('[data-hide-if-web-only]').forEach(function (el) { el.hidden = web && !live; });
   var email = typeof cfg.supportEmail === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cfg.supportEmail) ? cfg.supportEmail : '';
   $$('[data-support-email]').forEach(function (el) {
     if (!email) return;

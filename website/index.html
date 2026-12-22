@@ -26,7 +26,7 @@
 <link rel="preload" href="assets/fonts/Nunito_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sprout Reading","url":"https://sproutreadingai.com/","applicationCategory":"EducationalApplication","operatingSystem":"iOS, Android","description":"A reading-practice app for young readers with 61 illustrated, narrated stories, word-by-word highlighting, skill games and a learning garden."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sprout Reading","url":"https://sproutreadingai.com/","applicationCategory":"EducationalApplication","operatingSystem":"iOS, Android, Web browser","description":"A reading-practice app for young readers, for phones, tablets and web browsers, with 61 illustrated, narrated stories, word-by-word highlighting, skill games and a learning garden."}
 </script>
 </head>
 <body>
@@ -53,6 +53,7 @@
   <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.700 5.700l12.600 12.600"/></symbol>
   <symbol id="i-nouser" viewBox="0 0 24 24"><circle cx="10" cy="7.500" r="3.500"/><path d="M3.500 20c0-3.500 2.900-6 6.500-6 1.200 0 2.300.3 3.300.7M16.500 15.500l4.500 4.500M21 15.500L16.500 20"/></symbol>
   <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.600 6.200c.5-.1.900-.2 1.400-.2 5.500 0 9 6 9 6a15.600 15.600 0 0 1-3 3.500M6.300 7.800A15.300 15.300 0 0 0 3 12s3.500 6 9 6c1.200 0 2.300-.3 3.300-.7M9.900 9.900a3 3 0 0 0 4.200 4.200"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.500" y="5" width="15" height="10.500" rx="1.800"/><path d="M2.500 19h19"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.500"/><path d="M11 17.500h2"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
@@ -74,8 +75,10 @@
       <a href="#read-along">Read along</a>
       <a href="#practice">Practice</a>
       <a href="#grown-ups">Grown-ups</a>
+      <a href="#ways">Ways to read</a>
       <a href="#faq">Questions</a>
-      <a class="btn btn--sun btn--small" href="#get" data-store-link data-live-label="Get the app"><span data-label>Coming soon</span></a>
+      <a class="btn btn--small" data-web-link data-web="live" href="#ways" hidden>Read online</a>
+      <a class="btn btn--sun btn--small" href="#get" data-store-link data-hide-if-web-only data-live-label="Get the app"><span data-label>Coming soon</span></a>
     </nav>
   </div>
 </header>
@@ -94,15 +97,19 @@
     <i style="left:8%;top:38%;animation-delay:0s"></i><i style="left:17%;top:62%;animation-delay:1.8s"></i><i style="left:27%;top:30%;animation-delay:3.1s"></i><i style="left:36%;top:54%;animation-delay:.9s"></i><i style="left:44%;top:22%;animation-delay:4.4s"></i><i style="left:58%;top:16%;animation-delay:2.4s"></i><i style="left:71%;top:26%;animation-delay:5.2s"></i><i style="left:86%;top:44%;animation-delay:1.2s"></i><i style="left:93%;top:20%;animation-delay:3.7s"></i><i style="left:12%;top:18%;animation-delay:5.9s"></i>
   </div>
   <div class="container hero__content">
-    <p class="pill pill--sun" data-when="soon"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>Coming soon to iPhone and iPad</p>
-    <p class="pill pill--sun" data-when="live" hidden><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>Now on iPhone and iPad</p>
+    <p class="pill pill--sun" data-when="soon" data-web="soon"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>Coming soon to iPhone, iPad and web browsers</p>
+    <p class="pill pill--sun" data-when="soon" data-web="live" hidden><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>Read online now. iPhone and iPad are next.</p>
+    <p class="pill pill--sun" data-when="live" data-web="soon" hidden><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>Now on iPhone and iPad</p>
+    <p class="pill pill--sun" data-when="live" data-web="live" hidden><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>On iPhone, iPad and in your browser</p>
     <h1 id="hero-title">A world in every story.</h1>
     <p class="lede">Step through the storybook gate with Milo, Luna and Bibi. 61 illustrated stories, read aloud word by word, with playful practice and a garden that grows as your child reads.</p>
     <div class="hero__cta">
       <a class="btn btn--sun" href="#get" data-store-link data-when="live" hidden data-live-label="Get the app"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-label>Get the app</span></a>
-      <a class="btn btn--sun" href="#read-along" data-when="soon"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Hear a story</a>
+      <a class="btn btn--sun" href="#ways" data-web-link data-web="live" hidden><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>Read online</a>
+      <a class="btn btn--sun" href="#read-along" data-when="soon" data-web="soon"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Hear a story</a>
       <a class="btn btn--glass" href="#read-along" data-when="live" hidden><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Hear a story</a>
-      <a class="btn btn--glass" href="#stories" data-when="soon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>See the stories</a>
+      <a class="btn btn--glass" href="#read-along" data-when="soon" data-web="live" hidden><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Hear a story</a>
+      <a class="btn btn--glass" href="#stories" data-when="soon" data-web="soon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>See the stories</a>
     </div>
     <ul class="hero__trust" aria-label="Promises">
       <li class="pill pill--glass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No ads</li>
@@ -351,9 +358,35 @@
   </div>
 </section>
 
+<!-- ============ Ways to read ============ -->
+<section class="section band-sand" id="ways" aria-labelledby="ways-title">
+  <svg class="curve curve--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EB" d="M0 0h1440v30C1200 70 960 78 720 56 480 34 240 22 0 52z"/></svg>
+  <div class="container">
+    <div class="ways">
+      <div class="ways__copy">
+        <p class="eyebrow reveal">Ways to read</p>
+        <h2 id="ways-title" class="reveal">No iPhone? No problem.</h2>
+        <p class="lede reveal">Sprout Reading also runs in a web browser, with the same stories, narration, word lessons and games. Children can read on a school Chromebook, a family laptop or an Android tablet, with nothing to install.</p>
+        <p class="pill reveal" data-web="soon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>The web version is opening soon</p>
+        <div class="ways__cta reveal" data-web="live" hidden>
+          <a class="btn" href="#ways" data-web-link><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>Read online</a>
+          <a class="btn btn--white" href="#faq" data-plans-link hidden>See plans</a>
+        </div>
+      </div>
+      <figure class="laptop reveal"><div class="laptop__screen"><img src="assets/img/app/web-library.webp" width="1280" height="800" loading="lazy" alt="The Sprout Reading library in a web browser, with a menu on the left and four illustrated story covers."></div><div class="laptop__base" aria-hidden="true"></div><figcaption>The real library, open in a web browser.</figcaption></figure>
+    </div>
+    <ol class="steps" aria-label="How to read in a web browser">
+      <li class="step reveal"><b aria-hidden="true">1</b><div><h3>Open the page</h3><p>Use a Chromebook, a Windows or Mac computer, or a tablet with an up-to-date browser.</p></div></li>
+      <li class="step reveal"><b aria-hidden="true">2</b><div><h3>Press Start Reading</h3><p>The library opens. A grown-up can add a nickname and choose a reading land.</p></div></li>
+      <li class="step reveal"><b aria-hidden="true">3</b><div><h3>Come back to the same browser</h3><p>Progress is saved in that browser on that computer, so use the same one next time.</p></div></li>
+    </ol>
+    <p class="lands-note reveal">On a shared or school computer, a nickname and progress can be seen by the next person who uses that browser profile. Use a nickname, never a full name. The web version and the app do not share progress yet.</p>
+  </div>
+  <svg class="curve curve--bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#0F3D2C" d="M0 80h1440V42c-250-32-490-36-730-13S235 68 0 34z"/></svg>
+</section>
+
 <!-- ============ Privacy ============ -->
 <section class="section band-forest" id="privacy" aria-labelledby="privacy-title">
-  <svg class="curve curve--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EB" d="M0 0h1440v30c-230 40-470 48-720 26S230 22 0 50z"/></svg>
   <div class="container">
     <div class="section-head">
       <p class="eyebrow reveal">Built for children</p>
@@ -364,7 +397,7 @@
       <li class="promise reveal"><svg class="icon" aria-hidden="true"><use href="#i-ban"/></svg><span><b>No ads</b><span>Nothing is sold to your child, and nothing interrupts a story.</span></span></li>
       <li class="promise reveal"><svg class="icon" aria-hidden="true"><use href="#i-nouser"/></svg><span><b>No accounts</b><span>No sign-up and no email. Readers use a nickname on the device.</span></span></li>
       <li class="promise reveal"><svg class="icon" aria-hidden="true"><use href="#i-eyeoff"/></svg><span><b>No tracking</b><span>No analytics and no advertising identifiers inside the app.</span></span></li>
-      <li class="promise reveal"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Stays on the device</b><span>Progress, saved words and settings are kept on your phone or tablet.</span></span></li>
+      <li class="promise reveal"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Stays on the device</b><span>Progress, saved words and settings are kept on the phone, tablet or computer you read on.</span></span></li>
     </ul>
     <p class="fineprint reveal">Listening practice is optional. If a grown-up turns it on, your device’s own speech service turns reading aloud into text and may process audio online. Sprout Reading does not save recordings. <a href="privacy.html">Read the privacy policy</a>.</p>
   </div>
@@ -381,10 +414,11 @@
     <div class="faq">
       <details class="reveal"><summary>Who is Sprout Reading for?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Children who are learning to read and building confidence, from first sounds and little books to longer stories of about 250 words. A grown-up chooses one of three reading lands for each child and can change it at any time.</p></div></details>
       <details class="reveal"><summary>Does my child need to use the microphone?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>No. Every story, lesson and game works without it. Listening practice is an optional extra that stays off until a grown-up turns it on. It follows along as a child reads aloud. It is a practice aid, not a pronunciation test.</p></div></details>
-      <details class="reveal"><summary>Do the stories need the internet?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>The stories, pictures and narration are built into the app instead of being streamed. Optional listening practice uses your device’s speech service, which may go online.</p></div></details>
-      <details class="reveal"><summary>Which devices will it work on?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Sprout Reading is built for iPhone, iPad and Android. It is in testing now, starting with iPhone and iPad.</p></div></details>
+      <details class="reveal"><summary>Do the stories need the internet?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>In the app, no: the stories, pictures and narration are built in instead of being streamed. The web version needs an internet connection. Optional listening practice uses your device’s speech service, which may go online.</p></div></details>
+      <details class="reveal"><summary>Which devices will it work on?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Sprout Reading is built for iPhone, iPad and Android, and for web browsers on Chromebooks, Windows and Mac computers. The app is in testing now, starting with iPhone and iPad.</p></div></details>
+      <details class="reveal"><summary>Can we use the web version and the app together?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Yes, but each one keeps its own progress for now. A story finished in the browser will not show as finished in the app. We plan to add an optional grown-up account that keeps them in step, and this page will say so when it is ready.</p></div></details>
       <details class="reveal"><summary>Can more than one child use it?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Yes. One device holds up to eight reader profiles. Each has its own reading land, progress, saved words and comfort settings.</p></div></details>
-      <details class="reveal"><summary>How much will it cost?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Pricing will be shared when the app launches. There are no ads in the app.</p></div></details>
+      <details class="reveal"><summary>How much will it cost?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Pricing for the app and the web version will be shared at launch. There are no ads in the app.</p></div></details>
       <details class="reveal"><summary>Where can I get help?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>The <a href="support.html">support page</a> has answers for sound, listening practice, profiles and resetting a device.</p></div></details>
     </div>
   </div>
@@ -395,13 +429,15 @@
   <div class="container">
     <div class="get reveal">
       <div>
-        <p class="pill" data-when="soon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>In testing now</p>
-        <p class="pill" data-when="live" hidden><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>Available now</p>
-        <h2 id="get-title">The gate opens soon.</h2>
-        <p data-when="soon">Sprout Reading is coming to iPhone and iPad. While you wait, print the free at-home pages and start reading together today.</p>
+        <p class="pill" data-any="soon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>In testing now</p>
+        <p class="pill" data-any="live" hidden><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>Available now</p>
+        <h2 id="get-title"><span data-any="soon">The gate opens soon.</span><span data-any="live" hidden>The gate is open.</span></h2>
+        <p data-when="soon" data-web="live" hidden>The web version is open now, and the iPhone and iPad app is on its way. Start a story in your browser today.</p>
+        <p data-when="soon" data-web="soon">Sprout Reading is coming to iPhone, iPad and web browsers. While you wait, print the free at-home pages and start reading together today.</p>
         <p data-when="live" hidden>Sprout Reading is ready for your iPhone and iPad. Step through the gate and start a story together today.</p>
         <div class="get__cta">
           <a class="btn" href="#get" data-store-link data-when="live" hidden data-live-label="Get Sprout Reading"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-label>Get Sprout Reading</span></a>
+          <a class="btn" href="#ways" data-web-link data-web="live" hidden><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>Read online</a>
           <a class="btn" href="downloads/Sprout-Reading-at-home.pdf" download data-when="soon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Get the free at-home pages</a>
           <a class="btn btn--white" href="#read-along"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Hear a story</a>
         </div>
@@ -420,7 +456,7 @@
         <p style="margin-top:12px;max-width:46ch">A world in every story. Reading practice for young readers, with Milo, Luna and Bibi.</p>
       </div>
       <nav class="footer__links" aria-label="Footer">
-        <a href="#stories">Stories</a><a href="#read-along">Read along</a><a href="#practice">Practice</a><a href="#grown-ups">Grown-ups</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a>
+        <a href="#stories">Stories</a><a href="#read-along">Read along</a><a href="#practice">Practice</a><a href="#grown-ups">Grown-ups</a><a href="#ways">Ways to read</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a>
       </nav>
     </div>
     <div class="footer__fine">

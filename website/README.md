@@ -8,27 +8,34 @@ companies. Fonts, pictures, the story narration and the welcome film are all in 
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home page: stories, read-along demo, practice, garden, grown-ups, privacy, questions |
+| `index.html` | Home page: stories, read-along demo, practice, garden, grown-ups, ways to read, privacy, questions |
 | `privacy.html` | Privacy policy. **Draft.** It carries a visible draft notice until it has been reviewed |
 | `support.html` | Help for grown-ups |
 | `404.html` | Shown for any address that does not exist |
 | `downloads/Sprout-Reading-at-home.pdf` | The free printable pages linked from the home page |
 
-## Two settings to fill in
+## Settings to fill in
 
-Open `assets/js/config.js`. It has two lines:
+Open `assets/js/config.js`. It has four lines:
 
 ```js
 window.SPROUT_SITE = {
   appStoreUrl: "",
+  webAppUrl: "",
+  plansUrl: "",
   supportEmail: ""
 };
 ```
 
 1. **`appStoreUrl`**: leave it empty until the app is on the App Store. While it is empty, the site
-   says "Coming soon to iPhone and iPad". Paste the App Store link (it must start with `https://`)
+   says the app is coming soon. Paste the App Store link (it must start with `https://`)
    and every button switches to "Get the app" and the wording changes to "Now on iPhone and iPad".
-2. **`supportEmail`**: the address families should write to. The intended address is
+2. **`webAppUrl`**: the address of the web version. While it is empty, the site says the web version
+   is opening soon. Paste the address (it must start with `https://`) and the "Read online" buttons
+   appear in the menu, the opening section, "Ways to read", the closing section and Support.
+3. **`plansUrl`**: the page where a grown-up can see plans and pay. Leave it empty until accounts and
+   checkout work. While it is empty, no payment link shows anywhere.
+4. **`supportEmail`**: the address families should write to. The intended address is
    `support@sproutreadingai.com`. It is **not switched on yet**, because mail for the domain was
    still being set up on December 22, 2026. While the line is empty, the Support and Privacy pages
    say contact details will be added before release. Send a test message to the address first.
@@ -81,6 +88,26 @@ Three things in this folder exist because of how Cloudflare serves files:
 `support.html` (the `canonical`, `og:url`, `og:image` and `twitter:image` lines) and into the small
 data block in `index.html`. Link previews in messages and social apps need the full address. If the
 domain ever changes, search this folder for `sproutreadingai.com` and replace it.
+
+## Put the web version online
+
+The web version is the app itself, exported for browsers. It is separate from this website and lives
+at its own address. It needs no account system to open.
+
+1. In Cloudflare, create a second Pages project connected to this repository. Use the app branch that
+   families should get (`main` after version 9 is merged).
+2. Set the build command to `npm ci && npm run build` and the output directory to `dist`. Leave the
+   root directory empty. Add an environment variable `NODE_VERSION` with the value `24`.
+3. Add the custom domain `read.sproutreadingai.com`.
+4. Cloudflare sends whole files even when a browser asks for one part (see "Sound and video" above).
+   Test narration in Safari on a Mac and an iPad as well as in Chrome.
+5. Open it on a Chromebook, a Windows or Mac computer and an Android tablet. Play a story, finish it,
+   close the browser and check that the progress is still there.
+6. Put `https://read.sproutreadingai.com` in `webAppUrl` and publish this website again.
+
+Before accounts, sync or payments go live, rewrite the passages that say there are no accounts: the
+opening promises, "Private by design", "Can we use the web version and the app together?" and the
+cost answer in `index.html`, "Moving to a new device" in `support.html`, and `privacy.html`.
 
 ## Where the content comes from
 
