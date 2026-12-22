@@ -5,7 +5,7 @@
   {
    "paragraph": 0,
    "start": 0.0,
-   "end": 14.14,
+   "end": 14.3,
    "words": [
     {
      "word": "Mina\u2019s",
@@ -164,23 +164,23 @@
     },
     {
      "word": "thinking",
-     "start": 13.3,
-     "end": 13.46
+     "start": 13.17,
+     "end": 13.54
     },
     {
      "word": "they",
-     "start": 13.46,
-     "end": 13.8
+     "start": 13.54,
+     "end": 13.66
     },
     {
      "word": "are",
-     "start": 13.46,
+     "start": 13.66,
      "end": 13.8
     },
     {
      "word": "weeds.",
      "start": 13.8,
-     "end": 14.14
+     "end": 14.3
     }
    ]
   },

@@ -197,7 +197,7 @@
   {
    "paragraph": 1,
    "start": 14.7,
-   "end": 27.6,
+   "end": 27.8,
    "words": [
     {
      "word": "A",
@@ -387,23 +387,23 @@
     {
      "word": "gently.",
      "start": 27.14,
-     "end": 27.6
+     "end": 27.8
     }
    ]
   },
   {
    "paragraph": 2,
-   "start": 27.6,
+   "start": 28.43,
    "end": 42.16,
    "words": [
     {
      "word": "\u201cYou",
-     "start": 27.6,
-     "end": 28.1
+     "start": 28.43,
+     "end": 28.68
     },
     {
      "word": "can",
-     "start": 28.1,
+     "start": 28.68,
      "end": 28.86
     },
     {

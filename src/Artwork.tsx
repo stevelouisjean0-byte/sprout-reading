@@ -36,8 +36,8 @@ export function TrioWelcomeHero({width,height}:{width:number;height:number}) {
 }
 
 /** Milo, Luna & Bibi on the path by the reading tree, home banner art. */
-export function TrioHomeBanner({width,height}:{width:number;height:number}) {
-  return <Image source={require('../assets/illustrations/trio-home-banner.jpg')} style={{width,height}} resizeMode="cover" {...decorative}/>;
+export function TrioHomeBanner() {
+  return <Image source={require('../assets/illustrations/trio-home-banner.jpg')} style={{width:'100%',height:'100%'}} resizeMode="cover" {...decorative}/>;
 }
 
 export function SproutLogo({ size = 36 }: SizeProps) {

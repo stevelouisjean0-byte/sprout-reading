@@ -126,15 +126,15 @@ export function ReadingWeek({days,sessions}:{days:Date[];sessions:Session[]}) {
 /** Home hero: Milo, Luna & Bibi on the path by the reading tree, with the day's greeting over a soft shade. */
 export function HomeHero({name,line,dateLabel,width,compact}:{name:string;line:string;dateLabel:string;width:number;compact:boolean}) {
   const height=compact?216:288;
-  return <View style={{width,height,borderRadius:R.xl,overflow:'hidden',backgroundColor:C.forest,boxShadow:shadow.lift}}>
-    <View style={StyleSheet.absoluteFill}><TrioHomeBanner width={width} height={height}/></View>
-    <Svg pointerEvents="none" width={width} height={height} style={StyleSheet.absoluteFill} accessible={false}>
+  return <View style={{width,minHeight:height,borderRadius:R.xl,overflow:'hidden',backgroundColor:C.forest,boxShadow:shadow.lift}}>
+    <View style={StyleSheet.absoluteFill}><TrioHomeBanner/></View>
+    <Svg pointerEvents="none" width={width} height="100%" style={StyleSheet.absoluteFill} accessible={false}>
       <Defs><LinearGradient id="homeShade" x1="0" y1="0" x2="0" y2="1">
-        <Stop offset="0" stopColor="#0C2A1E" stopOpacity="0"/><Stop offset=".52" stopColor="#0C2A1E" stopOpacity=".07"/>
+        <Stop offset="0" stopColor="#0C2A1E" stopOpacity="0"/><Stop offset=".46" stopColor="#0C2A1E" stopOpacity=".57"/>
         <Stop offset="1" stopColor="#08231A" stopOpacity=".84"/>
-      </LinearGradient></Defs><Rect width={width} height={height} fill="url(#homeShade)"/>
+      </LinearGradient></Defs><Rect width={width} height="100%" fill="url(#homeShade)"/>
     </Svg>
-    <View style={{flex:1,justifyContent:'flex-end',padding:compact?16:22,gap:3}}>
+    <View style={{flexGrow:1,justifyContent:'flex-end',padding:compact?16:22,paddingTop:compact?78:116,gap:3}}>
       <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',letterSpacing:1.1,color:'#FFE9B0'}}>{dateLabel.toUpperCase()}</Text>
       <Heading style={{fontSize:compact?30:38,lineHeight:compact?37:45,fontWeight:'600',color:C.white}}>Hello, {name}!</Heading>
       <Text style={{fontFamily:F.ui,fontSize:15,lineHeight:22,color:'#EEF3EE',maxWidth:520}}>{line}</Text>
@@ -154,7 +154,7 @@ export function LevelLandCard({level,count,coverId,onPress}:{level:Level;count:n
     style={({pressed})=>({minHeight:118,borderRadius:R.lg,backgroundColor:land.bg,padding:12,flexDirection:'row',gap:13,alignItems:'center',boxShadow:shadow.card,opacity:pressed?.86:1,transform:[{scale:pressed?.99:1}]})}>
     {coverId&&<View style={{width:74,height:94,borderRadius:R.md,overflow:'hidden',backgroundColor:C.white}}><StoryArt id={coverId} width={74} height={94}/></View>}
     <View style={{flex:1,gap:4}}>
-      <View style={[styles.row,{gap:6}]}>
+      <View style={[styles.row,{gap:6,flexWrap:'wrap'}]}>
         <View style={{width:9,height:9,borderRadius:5,backgroundColor:LEVEL[level].dot}}/>
         <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',letterSpacing:1,color:land.ink}}>{level.toUpperCase()}</Text>
       </View>

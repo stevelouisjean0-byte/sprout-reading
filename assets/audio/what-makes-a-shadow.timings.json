@@ -1,6 +1,6 @@
 {
  "storyId": "what-makes-a-shadow",
- "duration": 31.04,
+ "duration": 31.15,
  "paragraphs": [
   {
    "paragraph": 0,
@@ -55,11 +55,11 @@
     {
      "word": "school",
      "start": 2.32,
-     "end": 2.98
+     "end": 2.64
     },
     {
      "word": "yard",
-     "start": 2.32,
+     "start": 2.64,
      "end": 2.98
     },
     {
@@ -229,7 +229,7 @@
   {
    "paragraph": 2,
    "start": 14.84,
-   "end": 24.92,
+   "end": 22.16,
    "words": [
     {
      "word": "A",
@@ -329,69 +329,69 @@
     {
      "word": "casts",
      "start": 21.12,
-     "end": 21.44
+     "end": 21.39
     },
     {
      "word": "a",
-     "start": 23.34,
-     "end": 23.54
+     "start": 21.39,
+     "end": 21.53
     },
     {
      "word": "shadow,",
-     "start": 24.22,
-     "end": 24.48
+     "start": 21.53,
+     "end": 21.86
     },
     {
      "word": "too.",
-     "start": 24.48,
-     "end": 24.92
+     "start": 21.86,
+     "end": 22.16
     }
    ]
   },
   {
    "paragraph": 3,
-   "start": 24.48,
-   "end": 31.04,
+   "start": 22.8,
+   "end": 31.15,
    "words": [
     {
      "word": "Tomi",
-     "start": 24.48,
-     "end": 24.92
+     "start": 22.8,
+     "end": 23.14
     },
     {
      "word": "takes",
-     "start": 24.48,
-     "end": 24.92
+     "start": 23.14,
+     "end": 23.38
     },
     {
      "word": "a",
-     "start": 24.48,
-     "end": 24.92
+     "start": 23.38,
+     "end": 23.47
     },
     {
      "word": "step,",
-     "start": 24.48,
-     "end": 24.92
+     "start": 23.47,
+     "end": 23.94
     },
     {
      "word": "and",
-     "start": 24.48,
-     "end": 24.92
+     "start": 23.94,
+     "end": 24.08
     },
     {
      "word": "his",
-     "start": 24.48,
-     "end": 24.92
+     "start": 24.08,
+     "end": 24.21
     },
     {
      "word": "shadow",
-     "start": 24.48,
-     "end": 24.92
+     "start": 24.21,
+     "end": 24.55
     },
     {
      "word": "moves.",
-     "start": 24.48,
-     "end": 24.92
+     "start": 24.55,
+     "end": 25.04
     },
     {
      "word": "Kemi",
@@ -435,43 +435,43 @@
     },
     {
      "word": "They",
-     "start": 28.24,
+     "start": 28.8,
      "end": 28.98
     },
     {
      "word": "watch",
      "start": 28.98,
-     "end": 29.24
+     "end": 29.26
     },
     {
      "word": "the",
-     "start": 29.24,
+     "start": 29.26,
      "end": 29.42
     },
     {
      "word": "dark",
      "start": 29.42,
-     "end": 29.74
+     "end": 29.76
     },
     {
      "word": "shapes",
-     "start": 29.74,
-     "end": 30.06
+     "start": 29.76,
+     "end": 30.2
     },
     {
      "word": "follow",
-     "start": 30.06,
-     "end": 30.52
+     "start": 30.2,
+     "end": 30.56
     },
     {
      "word": "their",
-     "start": 30.52,
-     "end": 30.72
+     "start": 30.56,
+     "end": 30.75
     },
     {
      "word": "movements.",
-     "start": 30.72,
-     "end": 31.04
+     "start": 30.75,
+     "end": 31.15
     }
    ]
   }

@@ -90,12 +90,12 @@
     {
      "word": "C\u1ea7n",
      "start": 5.66,
-     "end": 6.26
+     "end": 5.96
     },
     {
      "word": "Th\u01a1.",
-     "start": 5.66,
-     "end": 6.26
+     "start": 5.96,
+     "end": 6.33
     },
     {
      "word": "The",
@@ -771,11 +771,11 @@
     {
      "word": "Water",
      "start": 59.46,
-     "end": 60.0
+     "end": 59.78
     },
     {
      "word": "color",
-     "start": 59.46,
+     "start": 59.78,
      "end": 60.0
     },
     {
@@ -1149,13 +1149,13 @@
     },
     {
      "word": "a",
-     "start": 89.8,
-     "end": 89.8
+     "start": 89.71,
+     "end": 89.83
     },
     {
      "word": "date,",
-     "start": 89.8,
-     "end": 90.2
+     "start": 89.83,
+     "end": 90.32
     },
     {
      "word": "a",

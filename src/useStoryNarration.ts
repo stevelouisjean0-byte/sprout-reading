@@ -1,108 +1,87 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import { useAudioPlayer } from 'expo-audio';
 import { STORY_NARRATION } from './story-audio';
+import { narrationOffsets, narrationStop, wordAtTime } from './narration-timing';
 
-export type StoryNarration = {
-  /** True when this story has recorded narration. */
-  available: boolean;
-  /** True while recorded narration is playing. */
-  speaking: boolean;
-  /** Character offset of the word being spoken, within the current page text. */
-  spokenCharIndex: number | null;
-  /** Play or pause the recorded narration for one paragraph (page). */
-  toggle: (pageText: string, paragraphIndex: number) => void;
-  /** Stop playback and clear the highlight. */
-  stop: () => void;
-  /** Restart playback from the word at a character offset in the page text. */
-  seekToChar: (pageText: string, paragraphIndex: number, charIndex: number) => void;
-};
-
-const tokensOf = (text: string) => [...text.matchAll(/\S+/gu)].map((m) => ({ start: m.index ?? 0 }));
-
-/**
- * Recorded-narration playback with word-by-word highlighting.
- * Timings come from the narration timing file (forced alignment of the
- * recorded audio), never from the device text-to-speech engine.
- */
-export function useStoryNarration(storyId: string): StoryNarration {
+export function useStoryNarration(storyId: string) {
   const asset = STORY_NARRATION[storyId];
-  const player = useAudioPlayer(asset ? asset.audio : null, { updateInterval: 100 });
-  const status = useAudioPlayerStatus(player);
-  const [activeParagraph, setActiveParagraph] = useState<number | null>(null);
+  const player = useAudioPlayer(asset?.audio ?? null);
+  const [speaking, setSpeaking] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [spokenCharIndex, setSpokenCharIndex] = useState<number | null>(null);
-  const pageTextRef = useRef('');
+  const request = useRef(0);
+  const subscription = useRef<{remove: () => void} | null>(null);
+  const clock = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const stop = useCallback(() => {
-    try { player.pause(); } catch { /* No media loaded yet. */ }
-    setActiveParagraph(null);
-    setSpokenCharIndex(null);
+  // Invalidate pending seeks too. A late seek must never restart a closed page.
+  const cancel = useCallback(() => {
+    request.current += 1;
+    if (clock.current !== null) clearInterval(clock.current);
+    clock.current = null;
+    subscription.current?.remove();
+    subscription.current = null;
+    try { player.pause(); } catch { /* The native player may already be released. */ }
   }, [player]);
+  const stop = useCallback(() => {
+    cancel();
+    setSpeaking(false);
+    setSpokenCharIndex(null);
+    setFailed(false);
+  }, [cancel]);
+  useEffect(() => cancel, [cancel, storyId]);
 
-  useEffect(() => { setActiveParagraph(null); setSpokenCharIndex(null); }, [storyId]);
+  const play = useCallback((text: string, index: number, char = 0) => {
+    const page = asset?.paragraphs[index];
+    if (!page) return;
+    stop();
+    const id = request.current;
+    const offsets = narrationOffsets(text);
+    const next = offsets.findIndex(offset => offset > char);
+    const target = page.words[Math.max(0, (next === -1 ? offsets.length : next) - 1)];
+    if (!target || offsets.length !== page.words.length) { setFailed(true); return; }
+    const end = narrationStop(asset.paragraphs, index);
+    const fail = () => {
+      if (id !== request.current) return;
+      stop();
+      setFailed(true);
+    };
+    setSpeaking(true);
+    let started = false;
+    let lastTime = -1, lastProgress = Date.now(), lastWord = -1;
+    // Native players report completion only in the event, while a browser
+    // may only expose it in the live clock status after its last timeupdate.
+    subscription.current = player.addListener('playbackStatusUpdate', status => {
+      if (id !== request.current) return;
+      if (status.error) fail();
+      else if (started && status.didJustFinish) stop();
+    });
+    // Browser timeupdate events can skip several short words. Read the actual
+    // media clock while playing, updating React only when the word changes.
+    clock.current = setInterval(() => {
+      if (id !== request.current) return;
+      if (Date.now() - lastProgress > 8000) { fail(); return; }
+      if (!started) return;
+      try {
+        const time = player.currentTime;
+        if (time >= end || (!player.playing && player.currentStatus.didJustFinish)) {
+          stop();
+          return;
+        }
+        if (!player.playing) return;
+        if (time !== lastTime) { lastTime = time; lastProgress = Date.now(); }
+        const word = wordAtTime(page, time);
+        if (word !== lastWord) { lastWord = word; setSpokenCharIndex(offsets[word] ?? null); }
+      } catch { fail(); }
+    }, 35);
+    const start = async () => {
+      await player.seekTo(target.start, 0, 0);
+      if (id !== request.current) return;
+      started = true;
+      player.play();
+    };
+    void start().catch(fail);
+  }, [asset, player, stop]);
 
-  // Follow playback: highlight the current word; stop at the paragraph's end.
-  useEffect(() => {
-    if (!asset || activeParagraph === null) return;
-    const para = asset.paragraphs[activeParagraph];
-    if (!para) return;
-    if (status.didJustFinish || status.currentTime >= para.end - 0.02) {
-      if (status.playing || status.didJustFinish) {
-        try { player.pause(); } catch { /* Already stopped. */ }
-        setActiveParagraph(null);
-        setSpokenCharIndex(null);
-      }
-      return;
-    }
-    if (!status.playing) return;
-    let wordIndex = -1;
-    for (let i = 0; i < para.words.length; i += 1) {
-      if (para.words[i].start <= status.currentTime) wordIndex = i;
-      else break;
-    }
-    if (wordIndex < 0) return;
-    const tokens = tokensOf(pageTextRef.current);
-    const token = tokens[wordIndex];
-    if (token) setSpokenCharIndex(token.start);
-  }, [asset, activeParagraph, status.currentTime, status.playing, status.didJustFinish, player]);
-
-  const toggle = useCallback((pageText: string, paragraphIndex: number) => {
-    if (!asset) return;
-    const para = asset.paragraphs[paragraphIndex];
-    if (!para) return;
-    if (activeParagraph === paragraphIndex && status.playing) {
-      try { player.pause(); } catch { /* Already stopped. */ }
-      setActiveParagraph(null);
-      setSpokenCharIndex(null);
-      return;
-    }
-    pageTextRef.current = pageText;
-    setActiveParagraph(paragraphIndex);
-    void player.seekTo(Math.max(0, para.start + 0.01)).then(() => player.play()).catch(() => player.play());
-  }, [asset, activeParagraph, status.playing, player]);
-
-  const seekToChar = useCallback((pageText: string, paragraphIndex: number, charIndex: number) => {
-    if (!asset) return;
-    const para = asset.paragraphs[paragraphIndex];
-    if (!para) return;
-    const tokens = tokensOf(pageText);
-    let wordIndex = 0;
-    tokens.forEach((token, i) => { if (token.start <= charIndex) wordIndex = i; });
-    const word = para.words[Math.min(wordIndex, para.words.length - 1)];
-    if (!word) return;
-    pageTextRef.current = pageText;
-    setActiveParagraph(paragraphIndex);
-    void player.seekTo(Math.max(0, word.start + 0.01)).then(() => player.play()).catch(() => player.play());
-  }, [asset, player]);
-
-  if (!asset) {
-    return { available: false, speaking: false, spokenCharIndex: null, toggle: () => {}, stop: () => {}, seekToChar: () => {} };
-  }
-  return {
-    available: true,
-    speaking: activeParagraph !== null && status.playing,
-    spokenCharIndex,
-    toggle,
-    stop,
-    seekToChar,
-  };
+  const toggle = (text: string, index: number) => speaking ? stop() : play(text, index);
+  return { available: !!asset, speaking, failed, spokenCharIndex, toggle, stop, seekToChar: play };
 }

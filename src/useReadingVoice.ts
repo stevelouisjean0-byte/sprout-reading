@@ -16,9 +16,10 @@ type VoiceState = {
 
 export type ReadingVoice = VoiceState & {
   start: () => Promise<void>;
-  stop: () => Promise<void>;
+  /** False while the microphone or device voice still owns the audio session. */
+  stop: () => Promise<boolean>;
   reset: () => void;
-  speak: (text: string, rate?: number) => Promise<void>;
+  speak: (text: string, rate?: number, language?: string) => Promise<void>;
 };
 
 type BrowserResult = { isFinal: boolean; 0?: { transcript: string } };
@@ -407,21 +408,24 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     action.current += 1; // Cancels a permission request that has not completed.
     const currentEpoch = epoch.current;
     try {
-      await serialized(async () => {
+      return await serialized(async () => {
         const session = sessionRef.current;
         const closed = !session || await finishListening(session);
         if (activePlayback?.owner === owner) await activePlayback.cancel();
+        const ready = closed && !activeSession && !activePlayback;
         if (currentEpoch === epoch.current) update({
           status: 'idle', speaking: false,
-          ...(!closed ? { error: 'The microphone is still closing. Please wait a moment before trying again.' } : {}),
+          ...(!ready ? { error: 'Audio is still stopping. Please try again in a moment.' } : {}),
         });
+        return ready && currentEpoch === epoch.current;
       });
     } catch {
       if (currentEpoch === epoch.current) update({ status: 'idle', error: 'Audio is still stopping. Please try again in a moment.' });
+      return false;
     }
   }, [owner, update]);
 
-  const speak = useCallback(async (text: string, rate = 0.8) => {
+  const speak = useCallback(async (text: string, rate = 0.8, language = 'en-US') => {
     const words = text.trim();
     if (!words || !mounted.current || backgrounded.current) return;
     const token = ++action.current;
@@ -461,7 +465,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
       activePlayback = playback;
       try {
         Speech.speak(words, {
-          language: 'en-US', rate: Math.max(0.5, Math.min(1.2, rate)),
+          language, rate: Math.max(0.5, Math.min(1.2, rate)),
           onBoundary: (event: {charIndex:number}) => {
             if(current()&&Number.isFinite(event.charIndex)) update({spokenCharIndex:event.charIndex});
           },

@@ -1,3 +1,4 @@
+import {isDraft,copyDraft,validNotes} from './word-path.ts';
 import type { AppData, Bookmark, Reader, ReadingComfort, SavedWord, Session } from './types';
 
 export function createDefaultData(): AppData {
@@ -45,7 +46,10 @@ export function validateAppData(value: unknown): value is AppData {
     || !array(value.words, 5_000) || !array(value.bookmarks, 100) || !record(value.settings)) return false;
   const readers = value.readers;
   if (!readers.every((r): r is Reader => record(r) && text(r.id, 80) && text(r.name, 30)
-    && typeof r.level === 'string' && levels.includes(r.level) && integer(r.goal, 1, 60) && text(r.avatar, 40) && comfort(r.comfort))) return false;
+    && typeof r.level === 'string' && levels.includes(r.level) && integer(r.goal, 1, 60) && text(r.avatar, 40) && comfort(r.comfort)
+    && (r.paper===undefined||validNotes(r.paper))
+    && (r.path===undefined||isDraft(r.path))
+    && [r.quiet,r.spanish,r.groupShelf].every(v=>v===undefined||typeof v==='boolean'))) return false;
   const readerIds = new Set(readers.map(r => r.id));
   if (readerIds.size !== readers.length || !readerIds.has(value.activeReaderId as string)) return false;
   if (!value.sessions.every((s): s is Session => record(s) && text(s.id, 100)
@@ -66,7 +70,7 @@ export function validateAppData(value: unknown): value is AppData {
   if (value.parentLock !== undefined && (!record(value.parentLock) || typeof value.parentLock.salt !== 'string' || !/^[a-f0-9]{32}$/i.test(value.parentLock.salt)
     || typeof value.parentLock.hash !== 'string' || !/^[a-f0-9]{64}$/i.test(value.parentLock.hash))) return false;
   if (value.practices !== undefined && (!array(value.practices, 5000) || !value.practices.every(p => record(p) && text(p.id, 100)
-    && typeof p.readerId === 'string' && readerIds.has(p.readerId) && ['phonics', 'sentences', 'vocabulary', 'alphabet', 'counting', 'sight', 'builder'].includes(p.activity as string)
+    && typeof p.readerId === 'string' && readerIds.has(p.readerId) && ['phonics', 'sentences', 'vocabulary', 'alphabet', 'counting', 'sight', 'builder', 'blend', 'tens', 'patterns', 'sums', 'review', 'path'].includes(p.activity as string)
     && (p.attempts === undefined || (array(p.attempts, 5) && p.attempts.length === p.total
       && p.attempts.every(a => record(a) && text(a.key, 104) && typeof a.right === 'boolean')
       && p.attempts.filter(a => record(a) && a.right).length === p.correct))
@@ -87,8 +91,8 @@ function copyComfort(value: ReadingComfort): ReadingComfort {
 export function copyAppData(data: AppData): AppData {
   return {
     schema: 1, activeReaderId: data.activeReaderId,
-    readers: data.readers.map(({ id, name, level, goal, avatar, comfort }) =>
-      ({ id, name, level, goal, avatar, ...(comfort ? { comfort: copyComfort(comfort) } : {}) })),
+    readers: data.readers.map(({ id, name, level, goal, avatar, comfort, quiet, spanish, groupShelf, path, paper }) =>
+      ({ id, name, level, goal, avatar, ...(paper?{paper:paper.map(({unit,independent,date})=>({unit,independent,date}))}:{}), ...(path?{path:copyDraft(path)}:{}), ...(quiet!==undefined?{quiet}:{}), ...(spanish!==undefined?{spanish}:{}), ...(groupShelf!==undefined?{groupShelf}:{}), ...(comfort ? { comfort: copyComfort(comfort) } : {}) })),
     sessions: data.sessions.map(({ id, readerId, storyId, completedAt, seconds, correct, total, answers, usedListening }) =>
       ({ id, readerId, storyId, completedAt, seconds, correct, total, answers: [...answers], usedListening })),
     words: data.words.map(({ readerId, storyId, word, definition, hint, mastered }) =>

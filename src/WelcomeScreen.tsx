@@ -1,5 +1,5 @@
-import React from 'react';
-import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { Icon, SproutLogo, TrioWelcomeHero } from './Artwork';
@@ -13,19 +13,34 @@ const LEVEL_PILLS = [
   { label: 'Stretching', dot: C.coral },
 ];
 
+function WelcomeFilm() {
+  const [ready, setReady] = useState(false);
+  const player = useVideoPlayer(welcomeVideo, p => { p.loop = true; p.muted = true; p.play(); });
+  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: ready ? 1 : 0 }]}>
+    <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false}
+      playsInline onFirstFrameRender={() => setReady(true)} surfaceType="textureView"
+      accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+  </View>;
+}
+
 /**
  * The welcome gate: Milo, Luna & Bibi greet the reader at the entrance to the
  * storybook park. The looping welcome film plays over the painted hero art,
  * which stays on screen as the poster if the film cannot play.
  */
-export function WelcomeScreen({ onStart, onParent }: { onStart: () => void; onParent?: () => void }) {
+export function WelcomeScreen({ onStart, onParent, quiet }: { quiet?: boolean; onStart: () => void; onParent?: () => void }) {
   const { width, height } = useWindowDimensions();
   const compact = width < 600;
-  const player = useVideoPlayer(welcomeVideo, p => { p.loop = true; p.muted = true; p.play(); });
+  const [reduceMotion, setReduceMotion] = useState(true);
+  useEffect(() => {
+    let live = true;
+    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduceMotion);
+    AccessibilityInfo.isReduceMotionEnabled().then(reduce => { if (live) setReduceMotion(reduce); }).catch(() => {});
+    return () => { live = false; sub.remove(); };
+  }, []);
   return <View style={{ flex: 1, backgroundColor: C.forest }}>
     <View style={StyleSheet.absoluteFill}><TrioWelcomeHero width={width} height={height} /></View>
-    <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false}
-      accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+    {!quiet && !reduceMotion && <WelcomeFilm/>}
     <Svg pointerEvents="none" width={width} height={height} style={StyleSheet.absoluteFill} accessible={false}>
       <Defs>
         <LinearGradient id="welcomeTop" x1="0" y1="0" x2="0" y2="1">
@@ -38,7 +53,7 @@ export function WelcomeScreen({ onStart, onParent }: { onStart: () => void; onPa
       <Rect width={width} height={height * .3} fill="url(#welcomeTop)" />
       <Rect y={height * .45} width={width} height={height * .55} fill="url(#welcomeBottom)" />
     </Svg>
-    <View style={{ flex: 1, paddingHorizontal: compact ? 22 : 40, paddingTop: compact ? 30 : 44, paddingBottom: compact ? 26 : 38, justifyContent: 'space-between', alignItems: 'center' }}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, gap: 28, paddingHorizontal: compact ? 22 : 40, paddingTop: compact ? 30 : 44, paddingBottom: compact ? 26 : 38, justifyContent: 'space-between', alignItems: 'center' }}>
       <View style={{ alignItems: 'center', gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9, backgroundColor: C.white, paddingLeft: 8, paddingRight: 16, paddingVertical: 6, borderRadius: R.pill }}>
           <SproutLogo size={30} />
@@ -58,13 +73,13 @@ export function WelcomeScreen({ onStart, onParent }: { onStart: () => void; onPa
         <Pressable accessibilityRole="button" accessibilityLabel="Start Reading" onPress={onStart}
           style={({ pressed }) => ({ width: '100%', maxWidth: 430, minHeight: 68, borderRadius: 22, backgroundColor: C.sun, borderBottomWidth: 5, borderBottomColor: C.sunDark, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 11, transform: [{ translateY: pressed ? 2 : 0 }], opacity: pressed ? .95 : 1 })}>
           <Icon name="book" size={25} color={C.sunInk} weight={2.4} />
-          <Text style={{ fontFamily: F.display, fontSize: 22, lineHeight: 28, fontWeight: '600', color: C.sunInk }}>Start Reading</Text>
+          <Text style={{ fontFamily: F.display, fontSize: 22, lineHeight: 28, fontWeight: '600', color: C.sunInk, flexShrink: 1, textAlign: 'center' }}>Start Reading</Text>
         </Pressable>
         {onParent && <Pressable accessibilityRole="button" accessibilityLabel="Open grown-up area" onPress={onParent}
           style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center', opacity: pressed ? .65 : 1 })}>
           <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: '#FFE9B0' }}>For grown-ups</Text>
         </Pressable>}
       </View>
-    </View>
+    </ScrollView>
   </View>;
 }
