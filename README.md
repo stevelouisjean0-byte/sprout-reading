@@ -31,7 +31,7 @@ See the [complete story catalog](docs/STORY-CATALOG.md) for all 61 titles, setti
 - Paper, cream, and night reading themes; font, size, spacing, sentence focus, pause controls, and word highlighting synced to the recordings.
 - Browser CSV download or native sharing of a progress summary.
 
-The app plays each library story from its bundled narration. Sentence focus, tap-to-seek and quiz clues reuse the same recording. [Audio playback](docs/RECORDED-AUDIO.md) also covers practice, games and word help. Family-written stories remain available to read together without automated narration. Optional listening uses OS/browser speech recognition. It requires no AI-provider API key. Transcript matching supports highlighting; it is **not validated pronunciation assessment or words-correct-per-minute measurement**. There is no semantic spoken-answer grading, conversational LLM backend, authenticated parent account, cross-device sync, notification service, teacher roster, licensed full catalog, or offline web cache.
+The app plays each library story from its bundled narration. Sentence focus, tap-to-seek and quiz clues reuse the same recording. [Audio playback](docs/RECORDED-AUDIO.md) also covers practice, games and word help. Family-written stories remain available to read together without automated narration. Optional listening on iOS and Android uses the device speech service to highlight matching story words. Only answers to the story questions earn stars. Browser listening is disabled. See [listening and family practice](docs/VERIFICATION-LISTENING.md). There is no semantic spoken-answer grading, conversational LLM backend, authenticated parent account, cross-device sync, notification service, teacher roster, licensed full catalog, or offline web cache.
 
 The [parity and improvements specification](docs/READABILITY-PARITY-AND-IMPROVEMENTS.md) documents Readability's existing strengths, reported frustrations, proposed improvements, and remaining production work. It does not claim that this prototype already has every competitor feature.
 
@@ -67,7 +67,7 @@ npm run web
 npm run build
 ```
 
-The export goes to `dist/`. The hosted `/phone.html` frame is a presentation aid. **The web preview is not an installable iPhone or Android app.** Browser speech availability varies, and reading remains usable with listening off.
+The export goes to `dist/`. The hosted `/phone.html` frame is a presentation aid. **The web preview is not an installable iPhone or Android app.** The preview supports narration, word help and lessons without requesting microphone access.
 
 EAS login, build profiles, signing prerequisites, architecture, and the eight-case device test matrix are in [the mobile handoff](docs/MOBILE-HANDOFF.md). SDK requirements are in [Expo's compatibility reference](https://docs.expo.dev/versions/latest/).
 
@@ -75,7 +75,7 @@ EAS login, build profiles, signing prerequisites, architecture, and the eight-ca
 
 Nicknames, preferences, favorites, authored passages, bookmarks, practice results, and saved words stay in local app/browser storage. The PIN stores a random salt and digest, not the entered PIN. It discourages accidental parent-area access; it does not create an authenticated parent account or encrypt the local reading data.
 
-Listening is off by default and starts only after a user action. The app does not persist audio or transcripts. OS/browser speech services may process audio online; see the [recognition package](https://github.com/jamsch/expo-speech-recognition) and [browser speech reference](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition). Voice quality and availability need actual-device testing.
+On mobile, a grown-up must enable listening and a reader must tap to start. The [device speech service](https://github.com/jamsch/expo-speech-recognition) may process speech online. Sprout does not save recordings, speech text or word matches. The existing story record and progress CSV include whether listening was used. The browser ignores any older listening preference. Leave `WEB_LISTENING_ENABLED` off pending privacy review.
 
 Clearing app/browser data removes local records. CSV is a summary, not a restorable backup. Author only passages you own or have permission to use. Production accounts, appropriate parent consent, durable synchronization if required, reviewed curriculum, and validated assessment remain separate release work.
 

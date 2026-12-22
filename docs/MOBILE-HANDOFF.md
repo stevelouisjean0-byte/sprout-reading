@@ -16,7 +16,7 @@ The sixty-story inventory and all sixty cover mappings have been validated. The 
 | Artwork | Sixty distinct original animated-storybook covers and one mascot; phone/tablet crops and the complete cover galleries were reviewed. Full-size cover JPEGs keep the source portable; the library renders twelve per page. |
 | Additional practice | Forty-five authored items: Word families, Sentence studio, Word detective; five per activity in each of three bands. This is a small practice set, not a complete phonics curriculum. |
 | Adult controls | Eight local nickname profiles; device PIN; adult-authored 40–500-word passages with three questions and supporting text. |
-| Reading and discovery | Search, unread/favorite shelves, per-reader comfort settings, pause, optional recognition, device narration, and boundary highlighting where supported. |
+| Reading and discovery | Search, unread/favorite shelves, per-reader comfort settings, pause, optional native listening, recorded narration and word highlighting. |
 | Plans and reports | Explainable deterministic suggestions and seven-day summaries; no diagnostic placement, automatic grade promotion, calibrated pronunciation, or WCPM. |
 | Services | No application backend, account authentication, sync, push/email notifications, teacher rostering, semantic spoken Q&A, or licensed catalog service. |
 | Native account state | Owner confirms Expo and Apple Developer accounts exist. CLI authentication, EAS project linking, Apple signing, and device registration have not been completed here. |
@@ -31,7 +31,7 @@ The [parity and improvement specification](READABILITY-PARITY-AND-IMPROVEMENTS.m
 
 **Time.** Reading time measures foreground activity on story pages, not verified speaking time. It must exclude questions, explicit pause, app backgrounding, overlays, and narration. Checkpoints occur every five seconds and at transitions; sudden termination can lose a short interval. Completed-lesson totals include resumed visits and are grouped by completion date. Do not derive reading speed from this timer.
 
-**Voice.** `useReadingVoice` owns microphone/speaker coordination. Recognition supplies temporary text for word tracking, with provisional results replaced and final utterances accumulated. Silence, recognizer uncertainty, or a mismatch must never become proof that a child pronounced a word incorrectly. Pages and questions remain available without recognition.
+**Voice.** `useReadingVoice` coordinates the microphone and recorded playback. Each recognition event is matched against the current book text immediately. Only book positions, counts and timing remain during an attempt. The child sees the story and a short prompt. Questions, page turns and praise are independent of recognition. See [listening checks](VERIFICATION-LISTENING.md).
 
 Starting playback stops capture and waits for closure; starting capture stops playback. Navigation, context changes, hidden browser pages, backgrounding, and unmount cancel audio work. No automatic microphone resume is intended. Narration highlighting must use real boundary events when available and fall back to unhighlighted playback when they are absent.
 
@@ -43,13 +43,13 @@ Starting playback stops capture and waits for closure; starting capture stops pl
 
 The parent gate stores a random salt and SHA-256 digest of a 4–6-digit PIN. It adds UI protection against accidental changes, with retry friction; it is not identity verification, strong protection against someone with device/storage access, or data encryption. There is no server account or secure account-recovery flow. Do not market eight local profiles as classroom accounts.
 
-Audio and recognition transcripts are not persisted by the app. The operating system/browser speech provider may process audio online. Local storage does not imply local-only speech. See the [recognition package](https://github.com/jamsch/expo-speech-recognition) and [MDN recognition documentation](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition).
+Sprout stores only whether a completed story used listening. It never stores recordings, speech text or word matches. The native speech provider may process audio online. Browser recognition is disabled pending privacy review. Recorded narration works on all three platforms.
 
 Authored passages are stored on this installation, with adult-authored questions and evidence; no OCR or automatic question generation is implemented. CSV export/native sharing is a progress summary, not a complete backup. Clearing app/browser data removes the records. There is no cross-device sync or guaranteed offline web installation.
 
 ## Install and build
 
-Use Node.js 22.13+ and npm. The project pins Expo SDK 58, React Native 0.88, React 19.3, speech recognition 58.2.0, and Expo Speech 58.0.4 through its dependency files. Run from the project root:
+Use Node.js 24 and npm for these checks. The project uses Expo SDK 58, React Native 0.88, React 19.3 and speech recognition 58.2.0. Run these commands from the project root.
 
 ```sh
 npm ci
@@ -124,7 +124,7 @@ No login, device registration, credential creation, build, or submission is perf
 | `App.tsx`, `index.ts` | Navigation, discovery, favorites, reader context, plan and summary integration |
 | `src/stories.json`, `src/stories-*.json`, `src/catalog-expansion.json` | Original titles plus fifty-four additions; content, evidence, and setting metadata |
 | `src/ReaderScreen.tsx` | Story pages, pause/comfort, timer, bookmarks, comprehension |
-| `src/useReadingVoice.ts` | Optional native/browser recognition, TTS, permissions, audio lifecycle |
+| `src/useReadingVoice.ts`, `src/listening-state.ts` | Native listening, feedback, permissions and coordination with recorded audio |
 | `src/reading-engine.ts` | Word alignment, recommendation helpers, local dates/streaks |
 | `src/PracticeScreen.tsx`, `src/phonics-content.ts` | Three practice modes and authored item bank |
 | `src/learning-plan.ts` | Deterministic next-step suggestions and seven-day summaries |
@@ -150,7 +150,7 @@ Run on physical iPhone and Android devices, including the selected oldest suppor
 | 7. Comfort and time | All themes/fonts/spacing, large text, sentence focus, screen reader, rotation, explicit pause | Readable/reachable controls; no clipped story text; pause, overlays, narration, questions, and background excluded from timer |
 | 8. Data and recovery | Save an adult passage; restart; simulate invalid/failed writes; export; clear data; airplane mode | Existing records survive failed writes; custom questions validate; summary reconciles; reset explicit; offline limitations accurately communicated |
 
-Expo notes TTS may be silent on physical iPhones in silent mode: [Expo Speech](https://docs.expo.dev/versions/latest/sdk/speech/). Automated tests and mocked lifecycle checks cannot establish child speech accuracy, native compatibility, or learning outcomes.
+Test recorded playback on real devices with the silent switch, headphones and interrupted audio. Simulations cannot establish native compatibility or learning outcomes.
 
 ## Production next steps
 
