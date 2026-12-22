@@ -1,5 +1,6 @@
 import type { PracticeResult, Level } from './types.ts';
 import { localDateKey } from './reading-engine.ts';
+import { isTile, spellUnits } from './spelling-units.ts';
 
 // Mark the spelling for each sound explicitly. Do not split a digraph into two boxes.
 export type Scene = {
@@ -482,7 +483,7 @@ export const lessons = [
     ),
   ),
 ];
-export const spelling = (s: string) => s.split('.').join('');
+export const spelling = spellUnits;
 export type Draft = {
   unit: string;
   form: 0 | 1;
@@ -507,7 +508,7 @@ export function isDraft(v: unknown): v is Draft {
   return (
     Array.isArray(d.tiles) &&
     d.tiles.length <= (target ? target.split('.').length : 0) &&
-    d.tiles.every((t) => typeof t === 'string' && /^[a-z]{1,2}$/.test(t))
+    d.tiles.every(isTile)
   );
 }
 export const copyDraft = ({ unit, form, step, help, first, tiles }: Draft): Draft => ({
@@ -551,6 +552,8 @@ export function checkTiles(word: string, tiles: string[]) {
   const hint =
     correct.length === 2
       ? 'Those two letters make one sound in this word.'
+      : correct.length > 2
+      ? 'Those letters work together to make one sound in this word.'
       : 'Point to that box and say its sound.';
   return { ok: false, tip: 'Check box ' + (at + 1) + '. Try “' + correct + '” there. ' + hint };
 }

@@ -8,6 +8,7 @@ import {formatMinutes as minutesLabel,readingTime} from './src/reading-flow';
 import {storyCatalog} from './src/catalog';
 import {Level,Session,Story,Vocabulary,ReadingComfort} from './src/types';
 import {useAppData} from './src/useAppData';
+import {BROWSER_WARNING} from './src/progress-storage';
 import {computeStreak,localDateKey,normalize,storyMatches} from './src/reading-engine';
 import {Icon,SproutLogo,StoryArt} from './src/Artwork';
 import {Body,BuddyBadge,Button,C,F,R,LEVEL,Chip,Empty,Heading,IconButton,Label,Pill,Stat,Text,TrioBadge,fontFiles,fontState,shadow,styles} from './src/ui';
@@ -105,7 +106,9 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   useEffect(()=>{
     if(Platform.OS!=='web'||typeof document==='undefined')return;
     const sheet=document.createElement('style');
-    sheet.textContent='[role="button"]:focus-visible,[role="radio"]:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #B87A00!important;outline-offset:3px}[role="button"],[role="radio"]{transition:transform .12s ease,opacity .12s ease,background-color .12s ease}@media (prefers-reduced-motion:reduce){[role="button"],[role="radio"]{transition:none}}::selection{background:#CFEBD9;color:#1C2B24}body{background:#FBF6EB}';
+    // Animate controls only. Inline story words are also buttons, and a color
+    // transition would briefly highlight both the old word and the next one.
+    sheet.textContent='[role="button"]:focus-visible,[role="radio"]:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #B87A00!important;outline-offset:3px}div[role="button"],div[role="radio"]{transition:transform .12s ease,opacity .12s ease,background-color .12s ease}@media (prefers-reduced-motion:reduce){div[role="button"],div[role="radio"]{transition:none}}::selection{background:#CFEBD9;color:#1C2B24}body{background:#FBF6EB}';
     document.head.appendChild(sheet);return()=>sheet.remove();
   },[]);
   const startStory=(id:string)=>{setReaderReturnTab(tab);setStoryReaderId(reader.id);setStoryId(id);};
@@ -201,7 +204,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       paused={parentOpen||parentGate!==null||customEditorOpen||wordModal!==null}
       onExit={()=>{setStoryId(null);setTab(readerReturnTab);}}
       onBookmark={saveBookmark} onFinish={onFinish} onWord={(word,s,curated)=>setWordModal({word,story:s,curated})} onParent={openParent} onAskToListen={()=>setParentGate('listening')}/>
-    :!welcomed?<WelcomeScreen quiet={reader.quiet} onStart={()=>{navigate('library');setWelcomed(true)}} onParent={openParent}/>
+    :!welcomed?<WelcomeScreen quiet={reader.quiet} storageWarning={saveError === BROWSER_WARNING} onStart={()=>{navigate('library');setWelcomed(true)}} onParent={openParent}/>
     :<View style={{flex:1,flexDirection:'row',backgroundColor:C.paper}}>
       {desktop&&!immersive&&<View style={{width:224,backgroundColor:C.white,borderRightWidth:1,borderColor:C.line}}><ScrollView contentContainerStyle={{flexGrow:1,paddingTop:30}} showsVerticalScrollIndicator={false}>
         <View style={{paddingHorizontal:24,marginBottom:34}}>{wordmark(36)}</View>

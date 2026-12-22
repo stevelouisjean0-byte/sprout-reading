@@ -41,6 +41,73 @@ test('a legacy schema-1 save restores its progress without requiring newer optio
   assert.equal(restored.parentLock, undefined);
 });
 
+test('a two-reader v9 save round-trips without adding session lengths or converting paper notes', () => {
+  const v9: AppData = {
+    schema: 1, activeReaderId: 'reader-2',
+    readers: [
+      { id: 'reader-1', name: 'Sunny', level: 'Growing', goal: 15, avatar: 'sprout', quiet: false,
+        paper: [{ unit: 'sh', independent: false, date: '2026-12-18' }],
+        path: { unit: 'sh', form: 0, step: 'spell', help: false, tiles: ['sh', 'i'] } },
+      { id: 'reader-2', name: 'Sky', level: 'Starting', goal: 10, avatar: 'sprout', spanish: true,
+        comfort: { sentenceFocus: true }, paper: [{ unit: 'sh', independent: true, date: '2026-12-19' }] },
+    ],
+    sessions: [{ id: 'story-1', readerId: 'reader-1', storyId: 'the-busy-bee', completedAt: '2026-12-18T16:00:00Z',
+      seconds: 135, correct: 2, total: 3, answers: [1, 0, 2], usedListening: false }],
+    words: [{ readerId: 'reader-1', storyId: 'the-busy-bee', word: 'nectar', definition: 'Sweet liquid in flowers.',
+      hint: 'Bees collect it.', mastered: false }],
+    practices: [{ id: 'practice-1', readerId: 'reader-2', activity: 'path', correct: 2, total: 2,
+      attempts: [{ key: 'sh.1.spell', right: true }, { key: 'sh.1.meaning', right: true }], completedAt: '2026-12-19T15:00:00Z' }],
+    bookmarks: [{ readerId: 'reader-2', storyId: 'the-busy-bee', page: 1, sentence: 0, seconds: 38 }],
+    favorites: [{ readerId: 'reader-1', storyId: 'the-busy-bee' }],
+    customStories: [], settings: { textSize: 26, speechRate: .82, voiceEnabled: false },
+  };
+  const restored = restore(JSON.parse(JSON.stringify(v9)));
+  assert.deepEqual(restored, v9);
+  assert.deepEqual(restore(JSON.parse(JSON.stringify(copyAppData(restored)))), v9);
+});
+
+test('a copied save owns its paper checks and enforces the 400-note limit per reader', () => {
+  const data = createDefaultData();
+  const note = { unit: 'sh', task: 'read', word: 'shed', result: 'alone', date: '2026-12-20' } as const;
+  data.readers[0].carry = Array.from({ length: 400 }, () => ({ ...note }));
+  data.readers.push({ ...data.readers[0], id: 'reader-2', name: 'Sky', carry: [{ ...note, result: 'help' }] });
+  const copy = restore(data);
+  assert.deepEqual(copy, data);
+  copy.readers[0].carry![0].result = 'not-yet';
+  copy.readers[0].carry!.pop();
+  assert.equal(data.readers[0].carry[0].result, 'alone');
+  assert.equal(data.readers[0].carry.length, 400);
+  assert.equal(copy.readers[1].carry![0].result, 'help');
+  data.readers[0].carry.push(note);
+  assert.equal(validateAppData(data), false);
+});
+
+test('only the four supported session lengths round-trip as numbers', () => {
+  const data = createDefaultData();
+  const withMinutes = (minutes: unknown) => ({ ...data, readers: [{ ...data.readers[0], minutes }] });
+  for (const minutes of [5, 10, 15, 20]) assert.equal(restore(withMinutes(minutes)).readers[0].minutes, minutes);
+  for (const minutes of [0, 4, 6, 10.5, 21, '10', null]) assert.equal(validateAppData(withMinutes(minutes)), false);
+});
+
+test('bigwords practice survives saving while unknown activities remain invalid', () => {
+  const data = createDefaultData();
+  data.practices = [{ id: 'round-1', readerId: 'reader-1', activity: 'bigwords', total: 1, correct: 1,
+    attempts: [{ key: 'prototype', right: true }], completedAt: '2026-12-20T18:00:00Z' }];
+  assert.deepEqual(restore(JSON.parse(JSON.stringify(copyAppData(data)))), data);
+  data.practices[0].activity = 'bigwords-unknown';
+  assert.equal(validateAppData(data), false);
+});
+
+test('a spelling draft preserves three-letter and split-vowel tiles with the existing box limit', () => {
+  const data = createDefaultData();
+  const withTiles = (tiles: string[]) => ({ ...data, readers: [{ ...data.readers[0],
+    path: { unit: 'sh', form: 0, step: 'spell', help: false, tiles } }] });
+  for (const tiles of [['l', 'igh', 't'], ['m', 'a', 'tch'], ['c', 'a_e', 'k']]) {
+    assert.deepEqual(restore(withTiles(tiles)).readers[0].path!.tiles, tiles);
+  }
+  for (const tiles of [['b_e'], ['abcd'], ['sh', 'i', 'p', 's']]) assert.equal(validateAppData(withTiles(tiles)), false);
+});
+
 test('a theme-only preference remains partial after saving and restoring', () => {
   const data = createDefaultData();
   data.readers[0].comfort = { theme: 'night' };
