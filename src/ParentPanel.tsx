@@ -1,3 +1,4 @@
+import { LIMITS } from './ten-minutes';
 import {FamilyPath} from './WordPath';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Switch, TextInput, View, useWindowDimensions } from 'react-native';
@@ -196,7 +197,13 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
               ['quiet','Calmer practice','Hide the garden and mascot motion. No change to scores or saved work.'],
               ['spanish','Spanish help · Ayuda en español','Show Spanish directions in games and little books. Reading and word examples stay in English.']
             ] as const).map(([key,title,detail])=><View key={key} style={s.switchRow}><View style={{flex:1,gap:5}}><Text style={s.fieldLabel}>{title}</Text><Text style={s.caption}>{detail}</Text></View><Switch accessibilityLabel={title} value={!!reader[key]} onValueChange={v=>updateReader({[key]:v})}/></View>)}
-            <View style={s.field}><Text style={s.fieldLabel}>Daily reading goal</Text><View style={s.chips}>{[5, 10, 15].map((goal) => <Chip key={goal} label={goal + ' minutes'} selected={reader.goal === goal} onPress={() => updateReader({ goal })} />)}</View></View>
+            <View style={s.field}>
+              <Text style={s.fieldLabel}>Daily routine</Text>
+              <View style={s.chips}>{LIMITS.map(minutes => <Chip key={minutes} label={minutes + ' min'}
+                selected={(reader.minutes ?? 10) === minutes} onPress={() => updateReader({ minutes })} />)}</View>
+              <Text style={s.caption}>Time for word practice and reading together. Audio and breaks pause the clock. Finish the page, then use paper.</Text>
+            </View>
+            <View style={s.field}><Text style={s.fieldLabel}>Reading goal for finished stories</Text><View style={s.chips}>{[5, 10, 15].map((goal) => <Chip key={goal} label={goal + ' minutes'} selected={reader.goal === goal} onPress={() => updateReader({ goal })} />)}</View></View>
           </View>
 
           <View style={s.section}>

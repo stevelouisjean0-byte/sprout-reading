@@ -87,9 +87,9 @@ export function FeaturedStory({story,width,resumePage,onRead,favorite,onFavorite
         <Heading style={{fontSize:wide?40:30,lineHeight:wide?47:36,fontWeight:'600',color:C.white,maxWidth:570}}>{story.title}</Heading>
         <Text numberOfLines={2} style={{fontFamily:F.ui,fontSize:16,lineHeight:23,color:'#EEF3EE',maxWidth:500}}>{resuming?'Page '+resumePage+' of '+story.paragraphs.length:story.subtitle}</Text>
         <View style={{flexDirection:'row',alignItems:'center',marginTop:8}}>
-          <Pressable accessibilityRole="button" accessibilityLabel={(resuming?'Continue ':'Read ')+story.title} onPress={onRead}
-            style={({pressed})=>({flex:wide?undefined:1,minHeight:54,paddingVertical:11,paddingHorizontal:wide?30:18,borderRadius:R.md,flexDirection:'row',gap:9,alignItems:'center',justifyContent:'center',backgroundColor:C.sun,borderBottomWidth:4,borderBottomColor:C.sunDark,transform:[{translateY:pressed?2:0}],opacity:pressed?.94:1})}>
-            <Icon name="book" color={C.sunInk} size={20} weight={2.4}/><Text style={{fontFamily:F.display,fontSize:18,lineHeight:24,fontWeight:'600',color:C.sunInk,flexShrink:1}}>{resuming?'Keep reading':'Read story'}</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel={(resuming?'Continue ':'Read ')+story.title+', '+story.level+', '+story.wordCount+' words'} onPress={onRead}
+            style={({pressed})=>({flex:wide?undefined:1,minHeight:54,paddingVertical:11,paddingHorizontal:wide?30:18,borderRadius:R.md,flexDirection:'row',gap:9,alignItems:'center',justifyContent:'center',backgroundColor:C.white,borderBottomWidth:4,borderBottomColor:C.mintDeep,transform:[{translateY:pressed?2:0}],opacity:pressed?.94:1})}>
+            <Icon name="book" color={C.greenDark} size={20} weight={2.4}/><Text style={{fontFamily:F.display,fontSize:18,lineHeight:24,fontWeight:'600',color:C.greenDark,flexShrink:1}}>{resuming?'Keep reading':'Read story'}</Text>
           </Pressable>
         </View>
       </View>

@@ -51,6 +51,7 @@ export function validateAppData(value: unknown): value is AppData {
     && (r.paper===undefined||validNotes(r.paper))
     && (r.carry===undefined||validCarry(r.carry))
     && (r.minutes===undefined||[5,10,15,20].includes(r.minutes as number))
+    && (r.paperSteps===undefined||integer(r.paperSteps,0,Number.MAX_SAFE_INTEGER))
     && (r.path===undefined||isDraft(r.path))
     && [r.quiet,r.spanish,r.groupShelf].every(v=>v===undefined||typeof v==='boolean'))) return false;
   const readerIds = new Set(readers.map(r => r.id));
@@ -94,8 +95,8 @@ function copyComfort(value: ReadingComfort): ReadingComfort {
 export function copyAppData(data: AppData): AppData {
   return {
     schema: 1, activeReaderId: data.activeReaderId,
-    readers: data.readers.map(({ id, name, level, goal, avatar, comfort, quiet, spanish, groupShelf, path, paper, carry, minutes }) =>
-      ({ id, name, level, goal, avatar, ...(paper?{paper:paper.map(({unit,independent,date})=>({unit,independent,date}))}:{}), ...(carry?{carry:copyCarry(carry)}:{}), ...(minutes!==undefined?{minutes}:{}), ...(path?{path:copyDraft(path)}:{}), ...(quiet!==undefined?{quiet}:{}), ...(spanish!==undefined?{spanish}:{}), ...(groupShelf!==undefined?{groupShelf}:{}), ...(comfort ? { comfort: copyComfort(comfort) } : {}) })),
+    readers: data.readers.map(({ id, name, level, goal, avatar, comfort, quiet, spanish, groupShelf, path, paper, carry, minutes, paperSteps }) =>
+      ({ id, name, level, goal, avatar, ...(paper?{paper:paper.map(({unit,independent,date})=>({unit,independent,date}))}:{}), ...(carry?{carry:copyCarry(carry)}:{}), ...(minutes!==undefined?{minutes}:{}), ...(paperSteps!==undefined?{paperSteps}:{}), ...(path?{path:copyDraft(path)}:{}), ...(quiet!==undefined?{quiet}:{}), ...(spanish!==undefined?{spanish}:{}), ...(groupShelf!==undefined?{groupShelf}:{}), ...(comfort ? { comfort: copyComfort(comfort) } : {}) })),
     sessions: data.sessions.map(({ id, readerId, storyId, completedAt, seconds, correct, total, answers, usedListening }) =>
       ({ id, readerId, storyId, completedAt, seconds, correct, total, answers: [...answers], usedListening })),
     words: data.words.map(({ readerId, storyId, word, definition, hint, mastered }) =>

@@ -38,7 +38,7 @@ export function HappyBuddy({ size = 76, still = false }: { size?: number; still?
   );
 }
 const flowers = ['#FFBE30', '#F07856', '#FFFAEA', '#95ABFF', '#FF93B4', '#FFCC49'];
-function Meadow({ growth }: { growth: number }) {
+export function Meadow({ growth }: { growth: number }) {
   const bed = growth === 0 ? 0 : Math.floor((growth - 1) / 18);
   const points = growth - bed * 18;
   return (
@@ -99,6 +99,7 @@ export function Garden({
   open: () => void;
 }) {
   const [details, setDetails] = useState(false);
+  const { paperSteps } = stats;
   const next = stats.next === 1 ? 'One more step to a flower!' : stats.next + ' steps to the next flower';
   return (
     <View style={{ backgroundColor: C.forest, borderRadius: R.lg, padding: 18, gap: 10 }}>
@@ -135,6 +136,7 @@ export function Garden({
         <>
           <Text style={{ fontSize: 16, lineHeight: 24, color: C.mint }}>
             {stats.leaves} stories finished · {stats.rounds} rounds played · {stats.drops} words marked known
+            {paperSteps > 0 && ` · ${paperSteps} paper ${paperSteps === 1 ? 'step' : 'steps'}`}
           </Text>
           <Pressable
             accessibilityRole="button"
@@ -149,7 +151,7 @@ export function Garden({
           </Pressable>
           {details && (
             <Body style={{ color: C.white }}>
-              Finish a story or a practice round for a step. Each saved word marked known adds a step while you
+              Finish a story, a practice round or a paper activity for a step. Each saved word marked known adds a step while you
               know it. Every three steps grow a flower. After six flowers you start a new patch. You can take days
               off.
             </Body>
