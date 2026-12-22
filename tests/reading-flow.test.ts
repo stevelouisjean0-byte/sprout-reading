@@ -46,6 +46,37 @@ test('full-page readers advance one page and finish on the last page', () => {
   assert.equal(readingStep(pages, 1, 0, true, 1).quiz, false);
   assert.equal(readingStep(pages, 1, 500, true, 1).sentence, 1);
 });
+test('daily reading can stop only on the forward turn after a complete page', () => {
+  const pages = [['One.', 'Two.'], ['Three.', 'Four.']];
+  for (const focus of [true, false]) {
+    assert.equal(readingStep(pages, 0, 0, focus, -1).endsPage, false);
+    assert.equal(readingStep(pages, 1, 0, focus, -1).endsPage, false);
+    const turn = readingStep(pages, 0, focus ? 1 : 0, focus, 1);
+    assert.equal(turn.endsPage, true);
+    assert.equal(turn.quiz, false);
+    assert.deepEqual([turn.page, turn.sentence], [1, 0]);
+  }
+  assert.equal(readingStep(pages, 0, 0, true, 1).endsPage, false);
+  assert.equal(readingStep(pages, 1, 0, true, 1).endsPage, false);
+  assert.equal(readingStep(pages, 1, 1, true, -1).endsPage, false);
+});
+
+test('a stop before the questions preserves the last readable position, including one-page stories', () => {
+  for (const pages of [[['One.']], [['One.'], ['Two.', 'Three.']]]) {
+    const page = pages.length - 1;
+    for (const focus of [true, false]) {
+      const sentence = focus ? pages[page].length - 1 : 0;
+      const step = readingStep(pages, page, sentence, focus, 1);
+      assert.equal(step.endsPage, true);
+      assert.deepEqual([step.page, step.sentence], [page, sentence]);
+      // The same step still reaches the quiz during unrestricted reading.
+      assert.equal(step.quiz, true);
+      assert.equal(step.disabled, false);
+      assert.equal(step.label, 'Story questions');
+    }
+  }
+});
+
 test('older engines preserve quoted punctuation and an unfinished last sentence', () => {
   const descriptor = Object.getOwnPropertyDescriptor(Intl, 'Segmenter');
   try {

@@ -155,5 +155,5 @@ test('Garden counts effort and known words and awards every third step', () => {
   const rows = [result('dog', false), result('hen', true)];
   assert.equal(garden([], rows, []).next, 1);
   const g = garden([], rows, [word('hop', 'jump', true), word('hide', 'conceal')]);
-  assert.deepEqual(g, { leaves: 0, rounds: 2, drops: 1, growth: 3, blooms: 1, next: 3 });
+  assert.deepEqual(g, { leaves: 0, rounds: 2, drops: 1, paperSteps: 0, growth: 3, blooms: 1, next: 3 });
 });
