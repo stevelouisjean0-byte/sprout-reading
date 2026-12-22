@@ -72,7 +72,8 @@
         "explanation": "Her questions let different passengers explain the help that works for them."
       }
     ],
-    "wordCount": 223
+    "wordCount": 223,
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "a-message-in-two-languages",
@@ -147,7 +148,8 @@
         "explanation": "The existing versions do not cover every family's language, so the children leave room for more help."
       }
     ],
-    "wordCount": 242
+    "wordCount": 242,
+    "narrator": "Kindly Grandmother"
   },
   {
     "id": "the-baobabs-long-story",
@@ -222,7 +224,8 @@
         "explanation": "Records from different times can reveal patterns that a single visit misses."
       }
     ],
-    "wordCount": 240
+    "wordCount": 240,
+    "narrator": "Soothing & Calm"
   },
   {
     "id": "the-water-watchers",
@@ -297,7 +300,8 @@
         "explanation": "Keeping the first guess beside the evidence shows the development of their thinking."
       }
     ],
-    "wordCount": 242
+    "wordCount": 242,
+    "narrator": "Storyteller"
   },
   {
     "id": "the-invention-club",
@@ -372,7 +376,8 @@
         "explanation": "His suggestions, tests, and signature show that he is a co-designer."
       }
     ],
-    "wordCount": 240
+    "wordCount": 240,
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "a-story-worth-saving",
@@ -447,7 +452,8 @@
         "explanation": "Grandfather keeps control of what is shared even after Talia records his memory."
       }
     ],
-    "wordCount": 244
+    "wordCount": 244,
+    "narrator": "Kindly Grandmother"
   },
   {
     "id": "why-the-coral-reef-matters",
@@ -522,7 +528,8 @@
         "explanation": "Corals, algae, fish, water conditions, and nearby habitats are connected."
       }
     ],
-    "wordCount": 234
+    "wordCount": 234,
+    "narrator": "Soothing & Calm"
   },
   {
     "id": "the-chessboard-at-the-park",
@@ -597,7 +604,8 @@
         "explanation": "Ani learns to examine a move's effect rather than judge only its direction."
       }
     ],
-    "wordCount": 246
+    "wordCount": 246,
+    "narrator": "Storyteller"
   },
   {
     "id": "the-garden-on-the-bus",
@@ -672,7 +680,8 @@
         "explanation": "Clear space is part of making the reading garden usable and welcoming."
       }
     ],
-    "wordCount": 245
+    "wordCount": 245,
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "following-the-monarchs",
@@ -747,7 +756,8 @@
         "explanation": "Different life stages need resources in more than one place."
       }
     ],
-    "wordCount": 237
+    "wordCount": 237,
+    "narrator": "Kindly Grandmother"
   },
   {
     "id": "the-day-the-river-changed",
@@ -822,7 +832,8 @@
         "explanation": "Specific records give the next investigator a clear starting point."
       }
     ],
-    "wordCount": 245
+    "wordCount": 245,
+    "narrator": "Soothing & Calm"
   },
   {
     "id": "the-museum-of-small-things",
@@ -897,7 +908,8 @@
         "explanation": "Listening to several people adds perspectives without adding more objects."
       }
     ],
-    "wordCount": 245
+    "wordCount": 245,
+    "narrator": "Storyteller"
   },
   {
     "id": "how-a-city-stays-cool",
@@ -972,7 +984,8 @@
         "explanation": "Repeating the comparison helps account for changing weather and other conditions."
       }
     ],
-    "wordCount": 251
+    "wordCount": 251,
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "the-long-way-home",
@@ -1047,7 +1060,8 @@
         "explanation": "The notes describe useful and interesting parts of the journey."
       }
     ],
-    "wordCount": 247
+    "wordCount": 247,
+    "narrator": "Kindly Grandmother"
   },
   {
     "id": "stars-over-the-desert",
@@ -1122,7 +1136,8 @@
         "explanation": "The changing view comes mainly from Earth's rotation."
       }
     ],
-    "wordCount": 255
+    "wordCount": 255,
+    "narrator": "Soothing & Calm"
   },
   {
     "id": "the-sound-of-a-team",
@@ -1197,7 +1212,8 @@
         "explanation": "The names recognize the group's shared contribution."
       }
     ],
-    "wordCount": 252
+    "wordCount": 252,
+    "narrator": "Storyteller"
   },
   {
     "id": "the-book-bicycle",
@@ -1272,7 +1288,8 @@
         "explanation": "Readers' requests give the club information for planning its next visit."
       }
     ],
-    "wordCount": 253
+    "wordCount": 253,
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "a-fair-test",
@@ -1347,6 +1364,7 @@
         "explanation": "Keeping the first result helps explain what they changed and why."
       }
     ],
-    "wordCount": 248
+    "wordCount": 248,
+    "narrator": "Kindly Grandmother"
   }
 ]
