@@ -1,0 +1,89 @@
+{
+  "benchmarks": [
+    "ELA.1.R.1.1",
+    "ELA.1.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Standing Up",
+  "fleschKincaid": -0.1,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 1",
+  "id": "milo-says-stop",
+  "level": "Starting",
+  "narrator": 2,
+  "paragraphs": [
+    "Milo had a red ball. He loved to play with it at recess. Bibi sat on the fence and sang a song.",
+    "A big kid named Jay took the ball. \"My turn,\" said Jay. He did not ask. He just ran off with it.",
+    "The next day, Jay took the ball again. Milo felt mad. His hands shook a bit.",
+    "Milo stood tall. He used his strong voice. \"Stop,\" he said. \"I don't like that. The ball is mine.\"",
+    "Then Milo walked away. He told his teacher, Ms. Reed. \"You did the right thing,\" said Ms. Reed.",
+    "Ms. Reed talked to Jay. Jay gave the ball back. \"I am sorry,\" said Jay. \"Can I play with you?\"",
+    "Milo said yes. They kicked the ball back and forth. Bibi sang a happy song. Recess was fun again."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.1.R.1.1",
+      "correctIndex": 1,
+      "evidence": "A big kid named Jay took the ball.",
+      "explanation": "Jay, the big kid, took the ball and did not ask.",
+      "options": [
+        "Luna",
+        "Jay",
+        "Bibi",
+        "Ms. Reed"
+      ],
+      "question": "Who kept taking Milo's ball?"
+    },
+    {
+      "benchmark": "ELA.1.R.2.2",
+      "correctIndex": 2,
+      "evidence": "He told his teacher, Ms. Reed.",
+      "explanation": "Milo spoke up, walked away, and told a grown-up. That is the safe way.",
+      "options": [
+        "He hit Jay to get the ball back",
+        "He hid the ball in his desk",
+        "He used a strong voice and told his teacher",
+        "He ran home and cried"
+      ],
+      "question": "How did Milo fix the problem?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "He used his strong voice.",
+      "explanation": "A strong voice is brave and clear. It says what you feel with words.",
+      "options": [
+        "Brave and clear",
+        "Soft and shy",
+        "Fast and silly",
+        "Loud and mean"
+      ],
+      "question": "Milo used his \"strong voice.\" What does \"strong\" mean here?"
+    }
+  ],
+  "readingMinutes": 3,
+  "region": "Florida",
+  "setting": "The school playground at recess",
+  "subtitle": "Milo finds his strong voice and asks a grown-up for help.",
+  "themeColor": "#E63946",
+  "title": "Milo Says Stop",
+  "vocabulary": [
+    {
+      "definition": "Play time at school, outside of class.",
+      "word": "recess"
+    },
+    {
+      "definition": "Moved a little bit back and forth, fast.",
+      "word": "shook"
+    },
+    {
+      "definition": "Brave and clear, not weak.",
+      "word": "strong"
+    },
+    {
+      "definition": "What you say when you feel bad about a mistake.",
+      "word": "sorry"
+    }
+  ],
+  "wordCount": 136
+}

@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.3.R.1.1",
+    "ELA.3.R.2.2",
+    "ELA.2.V.1.3"
+  ],
+  "category": "Confidence",
+  "fleschKincaid": 5.0,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 3",
+  "id": "captain-of-the-team",
+  "level": "Stretching",
+  "narrator": 2,
+  "paragraphs": [
+    "On Monday morning, Coach Lee picked Milo to be the captain of his field day team. Milo's heart beat quickly inside his chest. He felt excited, but he also felt nervous about the big job. He was not the fastest runner, and he did not kick the ball the farthest.",
+    "That evening, Milo told Luna that a captain had to be the very best at every game. Luna shook her head slowly. She explained that a captain's job was to help every person feel brave and ready. Bibi nodded her head and flapped her wings happily.",
+    "Milo made a careful plan so he could prepare for the day. He practiced every game after school with his friends. He also learned the rules so he could help his team. When he felt confused, he asked Coach Lee for help and wrote it down.",
+    "On field day, Milo used his strong voice to encourage his whole team. He cheered loudly for Ana when she ran and for Sam when he missed a throw. He said, Good try, you can do it, whenever a friend felt sad.",
+    "Milo's team did not win every game, but they worked together and had fun. Coach Lee said Milo had led everyone with care. Milo smiled proudly. He had learned that a captain lifts the whole team up."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.3.R.1.1",
+      "correctIndex": 1,
+      "evidence": "He also learned the rules so he could help his team.",
+      "explanation": "Milo prepares by practicing, learning the rules, and asking his coach for help.",
+      "options": [
+        "He buys a new ball for the team.",
+        "He practices, learns the rules, and asks for help.",
+        "He asks Luna to be captain instead.",
+        "He skips practice to rest at home."
+      ],
+      "question": "What does Milo do to prepare for field day?"
+    },
+    {
+      "benchmark": "ELA.3.R.2.2",
+      "correctIndex": 2,
+      "evidence": "He had learned that a captain lifts the whole team up.",
+      "explanation": "Milo learns that leadership means encouraging everyone, not being the best player.",
+      "options": [
+        "A captain must win every game.",
+        "Running fast is the most important skill.",
+        "A good leader encourages others and lifts the team.",
+        "Field day only matters to the captain."
+      ],
+      "question": "What is the central message of this story?"
+    },
+    {
+      "benchmark": "ELA.2.V.1.3",
+      "correctIndex": 0,
+      "evidence": "He said, Good try, you can do it, whenever a friend felt sad.",
+      "explanation": "Milo's kind words help his friends feel brave, which is what encourage means.",
+      "options": [
+        "to cheer for and support someone",
+        "to run past someone quickly",
+        "to keep score in a game",
+        "to choose teams at recess"
+      ],
+      "question": "What does the word encourage mean when Milo talks to his team?"
+    }
+  ],
+  "readingMinutes": 4,
+  "region": "Florida",
+  "setting": "a Florida school field on field day",
+  "subtitle": "Milo learns what a real captain does for a team.",
+  "themeColor": "#F4A261",
+  "title": "Captain of the Team",
+  "vocabulary": [
+    {
+      "definition": "the leader of a team who helps and guides others",
+      "word": "captain"
+    },
+    {
+      "definition": "feeling worried about what may happen next",
+      "word": "nervous"
+    },
+    {
+      "definition": "to get ready by practicing or planning",
+      "word": "prepare"
+    },
+    {
+      "definition": "to cheer for someone and help them feel brave",
+      "word": "encourage"
+    }
+  ],
+  "wordCount": 221
+}

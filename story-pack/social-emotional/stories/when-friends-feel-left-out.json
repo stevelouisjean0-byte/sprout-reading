@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.2.R.1.1",
+    "ELA.2.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Kindness",
+  "fleschKincaid": 3.8,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 2",
+  "id": "when-friends-feel-left-out",
+  "level": "Growing",
+  "narrator": 1,
+  "paragraphs": [
+    "At recess, Milo and his friends played a train game on the playground. They held on to a long rope and ran in a line, laughing as the train went around the big tree. The game only had room for the children holding the rope.",
+    "Luna looked across the playground and saw Maya sitting alone on a bench. Maya watched the train go by again and again. Her hands sat in her lap, and she did not smile. Luna could tell Maya felt left out.",
+    "\"Wait,\" Luna called. \"Maya is watching us all alone. A game is more fun when everyone can join.\" The train stopped, and the children looked at the bench. Milo waved and called, \"Come play with us, Maya!\"",
+    "The friends talked about how to change the game. They made the train line longer with a second rope, and they added a station where children could call out stops and ring a bell. Now there was a job and a place for everyone.",
+    "Maya held the bell at the station and rang it with a big smile. The train rolled around the tree, and all the children laughed together. Luna felt glad she had stopped to notice a friend, and the friends were happy to include Maya in their game."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.2.R.1.1",
+      "correctIndex": 0,
+      "evidence": "They made the train line longer with a second rope, and they added a station where children could call out stops and ring a bell.",
+      "explanation": "A longer line and a new station give every child a place and a job in the game.",
+      "options": [
+        "They make the line longer and add a station",
+        "They play a new game inside",
+        "They ask Maya to watch",
+        "They take the rope away"
+      ],
+      "question": "How do the friends change the train game?"
+    },
+    {
+      "benchmark": "ELA.2.R.2.2",
+      "correctIndex": 0,
+      "evidence": "A game is more fun when everyone can join.",
+      "explanation": "Luna says a game is more fun when everyone can join, and the friends include Maya.",
+      "options": [
+        "Games are better when everyone is included",
+        "Trains are the best game",
+        "It is fine to leave friends out",
+        "Recess should be quiet"
+      ],
+      "question": "What is the main lesson of this story?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "Luna looked across the playground and saw Maya sitting alone on a bench.",
+      "explanation": "Maya sits on the bench by herself while the other children play together.",
+      "options": [
+        "By herself, with no one with her",
+        "Running very fast",
+        "Holding a rope",
+        "Ringing a bell"
+      ],
+      "question": "Luna saw Maya sitting alone. What does alone mean in the story?"
+    }
+  ],
+  "readingMinutes": 4,
+  "region": "Florida",
+  "setting": "school playground at recess",
+  "subtitle": "Luna helps change the game so everyone can play.",
+  "themeColor": "#4CAF7D",
+  "title": "When Friends Feel Left Out",
+  "vocabulary": [
+    {
+      "definition": "To see or pay attention to something.",
+      "word": "notice"
+    },
+    {
+      "definition": "By yourself, with no one else with you.",
+      "word": "alone"
+    },
+    {
+      "definition": "To become part of a group or a game.",
+      "word": "join"
+    },
+    {
+      "definition": "To make room for someone so they can be part of something.",
+      "word": "include"
+    }
+  ],
+  "wordCount": 213
+}

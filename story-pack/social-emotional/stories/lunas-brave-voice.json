@@ -1,0 +1,88 @@
+{
+  "benchmarks": [
+    "ELA.1.R.1.1",
+    "ELA.1.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Confidence",
+  "fleschKincaid": -0.0,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 1",
+  "id": "lunas-brave-voice",
+  "level": "Starting",
+  "narrator": 3,
+  "paragraphs": [
+    "In class, Ms. Reed held up a card. The card had a big gray animal on it. The animal had a long, long nose.",
+    "Luna knew the word. It was an elephant. She knew it in her head. But her hand felt too shy to go up.",
+    "Her heart went thump, thump. What if she was wrong? Luna took a deep breath. In, and out. In, and out.",
+    "Luna put her hand up high. \"It is an elephant,\" she said. Her voice was small, but it was clear.",
+    "\"Yes!\" said Ms. Reed. \"Good job, Luna.\" Luna smiled a big smile. She felt proud of herself.",
+    "Bibi did a little flip in the air. \"You were so brave,\" said Milo. Luna said, \"I can do hard things.\""
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.1.R.1.1",
+      "correctIndex": 2,
+      "evidence": "It was an elephant.",
+      "explanation": "Luna knew the animal on the card was an elephant.",
+      "options": [
+        "A lion",
+        "A frog",
+        "An elephant",
+        "A bear"
+      ],
+      "question": "What animal was on the card?"
+    },
+    {
+      "benchmark": "ELA.1.R.2.2",
+      "correctIndex": 1,
+      "evidence": "She felt proud of herself.",
+      "explanation": "Luna felt shy, but she tried. Then she felt proud that she did it.",
+      "options": [
+        "Cards are fun to hold up",
+        "It feels good to be brave and try, even when you feel shy",
+        "Gray is the best color",
+        "Friends should do all the talking"
+      ],
+      "question": "What is the big idea of this story?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 2,
+      "evidence": "But her hand felt too shy to go up.",
+      "explanation": "Shy means you feel scared or not sure about speaking up.",
+      "options": [
+        "Very sleepy",
+        "Mad at a friend",
+        "Scared to speak up",
+        "Full of lunch"
+      ],
+      "question": "Luna's hand felt \"too shy to go up.\" What does \"shy\" mean?"
+    }
+  ],
+  "readingMinutes": 3,
+  "region": "Florida",
+  "setting": "Ms. Reed's classroom",
+  "subtitle": "Luna feels shy, takes a deep breath, and gives it a try.",
+  "themeColor": "#2A9D8F",
+  "title": "Luna's Brave Voice",
+  "vocabulary": [
+    {
+      "definition": "A very big gray animal with a long nose.",
+      "word": "elephant"
+    },
+    {
+      "definition": "Feeling scared or not sure about speaking up.",
+      "word": "shy"
+    },
+    {
+      "definition": "The air you take in and let out.",
+      "word": "breath"
+    },
+    {
+      "definition": "Feeling good about something you did.",
+      "word": "proud"
+    }
+  ],
+  "wordCount": 126
+}

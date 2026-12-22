@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.2.R.1.1",
+    "ELA.2.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Kindness",
+  "fleschKincaid": 4.1,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 2",
+  "id": "kind-words-travel-far",
+  "level": "Growing",
+  "narrator": 4,
+  "paragraphs": [
+    "One morning, Milo saw Bibi land by the classroom door. Her green hat sat just right on her head, and her feathers looked bright in the sun. \"Your hat looks great today, Bibi,\" Milo said with a smile.",
+    "Bibi felt warm and happy inside. A compliment is a kind thing you say to make someone feel good. Bibi wanted to pass that good feeling to a friend, so she flew over to Luna at the art table.",
+    "\"Your picture is full of happy colors, Luna,\" Bibi chirped. Luna smiled a big smile. Then Luna turned to the boy next to her and said, \"You did a great job on your puzzle. You kept trying until it fit.\"",
+    "All day long, the kind words moved from friend to friend. They went to the lunch line, to the reading rug, and out to the playground. Each compliment made someone stand a little taller and smile a little wider.",
+    "At the end of the day, Luna ran up to Milo on the bus line. \"Your kind words made this whole day better,\" she said. Milo grinned. The kind words he gave away in the morning had traveled all the way back to him."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.2.R.1.1",
+      "correctIndex": 0,
+      "evidence": "Bibi wanted to pass that good feeling to a friend, so she flew over to Luna at the art table.",
+      "explanation": "Bibi flies to Luna at the art table and tells her the picture has happy colors.",
+      "options": [
+        "Luna",
+        "The bus driver",
+        "Milo's teacher",
+        "A boy on the bus"
+      ],
+      "question": "Who does Bibi give a compliment to after Milo talks to her?"
+    },
+    {
+      "benchmark": "ELA.2.R.2.2",
+      "correctIndex": 0,
+      "evidence": "All day long, the kind words moved from friend to friend.",
+      "explanation": "The kind words travel through the whole class and even come back to Milo.",
+      "options": [
+        "Kind words can spread from friend to friend",
+        "Hats are fun to wear",
+        "Puzzles are hard to finish",
+        "Bus lines move fast"
+      ],
+      "question": "What is the main message of this story?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "A compliment is a kind thing you say to make someone feel good.",
+      "explanation": "The story tells us a compliment is kind words that make someone feel good.",
+      "options": [
+        "A kind thing you say to make someone feel good",
+        "A game you play outside",
+        "A hat you wear in the sun",
+        "A book you read in class"
+      ],
+      "question": "The story says a compliment made Bibi feel warm and happy. What is a compliment?"
+    }
+  ],
+  "readingMinutes": 4,
+  "region": "Florida",
+  "setting": "classroom and playground on a school day",
+  "subtitle": "One nice thing Milo says comes all the way back to him.",
+  "themeColor": "#F2A541",
+  "title": "Kind Words Travel Far",
+  "vocabulary": [
+    {
+      "definition": "A kind thing you say to make someone feel good.",
+      "word": "compliment"
+    },
+    {
+      "definition": "To give something to the next person.",
+      "word": "pass"
+    },
+    {
+      "definition": "A happy look you make with your mouth and eyes.",
+      "word": "smile"
+    },
+    {
+      "definition": "Smiled in a big, happy way.",
+      "word": "grinned"
+    }
+  ],
+  "wordCount": 200
+}

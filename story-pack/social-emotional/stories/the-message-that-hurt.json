@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.3.R.1.1",
+    "ELA.3.R.2.2",
+    "ELA.2.V.1.3"
+  ],
+  "category": "Standing Up",
+  "fleschKincaid": 4.8,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 3",
+  "id": "the-message-that-hurt",
+  "level": "Stretching",
+  "narrator": 4,
+  "paragraphs": [
+    "Luna proudly put her colorful drawing of a rainbow garden on the class tablet board for art time. She had added bright flowers, tall sunflowers, and Bibi sitting happily on a fence. Milo wrote a kind comment. He said her bright colors made him smile.",
+    "After lunch, a new comment appeared under the drawing. The unkind words said her beautiful flowers looked messy and strange. Luna felt sad and angry at the same time. She wanted to type mean words right back.",
+    "Then Luna remembered the promise her class had made about being safe and kind online. She did not reply to the message at all. She saved the message carefully on the tablet. Then she took it to Ms. Rivera, a trusted adult who would help.",
+    "Ms. Rivera thanked Luna for being smart and brave. She said that writing back to unkind words can make a problem grow. Words on a screen can hurt, just like words said out loud, she told the class.",
+    "That afternoon, the class made a new rule together and wrote it on a poster. The poster said, Kind comments only, because every artist deserves respect. Luna drew one more flower on her picture. Milo wrote the first kind comment under her art."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.3.R.1.1",
+      "correctIndex": 1,
+      "evidence": "She saved the message carefully on the tablet.",
+      "explanation": "Luna saves the message and asks a trusted adult for help instead of replying.",
+      "options": [
+        "She wants to show off her drawing.",
+        "She knows a trusted adult can help her stay safe.",
+        "She wants to get a new tablet.",
+        "She forgot how to type."
+      ],
+      "question": "Why does Luna take the tablet to Ms. Rivera instead of writing back?"
+    },
+    {
+      "benchmark": "ELA.3.R.2.2",
+      "correctIndex": 2,
+      "evidence": "The poster said, Kind comments only, because every artist deserves respect.",
+      "explanation": "The class learns that kind comments matter and that a trusted adult can help.",
+      "options": [
+        "Drawing flowers is easy to do.",
+        "Tablets should never be used in class.",
+        "Kind words matter, and adults can help with unkind ones.",
+        "Lunch is the best part of the day."
+      ],
+      "question": "What is the central message of this story?"
+    },
+    {
+      "benchmark": "ELA.2.V.1.3",
+      "correctIndex": 2,
+      "evidence": "The unkind words said her beautiful flowers looked messy and strange.",
+      "explanation": "The words hurt Luna's feelings, so unkind means hurtful and not nice.",
+      "options": [
+        "funny and silly",
+        "loud and fast",
+        "hurtful and not nice",
+        "new and bright"
+      ],
+      "question": "What does the word unkind mean in the sentence about the words under the drawing?"
+    }
+  ],
+  "readingMinutes": 4,
+  "region": "Florida",
+  "setting": "a Florida classroom art board on a shared tablet",
+  "subtitle": "Luna finds a brave way to answer unkind words online.",
+  "themeColor": "#E86A92",
+  "title": "The Message That Hurt",
+  "vocabulary": [
+    {
+      "definition": "not nice; hurtful to another person",
+      "word": "unkind"
+    },
+    {
+      "definition": "to answer a message or a question",
+      "word": "reply"
+    },
+    {
+      "definition": "believed to be safe, honest, and helpful",
+      "word": "trusted"
+    },
+    {
+      "definition": "a short note that says what you think",
+      "word": "comment"
+    }
+  ],
+  "wordCount": 208
+}

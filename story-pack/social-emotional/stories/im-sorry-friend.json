@@ -1,0 +1,89 @@
+{
+  "benchmarks": [
+    "ELA.1.R.1.1",
+    "ELA.1.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Friendship",
+  "fleschKincaid": 0.7,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 1",
+  "id": "im-sorry-friend",
+  "level": "Starting",
+  "narrator": 1,
+  "paragraphs": [
+    "Luna built a tall tower with blocks. It went up, up, up. \"Look!\" she said. \"It is so tall!\"",
+    "Milo ran to see it. His foot hit the table leg. Crash! The tower fell down. Blocks went all over the floor.",
+    "Luna's eyes filled with tears. \"Oh no,\" said Milo. \"I am so sorry, Luna. It was an accident.\"",
+    "\"I did not mean to do it,\" said Milo. \"Can I help you build it back up?\"",
+    "Luna wiped her eyes. \"Okay,\" she said. They picked up the blocks, one by one.",
+    "They built the tower all over again. This time, it was even bigger! Bibi set a small flag on top.",
+    "Luna smiled. \"Thank you for helping me,\" she said. Milo smiled back. \"That is what friends do.\""
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.1.R.1.1",
+      "correctIndex": 3,
+      "evidence": "His foot hit the table leg.",
+      "explanation": "Milo ran to see the tower, and his foot hit the table leg by mistake.",
+      "options": [
+        "The wind blew it over",
+        "Bibi sat on top of it",
+        "Luna pushed it down",
+        "Milo's foot hit the table leg"
+      ],
+      "question": "Why did Luna's tower fall down?"
+    },
+    {
+      "benchmark": "ELA.1.R.2.2",
+      "correctIndex": 1,
+      "evidence": "That is what friends do.",
+      "explanation": "Milo said sorry and helped rebuild the tower. That fixed the mistake.",
+      "options": [
+        "Towers should always be small",
+        "Saying sorry and helping to fix a mistake is what friends do",
+        "Blocks are hard to pick up",
+        "Running in class is fun"
+      ],
+      "question": "What is the big idea of this story?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 2,
+      "evidence": "It was an accident.",
+      "explanation": "An accident is something that happens by mistake, not on purpose.",
+      "options": [
+        "Something you do on purpose",
+        "A game with blocks",
+        "Something that happens by mistake",
+        "A tall tower"
+      ],
+      "question": "Milo said, \"It was an accident.\" What is an \"accident\"?"
+    }
+  ],
+  "readingMinutes": 3,
+  "region": "Florida",
+  "setting": "The block corner in class",
+  "subtitle": "A tower falls, a friend says sorry, and they build it back together.",
+  "themeColor": "#F4845F",
+  "title": "I'm Sorry, Friend",
+  "vocabulary": [
+    {
+      "definition": "Something tall that is built up high.",
+      "word": "tower"
+    },
+    {
+      "definition": "Something that happens by mistake.",
+      "word": "accident"
+    },
+    {
+      "definition": "Small toys you stack and build with.",
+      "word": "blocks"
+    },
+    {
+      "definition": "A small cloth sign that waves in the air.",
+      "word": "flag"
+    }
+  ],
+  "wordCount": 128
+}

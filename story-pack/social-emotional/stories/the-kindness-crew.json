@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.2.R.1.1",
+    "ELA.2.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Kindness",
+  "fleschKincaid": 3.3,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 2",
+  "id": "the-kindness-crew",
+  "level": "Growing",
+  "narrator": 3,
+  "paragraphs": [
+    "On Monday, Milo, Luna, and Bibi started a kindness crew. Their plan was a secret. Each day for one week, the crew would do one kind thing for someone at school, and no one would know who did it.",
+    "On Tuesday, the crew saw that the class plant looked dry and sad. While the class was at lunch, they gave the plant a long drink of water. The next morning, the plant stood tall, and the teacher said, \"Our plant looks happy today!\"",
+    "On Wednesday, the crew made a thank-you picture for Mr. Lee, the custodian who kept their halls clean and safe. They drew his broom, a big sun, and the words thank you in bright colors. They left the picture on his cart where he would find it.",
+    "On Thursday, the crew sat with the younger children at the school game. They cheered for both teams and clapped for every good play. \"You ran so fast!\" Luna called. The little runners smiled and ran even faster on the next lap.",
+    "On Friday, the teacher found a note on her desk from the crew. It said that being kind as a team made the whole week feel bright. The crew smiled at each other. Working together, their small kind acts had made a big difference at school."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.2.R.1.1",
+      "correctIndex": 0,
+      "evidence": "On Wednesday, the crew made a thank-you picture for Mr. Lee, the custodian who kept their halls clean and safe.",
+      "explanation": "On Wednesday the crew draws a thank-you picture and leaves it on the custodian's cart.",
+      "options": [
+        "They make a thank-you picture for the custodian",
+        "They water the class plant",
+        "They cheer at a game",
+        "They write a note to a friend"
+      ],
+      "question": "What kind thing does the crew do on Wednesday?"
+    },
+    {
+      "benchmark": "ELA.2.R.2.2",
+      "correctIndex": 0,
+      "evidence": "Working together, their small kind acts had made a big difference at school.",
+      "explanation": "Each day the crew does one small kind thing, and together the acts brighten the whole school.",
+      "options": [
+        "Small kind acts done together can make a big difference",
+        "Secrets are fun to keep",
+        "Plants need water every day",
+        "Games are better with cheering"
+      ],
+      "question": "What is the main message of this story?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "Their plan was a secret.",
+      "explanation": "The crew does kind things without telling anyone who did them, so the plan stays hidden.",
+      "options": [
+        "Something kept hidden and not told to others",
+        "Something loud and noisy",
+        "Something you do every day",
+        "Something you draw with colors"
+      ],
+      "question": "The crew's plan was a secret. What does secret mean here?"
+    }
+  ],
+  "readingMinutes": 4,
+  "region": "Florida",
+  "setting": "classroom and school grounds over one week",
+  "subtitle": "Three friends, one secret kind thing every day.",
+  "themeColor": "#E4572E",
+  "title": "The Kindness Crew",
+  "vocabulary": [
+    {
+      "definition": "A group of people who work together on a job.",
+      "word": "crew"
+    },
+    {
+      "definition": "Something you keep hidden and do not tell others.",
+      "word": "secret"
+    },
+    {
+      "definition": "A person who cleans and takes care of a school building.",
+      "word": "custodian"
+    },
+    {
+      "definition": "Shouted happy words to help someone feel brave and glad.",
+      "word": "cheered"
+    }
+  ],
+  "wordCount": 218
+}

@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.1.R.1.1",
+    "ELA.1.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Confidence",
+  "fleschKincaid": 1.0,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 1",
+  "id": "the-little-seed-believes",
+  "level": "Starting",
+  "narrator": 3,
+  "paragraphs": [
+    "Luna found a tiny seed in the dirt. It was small and round. \"You can grow,\" Luna said. She put it in the soft soil.",
+    "The big plants laughed. \"You are too small,\" said the tall flower. \"You will never grow,\" said the wide bush.",
+    "But the little seed did not give up. It drank the rain. It felt the warm sun. Day by day, it grew and grew.",
+    "First came a green sprout. Then came two small leaves. Luna clapped. \"I knew you could do it,\" she said.",
+    "One sunny morning, the seed opened into a bright flower. Bibi sang a happy song. The little seed believed, and it bloomed."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.1.R.1.1",
+      "correctIndex": 0,
+      "evidence": "Luna found a tiny seed in the dirt.",
+      "explanation": "Luna found the seed and planted it in the soft soil.",
+      "options": [
+        "Luna",
+        "Milo",
+        "Bibi",
+        "The tall flower"
+      ],
+      "question": "Who found the tiny seed?"
+    },
+    {
+      "benchmark": "ELA.1.R.2.2",
+      "correctIndex": 0,
+      "evidence": "But the little seed did not give up.",
+      "explanation": "The seed kept drinking rain and feeling the sun until it grew.",
+      "options": [
+        "It did not give up.",
+        "It ran away fast.",
+        "It stopped drinking rain.",
+        "It hid under a rock."
+      ],
+      "question": "What did the little seed do when the big plants laughed at it?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "First came a green sprout.",
+      "explanation": "A sprout is the first green part of a plant as it starts to grow.",
+      "options": [
+        "A new baby plant just starting to grow",
+        "A kind of hard rain",
+        "A big gray rock",
+        "A song that birds sing"
+      ],
+      "question": "What is a sprout?"
+    }
+  ],
+  "readingMinutes": 2,
+  "region": "Florida",
+  "setting": "Luna's sunny garden",
+  "subtitle": "A tiny seed keeps growing, even when others doubt it.",
+  "themeColor": "#7FB069",
+  "title": "The Little Seed Believes",
+  "vocabulary": [
+    {
+      "definition": "A tiny part of a plant that can grow into a new plant.",
+      "word": "seed"
+    },
+    {
+      "definition": "The soft dirt that plants grow in.",
+      "word": "soil"
+    },
+    {
+      "definition": "A new baby plant just starting to grow.",
+      "word": "sprout"
+    },
+    {
+      "definition": "Felt sure that something was true or could happen.",
+      "word": "believed"
+    }
+  ],
+  "wordCount": 111
+}

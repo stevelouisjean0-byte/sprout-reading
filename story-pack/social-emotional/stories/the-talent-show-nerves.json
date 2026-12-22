@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.2.R.1.1",
+    "ELA.2.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Confidence",
+  "fleschKincaid": 3.6,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 2",
+  "id": "the-talent-show-nerves",
+  "level": "Growing",
+  "narrator": 3,
+  "paragraphs": [
+    "Luna wanted to sing at the school talent show. She loved singing songs with her class each morning. But when she thought about standing on the big stage, her tummy felt fluttery and her hands felt cold.",
+    "\"I want to try,\" Luna told Milo. \"But I am scared I will forget the words.\" Milo smiled at her. \"You can practice a little bit each day,\" he said. \"I will sit and listen to you.\"",
+    "Each day after lunch, Luna went to the music room to practice her song. Bibi tapped a soft beat with her wing to help her keep time. Some days Luna missed a note, but practice helped her remember each line, and she kept going.",
+    "On the day of the show, Luna took three slow breaths behind the curtain. Her tummy still felt fluttery, but her feet felt brave and steady. She walked onto the stage and held the microphone with both hands.",
+    "Luna sang her song from the start to the finish. Her voice shook a little at first, and then it grew strong and clear. When the song ended, the whole room clapped for her. Luna felt proud because she had tried, even when it felt hard."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.2.R.1.1",
+      "correctIndex": 0,
+      "evidence": "Each day after lunch, Luna went to the music room to practice her song.",
+      "explanation": "Luna goes to the music room after lunch, and Bibi helps her keep time.",
+      "options": [
+        "In the music room",
+        "On the playground",
+        "At the lunch table",
+        "In the library"
+      ],
+      "question": "Where does Luna practice her song each day?"
+    },
+    {
+      "benchmark": "ELA.2.R.2.2",
+      "correctIndex": 0,
+      "evidence": "Luna felt proud because she had tried, even when it felt hard.",
+      "explanation": "Luna feels proud because she tried, not because she was the best singer.",
+      "options": [
+        "Trying hard can make you feel proud",
+        "Singing is easy for everyone",
+        "Friends should sing for you",
+        "It is best to skip hard things"
+      ],
+      "question": "What is the main lesson Luna learns in this story?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "But when she thought about standing on the big stage, her tummy felt fluttery and her hands felt cold.",
+      "explanation": "Luna is thinking about the big stage and feels scared, so fluttery means shaky and nervous.",
+      "options": [
+        "Shaky and nervous",
+        "Hungry for lunch",
+        "Sleepy and tired",
+        "Cold from the wind"
+      ],
+      "question": "In the story, Luna's tummy felt fluttery. What does fluttery mean?"
+    }
+  ],
+  "readingMinutes": 4,
+  "region": "Florida",
+  "setting": "school talent show stage",
+  "subtitle": "Luna finds her brave voice, one practice at a time.",
+  "themeColor": "#E86A92",
+  "title": "The Talent Show Nerves",
+  "vocabulary": [
+    {
+      "definition": "Feeling shaky and nervous inside, like butterflies moving in your tummy.",
+      "word": "fluttery"
+    },
+    {
+      "definition": "To do something again and again so you can get better at it.",
+      "word": "practice"
+    },
+    {
+      "definition": "Doing something even when you feel scared.",
+      "word": "brave"
+    },
+    {
+      "definition": "Feeling glad about something you worked hard to do.",
+      "word": "proud"
+    }
+  ],
+  "wordCount": 202
+}

@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.1.R.1.1",
+    "ELA.1.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Kindness",
+  "fleschKincaid": 0.6,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 1",
+  "id": "hands-are-not-for-hurting",
+  "level": "Starting",
+  "narrator": 2,
+  "paragraphs": [
+    "Milo loves to use his hands. He waves to Luna. He claps in music class. He builds tall towers with blocks.",
+    "One day, Milo wanted a turn on the swing. The line was long. Jay was in front of him. Milo felt mad.",
+    "Milo lifted his hands to push. Then he stopped. \"Hands are not for hurting,\" he said. \"My hands can help.\"",
+    "Just then, Jay dropped his hat. Milo picked it up. \"Here you go,\" Milo said. Jay smiled. \"Thank you, Milo!\"",
+    "Soon it was Milo's turn to swing. He gave Jay a high five. Helping hands feel good. Milo was proud of his hands."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.1.R.1.1",
+      "correctIndex": 1,
+      "evidence": "Jay was in front of him.",
+      "explanation": "Jay stood in front of Milo while they waited for the swing.",
+      "options": [
+        "Luna",
+        "Jay",
+        "Bibi",
+        "His teacher"
+      ],
+      "question": "Who was in front of Milo in the line?"
+    },
+    {
+      "benchmark": "ELA.1.R.2.2",
+      "correctIndex": 0,
+      "evidence": "Milo picked it up.",
+      "explanation": "Milo picked up the hat Jay dropped and gave it back to him.",
+      "options": [
+        "He picked up Jay's hat.",
+        "He pushed Jay out of line.",
+        "He hid Jay's hat.",
+        "He sat down and cried."
+      ],
+      "question": "How did Milo use his hands to help?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "Milo was proud of his hands.",
+      "explanation": "Milo felt proud because his hands helped instead of hurting.",
+      "options": [
+        "Feeling good about doing something right",
+        "Feeling very tired",
+        "Feeling very hungry",
+        "Feeling scared of the dark"
+      ],
+      "question": "What does the word proud mean in this story?"
+    }
+  ],
+  "readingMinutes": 2,
+  "region": "Florida",
+  "setting": "The school playground at recess",
+  "subtitle": "Milo learns his hands are made for helping.",
+  "themeColor": "#F4A259",
+  "title": "Hands Are Not for Hurting",
+  "vocabulary": [
+    {
+      "definition": "To press on something to make it move away.",
+      "word": "push"
+    },
+    {
+      "definition": "To do something kind that makes things easier for someone.",
+      "word": "help"
+    },
+    {
+      "definition": "A seat that hangs from ropes or chains and moves back and forth.",
+      "word": "swing"
+    },
+    {
+      "definition": "Feeling good about something good you did.",
+      "word": "proud"
+    }
+  ],
+  "wordCount": 106
+}

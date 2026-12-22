@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.2.R.1.1",
+    "ELA.2.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Honesty",
+  "fleschKincaid": 3.5,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 2",
+  "id": "milos-big-mistake",
+  "level": "Growing",
+  "narrator": 2,
+  "paragraphs": [
+    "The class was painting a big rainbow for the art show. Milo reached for the blue paint. His elbow bumped the red jar, and paint splashed across the paper.",
+    "Milo's heart thumped hard. A red blob covered the sun that Luna had painted. \"No one saw it,\" Milo whispered. \"Maybe I can hide it.\" He felt scared and shaky inside.",
+    "Milo took a deep breath. He walked over to his teacher. \"I spilled the red paint,\" he said. \"It was my mistake, and I am very sorry.\"",
+    "His teacher smiled kindly at him. \"Thank you for telling the truth,\" she said. Milo helped wipe the table and dab the paper with a sponge.",
+    "Together, the class turned the red blob into bright flowers under the rainbow. Milo felt proud of himself. Telling the truth was hard, but it made everything better in the end."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.2.R.1.1",
+      "correctIndex": 0,
+      "evidence": "His elbow bumped the red jar, and paint splashed across the paper.",
+      "explanation": "Milo's elbow bumped the red paint jar, and the paint splashed.",
+      "options": [
+        "Red paint",
+        "Blue paint",
+        "A cup of water",
+        "A jar of glitter"
+      ],
+      "question": "What did Milo spill on the class art?"
+    },
+    {
+      "benchmark": "ELA.2.R.2.2",
+      "correctIndex": 0,
+      "evidence": "Milo helped wipe the table and dab the paper with a sponge.",
+      "explanation": "Milo helped clean up, and the class turned the blob into flowers.",
+      "options": [
+        "He helped clean up, and the class fixed the art.",
+        "His teacher sent him home.",
+        "The class threw the rainbow away.",
+        "Luna stopped being his friend."
+      ],
+      "question": "What happened after Milo told the truth?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "\"It was my mistake, and I am very sorry.\"",
+      "explanation": "Milo's spill was a mistake because it happened by accident.",
+      "options": [
+        "Something done wrong by accident",
+        "A plan to be unkind",
+        "A prize for good work",
+        "A kind of paint"
+      ],
+      "question": "What does the word mistake mean?"
+    }
+  ],
+  "readingMinutes": 3,
+  "region": "Florida",
+  "setting": "The art classroom",
+  "subtitle": "Milo learns that telling the truth makes things better.",
+  "themeColor": "#9D4EDD",
+  "title": "Milo's Big Mistake",
+  "vocabulary": [
+    {
+      "definition": "Something done wrong by accident.",
+      "word": "mistake"
+    },
+    {
+      "definition": "Let something fall out of its container by accident.",
+      "word": "spilled"
+    },
+    {
+      "definition": "What really happened; honest words.",
+      "word": "truth"
+    },
+    {
+      "definition": "Feeling good about something good you did.",
+      "word": "proud"
+    }
+  ],
+  "wordCount": 144
+}

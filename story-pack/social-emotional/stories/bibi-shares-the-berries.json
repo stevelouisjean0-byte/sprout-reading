@@ -1,0 +1,88 @@
+{
+  "benchmarks": [
+    "ELA.1.R.1.1",
+    "ELA.1.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Kindness",
+  "fleschKincaid": 1.0,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 1",
+  "id": "bibi-shares-the-berries",
+  "level": "Starting",
+  "narrator": 4,
+  "paragraphs": [
+    "Bibi flew over the park. Down below, she saw a big bush. The bush was full of red berries. \"Yum!\" said Bibi.",
+    "Bibi picked and picked. She filled her green hat with berries. Her hat was full to the very top.",
+    "Then Bibi looked down. Milo and Luna sat by the tree. They had no snack at all. Their tummies felt empty.",
+    "Bibi flew down fast. \"Look what I found!\" she said. \"There are lots and lots. There is plenty for all of us!\"",
+    "Bibi gave some berries to Milo. She gave some berries to Luna. She kept some berries for herself, too.",
+    "They ate and ate. The berries were sweet and good. But sharing them with friends was the best part of all."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.1.R.1.1",
+      "correctIndex": 1,
+      "evidence": "The bush was full of red berries.",
+      "explanation": "Bibi found a big bush that was full of red berries.",
+      "options": [
+        "A red ball",
+        "A bush full of berries",
+        "A lost hat",
+        "A big tree house"
+      ],
+      "question": "What did Bibi find in the park?"
+    },
+    {
+      "benchmark": "ELA.1.R.2.2",
+      "correctIndex": 2,
+      "evidence": "But sharing them with friends was the best part of all.",
+      "explanation": "Bibi shared her berries, and the snack felt best when friends had some too.",
+      "options": [
+        "Hats are good for holding things",
+        "Flying is the fastest way to go",
+        "Sharing a snack with friends makes it even better",
+        "Berries grow on trees"
+      ],
+      "question": "What is the big idea of this story?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 1,
+      "evidence": "Their tummies felt empty.",
+      "explanation": "Empty means there is nothing in them. Milo and Luna had no snack yet.",
+      "options": [
+        "Full of berries",
+        "With no food in them",
+        "Very loud",
+        "Hot from the sun"
+      ],
+      "question": "Their tummies felt \"empty.\" What does \"empty\" mean here?"
+    }
+  ],
+  "readingMinutes": 3,
+  "region": "Florida",
+  "setting": "A sunny park",
+  "subtitle": "Bibi finds a berry bush \u2014 and a snack that is best when shared.",
+  "themeColor": "#D62828",
+  "title": "Bibi Shares the Berries",
+  "vocabulary": [
+    {
+      "definition": "A short plant with lots of small branches.",
+      "word": "bush"
+    },
+    {
+      "definition": "Small, round fruits that grow on a plant.",
+      "word": "berries"
+    },
+    {
+      "definition": "With nothing in it.",
+      "word": "empty"
+    },
+    {
+      "definition": "Giving some of what you have to others.",
+      "word": "sharing"
+    }
+  ],
+  "wordCount": 124
+}

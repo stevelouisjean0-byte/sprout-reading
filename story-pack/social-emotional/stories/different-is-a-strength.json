@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.3.R.1.1",
+    "ELA.3.R.2.2",
+    "ELA.2.V.1.3"
+  ],
+  "category": "Kindness",
+  "fleschKincaid": 4.7,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 3",
+  "id": "different-is-a-strength",
+  "level": "Stretching",
+  "narrator": 3,
+  "paragraphs": [
+    "Ms. Rivera gave the class a special project to build a small garden for the school. Every group had to plan, build, and care for one garden bed together. Luna, Milo, and Bibi were in a group with Sofia and Mateo.",
+    "Sofia uses a wheelchair to move around the school each day. She is great at planning. She measures each thing with care. She drew a wide path in the plan so she could reach every plant. Her careful plan helped the whole group work with ease.",
+    "Mateo speaks two languages, Spanish and English, at home and at school. When a new student named Luis joined the group, Mateo shared every step in both languages. Luis smiled and felt welcome right away. He showed the group how his family grows beans at home.",
+    "Luna drew bright, colorful signs for the garden rows. Milo carried soil and water. Bibi dropped tiny seeds into every small hole. Each person used a different strength, and the work went fast because they shared the jobs fairly.",
+    "At the end of the week, the garden bed looked neat and green. Ms. Rivera said the project had taught a big truth. When every person is welcome, the group can do more than any one person could do alone."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.3.R.1.1",
+      "correctIndex": 0,
+      "evidence": "She drew a wide path in the plan so she could reach every plant.",
+      "explanation": "Sofia's careful planning and measuring make the garden work for the whole group.",
+      "options": [
+        "She draws a wide path so she can reach each plant.",
+        "She brings seeds from her home.",
+        "She waters the garden each day.",
+        "She reads the signs to the class."
+      ],
+      "question": "How does Sofia's planning help her group?"
+    },
+    {
+      "benchmark": "ELA.3.R.2.2",
+      "correctIndex": 1,
+      "evidence": "When every person is welcome, the group can do more than any one person could do alone.",
+      "explanation": "The garden succeeds because every friend's different strength is valued and used.",
+      "options": [
+        "Gardens grow best in the sun.",
+        "Each person's different strength can help a group succeed.",
+        "Only one person should lead a project.",
+        "New students should work alone."
+      ],
+      "question": "What is the central message of this story?"
+    },
+    {
+      "benchmark": "ELA.2.V.1.3",
+      "correctIndex": 1,
+      "evidence": "Each person used a different strength, and the work went fast because they shared the jobs fairly.",
+      "explanation": "Each friend used a skill they do well, so strength means a special skill or gift.",
+      "options": [
+        "a heavy box of soil",
+        "a special skill a person does well",
+        "a loud voice in class",
+        "a long garden row"
+      ],
+      "question": "What does the word strength mean in the sentence about sharing the jobs?"
+    }
+  ],
+  "readingMinutes": 4,
+  "region": "Florida",
+  "setting": "a Florida school garden",
+  "subtitle": "Each friend brings a gift that helps the class project shine.",
+  "themeColor": "#6A8EAE",
+  "title": "Different Is a Strength",
+  "vocabulary": [
+    {
+      "definition": "a chair with wheels that helps a person move around",
+      "word": "wheelchair"
+    },
+    {
+      "definition": "sets of words people use to talk and write, like Spanish and English",
+      "word": "languages"
+    },
+    {
+      "definition": "something a person does well; a special skill or gift",
+      "word": "strength"
+    },
+    {
+      "definition": "a plan of work that takes steps to finish",
+      "word": "project"
+    }
+  ],
+  "wordCount": 212
+}

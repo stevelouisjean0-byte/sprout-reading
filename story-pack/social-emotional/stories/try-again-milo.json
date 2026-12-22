@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.2.R.1.1",
+    "ELA.2.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Confidence",
+  "fleschKincaid": 3.9,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 2",
+  "id": "try-again-milo",
+  "level": "Growing",
+  "narrator": 2,
+  "paragraphs": [
+    "In class, the teacher gave each child a special challenge. \"Build a paper bridge that can hold a toy car,\" she said. Milo folded his paper flat across two books and set the toy car on top of it. The bridge bent in the middle and fell down with a soft flop.",
+    "Milo tried again in the same way, and the bridge fell down again. He felt his face get hot, and he looked at the floor. \"My bridge will never work,\" he said. Luna looked closely at his paper. \"See where it bends in the middle? That is the part that needs more help.\"",
+    "Milo studied the fallen bridge and thought about what had happened. The middle was weak because the paper was flat and thin in that spot. He remembered the strong bridges over the river near his home, and those bridges had parts that folded up and down like a fan.",
+    "So Milo made a brand new design for his bridge. He folded his paper back and forth, over and under, to make strong ridges along the top. Then he set the bridge across the two books and put the toy car on top, one wheel at a time. The sturdy bridge held the car up high above the table.",
+    "\"It worked!\" Milo cheered, and he clapped his hands together. His first design did not work, but looking at what went wrong helped him find a better way to build. Milo felt proud because he did not give up, and he was not afraid to try a new idea."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.2.R.1.1",
+      "correctIndex": 0,
+      "evidence": "He folded his paper back and forth, over and under, to make strong ridges along the top.",
+      "explanation": "The folded ridges make the paper strong, so the sturdy bridge holds the car.",
+      "options": [
+        "He folds the paper to make strong ridges",
+        "He uses a bigger toy car",
+        "He asks Luna to build it",
+        "He makes the paper flat"
+      ],
+      "question": "What does Milo change to make his bridge work?"
+    },
+    {
+      "benchmark": "ELA.2.R.2.2",
+      "correctIndex": 0,
+      "evidence": "His first design did not work, but looking at what went wrong helped him find a better way to build.",
+      "explanation": "Milo studies the weak middle, changes his design, and the new bridge holds.",
+      "options": [
+        "Looking at what went wrong can help you find a better way",
+        "It is best to stop after one try",
+        "Flat paper is always strongest",
+        "Friends should do the hard parts"
+      ],
+      "question": "What is the main lesson Milo learns?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "The sturdy bridge held the car up high above the table.",
+      "explanation": "The bridge holds the car up without bending or falling, so sturdy means strong.",
+      "options": [
+        "Strong and not easy to bend",
+        "Soft and easy to tear",
+        "Flat and thin",
+        "Hot and red"
+      ],
+      "question": "The story calls the new bridge sturdy. What does sturdy mean?"
+    }
+  ],
+  "readingMinutes": 5,
+  "region": "Florida",
+  "setting": "classroom bridge-building challenge",
+  "subtitle": "Milo's bridge keeps falling \u2014 until he changes the plan.",
+  "themeColor": "#5B8DEF",
+  "title": "Try Again, Milo",
+  "vocabulary": [
+    {
+      "definition": "A plan for how to make something.",
+      "word": "design"
+    },
+    {
+      "definition": "Bent paper or cloth over on itself.",
+      "word": "folded"
+    },
+    {
+      "definition": "Strong and not easy to break or bend.",
+      "word": "sturdy"
+    },
+    {
+      "definition": "Feeling glad about something you worked hard to do.",
+      "word": "proud"
+    }
+  ],
+  "wordCount": 262
+}

@@ -1,0 +1,87 @@
+{
+  "benchmarks": [
+    "ELA.2.R.1.1",
+    "ELA.2.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Standing Up",
+  "fleschKincaid": 3.3,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 2",
+  "id": "the-laugh-that-hurt",
+  "level": "Growing",
+  "narrator": 4,
+  "paragraphs": [
+    "Sam wore a hat with a floppy green feather. He liked how it bounced when he walked. At recess, Sam tripped on a root and landed in the soft grass.",
+    "A few kids laughed at Sam's stumble. His feather shook, and the kids laughed even harder. Luna laughed too, before she stopped to think about it.",
+    "Then Luna saw Sam's face. His smile was gone. He pulled his hat down low and looked at the ground. Luna suddenly felt sorry about her laugh.",
+    "\"I am sorry I laughed,\" Luna told Sam. \"That was not kind of me. Your hat is fun, and I really like the feather.\" Sam lifted his head a little.",
+    "Luna invited Sam to play tag with her friends. Soon Sam was running and laughing for real. Luna learned that laughing with someone feels much better than laughing at them."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.2.R.1.1",
+      "correctIndex": 0,
+      "evidence": "A few kids laughed at Sam's stumble.",
+      "explanation": "Sam tripped on a root, and the kids laughed when his feather shook.",
+      "options": [
+        "He tripped, and his feather shook.",
+        "He told a very funny joke.",
+        "He won a running race.",
+        "He sang a silly song."
+      ],
+      "question": "Why did the kids laugh at Sam?"
+    },
+    {
+      "benchmark": "ELA.2.R.2.2",
+      "correctIndex": 0,
+      "evidence": "\"I am sorry I laughed,\" Luna told Sam.",
+      "explanation": "Luna apologized to Sam and invited him to play tag with her friends.",
+      "options": [
+        "She said sorry and invited Sam to play.",
+        "She laughed even louder.",
+        "She walked away from Sam.",
+        "She took Sam's hat away."
+      ],
+      "question": "How did Luna fix her mistake?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 0,
+      "evidence": "At recess, Sam tripped on a root and landed in the soft grass.",
+      "explanation": "Sam stumbled when he tripped on a root at recess.",
+      "options": [
+        "To trip and almost fall",
+        "To run very fast",
+        "To sing loudly",
+        "To hide from friends"
+      ],
+      "question": "What does the word stumble mean?"
+    }
+  ],
+  "readingMinutes": 3,
+  "region": "Florida",
+  "setting": "The school playground at recess",
+  "subtitle": "Luna learns that laughing along can hurt a friend.",
+  "themeColor": "#BC6C25",
+  "title": "The Laugh That Hurt",
+  "vocabulary": [
+    {
+      "definition": "To trip and almost fall down.",
+      "word": "stumble"
+    },
+    {
+      "definition": "A soft, light part that covers a bird's body.",
+      "word": "feather"
+    },
+    {
+      "definition": "Asked someone to join in or come along.",
+      "word": "invited"
+    },
+    {
+      "definition": "A break during the school day when children play outside.",
+      "word": "recess"
+    }
+  ],
+  "wordCount": 143
+}

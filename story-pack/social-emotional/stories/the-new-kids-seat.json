@@ -1,0 +1,88 @@
+{
+  "benchmarks": [
+    "ELA.1.R.1.1",
+    "ELA.1.R.2.2",
+    "ELA.1.V.1.3"
+  ],
+  "category": "Kindness",
+  "fleschKincaid": -0.0,
+  "genre": "Fiction",
+  "gradeLevel": "Florida Grade 1",
+  "id": "the-new-kids-seat",
+  "level": "Starting",
+  "narrator": 1,
+  "paragraphs": [
+    "It was lunch time at school. Milo and Luna sat at the big table. They had rice, beans, and sweet milk.",
+    "A new kid stood by the door. His name was Sam. He held his tray with two hands. He did not know where to sit.",
+    "Luna saw Sam. She waved at him. \"Come sit with us,\" she said. \"We have room for you.\"",
+    "Sam sat at the big table with Milo and Luna. His face lit up with a big smile. \"Thank you,\" he said.",
+    "Bibi flew down with a red cup. She set it by Sam's tray. \"Now you are one of us,\" said Luna.",
+    "Sam ate his lunch. He told them about his cat. Milo and Luna laughed. A new friend is a good thing."
+  ],
+  "questions": [
+    {
+      "benchmark": "ELA.1.R.1.1",
+      "correctIndex": 0,
+      "evidence": "Sam sat at the big table with Milo and Luna.",
+      "explanation": "Sam sat at the big table, right with Milo and Luna.",
+      "options": [
+        "At the big table with Milo and Luna",
+        "By the door, all by himself",
+        "On the floor by the wall",
+        "At home with his cat"
+      ],
+      "question": "Where did Sam sit at lunch?"
+    },
+    {
+      "benchmark": "ELA.1.R.2.2",
+      "correctIndex": 1,
+      "evidence": "A new friend is a good thing.",
+      "explanation": "Luna made room for Sam, and he felt glad and part of the group.",
+      "options": [
+        "Lunch is the best part of the day",
+        "Making room for a new friend is a kind thing to do",
+        "Cats make good pets",
+        "Big tables are the best"
+      ],
+      "question": "What is the big idea of this story?"
+    },
+    {
+      "benchmark": "ELA.1.V.1.3",
+      "correctIndex": 2,
+      "evidence": "We have room for you.",
+      "explanation": "In this story, room means there is space for Sam to sit too.",
+      "options": [
+        "A place to sleep",
+        "A kind of lunch food",
+        "Space for one more to sit",
+        "A toy to play with"
+      ],
+      "question": "Luna said, \"We have room for you.\" What does \"room\" mean here?"
+    }
+  ],
+  "readingMinutes": 3,
+  "region": "Florida",
+  "setting": "The school lunchroom",
+  "subtitle": "A new friend needs a seat \u2014 and Luna knows just what to do.",
+  "themeColor": "#FFB703",
+  "title": "The New Kid's Seat",
+  "vocabulary": [
+    {
+      "definition": "A flat thing you carry your food on.",
+      "word": "tray"
+    },
+    {
+      "definition": "Moved your hand back and forth to say hello.",
+      "word": "waved"
+    },
+    {
+      "definition": "Space for one more person to sit.",
+      "word": "room"
+    },
+    {
+      "definition": "A happy look on your face.",
+      "word": "smile"
+    }
+  ],
+  "wordCount": 128
+}
