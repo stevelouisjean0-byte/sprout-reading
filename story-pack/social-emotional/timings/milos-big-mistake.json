@@ -1,0 +1,761 @@
+{
+ "storyId": "milos-big-mistake",
+ "duration": 51.14,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 8.74,
+   "words": [
+    {
+     "word": "The",
+     "start": 0.0,
+     "end": 0.1
+    },
+    {
+     "word": "class",
+     "start": 0.1,
+     "end": 0.3
+    },
+    {
+     "word": "was",
+     "start": 0.3,
+     "end": 0.46
+    },
+    {
+     "word": "painting",
+     "start": 0.46,
+     "end": 0.7
+    },
+    {
+     "word": "a",
+     "start": 0.7,
+     "end": 0.94
+    },
+    {
+     "word": "big",
+     "start": 0.94,
+     "end": 1.22
+    },
+    {
+     "word": "rainbow",
+     "start": 1.22,
+     "end": 1.62
+    },
+    {
+     "word": "for",
+     "start": 1.62,
+     "end": 1.88
+    },
+    {
+     "word": "the",
+     "start": 1.88,
+     "end": 2.0
+    },
+    {
+     "word": "art",
+     "start": 2.0,
+     "end": 2.16
+    },
+    {
+     "word": "show.",
+     "start": 2.16,
+     "end": 2.42
+    },
+    {
+     "word": "Milo",
+     "start": 3.06,
+     "end": 3.38
+    },
+    {
+     "word": "reached",
+     "start": 3.38,
+     "end": 3.66
+    },
+    {
+     "word": "for",
+     "start": 3.66,
+     "end": 3.86
+    },
+    {
+     "word": "the",
+     "start": 3.86,
+     "end": 3.96
+    },
+    {
+     "word": "blue",
+     "start": 3.96,
+     "end": 4.16
+    },
+    {
+     "word": "paint.",
+     "start": 4.16,
+     "end": 4.52
+    },
+    {
+     "word": "His",
+     "start": 4.88,
+     "end": 5.02
+    },
+    {
+     "word": "elbow",
+     "start": 5.02,
+     "end": 5.36
+    },
+    {
+     "word": "bumped",
+     "start": 5.36,
+     "end": 5.74
+    },
+    {
+     "word": "the",
+     "start": 5.74,
+     "end": 5.98
+    },
+    {
+     "word": "red",
+     "start": 5.98,
+     "end": 6.16
+    },
+    {
+     "word": "jar,",
+     "start": 6.16,
+     "end": 6.48
+    },
+    {
+     "word": "and",
+     "start": 6.48,
+     "end": 6.92
+    },
+    {
+     "word": "paint",
+     "start": 6.92,
+     "end": 7.44
+    },
+    {
+     "word": "splashed",
+     "start": 7.44,
+     "end": 8.06
+    },
+    {
+     "word": "across",
+     "start": 8.06,
+     "end": 8.26
+    },
+    {
+     "word": "the",
+     "start": 8.26,
+     "end": 8.52
+    },
+    {
+     "word": "paper.",
+     "start": 8.52,
+     "end": 8.74
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 9.46,
+   "end": 20.72,
+   "words": [
+    {
+     "word": "Milo's",
+     "start": 9.46,
+     "end": 9.96
+    },
+    {
+     "word": "heart",
+     "start": 9.96,
+     "end": 10.18
+    },
+    {
+     "word": "thumped",
+     "start": 10.18,
+     "end": 10.78
+    },
+    {
+     "word": "hard.",
+     "start": 10.78,
+     "end": 10.94
+    },
+    {
+     "word": "A",
+     "start": 11.48,
+     "end": 11.62
+    },
+    {
+     "word": "red",
+     "start": 11.62,
+     "end": 11.92
+    },
+    {
+     "word": "blob",
+     "start": 11.92,
+     "end": 12.26
+    },
+    {
+     "word": "covered",
+     "start": 12.26,
+     "end": 12.8
+    },
+    {
+     "word": "the",
+     "start": 12.8,
+     "end": 13.06
+    },
+    {
+     "word": "sun",
+     "start": 13.06,
+     "end": 13.3
+    },
+    {
+     "word": "that",
+     "start": 13.3,
+     "end": 13.48
+    },
+    {
+     "word": "Luna",
+     "start": 13.48,
+     "end": 13.66
+    },
+    {
+     "word": "had",
+     "start": 13.66,
+     "end": 13.86
+    },
+    {
+     "word": "painted.",
+     "start": 13.86,
+     "end": 14.14
+    },
+    {
+     "word": "\"No",
+     "start": 14.8,
+     "end": 15.08
+    },
+    {
+     "word": "one",
+     "start": 15.08,
+     "end": 15.2
+    },
+    {
+     "word": "saw",
+     "start": 15.2,
+     "end": 15.46
+    },
+    {
+     "word": "it,\"",
+     "start": 15.46,
+     "end": 15.7
+    },
+    {
+     "word": "Milo",
+     "start": 15.94,
+     "end": 16.18
+    },
+    {
+     "word": "whispered.",
+     "start": 16.18,
+     "end": 16.7
+    },
+    {
+     "word": "\"Maybe",
+     "start": 17.02,
+     "end": 17.24
+    },
+    {
+     "word": "I",
+     "start": 17.24,
+     "end": 17.4
+    },
+    {
+     "word": "can",
+     "start": 17.4,
+     "end": 17.54
+    },
+    {
+     "word": "hide",
+     "start": 17.54,
+     "end": 17.8
+    },
+    {
+     "word": "it.\"",
+     "start": 17.8,
+     "end": 18.04
+    },
+    {
+     "word": "He",
+     "start": 18.56,
+     "end": 18.74
+    },
+    {
+     "word": "felt",
+     "start": 18.74,
+     "end": 18.92
+    },
+    {
+     "word": "scared",
+     "start": 18.92,
+     "end": 19.54
+    },
+    {
+     "word": "and",
+     "start": 19.54,
+     "end": 19.8
+    },
+    {
+     "word": "shaky",
+     "start": 19.8,
+     "end": 20.3
+    },
+    {
+     "word": "inside.",
+     "start": 20.3,
+     "end": 20.72
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 21.52,
+   "end": 30.5,
+   "words": [
+    {
+     "word": "Milo",
+     "start": 21.52,
+     "end": 21.98
+    },
+    {
+     "word": "took",
+     "start": 21.98,
+     "end": 22.1
+    },
+    {
+     "word": "a",
+     "start": 22.1,
+     "end": 22.24
+    },
+    {
+     "word": "deep",
+     "start": 22.24,
+     "end": 22.46
+    },
+    {
+     "word": "breath.",
+     "start": 22.46,
+     "end": 22.8
+    },
+    {
+     "word": "He",
+     "start": 23.26,
+     "end": 23.36
+    },
+    {
+     "word": "walked",
+     "start": 23.36,
+     "end": 23.56
+    },
+    {
+     "word": "over",
+     "start": 23.56,
+     "end": 23.78
+    },
+    {
+     "word": "to",
+     "start": 23.78,
+     "end": 23.94
+    },
+    {
+     "word": "his",
+     "start": 23.94,
+     "end": 24.06
+    },
+    {
+     "word": "teacher.",
+     "start": 24.06,
+     "end": 24.32
+    },
+    {
+     "word": "\"I",
+     "start": 25.2,
+     "end": 25.56
+    },
+    {
+     "word": "spilled",
+     "start": 25.56,
+     "end": 25.84
+    },
+    {
+     "word": "the",
+     "start": 25.84,
+     "end": 26.1
+    },
+    {
+     "word": "red",
+     "start": 26.1,
+     "end": 26.3
+    },
+    {
+     "word": "paint,\"",
+     "start": 26.3,
+     "end": 26.74
+    },
+    {
+     "word": "he",
+     "start": 26.84,
+     "end": 26.94
+    },
+    {
+     "word": "said.",
+     "start": 26.94,
+     "end": 27.18
+    },
+    {
+     "word": "\"It",
+     "start": 27.18,
+     "end": 27.76
+    },
+    {
+     "word": "was",
+     "start": 27.76,
+     "end": 27.96
+    },
+    {
+     "word": "my",
+     "start": 27.96,
+     "end": 28.24
+    },
+    {
+     "word": "mistake,",
+     "start": 28.24,
+     "end": 28.62
+    },
+    {
+     "word": "and",
+     "start": 28.62,
+     "end": 29.06
+    },
+    {
+     "word": "I",
+     "start": 29.06,
+     "end": 29.42
+    },
+    {
+     "word": "am",
+     "start": 29.42,
+     "end": 29.56
+    },
+    {
+     "word": "very",
+     "start": 29.56,
+     "end": 30.08
+    },
+    {
+     "word": "sorry.\"",
+     "start": 30.08,
+     "end": 30.5
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 31.34,
+   "end": 39.36,
+   "words": [
+    {
+     "word": "His",
+     "start": 31.34,
+     "end": 31.58
+    },
+    {
+     "word": "teacher",
+     "start": 31.58,
+     "end": 31.8
+    },
+    {
+     "word": "smiled",
+     "start": 31.8,
+     "end": 32.26
+    },
+    {
+     "word": "kindly",
+     "start": 32.26,
+     "end": 32.72
+    },
+    {
+     "word": "at",
+     "start": 32.72,
+     "end": 33.0
+    },
+    {
+     "word": "him.",
+     "start": 33.0,
+     "end": 33.18
+    },
+    {
+     "word": "\"Thank",
+     "start": 33.78,
+     "end": 34.04
+    },
+    {
+     "word": "you",
+     "start": 34.04,
+     "end": 34.22
+    },
+    {
+     "word": "for",
+     "start": 34.22,
+     "end": 34.4
+    },
+    {
+     "word": "telling",
+     "start": 34.4,
+     "end": 34.6
+    },
+    {
+     "word": "the",
+     "start": 34.6,
+     "end": 34.8
+    },
+    {
+     "word": "truth,\"",
+     "start": 34.8,
+     "end": 35.14
+    },
+    {
+     "word": "she",
+     "start": 35.28,
+     "end": 35.44
+    },
+    {
+     "word": "said.",
+     "start": 35.44,
+     "end": 35.78
+    },
+    {
+     "word": "Milo",
+     "start": 36.56,
+     "end": 36.72
+    },
+    {
+     "word": "helped",
+     "start": 36.72,
+     "end": 36.9
+    },
+    {
+     "word": "wipe",
+     "start": 36.9,
+     "end": 37.12
+    },
+    {
+     "word": "the",
+     "start": 37.12,
+     "end": 37.34
+    },
+    {
+     "word": "table",
+     "start": 37.34,
+     "end": 37.7
+    },
+    {
+     "word": "and",
+     "start": 37.7,
+     "end": 38.06
+    },
+    {
+     "word": "dab",
+     "start": 38.06,
+     "end": 38.36
+    },
+    {
+     "word": "the",
+     "start": 38.36,
+     "end": 38.52
+    },
+    {
+     "word": "paper",
+     "start": 38.52,
+     "end": 38.8
+    },
+    {
+     "word": "with",
+     "start": 38.8,
+     "end": 39.0
+    },
+    {
+     "word": "a",
+     "start": 39.0,
+     "end": 39.1
+    },
+    {
+     "word": "sponge.",
+     "start": 39.1,
+     "end": 39.36
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 40.16,
+   "end": 51.14,
+   "words": [
+    {
+     "word": "Together,",
+     "start": 40.16,
+     "end": 40.52
+    },
+    {
+     "word": "the",
+     "start": 40.84,
+     "end": 40.9
+    },
+    {
+     "word": "class",
+     "start": 40.9,
+     "end": 41.14
+    },
+    {
+     "word": "turned",
+     "start": 41.14,
+     "end": 41.46
+    },
+    {
+     "word": "the",
+     "start": 41.46,
+     "end": 41.66
+    },
+    {
+     "word": "red",
+     "start": 41.66,
+     "end": 41.94
+    },
+    {
+     "word": "blob",
+     "start": 41.94,
+     "end": 42.22
+    },
+    {
+     "word": "into",
+     "start": 42.22,
+     "end": 42.54
+    },
+    {
+     "word": "bright",
+     "start": 42.54,
+     "end": 43.02
+    },
+    {
+     "word": "flowers",
+     "start": 43.02,
+     "end": 43.52
+    },
+    {
+     "word": "under",
+     "start": 43.52,
+     "end": 43.8
+    },
+    {
+     "word": "the",
+     "start": 43.8,
+     "end": 43.94
+    },
+    {
+     "word": "rainbow.",
+     "start": 43.94,
+     "end": 44.22
+    },
+    {
+     "word": "Milo",
+     "start": 45.0,
+     "end": 45.46
+    },
+    {
+     "word": "felt",
+     "start": 45.46,
+     "end": 45.62
+    },
+    {
+     "word": "proud",
+     "start": 45.62,
+     "end": 46.08
+    },
+    {
+     "word": "of",
+     "start": 46.08,
+     "end": 46.26
+    },
+    {
+     "word": "himself.",
+     "start": 46.26,
+     "end": 46.6
+    },
+    {
+     "word": "Telling",
+     "start": 47.28,
+     "end": 47.54
+    },
+    {
+     "word": "the",
+     "start": 47.54,
+     "end": 47.64
+    },
+    {
+     "word": "truth",
+     "start": 47.64,
+     "end": 47.82
+    },
+    {
+     "word": "was",
+     "start": 47.82,
+     "end": 48.0
+    },
+    {
+     "word": "hard,",
+     "start": 48.0,
+     "end": 48.44
+    },
+    {
+     "word": "but",
+     "start": 48.6,
+     "end": 48.84
+    },
+    {
+     "word": "it",
+     "start": 48.84,
+     "end": 49.32
+    },
+    {
+     "word": "made",
+     "start": 49.32,
+     "end": 49.48
+    },
+    {
+     "word": "everything",
+     "start": 49.48,
+     "end": 50.14
+    },
+    {
+     "word": "better",
+     "start": 50.14,
+     "end": 50.52
+    },
+    {
+     "word": "in",
+     "start": 50.52,
+     "end": 50.76
+    },
+    {
+     "word": "the",
+     "start": 50.76,
+     "end": 50.88
+    },
+    {
+     "word": "end.",
+     "start": 50.88,
+     "end": 51.14
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1041 @@
+{
+ "storyId": "kind-words-travel-far",
+ "duration": 72.28,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 13.76,
+   "words": [
+    {
+     "word": "One",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "word": "morning,",
+     "start": 0.22,
+     "end": 0.62
+    },
+    {
+     "word": "Milo",
+     "start": 1.02,
+     "end": 1.36
+    },
+    {
+     "word": "saw",
+     "start": 1.36,
+     "end": 1.62
+    },
+    {
+     "word": "Bibi",
+     "start": 1.62,
+     "end": 1.84
+    },
+    {
+     "word": "land",
+     "start": 1.96,
+     "end": 2.56
+    },
+    {
+     "word": "by",
+     "start": 2.56,
+     "end": 2.84
+    },
+    {
+     "word": "the",
+     "start": 2.84,
+     "end": 3.06
+    },
+    {
+     "word": "classroom",
+     "start": 3.06,
+     "end": 3.58
+    },
+    {
+     "word": "door.",
+     "start": 3.58,
+     "end": 3.88
+    },
+    {
+     "word": "Her",
+     "start": 4.5,
+     "end": 4.6
+    },
+    {
+     "word": "green",
+     "start": 4.6,
+     "end": 4.92
+    },
+    {
+     "word": "hat",
+     "start": 4.92,
+     "end": 5.26
+    },
+    {
+     "word": "sat",
+     "start": 5.26,
+     "end": 5.58
+    },
+    {
+     "word": "just",
+     "start": 5.58,
+     "end": 6.14
+    },
+    {
+     "word": "right",
+     "start": 6.14,
+     "end": 6.46
+    },
+    {
+     "word": "on",
+     "start": 6.46,
+     "end": 6.66
+    },
+    {
+     "word": "her",
+     "start": 6.66,
+     "end": 6.8
+    },
+    {
+     "word": "head,",
+     "start": 6.8,
+     "end": 7.1
+    },
+    {
+     "word": "and",
+     "start": 7.1,
+     "end": 7.82
+    },
+    {
+     "word": "her",
+     "start": 7.82,
+     "end": 8.06
+    },
+    {
+     "word": "feathers",
+     "start": 8.06,
+     "end": 8.34
+    },
+    {
+     "word": "looked",
+     "start": 8.34,
+     "end": 8.64
+    },
+    {
+     "word": "bright",
+     "start": 8.64,
+     "end": 9.06
+    },
+    {
+     "word": "in",
+     "start": 9.06,
+     "end": 9.3
+    },
+    {
+     "word": "the",
+     "start": 9.3,
+     "end": 9.42
+    },
+    {
+     "word": "sun.",
+     "start": 9.42,
+     "end": 9.68
+    },
+    {
+     "word": "\"Your",
+     "start": 10.4,
+     "end": 10.6
+    },
+    {
+     "word": "hat",
+     "start": 10.6,
+     "end": 10.9
+    },
+    {
+     "word": "looks",
+     "start": 10.9,
+     "end": 11.12
+    },
+    {
+     "word": "great",
+     "start": 11.12,
+     "end": 11.46
+    },
+    {
+     "word": "today,",
+     "start": 11.46,
+     "end": 11.76
+    },
+    {
+     "word": "Bibi,\"",
+     "start": 12.04,
+     "end": 12.1
+    },
+    {
+     "word": "Milo",
+     "start": 12.6,
+     "end": 12.96
+    },
+    {
+     "word": "said",
+     "start": 12.96,
+     "end": 13.18
+    },
+    {
+     "word": "with",
+     "start": 13.18,
+     "end": 13.38
+    },
+    {
+     "word": "a",
+     "start": 13.38,
+     "end": 13.48
+    },
+    {
+     "word": "smile.",
+     "start": 13.48,
+     "end": 13.76
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 14.62,
+   "end": 27.34,
+   "words": [
+    {
+     "word": "Bibi",
+     "start": 14.62,
+     "end": 14.86
+    },
+    {
+     "word": "felt",
+     "start": 14.86,
+     "end": 15.16
+    },
+    {
+     "word": "warm",
+     "start": 15.16,
+     "end": 15.78
+    },
+    {
+     "word": "and",
+     "start": 15.78,
+     "end": 16.08
+    },
+    {
+     "word": "happy",
+     "start": 16.08,
+     "end": 16.5
+    },
+    {
+     "word": "inside.",
+     "start": 16.5,
+     "end": 16.94
+    },
+    {
+     "word": "A",
+     "start": 17.7,
+     "end": 17.82
+    },
+    {
+     "word": "compliment",
+     "start": 17.82,
+     "end": 18.12
+    },
+    {
+     "word": "is",
+     "start": 18.12,
+     "end": 18.52
+    },
+    {
+     "word": "a",
+     "start": 18.52,
+     "end": 18.7
+    },
+    {
+     "word": "kind",
+     "start": 18.7,
+     "end": 19.12
+    },
+    {
+     "word": "thing",
+     "start": 19.12,
+     "end": 19.46
+    },
+    {
+     "word": "you",
+     "start": 19.46,
+     "end": 19.66
+    },
+    {
+     "word": "say",
+     "start": 19.66,
+     "end": 19.9
+    },
+    {
+     "word": "to",
+     "start": 19.9,
+     "end": 20.18
+    },
+    {
+     "word": "make",
+     "start": 20.18,
+     "end": 20.48
+    },
+    {
+     "word": "someone",
+     "start": 20.48,
+     "end": 20.74
+    },
+    {
+     "word": "feel",
+     "start": 20.74,
+     "end": 21.04
+    },
+    {
+     "word": "good.",
+     "start": 21.04,
+     "end": 21.32
+    },
+    {
+     "word": "Bibi",
+     "start": 21.98,
+     "end": 22.24
+    },
+    {
+     "word": "wanted",
+     "start": 22.24,
+     "end": 22.52
+    },
+    {
+     "word": "to",
+     "start": 22.52,
+     "end": 22.74
+    },
+    {
+     "word": "pass",
+     "start": 22.74,
+     "end": 23.08
+    },
+    {
+     "word": "that",
+     "start": 23.08,
+     "end": 23.32
+    },
+    {
+     "word": "good",
+     "start": 23.32,
+     "end": 23.54
+    },
+    {
+     "word": "feeling",
+     "start": 23.54,
+     "end": 23.84
+    },
+    {
+     "word": "to",
+     "start": 23.84,
+     "end": 24.02
+    },
+    {
+     "word": "a",
+     "start": 24.02,
+     "end": 24.16
+    },
+    {
+     "word": "friend,",
+     "start": 24.16,
+     "end": 24.46
+    },
+    {
+     "word": "so",
+     "start": 24.58,
+     "end": 24.84
+    },
+    {
+     "word": "she",
+     "start": 24.84,
+     "end": 25.38
+    },
+    {
+     "word": "flew",
+     "start": 25.38,
+     "end": 25.6
+    },
+    {
+     "word": "over",
+     "start": 25.6,
+     "end": 25.84
+    },
+    {
+     "word": "to",
+     "start": 25.84,
+     "end": 26.0
+    },
+    {
+     "word": "Luna",
+     "start": 26.0,
+     "end": 26.32
+    },
+    {
+     "word": "at",
+     "start": 26.32,
+     "end": 26.66
+    },
+    {
+     "word": "the",
+     "start": 26.66,
+     "end": 26.78
+    },
+    {
+     "word": "art",
+     "start": 26.78,
+     "end": 26.96
+    },
+    {
+     "word": "table.",
+     "start": 26.96,
+     "end": 27.34
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 27.84,
+   "end": 42.04,
+   "words": [
+    {
+     "word": "\"Your",
+     "start": 27.84,
+     "end": 28.12
+    },
+    {
+     "word": "picture",
+     "start": 28.12,
+     "end": 28.48
+    },
+    {
+     "word": "is",
+     "start": 28.48,
+     "end": 28.76
+    },
+    {
+     "word": "full",
+     "start": 28.76,
+     "end": 29.22
+    },
+    {
+     "word": "of",
+     "start": 29.22,
+     "end": 29.42
+    },
+    {
+     "word": "happy",
+     "start": 29.42,
+     "end": 29.84
+    },
+    {
+     "word": "colors,",
+     "start": 29.84,
+     "end": 30.28
+    },
+    {
+     "word": "Luna,\"",
+     "start": 30.48,
+     "end": 30.64
+    },
+    {
+     "word": "Bibi",
+     "start": 31.14,
+     "end": 31.28
+    },
+    {
+     "word": "chirped.",
+     "start": 31.28,
+     "end": 31.76
+    },
+    {
+     "word": "Luna",
+     "start": 32.52,
+     "end": 32.78
+    },
+    {
+     "word": "smiled",
+     "start": 32.78,
+     "end": 33.22
+    },
+    {
+     "word": "a",
+     "start": 33.22,
+     "end": 33.4
+    },
+    {
+     "word": "big",
+     "start": 33.4,
+     "end": 33.88
+    },
+    {
+     "word": "smile.",
+     "start": 33.88,
+     "end": 34.32
+    },
+    {
+     "word": "Then",
+     "start": 34.98,
+     "end": 35.26
+    },
+    {
+     "word": "Luna",
+     "start": 35.26,
+     "end": 35.74
+    },
+    {
+     "word": "turned",
+     "start": 35.74,
+     "end": 36.02
+    },
+    {
+     "word": "to",
+     "start": 36.02,
+     "end": 36.22
+    },
+    {
+     "word": "the",
+     "start": 36.22,
+     "end": 36.3
+    },
+    {
+     "word": "boy",
+     "start": 36.3,
+     "end": 36.52
+    },
+    {
+     "word": "next",
+     "start": 36.52,
+     "end": 36.8
+    },
+    {
+     "word": "to",
+     "start": 36.8,
+     "end": 36.96
+    },
+    {
+     "word": "her",
+     "start": 36.96,
+     "end": 37.12
+    },
+    {
+     "word": "and",
+     "start": 37.12,
+     "end": 37.28
+    },
+    {
+     "word": "said,",
+     "start": 37.28,
+     "end": 37.48
+    },
+    {
+     "word": "\"You",
+     "start": 38.08,
+     "end": 38.22
+    },
+    {
+     "word": "did",
+     "start": 38.22,
+     "end": 38.4
+    },
+    {
+     "word": "a",
+     "start": 38.4,
+     "end": 38.54
+    },
+    {
+     "word": "great",
+     "start": 38.54,
+     "end": 39.02
+    },
+    {
+     "word": "job",
+     "start": 39.02,
+     "end": 39.44
+    },
+    {
+     "word": "on",
+     "start": 39.44,
+     "end": 39.64
+    },
+    {
+     "word": "your",
+     "start": 39.64,
+     "end": 39.76
+    },
+    {
+     "word": "puzzle.",
+     "start": 39.76,
+     "end": 40.08
+    },
+    {
+     "word": "You",
+     "start": 40.5,
+     "end": 40.66
+    },
+    {
+     "word": "kept",
+     "start": 40.66,
+     "end": 40.84
+    },
+    {
+     "word": "trying",
+     "start": 40.84,
+     "end": 41.28
+    },
+    {
+     "word": "until",
+     "start": 41.28,
+     "end": 41.6
+    },
+    {
+     "word": "it",
+     "start": 41.6,
+     "end": 41.78
+    },
+    {
+     "word": "fit.\"",
+     "start": 41.78,
+     "end": 42.04
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 42.88,
+   "end": 57.1,
+   "words": [
+    {
+     "word": "All",
+     "start": 42.88,
+     "end": 43.08
+    },
+    {
+     "word": "day",
+     "start": 43.08,
+     "end": 43.32
+    },
+    {
+     "word": "long,",
+     "start": 43.32,
+     "end": 43.7
+    },
+    {
+     "word": "the",
+     "start": 44.08,
+     "end": 44.18
+    },
+    {
+     "word": "kind",
+     "start": 44.18,
+     "end": 44.54
+    },
+    {
+     "word": "words",
+     "start": 44.54,
+     "end": 44.88
+    },
+    {
+     "word": "moved",
+     "start": 44.88,
+     "end": 45.24
+    },
+    {
+     "word": "from",
+     "start": 45.24,
+     "end": 45.52
+    },
+    {
+     "word": "friend",
+     "start": 45.52,
+     "end": 46.0
+    },
+    {
+     "word": "to",
+     "start": 46.0,
+     "end": 46.26
+    },
+    {
+     "word": "friend.",
+     "start": 46.26,
+     "end": 46.64
+    },
+    {
+     "word": "They",
+     "start": 47.12,
+     "end": 47.28
+    },
+    {
+     "word": "went",
+     "start": 47.28,
+     "end": 47.42
+    },
+    {
+     "word": "to",
+     "start": 47.42,
+     "end": 47.6
+    },
+    {
+     "word": "the",
+     "start": 47.6,
+     "end": 47.7
+    },
+    {
+     "word": "lunch",
+     "start": 47.7,
+     "end": 48.02
+    },
+    {
+     "word": "line,",
+     "start": 48.02,
+     "end": 48.44
+    },
+    {
+     "word": "to",
+     "start": 48.68,
+     "end": 48.78
+    },
+    {
+     "word": "the",
+     "start": 48.78,
+     "end": 48.9
+    },
+    {
+     "word": "reading",
+     "start": 48.9,
+     "end": 49.22
+    },
+    {
+     "word": "rug,",
+     "start": 49.22,
+     "end": 49.66
+    },
+    {
+     "word": "and",
+     "start": 49.88,
+     "end": 50.0
+    },
+    {
+     "word": "out",
+     "start": 50.0,
+     "end": 50.54
+    },
+    {
+     "word": "to",
+     "start": 50.54,
+     "end": 50.74
+    },
+    {
+     "word": "the",
+     "start": 50.74,
+     "end": 50.84
+    },
+    {
+     "word": "playground.",
+     "start": 50.84,
+     "end": 51.24
+    },
+    {
+     "word": "Each",
+     "start": 52.0,
+     "end": 52.26
+    },
+    {
+     "word": "compliment",
+     "start": 52.26,
+     "end": 52.76
+    },
+    {
+     "word": "made",
+     "start": 52.76,
+     "end": 53.16
+    },
+    {
+     "word": "someone",
+     "start": 53.16,
+     "end": 53.5
+    },
+    {
+     "word": "stand",
+     "start": 53.5,
+     "end": 53.9
+    },
+    {
+     "word": "a",
+     "start": 53.9,
+     "end": 54.1
+    },
+    {
+     "word": "little",
+     "start": 54.1,
+     "end": 54.54
+    },
+    {
+     "word": "taller",
+     "start": 54.54,
+     "end": 55.02
+    },
+    {
+     "word": "and",
+     "start": 55.02,
+     "end": 55.34
+    },
+    {
+     "word": "smile",
+     "start": 55.34,
+     "end": 56.14
+    },
+    {
+     "word": "a",
+     "start": 56.14,
+     "end": 56.32
+    },
+    {
+     "word": "little",
+     "start": 56.32,
+     "end": 56.66
+    },
+    {
+     "word": "wider.",
+     "start": 56.66,
+     "end": 57.1
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 57.94,
+   "end": 72.28,
+   "words": [
+    {
+     "word": "At",
+     "start": 57.94,
+     "end": 58.04
+    },
+    {
+     "word": "the",
+     "start": 58.04,
+     "end": 58.14
+    },
+    {
+     "word": "end",
+     "start": 58.14,
+     "end": 58.28
+    },
+    {
+     "word": "of",
+     "start": 58.28,
+     "end": 58.4
+    },
+    {
+     "word": "the",
+     "start": 58.4,
+     "end": 58.46
+    },
+    {
+     "word": "day,",
+     "start": 58.46,
+     "end": 58.74
+    },
+    {
+     "word": "Luna",
+     "start": 59.26,
+     "end": 59.42
+    },
+    {
+     "word": "ran",
+     "start": 59.42,
+     "end": 59.88
+    },
+    {
+     "word": "up",
+     "start": 59.88,
+     "end": 60.06
+    },
+    {
+     "word": "to",
+     "start": 60.06,
+     "end": 60.24
+    },
+    {
+     "word": "Milo",
+     "start": 60.24,
+     "end": 60.68
+    },
+    {
+     "word": "on",
+     "start": 60.68,
+     "end": 60.86
+    },
+    {
+     "word": "the",
+     "start": 60.86,
+     "end": 60.96
+    },
+    {
+     "word": "bus",
+     "start": 60.96,
+     "end": 61.16
+    },
+    {
+     "word": "line.",
+     "start": 61.16,
+     "end": 61.48
+    },
+    {
+     "word": "\"Your",
+     "start": 62.08,
+     "end": 62.26
+    },
+    {
+     "word": "kind",
+     "start": 62.26,
+     "end": 62.58
+    },
+    {
+     "word": "words",
+     "start": 62.58,
+     "end": 62.98
+    },
+    {
+     "word": "made",
+     "start": 62.98,
+     "end": 63.3
+    },
+    {
+     "word": "this",
+     "start": 63.3,
+     "end": 63.6
+    },
+    {
+     "word": "whole",
+     "start": 63.6,
+     "end": 64.04
+    },
+    {
+     "word": "day",
+     "start": 64.04,
+     "end": 64.42
+    },
+    {
+     "word": "better,\"",
+     "start": 64.42,
+     "end": 64.9
+    },
+    {
+     "word": "she",
+     "start": 65.1,
+     "end": 65.22
+    },
+    {
+     "word": "said.",
+     "start": 65.22,
+     "end": 65.52
+    },
+    {
+     "word": "Milo",
+     "start": 66.22,
+     "end": 66.6
+    },
+    {
+     "word": "grinned.",
+     "start": 66.6,
+     "end": 67.02
+    },
+    {
+     "word": "The",
+     "start": 67.56,
+     "end": 67.64
+    },
+    {
+     "word": "kind",
+     "start": 67.64,
+     "end": 67.98
+    },
+    {
+     "word": "words",
+     "start": 67.98,
+     "end": 68.36
+    },
+    {
+     "word": "he",
+     "start": 68.36,
+     "end": 68.7
+    },
+    {
+     "word": "gave",
+     "start": 68.7,
+     "end": 68.96
+    },
+    {
+     "word": "away",
+     "start": 68.96,
+     "end": 69.2
+    },
+    {
+     "word": "in",
+     "start": 69.2,
+     "end": 69.34
+    },
+    {
+     "word": "the",
+     "start": 69.34,
+     "end": 69.42
+    },
+    {
+     "word": "morning",
+     "start": 69.42,
+     "end": 69.8
+    },
+    {
+     "word": "had",
+     "start": 69.8,
+     "end": 70.34
+    },
+    {
+     "word": "traveled",
+     "start": 70.34,
+     "end": 70.7
+    },
+    {
+     "word": "all",
+     "start": 70.7,
+     "end": 71.24
+    },
+    {
+     "word": "the",
+     "start": 71.24,
+     "end": 71.42
+    },
+    {
+     "word": "way",
+     "start": 71.42,
+     "end": 71.58
+    },
+    {
+     "word": "back",
+     "start": 71.58,
+     "end": 71.86
+    },
+    {
+     "word": "to",
+     "start": 71.86,
+     "end": 72.1
+    },
+    {
+     "word": "him.",
+     "start": 72.1,
+     "end": 72.28
+    }
+   ]
+  }
+ ]
+}

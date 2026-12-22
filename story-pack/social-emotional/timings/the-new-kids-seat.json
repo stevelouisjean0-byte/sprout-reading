@@ -1,0 +1,688 @@
+{
+ "storyId": "the-new-kids-seat",
+ "duration": 48.04,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 7.62,
+   "words": [
+    {
+     "word": "It",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "was",
+     "start": 0.16,
+     "end": 0.34
+    },
+    {
+     "word": "lunch",
+     "start": 0.34,
+     "end": 0.98
+    },
+    {
+     "word": "time",
+     "start": 0.34,
+     "end": 0.98
+    },
+    {
+     "word": "at",
+     "start": 0.98,
+     "end": 1.14
+    },
+    {
+     "word": "school.",
+     "start": 1.14,
+     "end": 1.4
+    },
+    {
+     "word": "Milo",
+     "start": 2.18,
+     "end": 2.6
+    },
+    {
+     "word": "and",
+     "start": 2.6,
+     "end": 2.78
+    },
+    {
+     "word": "Luna",
+     "start": 2.78,
+     "end": 3.12
+    },
+    {
+     "word": "sat",
+     "start": 3.12,
+     "end": 3.56
+    },
+    {
+     "word": "at",
+     "start": 3.56,
+     "end": 3.72
+    },
+    {
+     "word": "the",
+     "start": 3.72,
+     "end": 3.86
+    },
+    {
+     "word": "big",
+     "start": 3.86,
+     "end": 4.16
+    },
+    {
+     "word": "table.",
+     "start": 4.16,
+     "end": 4.56
+    },
+    {
+     "word": "They",
+     "start": 5.16,
+     "end": 5.28
+    },
+    {
+     "word": "had",
+     "start": 5.28,
+     "end": 5.46
+    },
+    {
+     "word": "rice,",
+     "start": 5.46,
+     "end": 5.8
+    },
+    {
+     "word": "beans,",
+     "start": 6.24,
+     "end": 6.5
+    },
+    {
+     "word": "and",
+     "start": 6.84,
+     "end": 6.9
+    },
+    {
+     "word": "sweet",
+     "start": 6.9,
+     "end": 7.3
+    },
+    {
+     "word": "milk.",
+     "start": 7.3,
+     "end": 7.62
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 8.68,
+   "end": 16.78,
+   "words": [
+    {
+     "word": "A",
+     "start": 8.68,
+     "end": 8.88
+    },
+    {
+     "word": "new",
+     "start": 8.88,
+     "end": 9.08
+    },
+    {
+     "word": "kid",
+     "start": 9.08,
+     "end": 9.34
+    },
+    {
+     "word": "stood",
+     "start": 9.34,
+     "end": 9.66
+    },
+    {
+     "word": "by",
+     "start": 9.66,
+     "end": 9.88
+    },
+    {
+     "word": "the",
+     "start": 9.88,
+     "end": 9.98
+    },
+    {
+     "word": "door.",
+     "start": 9.98,
+     "end": 10.28
+    },
+    {
+     "word": "His",
+     "start": 10.86,
+     "end": 11.0
+    },
+    {
+     "word": "name",
+     "start": 11.0,
+     "end": 11.2
+    },
+    {
+     "word": "was",
+     "start": 11.2,
+     "end": 11.4
+    },
+    {
+     "word": "Sam.",
+     "start": 11.4,
+     "end": 11.78
+    },
+    {
+     "word": "He",
+     "start": 12.44,
+     "end": 12.66
+    },
+    {
+     "word": "held",
+     "start": 12.66,
+     "end": 12.92
+    },
+    {
+     "word": "his",
+     "start": 12.92,
+     "end": 13.12
+    },
+    {
+     "word": "tray",
+     "start": 13.12,
+     "end": 13.46
+    },
+    {
+     "word": "with",
+     "start": 13.46,
+     "end": 13.7
+    },
+    {
+     "word": "two",
+     "start": 13.7,
+     "end": 14.04
+    },
+    {
+     "word": "hands.",
+     "start": 14.04,
+     "end": 14.52
+    },
+    {
+     "word": "He",
+     "start": 15.02,
+     "end": 15.16
+    },
+    {
+     "word": "did",
+     "start": 15.16,
+     "end": 15.4
+    },
+    {
+     "word": "not",
+     "start": 15.4,
+     "end": 15.76
+    },
+    {
+     "word": "know",
+     "start": 15.76,
+     "end": 16.06
+    },
+    {
+     "word": "where",
+     "start": 16.06,
+     "end": 16.3
+    },
+    {
+     "word": "to",
+     "start": 16.3,
+     "end": 16.48
+    },
+    {
+     "word": "sit.",
+     "start": 16.48,
+     "end": 16.78
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 17.72,
+   "end": 23.66,
+   "words": [
+    {
+     "word": "Luna",
+     "start": 17.72,
+     "end": 18.08
+    },
+    {
+     "word": "saw",
+     "start": 18.08,
+     "end": 18.38
+    },
+    {
+     "word": "Sam.",
+     "start": 18.38,
+     "end": 18.78
+    },
+    {
+     "word": "She",
+     "start": 19.18,
+     "end": 19.3
+    },
+    {
+     "word": "waved",
+     "start": 19.3,
+     "end": 19.72
+    },
+    {
+     "word": "at",
+     "start": 19.72,
+     "end": 19.92
+    },
+    {
+     "word": "him.",
+     "start": 19.92,
+     "end": 20.14
+    },
+    {
+     "word": "\"Come",
+     "start": 20.74,
+     "end": 20.92
+    },
+    {
+     "word": "sit",
+     "start": 20.92,
+     "end": 21.16
+    },
+    {
+     "word": "with",
+     "start": 21.16,
+     "end": 21.38
+    },
+    {
+     "word": "us,\"",
+     "start": 21.38,
+     "end": 21.6
+    },
+    {
+     "word": "she",
+     "start": 21.72,
+     "end": 21.88
+    },
+    {
+     "word": "said.",
+     "start": 21.88,
+     "end": 22.14
+    },
+    {
+     "word": "\"We",
+     "start": 22.6,
+     "end": 22.78
+    },
+    {
+     "word": "have",
+     "start": 22.78,
+     "end": 22.94
+    },
+    {
+     "word": "room",
+     "start": 22.94,
+     "end": 23.2
+    },
+    {
+     "word": "for",
+     "start": 23.2,
+     "end": 23.46
+    },
+    {
+     "word": "you.\"",
+     "start": 23.46,
+     "end": 23.66
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 24.64,
+   "end": 32.02,
+   "words": [
+    {
+     "word": "Sam",
+     "start": 24.64,
+     "end": 25.04
+    },
+    {
+     "word": "sat",
+     "start": 25.04,
+     "end": 25.32
+    },
+    {
+     "word": "at",
+     "start": 25.32,
+     "end": 25.48
+    },
+    {
+     "word": "the",
+     "start": 25.48,
+     "end": 25.6
+    },
+    {
+     "word": "big",
+     "start": 25.6,
+     "end": 25.86
+    },
+    {
+     "word": "table",
+     "start": 25.86,
+     "end": 26.2
+    },
+    {
+     "word": "with",
+     "start": 26.2,
+     "end": 26.38
+    },
+    {
+     "word": "Milo",
+     "start": 26.38,
+     "end": 26.9
+    },
+    {
+     "word": "and",
+     "start": 26.9,
+     "end": 27.06
+    },
+    {
+     "word": "Luna.",
+     "start": 27.06,
+     "end": 27.38
+    },
+    {
+     "word": "His",
+     "start": 27.38,
+     "end": 27.96
+    },
+    {
+     "word": "face",
+     "start": 27.96,
+     "end": 28.36
+    },
+    {
+     "word": "lit",
+     "start": 28.36,
+     "end": 28.8
+    },
+    {
+     "word": "up",
+     "start": 28.8,
+     "end": 29.0
+    },
+    {
+     "word": "with",
+     "start": 29.0,
+     "end": 29.18
+    },
+    {
+     "word": "a",
+     "start": 29.18,
+     "end": 29.3
+    },
+    {
+     "word": "big",
+     "start": 29.3,
+     "end": 29.6
+    },
+    {
+     "word": "smile.",
+     "start": 29.6,
+     "end": 29.98
+    },
+    {
+     "word": "\"Thank",
+     "start": 30.86,
+     "end": 31.14
+    },
+    {
+     "word": "you,\"",
+     "start": 31.14,
+     "end": 31.44
+    },
+    {
+     "word": "he",
+     "start": 31.58,
+     "end": 31.74
+    },
+    {
+     "word": "said.",
+     "start": 31.74,
+     "end": 32.02
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 33.0,
+   "end": 39.8,
+   "words": [
+    {
+     "word": "Bibi",
+     "start": 33.0,
+     "end": 33.36
+    },
+    {
+     "word": "flew",
+     "start": 33.36,
+     "end": 33.7
+    },
+    {
+     "word": "down",
+     "start": 33.7,
+     "end": 33.96
+    },
+    {
+     "word": "with",
+     "start": 33.96,
+     "end": 34.14
+    },
+    {
+     "word": "a",
+     "start": 34.14,
+     "end": 34.26
+    },
+    {
+     "word": "red",
+     "start": 34.26,
+     "end": 34.48
+    },
+    {
+     "word": "cup.",
+     "start": 34.48,
+     "end": 34.8
+    },
+    {
+     "word": "She",
+     "start": 35.32,
+     "end": 35.54
+    },
+    {
+     "word": "set",
+     "start": 35.54,
+     "end": 35.78
+    },
+    {
+     "word": "it",
+     "start": 35.78,
+     "end": 35.9
+    },
+    {
+     "word": "by",
+     "start": 35.9,
+     "end": 36.06
+    },
+    {
+     "word": "Sam's",
+     "start": 36.06,
+     "end": 36.58
+    },
+    {
+     "word": "tray.",
+     "start": 36.58,
+     "end": 36.8
+    },
+    {
+     "word": "\"Now",
+     "start": 37.66,
+     "end": 38.04
+    },
+    {
+     "word": "you",
+     "start": 38.04,
+     "end": 38.28
+    },
+    {
+     "word": "are",
+     "start": 38.28,
+     "end": 38.4
+    },
+    {
+     "word": "one",
+     "start": 38.4,
+     "end": 38.74
+    },
+    {
+     "word": "of",
+     "start": 38.74,
+     "end": 38.9
+    },
+    {
+     "word": "us,\"",
+     "start": 38.9,
+     "end": 39.18
+    },
+    {
+     "word": "said",
+     "start": 39.32,
+     "end": 39.52
+    },
+    {
+     "word": "Luna.",
+     "start": 39.52,
+     "end": 39.8
+    }
+   ]
+  },
+  {
+   "paragraph": 5,
+   "start": 40.66,
+   "end": 48.04,
+   "words": [
+    {
+     "word": "Sam",
+     "start": 40.66,
+     "end": 41.04
+    },
+    {
+     "word": "ate",
+     "start": 41.04,
+     "end": 41.24
+    },
+    {
+     "word": "his",
+     "start": 41.24,
+     "end": 41.44
+    },
+    {
+     "word": "lunch.",
+     "start": 41.44,
+     "end": 41.78
+    },
+    {
+     "word": "He",
+     "start": 42.26,
+     "end": 42.36
+    },
+    {
+     "word": "told",
+     "start": 42.36,
+     "end": 42.54
+    },
+    {
+     "word": "them",
+     "start": 42.54,
+     "end": 42.72
+    },
+    {
+     "word": "about",
+     "start": 42.72,
+     "end": 42.92
+    },
+    {
+     "word": "his",
+     "start": 42.92,
+     "end": 43.14
+    },
+    {
+     "word": "cat.",
+     "start": 43.14,
+     "end": 43.52
+    },
+    {
+     "word": "Milo",
+     "start": 44.12,
+     "end": 44.66
+    },
+    {
+     "word": "and",
+     "start": 44.66,
+     "end": 44.78
+    },
+    {
+     "word": "Luna",
+     "start": 44.78,
+     "end": 45.04
+    },
+    {
+     "word": "laughed.",
+     "start": 45.04,
+     "end": 45.58
+    },
+    {
+     "word": "A",
+     "start": 46.4,
+     "end": 46.58
+    },
+    {
+     "word": "new",
+     "start": 46.58,
+     "end": 46.78
+    },
+    {
+     "word": "friend",
+     "start": 46.78,
+     "end": 47.1
+    },
+    {
+     "word": "is",
+     "start": 47.1,
+     "end": 47.3
+    },
+    {
+     "word": "a",
+     "start": 47.3,
+     "end": 47.4
+    },
+    {
+     "word": "good",
+     "start": 47.4,
+     "end": 47.68
+    },
+    {
+     "word": "thing.",
+     "start": 47.68,
+     "end": 48.04
+    }
+   ]
+  }
+ ]
+}

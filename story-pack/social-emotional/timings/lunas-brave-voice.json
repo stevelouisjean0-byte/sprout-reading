@@ -1,0 +1,678 @@
+{
+ "storyId": "lunas-brave-voice",
+ "duration": 56.62,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 9.46,
+   "words": [
+    {
+     "word": "In",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "word": "class,",
+     "start": 0.22,
+     "end": 0.64
+    },
+    {
+     "word": "Ms.",
+     "start": 1.16,
+     "end": 1.34
+    },
+    {
+     "word": "Reed",
+     "start": 1.44,
+     "end": 1.62
+    },
+    {
+     "word": "held",
+     "start": 1.62,
+     "end": 1.98
+    },
+    {
+     "word": "up",
+     "start": 1.98,
+     "end": 2.18
+    },
+    {
+     "word": "a",
+     "start": 2.18,
+     "end": 2.34
+    },
+    {
+     "word": "card.",
+     "start": 2.34,
+     "end": 2.68
+    },
+    {
+     "word": "The",
+     "start": 3.52,
+     "end": 3.74
+    },
+    {
+     "word": "card",
+     "start": 3.74,
+     "end": 4.0
+    },
+    {
+     "word": "had",
+     "start": 4.0,
+     "end": 4.22
+    },
+    {
+     "word": "a",
+     "start": 4.22,
+     "end": 4.36
+    },
+    {
+     "word": "big",
+     "start": 4.36,
+     "end": 4.7
+    },
+    {
+     "word": "gray",
+     "start": 4.7,
+     "end": 5.0
+    },
+    {
+     "word": "animal",
+     "start": 5.0,
+     "end": 5.5
+    },
+    {
+     "word": "on",
+     "start": 5.5,
+     "end": 5.82
+    },
+    {
+     "word": "it.",
+     "start": 5.82,
+     "end": 6.06
+    },
+    {
+     "word": "The",
+     "start": 6.74,
+     "end": 6.96
+    },
+    {
+     "word": "animal",
+     "start": 6.96,
+     "end": 7.32
+    },
+    {
+     "word": "had",
+     "start": 7.32,
+     "end": 7.56
+    },
+    {
+     "word": "a",
+     "start": 7.56,
+     "end": 7.72
+    },
+    {
+     "word": "long,",
+     "start": 7.72,
+     "end": 8.4
+    },
+    {
+     "word": "long",
+     "start": 8.7,
+     "end": 8.92
+    },
+    {
+     "word": "nose.",
+     "start": 8.92,
+     "end": 9.46
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 10.7,
+   "end": 18.6,
+   "words": [
+    {
+     "word": "Luna",
+     "start": 10.7,
+     "end": 10.98
+    },
+    {
+     "word": "knew",
+     "start": 10.98,
+     "end": 11.32
+    },
+    {
+     "word": "the",
+     "start": 11.32,
+     "end": 11.48
+    },
+    {
+     "word": "word.",
+     "start": 11.48,
+     "end": 11.86
+    },
+    {
+     "word": "It",
+     "start": 12.2,
+     "end": 12.3
+    },
+    {
+     "word": "was",
+     "start": 12.3,
+     "end": 12.5
+    },
+    {
+     "word": "an",
+     "start": 12.5,
+     "end": 12.76
+    },
+    {
+     "word": "elephant.",
+     "start": 12.76,
+     "end": 13.22
+    },
+    {
+     "word": "She",
+     "start": 13.98,
+     "end": 14.14
+    },
+    {
+     "word": "knew",
+     "start": 14.14,
+     "end": 14.38
+    },
+    {
+     "word": "it",
+     "start": 14.38,
+     "end": 14.52
+    },
+    {
+     "word": "in",
+     "start": 14.52,
+     "end": 14.68
+    },
+    {
+     "word": "her",
+     "start": 14.68,
+     "end": 14.84
+    },
+    {
+     "word": "head.",
+     "start": 14.84,
+     "end": 15.3
+    },
+    {
+     "word": "But",
+     "start": 15.54,
+     "end": 16.08
+    },
+    {
+     "word": "her",
+     "start": 16.08,
+     "end": 16.32
+    },
+    {
+     "word": "hand",
+     "start": 16.32,
+     "end": 16.66
+    },
+    {
+     "word": "felt",
+     "start": 16.66,
+     "end": 16.92
+    },
+    {
+     "word": "too",
+     "start": 16.92,
+     "end": 17.36
+    },
+    {
+     "word": "shy",
+     "start": 17.36,
+     "end": 17.82
+    },
+    {
+     "word": "to",
+     "start": 17.82,
+     "end": 18.08
+    },
+    {
+     "word": "go",
+     "start": 18.08,
+     "end": 18.3
+    },
+    {
+     "word": "up.",
+     "start": 18.3,
+     "end": 18.6
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 19.38,
+   "end": 29.28,
+   "words": [
+    {
+     "word": "Her",
+     "start": 19.38,
+     "end": 19.52
+    },
+    {
+     "word": "heart",
+     "start": 19.52,
+     "end": 19.84
+    },
+    {
+     "word": "went",
+     "start": 19.84,
+     "end": 20.04
+    },
+    {
+     "word": "thump,",
+     "start": 20.04,
+     "end": 20.48
+    },
+    {
+     "word": "thump.",
+     "start": 20.74,
+     "end": 20.96
+    },
+    {
+     "word": "What",
+     "start": 21.64,
+     "end": 21.9
+    },
+    {
+     "word": "if",
+     "start": 21.9,
+     "end": 22.06
+    },
+    {
+     "word": "she",
+     "start": 22.06,
+     "end": 22.26
+    },
+    {
+     "word": "was",
+     "start": 22.26,
+     "end": 22.44
+    },
+    {
+     "word": "wrong?",
+     "start": 22.44,
+     "end": 22.82
+    },
+    {
+     "word": "Luna",
+     "start": 23.82,
+     "end": 24.3
+    },
+    {
+     "word": "took",
+     "start": 24.3,
+     "end": 24.58
+    },
+    {
+     "word": "a",
+     "start": 24.58,
+     "end": 24.76
+    },
+    {
+     "word": "deep",
+     "start": 24.76,
+     "end": 25.08
+    },
+    {
+     "word": "breath.",
+     "start": 25.08,
+     "end": 25.54
+    },
+    {
+     "word": "In,",
+     "start": 26.08,
+     "end": 26.44
+    },
+    {
+     "word": "and",
+     "start": 26.44,
+     "end": 26.96
+    },
+    {
+     "word": "out.",
+     "start": 26.96,
+     "end": 27.3
+    },
+    {
+     "word": "In,",
+     "start": 27.9,
+     "end": 28.26
+    },
+    {
+     "word": "and",
+     "start": 28.26,
+     "end": 28.92
+    },
+    {
+     "word": "out.",
+     "start": 28.92,
+     "end": 29.28
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 29.98,
+   "end": 37.74,
+   "words": [
+    {
+     "word": "Luna",
+     "start": 29.98,
+     "end": 30.62
+    },
+    {
+     "word": "put",
+     "start": 30.62,
+     "end": 30.92
+    },
+    {
+     "word": "her",
+     "start": 30.92,
+     "end": 31.14
+    },
+    {
+     "word": "hand",
+     "start": 31.14,
+     "end": 31.46
+    },
+    {
+     "word": "up",
+     "start": 31.46,
+     "end": 31.58
+    },
+    {
+     "word": "high.",
+     "start": 31.58,
+     "end": 31.98
+    },
+    {
+     "word": "\"It",
+     "start": 32.78,
+     "end": 32.98
+    },
+    {
+     "word": "is",
+     "start": 32.98,
+     "end": 33.16
+    },
+    {
+     "word": "an",
+     "start": 33.16,
+     "end": 33.34
+    },
+    {
+     "word": "elephant,\"",
+     "start": 33.34,
+     "end": 33.92
+    },
+    {
+     "word": "she",
+     "start": 34.24,
+     "end": 34.44
+    },
+    {
+     "word": "said.",
+     "start": 34.44,
+     "end": 34.76
+    },
+    {
+     "word": "Her",
+     "start": 35.44,
+     "end": 35.58
+    },
+    {
+     "word": "voice",
+     "start": 35.58,
+     "end": 35.88
+    },
+    {
+     "word": "was",
+     "start": 35.88,
+     "end": 36.1
+    },
+    {
+     "word": "small,",
+     "start": 36.1,
+     "end": 36.64
+    },
+    {
+     "word": "but",
+     "start": 36.64,
+     "end": 36.96
+    },
+    {
+     "word": "it",
+     "start": 36.96,
+     "end": 37.12
+    },
+    {
+     "word": "was",
+     "start": 37.12,
+     "end": 37.32
+    },
+    {
+     "word": "clear.",
+     "start": 37.32,
+     "end": 37.74
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 38.62,
+   "end": 46.9,
+   "words": [
+    {
+     "word": "\"Yes!\"",
+     "start": 38.62,
+     "end": 39.1
+    },
+    {
+     "word": "said",
+     "start": 39.46,
+     "end": 39.72
+    },
+    {
+     "word": "Ms.",
+     "start": 39.72,
+     "end": 39.96
+    },
+    {
+     "word": "Reed.",
+     "start": 40.12,
+     "end": 40.26
+    },
+    {
+     "word": "\"Good",
+     "start": 40.76,
+     "end": 40.9
+    },
+    {
+     "word": "job,",
+     "start": 40.9,
+     "end": 41.3
+    },
+    {
+     "word": "Luna.\"",
+     "start": 41.5,
+     "end": 41.72
+    },
+    {
+     "word": "Luna",
+     "start": 42.58,
+     "end": 42.96
+    },
+    {
+     "word": "smiled",
+     "start": 42.96,
+     "end": 43.5
+    },
+    {
+     "word": "a",
+     "start": 43.5,
+     "end": 43.7
+    },
+    {
+     "word": "big",
+     "start": 43.7,
+     "end": 44.1
+    },
+    {
+     "word": "smile.",
+     "start": 44.1,
+     "end": 44.58
+    },
+    {
+     "word": "She",
+     "start": 45.3,
+     "end": 45.46
+    },
+    {
+     "word": "felt",
+     "start": 45.46,
+     "end": 45.72
+    },
+    {
+     "word": "proud",
+     "start": 45.72,
+     "end": 46.18
+    },
+    {
+     "word": "of",
+     "start": 46.18,
+     "end": 46.44
+    },
+    {
+     "word": "herself.",
+     "start": 46.44,
+     "end": 46.9
+    }
+   ]
+  },
+  {
+   "paragraph": 5,
+   "start": 47.88,
+   "end": 56.62,
+   "words": [
+    {
+     "word": "Bibi",
+     "start": 47.88,
+     "end": 48.28
+    },
+    {
+     "word": "did",
+     "start": 48.28,
+     "end": 48.5
+    },
+    {
+     "word": "a",
+     "start": 48.5,
+     "end": 48.72
+    },
+    {
+     "word": "little",
+     "start": 48.72,
+     "end": 48.9
+    },
+    {
+     "word": "flip",
+     "start": 48.9,
+     "end": 49.28
+    },
+    {
+     "word": "in",
+     "start": 49.28,
+     "end": 49.56
+    },
+    {
+     "word": "the",
+     "start": 49.56,
+     "end": 49.72
+    },
+    {
+     "word": "air.",
+     "start": 49.72,
+     "end": 50.02
+    },
+    {
+     "word": "\"You",
+     "start": 50.66,
+     "end": 50.94
+    },
+    {
+     "word": "were",
+     "start": 50.94,
+     "end": 51.12
+    },
+    {
+     "word": "so",
+     "start": 51.12,
+     "end": 51.5
+    },
+    {
+     "word": "brave,\"",
+     "start": 51.5,
+     "end": 52.08
+    },
+    {
+     "word": "said",
+     "start": 52.4,
+     "end": 52.54
+    },
+    {
+     "word": "Milo.",
+     "start": 52.54,
+     "end": 53.08
+    },
+    {
+     "word": "Luna",
+     "start": 53.62,
+     "end": 54.04
+    },
+    {
+     "word": "said,",
+     "start": 54.04,
+     "end": 54.4
+    },
+    {
+     "word": "\"I",
+     "start": 54.92,
+     "end": 55.14
+    },
+    {
+     "word": "can",
+     "start": 55.14,
+     "end": 55.36
+    },
+    {
+     "word": "do",
+     "start": 55.36,
+     "end": 55.58
+    },
+    {
+     "word": "hard",
+     "start": 55.58,
+     "end": 56.1
+    },
+    {
+     "word": "things.\"",
+     "start": 56.1,
+     "end": 56.62
+    }
+   ]
+  }
+ ]
+}

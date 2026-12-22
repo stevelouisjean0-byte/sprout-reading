@@ -1,0 +1,1051 @@
+{
+ "storyId": "the-talent-show-nerves",
+ "duration": 88.28,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 15.58,
+   "words": [
+    {
+     "word": "Luna",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "word": "wanted",
+     "start": 0.28,
+     "end": 0.82
+    },
+    {
+     "word": "to",
+     "start": 0.82,
+     "end": 1.08
+    },
+    {
+     "word": "sing",
+     "start": 1.08,
+     "end": 1.42
+    },
+    {
+     "word": "at",
+     "start": 1.42,
+     "end": 1.72
+    },
+    {
+     "word": "the",
+     "start": 1.72,
+     "end": 1.96
+    },
+    {
+     "word": "school",
+     "start": 1.96,
+     "end": 2.24
+    },
+    {
+     "word": "talent",
+     "start": 2.24,
+     "end": 2.7
+    },
+    {
+     "word": "show.",
+     "start": 2.7,
+     "end": 3.08
+    },
+    {
+     "word": "She",
+     "start": 3.78,
+     "end": 4.1
+    },
+    {
+     "word": "loved",
+     "start": 4.1,
+     "end": 4.56
+    },
+    {
+     "word": "singing",
+     "start": 4.56,
+     "end": 4.92
+    },
+    {
+     "word": "songs",
+     "start": 4.92,
+     "end": 5.36
+    },
+    {
+     "word": "with",
+     "start": 5.36,
+     "end": 5.72
+    },
+    {
+     "word": "her",
+     "start": 5.72,
+     "end": 5.88
+    },
+    {
+     "word": "class",
+     "start": 5.88,
+     "end": 6.32
+    },
+    {
+     "word": "each",
+     "start": 6.32,
+     "end": 6.66
+    },
+    {
+     "word": "morning.",
+     "start": 6.66,
+     "end": 7.1
+    },
+    {
+     "word": "But",
+     "start": 7.72,
+     "end": 8.14
+    },
+    {
+     "word": "when",
+     "start": 8.14,
+     "end": 8.32
+    },
+    {
+     "word": "she",
+     "start": 8.32,
+     "end": 8.56
+    },
+    {
+     "word": "thought",
+     "start": 8.56,
+     "end": 8.86
+    },
+    {
+     "word": "about",
+     "start": 8.86,
+     "end": 9.12
+    },
+    {
+     "word": "standing",
+     "start": 9.12,
+     "end": 9.72
+    },
+    {
+     "word": "on",
+     "start": 9.72,
+     "end": 10.02
+    },
+    {
+     "word": "the",
+     "start": 10.02,
+     "end": 10.14
+    },
+    {
+     "word": "big",
+     "start": 10.14,
+     "end": 10.5
+    },
+    {
+     "word": "stage,",
+     "start": 10.5,
+     "end": 11.02
+    },
+    {
+     "word": "her",
+     "start": 11.68,
+     "end": 11.78
+    },
+    {
+     "word": "tummy",
+     "start": 11.78,
+     "end": 12.16
+    },
+    {
+     "word": "felt",
+     "start": 12.16,
+     "end": 12.58
+    },
+    {
+     "word": "fluttery",
+     "start": 12.58,
+     "end": 13.44
+    },
+    {
+     "word": "and",
+     "start": 13.44,
+     "end": 13.64
+    },
+    {
+     "word": "her",
+     "start": 13.64,
+     "end": 14.22
+    },
+    {
+     "word": "hands",
+     "start": 14.22,
+     "end": 14.64
+    },
+    {
+     "word": "felt",
+     "start": 14.64,
+     "end": 15.0
+    },
+    {
+     "word": "cold.",
+     "start": 15.0,
+     "end": 15.58
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 16.48,
+   "end": 31.36,
+   "words": [
+    {
+     "word": "\"I",
+     "start": 16.48,
+     "end": 16.72
+    },
+    {
+     "word": "want",
+     "start": 16.72,
+     "end": 16.96
+    },
+    {
+     "word": "to",
+     "start": 16.96,
+     "end": 17.18
+    },
+    {
+     "word": "try,\"",
+     "start": 17.18,
+     "end": 17.68
+    },
+    {
+     "word": "Luna",
+     "start": 17.98,
+     "end": 18.2
+    },
+    {
+     "word": "told",
+     "start": 18.2,
+     "end": 18.58
+    },
+    {
+     "word": "Milo.",
+     "start": 18.58,
+     "end": 19.18
+    },
+    {
+     "word": "\"But",
+     "start": 19.66,
+     "end": 19.92
+    },
+    {
+     "word": "I",
+     "start": 19.92,
+     "end": 20.1
+    },
+    {
+     "word": "am",
+     "start": 20.1,
+     "end": 20.22
+    },
+    {
+     "word": "scared",
+     "start": 20.22,
+     "end": 20.82
+    },
+    {
+     "word": "I",
+     "start": 21.08,
+     "end": 21.08
+    },
+    {
+     "word": "will",
+     "start": 21.08,
+     "end": 21.26
+    },
+    {
+     "word": "forget",
+     "start": 21.26,
+     "end": 21.6
+    },
+    {
+     "word": "the",
+     "start": 21.6,
+     "end": 21.82
+    },
+    {
+     "word": "words.\"",
+     "start": 21.82,
+     "end": 22.24
+    },
+    {
+     "word": "Milo",
+     "start": 23.26,
+     "end": 23.84
+    },
+    {
+     "word": "smiled",
+     "start": 23.84,
+     "end": 24.24
+    },
+    {
+     "word": "at",
+     "start": 24.24,
+     "end": 24.66
+    },
+    {
+     "word": "her.",
+     "start": 24.66,
+     "end": 24.9
+    },
+    {
+     "word": "\"You",
+     "start": 25.48,
+     "end": 25.76
+    },
+    {
+     "word": "can",
+     "start": 25.76,
+     "end": 25.94
+    },
+    {
+     "word": "practice",
+     "start": 25.94,
+     "end": 26.38
+    },
+    {
+     "word": "a",
+     "start": 26.38,
+     "end": 26.68
+    },
+    {
+     "word": "little",
+     "start": 26.68,
+     "end": 27.0
+    },
+    {
+     "word": "bit",
+     "start": 27.0,
+     "end": 27.28
+    },
+    {
+     "word": "each",
+     "start": 27.28,
+     "end": 27.72
+    },
+    {
+     "word": "day,\"",
+     "start": 27.72,
+     "end": 28.04
+    },
+    {
+     "word": "he",
+     "start": 28.16,
+     "end": 28.32
+    },
+    {
+     "word": "said.",
+     "start": 28.32,
+     "end": 28.62
+    },
+    {
+     "word": "\"I",
+     "start": 29.02,
+     "end": 29.38
+    },
+    {
+     "word": "will",
+     "start": 29.38,
+     "end": 29.6
+    },
+    {
+     "word": "sit",
+     "start": 29.6,
+     "end": 29.92
+    },
+    {
+     "word": "and",
+     "start": 29.92,
+     "end": 30.48
+    },
+    {
+     "word": "listen",
+     "start": 30.48,
+     "end": 30.86
+    },
+    {
+     "word": "to",
+     "start": 30.86,
+     "end": 31.14
+    },
+    {
+     "word": "you.\"",
+     "start": 31.14,
+     "end": 31.36
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 32.12,
+   "end": 50.5,
+   "words": [
+    {
+     "word": "Each",
+     "start": 32.12,
+     "end": 32.64
+    },
+    {
+     "word": "day",
+     "start": 32.64,
+     "end": 32.92
+    },
+    {
+     "word": "after",
+     "start": 32.92,
+     "end": 33.26
+    },
+    {
+     "word": "lunch,",
+     "start": 33.26,
+     "end": 33.74
+    },
+    {
+     "word": "Luna",
+     "start": 34.32,
+     "end": 34.46
+    },
+    {
+     "word": "went",
+     "start": 34.46,
+     "end": 34.84
+    },
+    {
+     "word": "to",
+     "start": 34.84,
+     "end": 35.1
+    },
+    {
+     "word": "the",
+     "start": 35.1,
+     "end": 35.32
+    },
+    {
+     "word": "music",
+     "start": 35.32,
+     "end": 35.78
+    },
+    {
+     "word": "room",
+     "start": 35.78,
+     "end": 36.12
+    },
+    {
+     "word": "to",
+     "start": 36.12,
+     "end": 36.36
+    },
+    {
+     "word": "practice",
+     "start": 36.36,
+     "end": 36.74
+    },
+    {
+     "word": "her",
+     "start": 36.74,
+     "end": 37.06
+    },
+    {
+     "word": "song.",
+     "start": 37.06,
+     "end": 37.52
+    },
+    {
+     "word": "Bibi",
+     "start": 38.34,
+     "end": 38.6
+    },
+    {
+     "word": "tapped",
+     "start": 38.78,
+     "end": 39.14
+    },
+    {
+     "word": "a",
+     "start": 39.14,
+     "end": 39.46
+    },
+    {
+     "word": "soft",
+     "start": 39.46,
+     "end": 39.82
+    },
+    {
+     "word": "beat",
+     "start": 39.82,
+     "end": 40.16
+    },
+    {
+     "word": "with",
+     "start": 40.16,
+     "end": 40.46
+    },
+    {
+     "word": "her",
+     "start": 40.46,
+     "end": 40.66
+    },
+    {
+     "word": "wing",
+     "start": 40.66,
+     "end": 40.98
+    },
+    {
+     "word": "to",
+     "start": 40.98,
+     "end": 41.56
+    },
+    {
+     "word": "help",
+     "start": 41.56,
+     "end": 41.78
+    },
+    {
+     "word": "her",
+     "start": 41.78,
+     "end": 41.94
+    },
+    {
+     "word": "keep",
+     "start": 41.94,
+     "end": 42.18
+    },
+    {
+     "word": "time.",
+     "start": 42.18,
+     "end": 42.58
+    },
+    {
+     "word": "Some",
+     "start": 43.34,
+     "end": 43.68
+    },
+    {
+     "word": "days",
+     "start": 43.68,
+     "end": 43.96
+    },
+    {
+     "word": "Luna",
+     "start": 43.96,
+     "end": 44.42
+    },
+    {
+     "word": "missed",
+     "start": 44.42,
+     "end": 44.84
+    },
+    {
+     "word": "a",
+     "start": 44.84,
+     "end": 45.06
+    },
+    {
+     "word": "note,",
+     "start": 45.06,
+     "end": 45.42
+    },
+    {
+     "word": "but",
+     "start": 45.6,
+     "end": 45.78
+    },
+    {
+     "word": "practice",
+     "start": 45.78,
+     "end": 46.66
+    },
+    {
+     "word": "helped",
+     "start": 46.66,
+     "end": 47.1
+    },
+    {
+     "word": "her",
+     "start": 47.1,
+     "end": 47.32
+    },
+    {
+     "word": "remember",
+     "start": 47.32,
+     "end": 47.68
+    },
+    {
+     "word": "each",
+     "start": 47.68,
+     "end": 48.34
+    },
+    {
+     "word": "line,",
+     "start": 48.34,
+     "end": 48.76
+    },
+    {
+     "word": "and",
+     "start": 48.76,
+     "end": 49.52
+    },
+    {
+     "word": "she",
+     "start": 49.52,
+     "end": 49.72
+    },
+    {
+     "word": "kept",
+     "start": 49.72,
+     "end": 50.08
+    },
+    {
+     "word": "going.",
+     "start": 50.08,
+     "end": 50.5
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 51.22,
+   "end": 68.18,
+   "words": [
+    {
+     "word": "On",
+     "start": 51.22,
+     "end": 51.78
+    },
+    {
+     "word": "the",
+     "start": 51.78,
+     "end": 51.9
+    },
+    {
+     "word": "day",
+     "start": 51.9,
+     "end": 52.16
+    },
+    {
+     "word": "of",
+     "start": 52.16,
+     "end": 52.28
+    },
+    {
+     "word": "the",
+     "start": 52.28,
+     "end": 52.42
+    },
+    {
+     "word": "show,",
+     "start": 52.42,
+     "end": 52.74
+    },
+    {
+     "word": "Luna",
+     "start": 53.26,
+     "end": 53.62
+    },
+    {
+     "word": "took",
+     "start": 53.62,
+     "end": 53.98
+    },
+    {
+     "word": "three",
+     "start": 53.98,
+     "end": 54.48
+    },
+    {
+     "word": "slow",
+     "start": 54.48,
+     "end": 55.1
+    },
+    {
+     "word": "breaths",
+     "start": 55.1,
+     "end": 55.56
+    },
+    {
+     "word": "behind",
+     "start": 55.56,
+     "end": 56.04
+    },
+    {
+     "word": "the",
+     "start": 56.04,
+     "end": 56.3
+    },
+    {
+     "word": "curtain.",
+     "start": 56.3,
+     "end": 56.68
+    },
+    {
+     "word": "Her",
+     "start": 57.3,
+     "end": 57.64
+    },
+    {
+     "word": "tummy",
+     "start": 57.64,
+     "end": 58.02
+    },
+    {
+     "word": "still",
+     "start": 58.02,
+     "end": 58.62
+    },
+    {
+     "word": "felt",
+     "start": 58.62,
+     "end": 59.04
+    },
+    {
+     "word": "fluttery,",
+     "start": 59.04,
+     "end": 59.7
+    },
+    {
+     "word": "but",
+     "start": 60.12,
+     "end": 60.38
+    },
+    {
+     "word": "her",
+     "start": 60.38,
+     "end": 60.56
+    },
+    {
+     "word": "feet",
+     "start": 60.56,
+     "end": 60.9
+    },
+    {
+     "word": "felt",
+     "start": 60.9,
+     "end": 61.28
+    },
+    {
+     "word": "brave",
+     "start": 61.28,
+     "end": 61.96
+    },
+    {
+     "word": "and",
+     "start": 61.96,
+     "end": 62.28
+    },
+    {
+     "word": "steady.",
+     "start": 62.28,
+     "end": 62.78
+    },
+    {
+     "word": "She",
+     "start": 63.66,
+     "end": 63.88
+    },
+    {
+     "word": "walked",
+     "start": 63.88,
+     "end": 64.22
+    },
+    {
+     "word": "onto",
+     "start": 64.22,
+     "end": 64.52
+    },
+    {
+     "word": "the",
+     "start": 64.52,
+     "end": 64.72
+    },
+    {
+     "word": "stage",
+     "start": 64.72,
+     "end": 65.14
+    },
+    {
+     "word": "and",
+     "start": 65.14,
+     "end": 65.48
+    },
+    {
+     "word": "held",
+     "start": 65.48,
+     "end": 66.2
+    },
+    {
+     "word": "the",
+     "start": 66.2,
+     "end": 66.42
+    },
+    {
+     "word": "microphone",
+     "start": 66.42,
+     "end": 67.0
+    },
+    {
+     "word": "with",
+     "start": 67.0,
+     "end": 67.28
+    },
+    {
+     "word": "both",
+     "start": 67.28,
+     "end": 67.68
+    },
+    {
+     "word": "hands.",
+     "start": 67.68,
+     "end": 68.18
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 69.06,
+   "end": 88.28,
+   "words": [
+    {
+     "word": "Luna",
+     "start": 69.06,
+     "end": 69.32
+    },
+    {
+     "word": "sang",
+     "start": 69.32,
+     "end": 69.78
+    },
+    {
+     "word": "her",
+     "start": 69.78,
+     "end": 70.06
+    },
+    {
+     "word": "song",
+     "start": 70.06,
+     "end": 70.42
+    },
+    {
+     "word": "from",
+     "start": 70.42,
+     "end": 70.62
+    },
+    {
+     "word": "the",
+     "start": 70.62,
+     "end": 70.84
+    },
+    {
+     "word": "start",
+     "start": 70.84,
+     "end": 71.32
+    },
+    {
+     "word": "to",
+     "start": 71.32,
+     "end": 71.64
+    },
+    {
+     "word": "the",
+     "start": 71.64,
+     "end": 71.8
+    },
+    {
+     "word": "finish.",
+     "start": 71.8,
+     "end": 72.14
+    },
+    {
+     "word": "Her",
+     "start": 73.0,
+     "end": 73.14
+    },
+    {
+     "word": "voice",
+     "start": 73.14,
+     "end": 73.48
+    },
+    {
+     "word": "shook",
+     "start": 73.48,
+     "end": 73.9
+    },
+    {
+     "word": "a",
+     "start": 73.9,
+     "end": 74.18
+    },
+    {
+     "word": "little",
+     "start": 74.18,
+     "end": 74.36
+    },
+    {
+     "word": "at",
+     "start": 74.36,
+     "end": 74.62
+    },
+    {
+     "word": "first,",
+     "start": 74.62,
+     "end": 74.94
+    },
+    {
+     "word": "and",
+     "start": 75.5,
+     "end": 75.82
+    },
+    {
+     "word": "then",
+     "start": 75.82,
+     "end": 76.08
+    },
+    {
+     "word": "it",
+     "start": 76.08,
+     "end": 76.44
+    },
+    {
+     "word": "grew",
+     "start": 76.44,
+     "end": 76.7
+    },
+    {
+     "word": "strong",
+     "start": 76.7,
+     "end": 77.34
+    },
+    {
+     "word": "and",
+     "start": 77.34,
+     "end": 77.68
+    },
+    {
+     "word": "clear.",
+     "start": 77.68,
+     "end": 78.14
+    },
+    {
+     "word": "When",
+     "start": 78.88,
+     "end": 79.12
+    },
+    {
+     "word": "the",
+     "start": 79.12,
+     "end": 79.24
+    },
+    {
+     "word": "song",
+     "start": 79.24,
+     "end": 79.54
+    },
+    {
+     "word": "ended,",
+     "start": 79.54,
+     "end": 80.0
+    },
+    {
+     "word": "the",
+     "start": 80.56,
+     "end": 80.64
+    },
+    {
+     "word": "whole",
+     "start": 80.64,
+     "end": 80.98
+    },
+    {
+     "word": "room",
+     "start": 80.98,
+     "end": 81.34
+    },
+    {
+     "word": "clapped",
+     "start": 81.34,
+     "end": 81.88
+    },
+    {
+     "word": "for",
+     "start": 81.88,
+     "end": 82.16
+    },
+    {
+     "word": "her.",
+     "start": 82.16,
+     "end": 82.42
+    },
+    {
+     "word": "Luna",
+     "start": 82.42,
+     "end": 83.34
+    },
+    {
+     "word": "felt",
+     "start": 83.34,
+     "end": 83.72
+    },
+    {
+     "word": "proud",
+     "start": 83.72,
+     "end": 84.42
+    },
+    {
+     "word": "because",
+     "start": 84.42,
+     "end": 85.14
+    },
+    {
+     "word": "she",
+     "start": 85.14,
+     "end": 85.42
+    },
+    {
+     "word": "had",
+     "start": 85.42,
+     "end": 85.6
+    },
+    {
+     "word": "tried,",
+     "start": 85.6,
+     "end": 86.16
+    },
+    {
+     "word": "even",
+     "start": 86.16,
+     "end": 87.02
+    },
+    {
+     "word": "when",
+     "start": 87.02,
+     "end": 87.32
+    },
+    {
+     "word": "it",
+     "start": 87.32,
+     "end": 87.5
+    },
+    {
+     "word": "felt",
+     "start": 87.5,
+     "end": 87.76
+    },
+    {
+     "word": "hard.",
+     "start": 87.76,
+     "end": 88.28
+    }
+   ]
+  }
+ ]
+}

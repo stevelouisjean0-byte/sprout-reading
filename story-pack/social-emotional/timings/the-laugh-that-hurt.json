@@ -1,0 +1,756 @@
+{
+ "storyId": "the-laugh-that-hurt",
+ "duration": 50.46,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 9.26,
+   "words": [
+    {
+     "word": "Sam",
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "word": "wore",
+     "start": 0.3,
+     "end": 0.56
+    },
+    {
+     "word": "a",
+     "start": 0.56,
+     "end": 0.72
+    },
+    {
+     "word": "hat",
+     "start": 0.72,
+     "end": 0.98
+    },
+    {
+     "word": "with",
+     "start": 0.98,
+     "end": 1.24
+    },
+    {
+     "word": "a",
+     "start": 1.24,
+     "end": 1.56
+    },
+    {
+     "word": "floppy",
+     "start": 1.56,
+     "end": 2.06
+    },
+    {
+     "word": "green",
+     "start": 2.06,
+     "end": 2.32
+    },
+    {
+     "word": "feather.",
+     "start": 2.32,
+     "end": 2.62
+    },
+    {
+     "word": "He",
+     "start": 3.24,
+     "end": 3.32
+    },
+    {
+     "word": "liked",
+     "start": 3.32,
+     "end": 3.54
+    },
+    {
+     "word": "how",
+     "start": 3.54,
+     "end": 3.74
+    },
+    {
+     "word": "it",
+     "start": 3.74,
+     "end": 3.86
+    },
+    {
+     "word": "bounced",
+     "start": 3.86,
+     "end": 4.18
+    },
+    {
+     "word": "when",
+     "start": 4.18,
+     "end": 4.42
+    },
+    {
+     "word": "he",
+     "start": 4.42,
+     "end": 4.54
+    },
+    {
+     "word": "walked.",
+     "start": 4.54,
+     "end": 4.82
+    },
+    {
+     "word": "At",
+     "start": 5.52,
+     "end": 5.64
+    },
+    {
+     "word": "recess,",
+     "start": 5.64,
+     "end": 5.96
+    },
+    {
+     "word": "Sam",
+     "start": 6.52,
+     "end": 6.72
+    },
+    {
+     "word": "tripped",
+     "start": 6.72,
+     "end": 7.1
+    },
+    {
+     "word": "on",
+     "start": 7.1,
+     "end": 7.26
+    },
+    {
+     "word": "a",
+     "start": 7.26,
+     "end": 7.4
+    },
+    {
+     "word": "root",
+     "start": 7.4,
+     "end": 7.68
+    },
+    {
+     "word": "and",
+     "start": 7.68,
+     "end": 7.96
+    },
+    {
+     "word": "landed",
+     "start": 7.96,
+     "end": 8.4
+    },
+    {
+     "word": "in",
+     "start": 8.4,
+     "end": 8.58
+    },
+    {
+     "word": "the",
+     "start": 8.58,
+     "end": 8.66
+    },
+    {
+     "word": "soft",
+     "start": 8.66,
+     "end": 8.92
+    },
+    {
+     "word": "grass.",
+     "start": 8.92,
+     "end": 9.26
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 10.08,
+   "end": 18.64,
+   "words": [
+    {
+     "word": "A",
+     "start": 10.08,
+     "end": 10.22
+    },
+    {
+     "word": "few",
+     "start": 10.22,
+     "end": 10.36
+    },
+    {
+     "word": "kids",
+     "start": 10.36,
+     "end": 10.6
+    },
+    {
+     "word": "laughed",
+     "start": 10.6,
+     "end": 11.02
+    },
+    {
+     "word": "at",
+     "start": 11.02,
+     "end": 11.28
+    },
+    {
+     "word": "Sam's",
+     "start": 11.28,
+     "end": 11.78
+    },
+    {
+     "word": "stumble.",
+     "start": 11.78,
+     "end": 12.0
+    },
+    {
+     "word": "His",
+     "start": 12.42,
+     "end": 12.56
+    },
+    {
+     "word": "feather",
+     "start": 12.56,
+     "end": 12.88
+    },
+    {
+     "word": "shook,",
+     "start": 12.88,
+     "end": 13.34
+    },
+    {
+     "word": "and",
+     "start": 13.34,
+     "end": 13.72
+    },
+    {
+     "word": "the",
+     "start": 13.72,
+     "end": 13.96
+    },
+    {
+     "word": "kids",
+     "start": 13.96,
+     "end": 14.12
+    },
+    {
+     "word": "laughed",
+     "start": 14.12,
+     "end": 14.46
+    },
+    {
+     "word": "even",
+     "start": 14.46,
+     "end": 14.84
+    },
+    {
+     "word": "harder.",
+     "start": 14.84,
+     "end": 15.18
+    },
+    {
+     "word": "Luna",
+     "start": 16.0,
+     "end": 16.16
+    },
+    {
+     "word": "laughed",
+     "start": 16.16,
+     "end": 16.5
+    },
+    {
+     "word": "too,",
+     "start": 16.5,
+     "end": 16.8
+    },
+    {
+     "word": "before",
+     "start": 16.8,
+     "end": 17.24
+    },
+    {
+     "word": "she",
+     "start": 17.24,
+     "end": 17.5
+    },
+    {
+     "word": "stopped",
+     "start": 17.5,
+     "end": 17.86
+    },
+    {
+     "word": "to",
+     "start": 17.86,
+     "end": 18.06
+    },
+    {
+     "word": "think",
+     "start": 18.06,
+     "end": 18.22
+    },
+    {
+     "word": "about",
+     "start": 18.22,
+     "end": 18.44
+    },
+    {
+     "word": "it.",
+     "start": 18.44,
+     "end": 18.64
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 19.26,
+   "end": 28.4,
+   "words": [
+    {
+     "word": "Then",
+     "start": 19.26,
+     "end": 19.56
+    },
+    {
+     "word": "Luna",
+     "start": 19.56,
+     "end": 19.98
+    },
+    {
+     "word": "saw",
+     "start": 19.98,
+     "end": 20.22
+    },
+    {
+     "word": "Sam's",
+     "start": 20.22,
+     "end": 20.72
+    },
+    {
+     "word": "face.",
+     "start": 20.72,
+     "end": 20.86
+    },
+    {
+     "word": "His",
+     "start": 21.36,
+     "end": 21.5
+    },
+    {
+     "word": "smile",
+     "start": 21.5,
+     "end": 21.82
+    },
+    {
+     "word": "was",
+     "start": 21.82,
+     "end": 22.06
+    },
+    {
+     "word": "gone.",
+     "start": 22.06,
+     "end": 22.38
+    },
+    {
+     "word": "He",
+     "start": 23.02,
+     "end": 23.14
+    },
+    {
+     "word": "pulled",
+     "start": 23.14,
+     "end": 23.34
+    },
+    {
+     "word": "his",
+     "start": 23.34,
+     "end": 23.52
+    },
+    {
+     "word": "hat",
+     "start": 23.52,
+     "end": 23.74
+    },
+    {
+     "word": "down",
+     "start": 23.74,
+     "end": 24.0
+    },
+    {
+     "word": "low",
+     "start": 24.0,
+     "end": 24.4
+    },
+    {
+     "word": "and",
+     "start": 24.4,
+     "end": 24.68
+    },
+    {
+     "word": "looked",
+     "start": 24.68,
+     "end": 24.92
+    },
+    {
+     "word": "at",
+     "start": 24.92,
+     "end": 25.08
+    },
+    {
+     "word": "the",
+     "start": 25.08,
+     "end": 25.16
+    },
+    {
+     "word": "ground.",
+     "start": 25.16,
+     "end": 25.46
+    },
+    {
+     "word": "Luna",
+     "start": 26.06,
+     "end": 26.42
+    },
+    {
+     "word": "suddenly",
+     "start": 26.42,
+     "end": 26.8
+    },
+    {
+     "word": "felt",
+     "start": 26.8,
+     "end": 27.1
+    },
+    {
+     "word": "sorry",
+     "start": 27.1,
+     "end": 27.58
+    },
+    {
+     "word": "about",
+     "start": 27.58,
+     "end": 27.86
+    },
+    {
+     "word": "her",
+     "start": 27.86,
+     "end": 28.06
+    },
+    {
+     "word": "laugh.",
+     "start": 28.06,
+     "end": 28.4
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 29.02,
+   "end": 38.48,
+   "words": [
+    {
+     "word": "\"I",
+     "start": 29.02,
+     "end": 29.32
+    },
+    {
+     "word": "am",
+     "start": 29.32,
+     "end": 29.44
+    },
+    {
+     "word": "sorry",
+     "start": 29.44,
+     "end": 29.88
+    },
+    {
+     "word": "I",
+     "start": 29.88,
+     "end": 30.08
+    },
+    {
+     "word": "laughed,\"",
+     "start": 30.08,
+     "end": 30.46
+    },
+    {
+     "word": "Luna",
+     "start": 30.66,
+     "end": 30.78
+    },
+    {
+     "word": "told",
+     "start": 30.78,
+     "end": 31.08
+    },
+    {
+     "word": "Sam.",
+     "start": 31.08,
+     "end": 31.42
+    },
+    {
+     "word": "\"That",
+     "start": 31.98,
+     "end": 32.1
+    },
+    {
+     "word": "was",
+     "start": 32.1,
+     "end": 32.28
+    },
+    {
+     "word": "not",
+     "start": 32.28,
+     "end": 32.68
+    },
+    {
+     "word": "kind",
+     "start": 32.68,
+     "end": 32.96
+    },
+    {
+     "word": "of",
+     "start": 32.96,
+     "end": 33.18
+    },
+    {
+     "word": "me.",
+     "start": 33.18,
+     "end": 33.36
+    },
+    {
+     "word": "Your",
+     "start": 33.92,
+     "end": 33.98
+    },
+    {
+     "word": "hat",
+     "start": 33.98,
+     "end": 34.26
+    },
+    {
+     "word": "is",
+     "start": 34.26,
+     "end": 34.38
+    },
+    {
+     "word": "fun,",
+     "start": 34.38,
+     "end": 34.74
+    },
+    {
+     "word": "and",
+     "start": 34.74,
+     "end": 35.02
+    },
+    {
+     "word": "I",
+     "start": 35.02,
+     "end": 35.32
+    },
+    {
+     "word": "really",
+     "start": 35.32,
+     "end": 35.72
+    },
+    {
+     "word": "like",
+     "start": 35.72,
+     "end": 35.96
+    },
+    {
+     "word": "the",
+     "start": 35.96,
+     "end": 36.12
+    },
+    {
+     "word": "feather.\"",
+     "start": 36.12,
+     "end": 36.36
+    },
+    {
+     "word": "Sam",
+     "start": 37.1,
+     "end": 37.4
+    },
+    {
+     "word": "lifted",
+     "start": 37.4,
+     "end": 37.8
+    },
+    {
+     "word": "his",
+     "start": 37.8,
+     "end": 38.0
+    },
+    {
+     "word": "head",
+     "start": 38.0,
+     "end": 38.2
+    },
+    {
+     "word": "a",
+     "start": 38.2,
+     "end": 38.3
+    },
+    {
+     "word": "little.",
+     "start": 38.3,
+     "end": 38.48
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 39.16,
+   "end": 50.46,
+   "words": [
+    {
+     "word": "Luna",
+     "start": 39.16,
+     "end": 39.42
+    },
+    {
+     "word": "invited",
+     "start": 39.42,
+     "end": 39.8
+    },
+    {
+     "word": "Sam",
+     "start": 39.8,
+     "end": 40.16
+    },
+    {
+     "word": "to",
+     "start": 40.16,
+     "end": 40.42
+    },
+    {
+     "word": "play",
+     "start": 40.42,
+     "end": 40.72
+    },
+    {
+     "word": "tag",
+     "start": 40.72,
+     "end": 41.04
+    },
+    {
+     "word": "with",
+     "start": 41.04,
+     "end": 41.26
+    },
+    {
+     "word": "her",
+     "start": 41.26,
+     "end": 41.38
+    },
+    {
+     "word": "friends.",
+     "start": 41.38,
+     "end": 41.76
+    },
+    {
+     "word": "Soon",
+     "start": 42.34,
+     "end": 42.6
+    },
+    {
+     "word": "Sam",
+     "start": 42.6,
+     "end": 43.02
+    },
+    {
+     "word": "was",
+     "start": 43.02,
+     "end": 43.22
+    },
+    {
+     "word": "running",
+     "start": 43.22,
+     "end": 43.6
+    },
+    {
+     "word": "and",
+     "start": 43.6,
+     "end": 43.92
+    },
+    {
+     "word": "laughing",
+     "start": 43.92,
+     "end": 44.34
+    },
+    {
+     "word": "for",
+     "start": 44.34,
+     "end": 44.62
+    },
+    {
+     "word": "real.",
+     "start": 44.62,
+     "end": 44.92
+    },
+    {
+     "word": "Luna",
+     "start": 45.52,
+     "end": 45.82
+    },
+    {
+     "word": "learned",
+     "start": 45.82,
+     "end": 46.18
+    },
+    {
+     "word": "that",
+     "start": 46.18,
+     "end": 46.44
+    },
+    {
+     "word": "laughing",
+     "start": 46.44,
+     "end": 47.0
+    },
+    {
+     "word": "with",
+     "start": 47.0,
+     "end": 47.4
+    },
+    {
+     "word": "someone",
+     "start": 47.4,
+     "end": 47.8
+    },
+    {
+     "word": "feels",
+     "start": 47.8,
+     "end": 48.22
+    },
+    {
+     "word": "much",
+     "start": 48.22,
+     "end": 48.76
+    },
+    {
+     "word": "better",
+     "start": 48.76,
+     "end": 49.1
+    },
+    {
+     "word": "than",
+     "start": 49.1,
+     "end": 49.34
+    },
+    {
+     "word": "laughing",
+     "start": 49.34,
+     "end": 49.8
+    },
+    {
+     "word": "at",
+     "start": 49.8,
+     "end": 50.24
+    },
+    {
+     "word": "them.",
+     "start": 50.24,
+     "end": 50.46
+    }
+   ]
+  }
+ ]
+}
