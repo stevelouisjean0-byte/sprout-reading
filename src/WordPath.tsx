@@ -16,6 +16,7 @@ import {
   trayFor,
   type Draft,
 } from './word-path';
+import { adultStatus, childStatus, paperCheckEnabled, paperOverview } from './paper-check';
 
 type Inputs = { reader: Reader; history: PracticeResult[] };
 type Result = Omit<PracticeResult, 'id' | 'readerId'>;
@@ -187,6 +188,10 @@ export function WordPath({
   const [finished, finish] = useState<{ draft: Draft; choice: number } | null>(null);
   const [browse, setBrowse] = useState(!reader.path && plan.waiting);
   const [replacement, replace] = useState<Draft>();
+  const labels = useMemo(() => {
+    if (!paperCheckEnabled || !browse) return new Map<string, string>();
+    return new Map(paperOverview(reader, history).states.map(row => [row.unit, childStatus[row.status]]));
+  }, [browse, reader, history]);
   const [beat, setBeat] = useState(-1);
   const [hint, setHint] = useState('');
   const [edit, setEdit] = useState<number | null>(null);
@@ -319,7 +324,7 @@ export function WordPath({
                   <Pressable
                     key={lesson.id}
                     accessibilityRole="button"
-                    accessibilityLabel={lesson.title}
+                    accessibilityLabel={labels.get(lesson.id) ? lesson.title + ', ' + labels.get(lesson.id) : lesson.title}
                     onPress={() => choose(beginLesson(lesson.id, form))}
                     style={({ pressed }) => ({
                       ...panel,
@@ -355,6 +360,9 @@ export function WordPath({
                                 ? 'Practiced'
                                 : 'Try it'}
                       </Text>
+                      {!!labels.get(lesson.id) && <Text style={{ color: C.greenDark, fontSize: 15, lineHeight: 22 }}>
+                        {labels.get(lesson.id)}
+                      </Text>}
                     </View>
                   </Pressable>
                 ))}
@@ -660,7 +668,7 @@ export function WordPath({
   );
 }
 
-export function FamilyPath({ reader, history, save }: Inputs & { save: (notes: PaperNote[]) => void }) {
+export function FamilyPath({ reader, history, save, check }: Inputs & { save: (notes: PaperNote[]) => void; check?: (unit: string) => void }) {
   const [page, setPage] = useState<number>();
   const { items, next, waiting } = pathPlan(history, reader.level);
   const [expand, setExpand] = useState(false);
@@ -677,6 +685,7 @@ export function FamilyPath({ reader, history, save }: Inputs & { save: (notes: P
   const note = reader.paper?.find((n) => n.unit === l.id);
   const noteFor = (value?: boolean) => save(setNote(reader.paper, l.id, value));
   const count = active.filter((i) => i.repeated).length;
+  const paper = check ? paperOverview(reader, history).states.find(row => row.unit === l.id) : undefined;
   return (
     <View style={{ gap: 14 }}>
       <Heading style={title}>Reading beyond the screen</Heading>
@@ -713,9 +722,16 @@ export function FamilyPath({ reader, history, save }: Inputs & { save: (notes: P
         </Body>
         <Boxes word={l.extra} mark={l.focus} />
         <Body>{l.tip} If it’s hard, model the word together and try again another day.</Body>
-        <Text style={{ color: C.forest, fontFamily: F.display, fontSize: 18 }}>How did it go on paper?</Text>
-        <Body>Keep one note per sound on this device. It won’t affect scores.</Body>
-        {note ? (
+        {check && paper ? <>
+          {note && <Body>Earlier note · {note.independent ? 'Wrote it independently' : 'Needed help'} · {note.date}</Body>}
+          <Text style={{ fontFamily: F.display, fontSize: 18, color: C.forest }}>{adultStatus[paper.status]}</Text>
+          <Body>Try two different words on paper. One to read and one to spell.</Body>
+          <Button label={paper.pending ? 'Finish spelling' : 'Check ' + l.title + ' on paper'} onPress={() => check(l.id)}/>
+        </> : <>
+          <Text style={{ color: C.forest, fontFamily: F.display, fontSize: 18 }}>How did it go on paper?</Text>
+          <Body>Keep one note per sound on this device. It won’t affect scores.</Body>
+        </>}
+        {!check && note ? (
           <View style={{ gap: 6 }}>
             <Text accessibilityLiveRegion="polite" style={{ color: C.ink, fontSize: 17, fontWeight: '700' }}>
               {note.independent ? 'Wrote it independently' : 'Needed help'} · {note.date}
@@ -727,7 +743,7 @@ export function FamilyPath({ reader, history, save }: Inputs & { save: (notes: P
             </Body>
             <Button small secondary label="Clear this note" onPress={() => noteFor()} />
           </View>
-        ) : (
+        ) : !check && (
           <View style={row}>
             <Button small label="Wrote it independently" onPress={() => noteFor(true)} />
             <Button small secondary label="Needed help" onPress={() => noteFor(false)} />
