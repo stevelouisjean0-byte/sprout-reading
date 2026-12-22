@@ -1,3 +1,6 @@
+import {RoutineCard, PaperActivity, RoutineDone} from './src/DailyRoutine';
+import {useDailyReading} from './src/useDailyReading';
+import {addPaperStep} from './src/daily-reading';
 import {WordPath, PathCard} from './src/WordPath';
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {ActivityIndicator,Platform,Pressable,ScrollView,TextInput,View,useWindowDimensions} from 'react-native';
@@ -11,7 +14,7 @@ import {useAppData} from './src/useAppData';
 import {computeStreak,localDateKey,normalize,storyMatches} from './src/reading-engine';
 import {Icon,SproutLogo,StoryArt} from './src/Artwork';
 import {Body,BuddyBadge,Button,C,F,R,LEVEL,Chip,Empty,Heading,IconButton,Label,Pill,Stat,Text,TrioBadge,fontFiles,fontState,shadow,styles} from './src/ui';
-import {BookCard,FeaturedStory,HomeHero,LevelLandCard,LevelMeta,ProgressRing,ReadingWeek,SectionHeading,ShelfTabs,TextLink} from './src/Premium';
+import {BookCard,FeaturedStory,LevelLandCard,LevelMeta,ProgressRing,ReadingWeek,SectionHeading,ShelfTabs,TextLink} from './src/Premium';
 import {WelcomeScreen} from './src/WelcomeScreen';
 import {ReaderScreen} from './src/ReaderScreen';
 import {ParentPanel} from './src/ParentPanel';
@@ -73,12 +76,17 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const practices=(data.practices??[]).filter(p=>p.readerId===reader.id);
   const settings={...data.settings,...reader.comfort,textSize:reader.comfort?.textSize??data.settings.textSize,speechRate:reader.comfort?.speechRate??data.settings.speechRate};
   const favorites=new Set((data.favorites??[]).filter(f=>f.readerId===reader.id).map(f=>f.storyId));
-  const stats=garden(sessions,practices,savedWords);
+  const stats=garden(sessions,practices,savedWords,reader.paperSteps);
   const plan=buildLearningPlan(stories,reader.level,sessions,practices);
   const weekly=getWeeklySummary(sessions,savedWords.length);
   const recommended=stories.find(s=>s.id===plan.storyId)??stories[0];
   const bookmark=data.bookmarks.find(b=>b.readerId===reader.id);
   const continueStory=stories.find(s=>s.id===bookmark?.storyId)??recommended;
+  const daily=useDailyReading(reader,practices,continueStory.id);
+  const routineStory=stories.find(s=>s.id===daily.run.storyId)??continueStory;
+  const dailyWord=daily.screen==='word';
+  const dailyStory=daily.screen==='story';
+  const covered=parentOpen||parentGate!==null||customEditorOpen||wordModal!==null;
   const hasBookmark=!!bookmark&&continueStory.id===bookmark.storyId;
   const days=lastSevenDays();const today=localDateKey();
   const todaySeconds=sessions.filter(s=>localDateKey(new Date(s.completedAt))===today).reduce((n,s)=>n+s.seconds,0);
@@ -97,7 +105,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const splitHero=contentWidth>=850;
   const heroWidth=splitHero?contentWidth-310-28:contentWidth;
   const wordWidth=contentWidth>=750?(contentWidth-24)/2:contentWidth;
-  const story=storyReaderId===reader.id?stories.find(s=>s.id===storyId):undefined;
+  const story=dailyStory?routineStory:storyReaderId===reader.id?stories.find(s=>s.id===storyId):undefined;
   const immersive=tab==='practice'&&practiceActive;
   useEffect(()=>{setPathReader(null);setStoryId(null);setStoryReaderId(null);setPlanOpen(false);setInitialActivity(undefined);setWorkshop(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
   useEffect(()=>{setFilter(reader.groupShelf?reader.level:'All');setLibraryPage(0)},[reader.id,reader.level,reader.groupShelf]);
@@ -113,8 +121,11 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     if(d.words.some(x=>x.readerId===reader.id&&normalize(x.word)===normalize(w.word.word)))return d;
     return {...d,words:[...d.words,{...w.word,readerId:reader.id,storyId:w.story.id,mastered:false}].slice(-5000)};
   });};
-  const onFinish=(session:Session)=>setData(d=>({...d,sessions:[session,...d.sessions].slice(0,5000),bookmarks:d.bookmarks.filter(b=>!(b.readerId===session.readerId&&b.storyId===session.storyId))}));
-  const saveBookmark=(page:number,seconds:number,sentence:number)=>setData(d=>({...d,bookmarks:[...d.bookmarks.filter(b=>b.readerId!==reader.id),{readerId:reader.id,storyId:storyId!,page,seconds,sentence}]}));
+  const onFinish=(session:Session)=>{
+    if(dailyStory)daily.completed('story');
+    setData(d=>({...d,sessions:[session,...d.sessions].slice(0,5000),bookmarks:d.bookmarks.filter(b=>!(b.readerId===session.readerId&&b.storyId===session.storyId))}));
+  };
+  const saveBookmark=(page:number,seconds:number,sentence:number)=>setData(d=>({...d,bookmarks:[...d.bookmarks.filter(b=>b.readerId!==reader.id),{readerId:reader.id,storyId:story!.id,page,seconds,sentence}]}));
   const visibleStories=stories.filter(s=>(!shortOnly||s.wordCount<=100)&&(filter==='All'||s.level===filter)&&(shelf==='All'||(shelf==='Unread'?!completed.has(s.id):favorites.has(s.id)))&&(genre==='All'||s.genre===genre)&&(region==='Everywhere'||s.region===region)&&storyMatches(s,search));
   const filtering=shortOnly||!!search.trim()||filter!=='All'||region!=='Everywhere'||genre!=='All';
   const pageCount=Math.max(1,Math.ceil(visibleStories.length/12));
@@ -168,8 +179,8 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     <ReadingWeek days={days} sessions={sessions}/>
     <View style={[styles.between,{gap:10,borderTopWidth:1,borderColor:C.line,paddingTop:8}]}>
       <View style={[styles.row,{gap:9,flex:1}]}>
-        <View style={{width:30,height:30,borderRadius:15,alignItems:'center',justifyContent:'center',backgroundColor:streak>0?C.sun:C.sand}}><Icon name="leaf" size={16} color={streak>0?C.sunInk:C.muted} weight={2.4}/></View>
-        <Text style={{fontFamily:F.ui,fontSize:14,lineHeight:20,fontWeight:'700',color:C.ink,flex:1}}>{streak>0?streak+' day'+(streak===1?'':'s')+' in a row':'Your next page counts'}</Text>
+        <View style={{width:30,height:30,borderRadius:15,alignItems:'center',justifyContent:'center',backgroundColor:C.mint}}><Icon name="leaf" size={16} color={C.green} weight={2.4}/></View>
+        <Text style={{fontFamily:F.ui,fontSize:14,lineHeight:20,fontWeight:'700',color:C.ink,flex:1}}>Read at your pace</Text>
       </View>
       <TextLink arrow label="See progress" onPress={()=>navigate('progress')}/>
     </View>
@@ -187,9 +198,16 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
 
   if(!ready||!fontsSettled)return <View style={{flex:1,alignItems:'center',justifyContent:'center',gap:18,backgroundColor:C.paper}}><SproutLogo size={56}/><ActivityIndicator color={C.green}/><Text style={styles.body}>Opening your reading room…</Text></View>;
   return <>
-    {pathReader===reader.id?<WordPath key={reader.id} reader={reader} history={practices} rate={settings.speechRate} saveError={!!saveError}
-      close={()=>setPathReader(null)}
+    {daily.screen==='done'?<RoutineDone growth={stats.growth} quiet={reader.quiet} saveError={!!saveError} explore={daily.pause}/>
+    :daily.screen==='paper'?<PaperActivity lesson={daily.lesson} timed={daily.controls.timeUp()} close={daily.pause} saveError={!!saveError}
+      finish={()=>daily.finish(()=>setData(d=>addPaperStep(d,reader.id)))}/>
+    :dailyWord||pathReader===reader.id?<WordPath key={reader.id}
+      reader={dailyWord&&!reader.path?{...reader,path:daily.run.draft}:reader}
+      history={practices} rate={settings.speechRate} saveError={!!saveError}
+      daily={dailyWord?{...daily.controls,paused:covered,storyTitle:routineStory.title}:undefined}
+      close={dailyWord?daily.pause:()=>setPathReader(null)}
       change={(draft,result)=>{
+        if(result&&dailyWord)daily.completed('word');
         const entry=result?{...result,id:'lesson-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),readerId:reader.id}:null;
         setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,path:draft}:r),
           ...(entry?{practices:[entry,...(d.practices??[])].slice(0,5000)}:{})}));
@@ -198,10 +216,10 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       initialPage={bookmark?.storyId===story.id?bookmark.page:0}
       initialSentence={bookmark?.storyId===story.id?bookmark.sentence:0}
       initialSeconds={bookmark?.storyId===story.id?bookmark.seconds??0:0}
-      paused={parentOpen||parentGate!==null||customEditorOpen||wordModal!==null}
-      onExit={()=>{setStoryId(null);setTab(readerReturnTab);}}
+      paused={covered} daily={dailyStory?daily.controls:undefined}
+      onExit={dailyStory?daily.pause:()=>{setStoryId(null);setTab(readerReturnTab);}}
       onBookmark={saveBookmark} onFinish={onFinish} onWord={(word,s,curated)=>setWordModal({word,story:s,curated})} onParent={openParent} onAskToListen={()=>setParentGate('listening')}/>
-    :!welcomed?<WelcomeScreen quiet={reader.quiet} onStart={()=>{navigate('library');setWelcomed(true)}} onParent={openParent}/>
+    :!welcomed?<WelcomeScreen quiet={reader.quiet} onStart={()=>setWelcomed(true)} onParent={openParent}/>
     :<View style={{flex:1,flexDirection:'row',backgroundColor:C.paper}}>
       {desktop&&!immersive&&<View style={{width:224,backgroundColor:C.white,borderRightWidth:1,borderColor:C.line}}><ScrollView contentContainerStyle={{flexGrow:1,paddingTop:30}} showsVerticalScrollIndicator={false}>
         <View style={{paddingHorizontal:24,marginBottom:34}}>{wordmark(36)}</View>
@@ -235,19 +253,16 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
             {saveError&&<Pressable accessibilityRole="button" onPress={openParent} style={{backgroundColor:C.coralTint,padding:16,borderRadius:R.md}}><Text style={{fontFamily:F.ui,fontSize:14,lineHeight:22,fontWeight:'700',color:C.coralInk}}>{saveError} Open the grown-up area for details.</Text></Pressable>}
 
             {tab==='home'&&<>
-              <HomeHero name={reader.name} width={contentWidth} compact={compact}
-                dateLabel={new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}
-                line={hasBookmark?'Pick up where you left off — Milo, Luna & Bibi saved your page.':'Milo, Luna & Bibi picked out stories just for you.'}/>
-              {(reader.path||(!hasBookmark&&!splitHero))&&<PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/>}
+              <RoutineCard name={reader.name} width={contentWidth} run={daily.run} lesson={daily.lesson}
+                storyTitle={routineStory.title} resume={daily.resume} open={daily.open}/>
               <View style={{flexDirection:splitHero?'row':'column',gap:splitHero?28:18,alignItems:'stretch'}}>
                 <View style={{width:heroWidth,gap:6}}>
                   <FeaturedStory story={continueStory} width={heroWidth} resumePage={hasBookmark?Math.min(bookmark!.page+1,continueStory.paragraphs.length):undefined} onRead={()=>startStory(continueStory.id)} favorite={favorites.has(continueStory.id)} onFavorite={()=>toggleFavorite(continueStory.id)}/>
                   <View style={[styles.between,{gap:12,paddingHorizontal:4}]}><View style={{flex:1}}><LevelMeta story={continueStory}/></View><TextLink label={planOpen?'Hide suggestion':'Why this story?'} onPress={()=>setPlanOpen(v=>!v)}/></View>
                   {planOpen&&<View style={{padding:18,backgroundColor:C.mint,borderRadius:R.lg,gap:8}}><Text style={{fontFamily:F.display,fontSize:18,lineHeight:24,color:C.greenDark}}>{hasBookmark?'Your bookmark is waiting':plan.headline}</Text><Body style={{color:C.ink}}>{hasBookmark?'This is the story you last left open. Finish at your own pace, or choose another story from the library.':plan.reason}</Body>{plan.readyToExploreNextBand&&<TextLink arrow label="Explore reading groups with a grown-up" onPress={openParent}/>}</View>}
                 </View>
-                {splitHero&&<View style={{width:310,gap:20}}>{!reader.path&&<PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/>}{dailyRhythm}</View>}
+                {splitHero&&<View style={{width:310,gap:20}}>{dailyRhythm}</View>}
               </View>
-              {!splitHero&&hasBookmark&&!reader.path&&<PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/>}
               {reader.level==='Starting'&&<View style={{...styles.between,backgroundColor:C.mint,gap:12,padding:16,borderRadius:R.lg,flexWrap:'wrap'}}>
                 <View style={{flex:1,minWidth:146,gap:4}}><Label>FIRST STEPS</Label><Heading style={{fontSize:21,lineHeight:26}}>Little books</Heading><Body style={{color:C.greenDark}}>Build a word and read a tiny tale.</Body></View>
                 <Button small label="Try a word" onPress={()=>openWorkshop('blend')}/>
@@ -395,7 +410,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
         {!desktop&&!immersive&&nav(true)}
       </View>
     </View>}
-    {parentOpen&&<ParentPanel data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
+    {parentOpen&&<ParentPanel data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
     {parentGate&&<ParentGate explainListening={parentGate==='listening'} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>{setParentGate(null);setParentOpen(true);}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);setParentOpen(true);}}/>}
     {customEditorOpen&&<CustomStoryEditor onClose={()=>{setCustomEditorOpen(false);setParentOpen(true);}} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
     {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={saveWord} onClose={()=>setWordModal(null)}/>}

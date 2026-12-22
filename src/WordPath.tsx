@@ -1,7 +1,9 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { View, ScrollView, Pressable, Platform } from 'react-native';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AppState, View, ScrollView, Pressable, Platform } from 'react-native';
 import { Body, Button, C, F, Heading, IconButton, Label, Text, R } from './ui';
 import { useReadingVoice } from './useReadingVoice';
+import { paperLink } from './daily-reading';
+import { createWordClock } from './word-clock';
 import type { PracticeResult, Reader } from './types';
 import {
   setNote,
@@ -58,7 +60,7 @@ function Boxes({
           <View
             style={{
               width: tap ? '100%' : large ? '21%' : '20%',
-              minWidth: 43,
+              minWidth: 44,
               maxWidth: large ? 76 : 58,
               alignItems: 'center',
               paddingVertical: large ? 14 : 8,
@@ -97,7 +99,7 @@ function Boxes({
               if (!filled) setBeat(i);
               tap(i);
             }}
-            style={{ width: '21%', minWidth: 43, maxWidth: 76 }}
+            style={{ width: '21%', minWidth: 44, maxWidth: 76 }}
           >
             {tile}
           </Pressable>
@@ -170,6 +172,37 @@ const esp = {
   read: 'Lee la historia. Busca una pista antes de elegir.',
 };
 
+function useWordClock(onTick?: () => void) {
+  const clock = useMemo(() => onTick && createWordClock(onTick), [onTick]);
+  useLayoutEffect(() => {
+    if (!clock) return;
+    const web = Platform.OS === 'web' && typeof document !== 'undefined';
+    const visibility = () => clock({ hidden: web && document.hidden });
+    const hide = () => clock({ hidden: true });
+    const app = AppState.addEventListener('change', state => clock({ active: state === 'active' }));
+    const blur = Platform.OS === 'android' && AppState.addEventListener('blur', () => clock({ focused: false }));
+    const focus = Platform.OS === 'android' && AppState.addEventListener('focus', () => clock({ focused: true }));
+    if (web) {
+      document.addEventListener('visibilitychange', visibility);
+      globalThis.addEventListener('pagehide', hide);
+      globalThis.addEventListener('pageshow', visibility);
+    }
+    clock({ active: AppState.currentState === 'active', hidden: web && document.hidden });
+    return () => {
+      clock({ active: false });
+      app.remove();
+      if (blur) blur.remove();
+      if (focus) focus.remove();
+      if (web) {
+        document.removeEventListener('visibilitychange', visibility);
+        globalThis.removeEventListener('pagehide', hide);
+        globalThis.removeEventListener('pageshow', visibility);
+      }
+    };
+  }, [clock]);
+  return clock;
+}
+
 export function WordPath({
   reader,
   history,
@@ -177,15 +210,24 @@ export function WordPath({
   change,
   close,
   saveError,
+  daily,
 }: Inputs & {
   rate: number;
   change: (d?: Draft, result?: Result) => void;
   close: () => void;
   saveError: boolean;
+  daily?: {
+    onTick: () => void;
+    timeUp: () => boolean;
+    onPaper: () => void;
+    onStory: () => void;
+    storyTitle: string;
+    paused: boolean;
+  };
 }) {
   const plan = pathPlan(history, reader.level);
   const [finished, finish] = useState<{ draft: Draft; choice: number } | null>(null);
-  const [browse, setBrowse] = useState(!reader.path && plan.waiting);
+  const [browse, setBrowse] = useState(!daily && !reader.path && plan.waiting);
   const [replacement, replace] = useState<Draft>();
   const [beat, setBeat] = useState(-1);
   const [hint, setHint] = useState('');
@@ -200,6 +242,13 @@ export function WordPath({
     step = d.step;
   const key = l.id + '-' + d.form + '-' + step + '-' + !!finished + '-' + browse;
   const voice = useReadingVoice(key);
+  const clock = useWordClock(daily?.onTick);
+  useLayoutEffect(() => {
+    clock?.({
+      paused: daily?.paused ?? true, speaking: voice.speaking, browsing: browse,
+      switching: !!replacement, finished: !!finished,
+    });
+  }, [clock, daily?.paused, voice.speaking, browse, replacement, finished]);
   const say = (text: string, speed = rate) => void voice.speak(text, speed);
   const target = step === 'model' ? l.model : step === 'build' ? l.guide : scene.target;
   const word = spelling(target);
@@ -219,7 +268,12 @@ export function WordPath({
     setBrowse(false);
     replace(undefined);
     answered.current = false;
+    // Save the next step first so a short routine can resume here later.
     change(newDraft);
+    if (daily?.timeUp()) {
+      clock?.({ switching: true });
+      daily.onPaper();
+    }
   }
   function choose(draft: Draft) {
     if (!finished && reader.path && reader.path.unit !== draft.unit) replace(draft);
@@ -241,6 +295,7 @@ export function WordPath({
   function complete(choice: number) {
     if (answered.current) return;
     answered.current = true;
+    clock?.({ finished: true });
     restart();
     finish({ draft: d, choice });
     change(undefined, score(d, choice));
@@ -255,6 +310,7 @@ export function WordPath({
       return;
     }
     void voice.stop();
+    clock?.({ active: false });
     close();
   }
   const index = ['model', 'build', 'spell', 'read'].indexOf(step);
@@ -274,12 +330,12 @@ export function WordPath({
       >
         <IconButton name="chevron-left" label={browse ? 'Back to lesson' : 'Close word lesson'} onPress={back} />
         <View style={{ flex: 1, gap: 3 }}>
-          <Label>{browse ? 'WORD LESSONS' : finished ? 'READ TOGETHER' : 'STEP ' + (index + 1) + ' OF 4'}</Label>
+          <Label>{daily ? 'Word lesson · 1 of 3' : browse ? 'WORD LESSONS' : finished ? 'READ TOGETHER' : 'STEP ' + (index + 1) + ' OF 4'}</Label>
           <Text style={{ fontSize: 19, color: C.ink, fontFamily: F.display }}>
             {browse ? 'Choose a sound' : l.title}
           </Text>
         </View>
-        {!browse && (
+        {!daily && !browse && (
           <Button
             small
             secondary
@@ -360,6 +416,17 @@ export function WordPath({
                 ))}
               </>
             )
+          ) : finished && daily ? (
+            <View style={{ ...panel, backgroundColor: C.mint }}>
+              <Label>{finished.choice === 0 ? 'YOU FOUND THE CLUE' : 'LET’S FIND THE CLUE TOGETHER'}</Label>
+              <Heading style={title}>{scene.choices[0]}</Heading>
+              <Body>{scene.why}</Body>
+              {daily.timeUp() ? (
+                <Button sunny label="Go to paper" onPress={daily.onPaper} />
+              ) : (
+                <Button sunny label={'Read ' + daily.storyTitle} onPress={daily.onStory} />
+              )}
+            </View>
           ) : finished ? (
             <View style={panel}>
               <Label>{finished.choice === 0 ? 'YOU FOUND THE CLUE' : 'LET’S READ THAT AGAIN'}</Label>
@@ -674,6 +741,7 @@ export function FamilyPath({ reader, history, save }: Inputs & { save: (notes: P
     latest ??
     next;
   const l = selected.lesson;
+  const printable = paperLink(l.id);
   const note = reader.paper?.find((n) => n.unit === l.id);
   const noteFor = (value?: boolean) => save(setNote(reader.paper, l.id, value));
   const count = active.filter((i) => i.repeated).length;
@@ -733,14 +801,14 @@ export function FamilyPath({ reader, history, save }: Inputs & { save: (notes: P
             <Button small secondary label="Needed help" onPress={() => noteFor(false)} />
           </View>
         )}
-        {Platform.OS === 'web' && (
+        {Platform.OS === 'web' && printable && (
           <Button
             secondary
             label="Open printable lessons"
             icon="download"
             onPress={() =>
               window.open(
-                '/Sprout-Reading-at-home.pdf#page=' + (selected.index + 1),
+                printable,
                 '_blank',
                 'noopener,noreferrer',
               )

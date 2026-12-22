@@ -14,6 +14,7 @@ import { ReadingComfortSheet, readerFontFamily, readerPalette } from './ReadingC
 
 type Props = {
   quiet?:boolean;
+  daily?: { onTick: () => void; timeUp: () => boolean; onPaper: () => void };
   story: Story; readerId: string; settings: Settings; saveError: boolean; initialPage: number; initialSentence?: number; initialSeconds: number; paused: boolean;
   onExit: () => void; onBookmark: (page: number, seconds: number, sentence: number) => void; onFinish: (session: Session) => void;
   onWord: (word: Vocabulary, story: Story, curated: boolean) => void; onParent: () => void; onAskToListen: () => void;
@@ -42,7 +43,7 @@ function ReaderControl({ label, accessibilityLabel, icon, trailingIcon, onPress,
   </Pressable>;
 }
 
-export function ReaderScreen({ quiet,story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onParent, onAskToListen, onComfortChange }: Props) {
+export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onParent, onAskToListen, onComfortChange }: Props) {
   const { width, height, fontScale } = useWindowDimensions();
   const palette = readerPalette(settings.theme);
   const fontFamily = readerFontFamily(settings.font);
@@ -54,6 +55,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   const [selected, setSelected] = useState<number | null>(null);
   const [seconds, setSeconds] = useState(Math.max(0, Math.min(86400, initialSeconds)));
   const [active, setActive] = useState(() => Platform.OS === 'web' && typeof document !== 'undefined' ? !document.hidden : AppState.currentState !== 'background' && AppState.currentState !== 'inactive');
+  const windowFocused = useRef(true);
   const [busy, setBusy] = useState(false);
   const [takingBreak, setTakingBreak] = useState(false);
   const [comfortOpen, setComfortOpen] = useState(false);
@@ -75,6 +77,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   const focus = !!settings.sentenceFocus;
   const previous = readingStep(pages, page, focusedIndex, focus, -1);
   const nextStep = readingStep(pages, page, focusedIndex, focus, 1);
+  const nextLabel = nextStep.endsPage && daily?.timeUp() ? 'Go to paper' : nextStep.label;
   const readingText = settings.sentenceFocus ? sentences[focusedIndex] : pageText;
   const words = useMemo(() => [...readingText.matchAll(/\S+/gu)].map(word => ({ text: word[0], start: word.index ?? 0, end: (word.index ?? 0) + word[0].length })), [readingText]);
   const alignment = useMemo(() => alignReading(readingText, voice.transcript), [readingText, voice.transcript]);
@@ -120,15 +123,34 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
     if (Platform.OS === 'web' && typeof document !== 'undefined') document.addEventListener('visibilitychange', visibility);
     return () => { sub.remove(); if (Platform.OS === 'web' && typeof document !== 'undefined') document.removeEventListener('visibilitychange', visibility); };
   }, []);
+  // The daily clock counts only new seconds. A bookmark can include earlier visits.
+  const tick = React.useEffectEvent(() => {
+    setSeconds(value => Math.min(86400, value + 1));
+    daily?.onTick();
+  });
   // Cancel synchronously when a sheet opens. A queued tick must not count
   // while the page is covered, including during the microphone permission UI.
   useLayoutEffect(() => {
-    if (!clockRunning) return;
-    let running = true;
-    const timer = setInterval(() => {
-      if (running) setSeconds(value => Math.min(86400, value + 1));
-    }, 1000);
-    return () => { running = false; clearInterval(timer); };
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const start = () => {
+      if (!clockRunning || timer !== undefined) return;
+      const id = setInterval(() => { if (timer === id) tick(); }, 1000);
+      timer = id;
+    };
+    const stop = () => {
+      if (timer !== undefined) clearInterval(timer);
+      timer = undefined;
+    };
+    // Android can stay active under the notification shade. Remember focus
+    // across other pauses without interfering with microphone permission.
+    const blur = Platform.OS === 'android' && AppState.addEventListener('blur', () => { windowFocused.current = false; stop(); });
+    const focus = Platform.OS === 'android' && AppState.addEventListener('focus', () => { windowFocused.current = true; start(); });
+    if (windowFocused.current) start();
+    return () => {
+      stop();
+      if (blur) blur.remove();
+      if (focus) focus.remove();
+    };
   }, [clockRunning]);
   useEffect(() => { if (suspended) void voice.stop(); }, [suspended, voice.stop]);
   useEffect(() => { if (voice.status === 'listening') usedListening.current = true; }, [voice.status]);
@@ -145,6 +167,12 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   const move = (step: ReturnType<typeof readingStep>) => transition(() => {
     if (step.disabled) return;
     voice.reset();
+    if (step.endsPage && daily?.timeUp()) {
+      // The next unread page, or the final page when the quiz still lies ahead.
+      onBookmark(step.page, seconds, step.sentence);
+      daily.onPaper();
+      return;
+    }
     if (step.quiz) {
       onBookmark(page, seconds, focusedIndex);
       setMode('quiz');
@@ -202,7 +230,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
         <ReaderControl icon="chevron-left" accessibilityLabel={mode === 'result' ? 'Close results' : saveError ? 'Close story' : 'Save my place and close'} disabled={busy} palette={palette} onPress={() => void exit()} style={{ width: 44, minHeight: 44, paddingHorizontal: 0, borderRadius: 22, backgroundColor: palette.soft }}/>
         <View style={{ flex: 1, paddingHorizontal: 8, gap: 1 }}>
           <Text numberOfLines={1} style={{ fontFamily: F.display, fontSize: 18, lineHeight: 24, color: palette.ink }}>{story.title}</Text>
-          <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 18, fontWeight: '700', color: palette.muted }}>{mode === 'reading' ? `Page ${page + 1} of ${story.paragraphs.length}` : mode === 'quiz' ? `Story question ${questionIndex + 1} of ${story.questions.length}` : 'Story complete'}</Text>
+          <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 18, fontWeight: '700', color: palette.muted }}>{mode === 'reading' ? `${daily ? 'Story · ' : ''}Page ${page + 1} of ${story.paragraphs.length}` : mode === 'quiz' ? `Story question ${questionIndex + 1} of ${story.questions.length}` : 'Story complete'}</Text>
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel="Make reading comfortable" accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { setComfortOpen(true); void voice.stop(); }} style={({ pressed }) => ({ width: 52, minHeight: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.soft, opacity: busy ? .35 : pressed ? .65 : 1 })}>
           <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 21, lineHeight: 27, color: palette.accent }}>Aa</Text>
@@ -338,7 +366,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
 
         {mode === 'result' && <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', alignItems: 'center', paddingTop: 8 }}>
           <BuddyBadge size={150} tint={palette.soft}/>
-          <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent, marginTop: 18 }}>{quiet?'STORY COMPLETE':'ONE STEP FOR YOUR GARDEN'}</Text>
+          <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent, marginTop: 18 }}>{quiet || daily ? 'STORY COMPLETE' : 'ONE STEP FOR YOUR GARDEN'}</Text>
           <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: compact ? 34 : 42, lineHeight: compact ? 42 : 51, color: palette.ink, textAlign: 'center', marginTop: 6 }}>A story well read.</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 26, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: 10 }}>You finished {story.title} and answered {correct} of {story.questions.length} questions correctly.</Text>
           <View accessible accessibilityLabel={`${correct} of ${story.questions.length} stars`} style={{ flexDirection: 'row', gap: 10, marginTop: 22 }}>
@@ -351,7 +379,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
             <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>{correct}/{story.questions.length}</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story questions</Text></View>
           </View>
           <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, textAlign: 'center', color: palette.muted, marginTop: 20 }}>A little practice is something to be proud of.</Text>
-          {story.vocabulary.length > 0 && <View style={{ width: '100%', marginTop: 32, gap: 10 }}>
+          {!daily && story.vocabulary.length > 0 && <View style={{ width: '100%', marginTop: 32, gap: 10 }}>
             <Text style={{ fontFamily: F.display, fontSize: 23, lineHeight: 30, color: palette.ink, marginBottom: 4 }}>Words to take with you</Text>
             {story.vocabulary.map(word => <Pressable key={word.word} accessibilityRole="button" accessibilityLabel={`Hear and explore ${word.word}`} onPress={() => onWord(word, story, true)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 58, paddingVertical: 12, paddingLeft: 18, paddingRight: 14, borderRadius: R.md, borderWidth: 1.5, borderColor: palette.line, backgroundColor: palette.surface, opacity: pressed ? .65 : 1 })}>
               <Text style={{ fontFamily: F.display, fontSize: 21, lineHeight: 28, color: palette.ink, flex: 1 }}>{word.word}</Text><Icon name="volume" size={20} color={palette.accent} weight={2.3}/>
@@ -377,14 +405,15 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9, justifyContent: 'space-between' }}>
               <ReaderControl label={wideToolbar ? previous.label : undefined} accessibilityLabel={previous.label} icon="chevron-left" palette={palette} disabled={previous.disabled || busy} onPress={() => void move(previous)} style={{ minWidth: 44, paddingHorizontal: wideToolbar ? 10 : 0 }}/>
               <ReaderControl label="Pause" accessibilityLabel="Take a break" icon="pause" small palette={palette} disabled={busy} onPress={takeBreak} style={{ paddingHorizontal: 5 }}/>
-              <ReaderControl testID="next-page" label={nextStep.label} variant="primary" palette={palette} disabled={busy} onPress={() => void move(nextStep)} style={{ flex: wideToolbar ? undefined : 1, maxWidth: 230, minWidth: wideToolbar ? 148 : undefined, paddingHorizontal: compact ? 13 : 20 }}/>
+              <ReaderControl testID="next-page" label={nextLabel} variant="primary" palette={palette} disabled={busy} onPress={() => void move(nextStep)} style={{ flex: wideToolbar ? undefined : 1, maxWidth: 230, minWidth: wideToolbar ? 148 : undefined, paddingHorizontal: compact ? 13 : 20 }}/>
             </View>
           </View>)}
         {mode === 'quiz' && <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 18, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
           <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{selected === null ? 'Choose one answer.' : selected === story.questions[questionIndex].correctIndex ? 'That’s right!' : 'Read the clue.'}</Text>
           <ReaderControl label={questionIndex === story.questions.length - 1 ? 'Finish my story' : 'Next question'} variant="primary" palette={palette} onPress={() => void nextQuestion()} disabled={selected === null || busy} style={{ flexShrink: 1, maxWidth: compact ? 180 : 240, paddingHorizontal: 12 }}/>
         </View>}
-        {mode === 'result' && <ReaderControl label="Close story" icon="leaf" variant="primary" palette={palette} onPress={() => void exit()} style={{ alignSelf: 'center', width: '100%', maxWidth: 440 }}/>}
+        {mode === 'result' && <ReaderControl label={daily ? 'Go to paper' : 'Close story'} icon="leaf" variant="primary" palette={palette} disabled={busy}
+          onPress={() => daily ? void transition(daily.onPaper) : void exit()} style={{ alignSelf: 'center', width: '100%', maxWidth: 440 }}/>}
       </View>
     </View>
     {comfortOpen && <ReadingComfortSheet settings={settings} onChange={onComfortChange} onClose={() => setComfortOpen(false)}/>}

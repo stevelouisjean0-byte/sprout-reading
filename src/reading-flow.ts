@@ -21,13 +21,13 @@ export function readingSentences(text: string): string[] {
 }
 
 
-// One reversible path through the story. A page ends only after its final sentence.
+// Only a forward step past the final sentence can end a page for daily reading.
 export function readingStep(pages: string[][], page: number, sentence: number, focus: boolean, direction: -1 | 1) {
   const count = pages[page].length;
   const current = Math.max(0, Math.min(sentence, count - 1));
   const next = current + direction;
   if (focus && next >= 0 && next < count) {
-    return { page, sentence: next, label: direction === 1 ? 'Next sentence' : 'Previous sentence', disabled: false, quiz: false };
+    return { page, sentence: next, label: direction === 1 ? 'Next sentence' : 'Previous sentence', disabled: false, quiz: false, endsPage: false };
   }
   const dest = page + direction;
   const quiz = dest === pages.length;
@@ -37,6 +37,7 @@ export function readingStep(pages: string[][], page: number, sentence: number, f
     label: quiz ? 'Story questions' : direction === 1 ? 'Next page' : 'Previous page',
     disabled: dest < 0,
     quiz,
+    endsPage: direction === 1,
   };
 }
 

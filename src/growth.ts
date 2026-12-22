@@ -382,10 +382,10 @@ export function skillReport(history: PracticeResult[], stories: Story[]) {
   }
   return [...rows.values()];
 }
-export function garden(sessions: Session[], practices: PracticeResult[], words: SavedWord[]) {
+export function garden(sessions: Session[], practices: PracticeResult[], words: SavedWord[], paperSteps = 0) {
   const leaves = sessions.length,
     drops = words.filter((w) => w.mastered).length,
     rounds = practices.length;
-  const growth = leaves + rounds + drops;
-  return { leaves, rounds, drops, growth, blooms: Math.floor(growth / 3), next: 3 - (growth % 3) };
+  const growth = leaves + rounds + drops + paperSteps;
+  return { leaves, rounds, drops, paperSteps, growth, blooms: Math.floor(growth / 3), next: 3 - (growth % 3) };
 }

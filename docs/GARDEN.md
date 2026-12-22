@@ -18,7 +18,7 @@ These are themes from individual public reviews of other learning apps. They gui
 2. In Library, filter to **100 words or fewer** and choose **Surprise me**. Inside the story, choose **Guide me**, hear the underlined word, then use **Next word**. This works with listening switched off. Speech recognition remains optional and can make mistakes.
 3. Save two vocabulary words with different meanings. In Saved words, choose **Quiz me on my words**. At least one word must still be marked for practice.
 4. In Practice, explore counting to 20, completing number patterns or adding to 10. Try Spanish directions with the device's Spanish voice. Stories and vocabulary remain in English.
-5. Open Progress. Each story completion, finished practice round and word currently marked known counts as one step. Every three steps grow a flower. There is no daily deadline. Switching a word back to practice changes the total.
+5. Open Progress. Each finished story, practice round, paper activity and word currently marked known counts as one step. [Daily reading](DAILY-READING.md) ends with paper practice. Every three steps grow a flower. There is no daily deadline. Switching a word back to practice changes the total.
 6. In the grown-up area, try **Start reading check-in**. Stop whenever the reader needs a break. The suggestion uses up to six comprehension answers. It cannot measure grade level, fluency or dyslexia. The adult makes the decision. The skill report compares up to three recent rounds per skill with up to three preceding rounds. Single-book rounds and longer rounds can differ in size, so compare the denominators as well.
 
 ## Privacy and verification
