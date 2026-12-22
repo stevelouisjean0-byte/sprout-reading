@@ -1,0 +1,1268 @@
+{
+ "storyId": "a-story-worth-saving",
+ "duration": 109.58,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 18.48,
+   "words": [
+    {
+     "word": "Talia,",
+     "start": 0.0,
+     "end": 0.48
+    },
+    {
+     "word": "a",
+     "start": 0.94,
+     "end": 1.08
+    },
+    {
+     "word": "Din\u00e9",
+     "start": 1.08,
+     "end": 1.32
+    },
+    {
+     "word": "girl",
+     "start": 1.32,
+     "end": 1.84
+    },
+    {
+     "word": "living",
+     "start": 1.84,
+     "end": 2.14
+    },
+    {
+     "word": "in",
+     "start": 2.14,
+     "end": 2.36
+    },
+    {
+     "word": "Arizona,",
+     "start": 2.36,
+     "end": 2.8
+    },
+    {
+     "word": "found",
+     "start": 3.62,
+     "end": 3.96
+    },
+    {
+     "word": "a",
+     "start": 3.96,
+     "end": 4.16
+    },
+    {
+     "word": "photograph",
+     "start": 4.16,
+     "end": 4.6
+    },
+    {
+     "word": "of",
+     "start": 4.6,
+     "end": 5.04
+    },
+    {
+     "word": "her",
+     "start": 5.04,
+     "end": 5.22
+    },
+    {
+     "word": "grandfather",
+     "start": 5.22,
+     "end": 5.76
+    },
+    {
+     "word": "beside",
+     "start": 5.76,
+     "end": 6.32
+    },
+    {
+     "word": "a",
+     "start": 6.32,
+     "end": 6.58
+    },
+    {
+     "word": "bicycle.",
+     "start": 6.58,
+     "end": 7.12
+    },
+    {
+     "word": "The",
+     "start": 8.1,
+     "end": 8.34
+    },
+    {
+     "word": "tires",
+     "start": 8.34,
+     "end": 8.8
+    },
+    {
+     "word": "looked",
+     "start": 8.8,
+     "end": 9.14
+    },
+    {
+     "word": "enormous",
+     "start": 9.14,
+     "end": 10.12
+    },
+    {
+     "word": "next",
+     "start": 10.12,
+     "end": 10.6
+    },
+    {
+     "word": "to",
+     "start": 10.6,
+     "end": 10.86
+    },
+    {
+     "word": "the",
+     "start": 10.86,
+     "end": 11.0
+    },
+    {
+     "word": "small",
+     "start": 11.0,
+     "end": 11.34
+    },
+    {
+     "word": "boy",
+     "start": 11.34,
+     "end": 11.68
+    },
+    {
+     "word": "in",
+     "start": 11.68,
+     "end": 11.88
+    },
+    {
+     "word": "the",
+     "start": 11.88,
+     "end": 11.98
+    },
+    {
+     "word": "picture.",
+     "start": 11.98,
+     "end": 12.32
+    },
+    {
+     "word": "She",
+     "start": 13.2,
+     "end": 13.54
+    },
+    {
+     "word": "wanted",
+     "start": 13.54,
+     "end": 13.8
+    },
+    {
+     "word": "to",
+     "start": 13.8,
+     "end": 14.06
+    },
+    {
+     "word": "record",
+     "start": 14.06,
+     "end": 14.62
+    },
+    {
+     "word": "his",
+     "start": 14.62,
+     "end": 14.88
+    },
+    {
+     "word": "memory",
+     "start": 14.88,
+     "end": 15.36
+    },
+    {
+     "word": "for",
+     "start": 15.36,
+     "end": 15.76
+    },
+    {
+     "word": "a",
+     "start": 15.76,
+     "end": 15.98
+    },
+    {
+     "word": "school",
+     "start": 15.98,
+     "end": 16.34
+    },
+    {
+     "word": "project",
+     "start": 16.34,
+     "end": 16.94
+    },
+    {
+     "word": "about",
+     "start": 16.94,
+     "end": 17.26
+    },
+    {
+     "word": "family",
+     "start": 17.26,
+     "end": 17.8
+    },
+    {
+     "word": "objects.",
+     "start": 17.8,
+     "end": 18.48
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 19.42,
+   "end": 35.72,
+   "words": [
+    {
+     "word": "Before",
+     "start": 19.42,
+     "end": 19.92
+    },
+    {
+     "word": "opening",
+     "start": 19.92,
+     "end": 20.48
+    },
+    {
+     "word": "the",
+     "start": 20.48,
+     "end": 20.72
+    },
+    {
+     "word": "recorder",
+     "start": 20.72,
+     "end": 21.2
+    },
+    {
+     "word": "on",
+     "start": 21.2,
+     "end": 21.5
+    },
+    {
+     "word": "her",
+     "start": 21.5,
+     "end": 21.66
+    },
+    {
+     "word": "tablet,",
+     "start": 21.66,
+     "end": 22.1
+    },
+    {
+     "word": "Talia",
+     "start": 22.7,
+     "end": 23.14
+    },
+    {
+     "word": "asked",
+     "start": 23.14,
+     "end": 23.54
+    },
+    {
+     "word": "whether",
+     "start": 23.54,
+     "end": 23.78
+    },
+    {
+     "word": "he",
+     "start": 23.78,
+     "end": 24.04
+    },
+    {
+     "word": "wanted",
+     "start": 24.04,
+     "end": 24.34
+    },
+    {
+     "word": "to",
+     "start": 24.34,
+     "end": 24.6
+    },
+    {
+     "word": "tell",
+     "start": 24.6,
+     "end": 24.82
+    },
+    {
+     "word": "the",
+     "start": 24.82,
+     "end": 25.02
+    },
+    {
+     "word": "story.",
+     "start": 25.02,
+     "end": 25.46
+    },
+    {
+     "word": "She",
+     "start": 26.04,
+     "end": 26.32
+    },
+    {
+     "word": "explained",
+     "start": 26.32,
+     "end": 26.76
+    },
+    {
+     "word": "who",
+     "start": 26.76,
+     "end": 27.1
+    },
+    {
+     "word": "would",
+     "start": 27.1,
+     "end": 27.32
+    },
+    {
+     "word": "hear",
+     "start": 27.32,
+     "end": 27.6
+    },
+    {
+     "word": "it.",
+     "start": 27.6,
+     "end": 27.9
+    },
+    {
+     "word": "Grandfather",
+     "start": 28.58,
+     "end": 29.1
+    },
+    {
+     "word": "agreed",
+     "start": 29.1,
+     "end": 29.62
+    },
+    {
+     "word": "to",
+     "start": 29.62,
+     "end": 29.9
+    },
+    {
+     "word": "talk",
+     "start": 29.9,
+     "end": 30.14
+    },
+    {
+     "word": "about",
+     "start": 30.14,
+     "end": 30.4
+    },
+    {
+     "word": "his",
+     "start": 30.4,
+     "end": 30.68
+    },
+    {
+     "word": "first",
+     "start": 30.68,
+     "end": 30.98
+    },
+    {
+     "word": "bicycle,",
+     "start": 30.98,
+     "end": 31.58
+    },
+    {
+     "word": "but",
+     "start": 32.1,
+     "end": 32.4
+    },
+    {
+     "word": "wanted",
+     "start": 32.4,
+     "end": 32.86
+    },
+    {
+     "word": "to",
+     "start": 32.86,
+     "end": 33.08
+    },
+    {
+     "word": "listen",
+     "start": 33.08,
+     "end": 33.48
+    },
+    {
+     "word": "to",
+     "start": 33.48,
+     "end": 33.74
+    },
+    {
+     "word": "the",
+     "start": 33.74,
+     "end": 33.88
+    },
+    {
+     "word": "recording",
+     "start": 33.88,
+     "end": 34.36
+    },
+    {
+     "word": "before",
+     "start": 34.36,
+     "end": 34.76
+    },
+    {
+     "word": "she",
+     "start": 34.76,
+     "end": 35.08
+    },
+    {
+     "word": "shared",
+     "start": 35.08,
+     "end": 35.44
+    },
+    {
+     "word": "it.",
+     "start": 35.44,
+     "end": 35.72
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 36.32,
+   "end": 54.64,
+   "words": [
+    {
+     "word": "He",
+     "start": 36.32,
+     "end": 36.54
+    },
+    {
+     "word": "remembered",
+     "start": 36.54,
+     "end": 36.92
+    },
+    {
+     "word": "saving",
+     "start": 36.92,
+     "end": 37.6
+    },
+    {
+     "word": "coins",
+     "start": 37.6,
+     "end": 38.18
+    },
+    {
+     "word": "in",
+     "start": 38.18,
+     "end": 38.46
+    },
+    {
+     "word": "a",
+     "start": 38.46,
+     "end": 38.58
+    },
+    {
+     "word": "jar",
+     "start": 38.58,
+     "end": 39.0
+    },
+    {
+     "word": "and",
+     "start": 39.0,
+     "end": 39.38
+    },
+    {
+     "word": "choosing",
+     "start": 39.38,
+     "end": 40.06
+    },
+    {
+     "word": "a",
+     "start": 40.06,
+     "end": 40.36
+    },
+    {
+     "word": "secondhand",
+     "start": 40.36,
+     "end": 40.68
+    },
+    {
+     "word": "blue",
+     "start": 40.98,
+     "end": 41.36
+    },
+    {
+     "word": "bicycle.",
+     "start": 41.36,
+     "end": 42.0
+    },
+    {
+     "word": "Its",
+     "start": 42.84,
+     "end": 43.04
+    },
+    {
+     "word": "bell",
+     "start": 43.04,
+     "end": 43.32
+    },
+    {
+     "word": "made",
+     "start": 43.32,
+     "end": 43.62
+    },
+    {
+     "word": "a",
+     "start": 43.62,
+     "end": 43.8
+    },
+    {
+     "word": "weak,",
+     "start": 43.8,
+     "end": 44.14
+    },
+    {
+     "word": "squeaky",
+     "start": 44.48,
+     "end": 44.92
+    },
+    {
+     "word": "sound.",
+     "start": 44.92,
+     "end": 45.36
+    },
+    {
+     "word": "Talia",
+     "start": 46.1,
+     "end": 46.42
+    },
+    {
+     "word": "nearly",
+     "start": 46.42,
+     "end": 46.88
+    },
+    {
+     "word": "interrupted",
+     "start": 46.88,
+     "end": 47.64
+    },
+    {
+     "word": "to",
+     "start": 47.64,
+     "end": 47.92
+    },
+    {
+     "word": "ask",
+     "start": 47.92,
+     "end": 48.16
+    },
+    {
+     "word": "about",
+     "start": 48.16,
+     "end": 48.42
+    },
+    {
+     "word": "the",
+     "start": 48.42,
+     "end": 48.62
+    },
+    {
+     "word": "price,",
+     "start": 48.62,
+     "end": 49.06
+    },
+    {
+     "word": "then",
+     "start": 49.52,
+     "end": 49.84
+    },
+    {
+     "word": "noticed",
+     "start": 49.84,
+     "end": 50.38
+    },
+    {
+     "word": "him",
+     "start": 50.38,
+     "end": 50.64
+    },
+    {
+     "word": "smiling",
+     "start": 50.64,
+     "end": 51.22
+    },
+    {
+     "word": "at",
+     "start": 51.22,
+     "end": 51.5
+    },
+    {
+     "word": "the",
+     "start": 51.5,
+     "end": 51.64
+    },
+    {
+     "word": "photograph.",
+     "start": 51.64,
+     "end": 52.1
+    },
+    {
+     "word": "She",
+     "start": 52.8,
+     "end": 53.08
+    },
+    {
+     "word": "waited",
+     "start": 53.08,
+     "end": 53.46
+    },
+    {
+     "word": "for",
+     "start": 53.46,
+     "end": 53.76
+    },
+    {
+     "word": "him",
+     "start": 53.76,
+     "end": 53.94
+    },
+    {
+     "word": "to",
+     "start": 53.94,
+     "end": 54.1
+    },
+    {
+     "word": "continue.",
+     "start": 54.1,
+     "end": 54.64
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 55.36,
+   "end": 71.12,
+   "words": [
+    {
+     "word": "He",
+     "start": 55.36,
+     "end": 55.76
+    },
+    {
+     "word": "described",
+     "start": 55.76,
+     "end": 56.2
+    },
+    {
+     "word": "practicing",
+     "start": 56.2,
+     "end": 56.92
+    },
+    {
+     "word": "in",
+     "start": 56.92,
+     "end": 57.28
+    },
+    {
+     "word": "a",
+     "start": 57.28,
+     "end": 57.44
+    },
+    {
+     "word": "quiet",
+     "start": 57.44,
+     "end": 57.82
+    },
+    {
+     "word": "yard",
+     "start": 57.82,
+     "end": 58.34
+    },
+    {
+     "word": "with",
+     "start": 58.34,
+     "end": 58.62
+    },
+    {
+     "word": "his",
+     "start": 58.62,
+     "end": 58.82
+    },
+    {
+     "word": "cousin.",
+     "start": 58.82,
+     "end": 59.24
+    },
+    {
+     "word": "When",
+     "start": 59.96,
+     "end": 60.2
+    },
+    {
+     "word": "the",
+     "start": 60.2,
+     "end": 60.32
+    },
+    {
+     "word": "bicycle",
+     "start": 60.32,
+     "end": 60.74
+    },
+    {
+     "word": "finally",
+     "start": 60.74,
+     "end": 61.44
+    },
+    {
+     "word": "stayed",
+     "start": 61.44,
+     "end": 61.84
+    },
+    {
+     "word": "upright,",
+     "start": 61.84,
+     "end": 62.3
+    },
+    {
+     "word": "he",
+     "start": 62.94,
+     "end": 63.12
+    },
+    {
+     "word": "rode",
+     "start": 63.12,
+     "end": 63.36
+    },
+    {
+     "word": "straight",
+     "start": 63.36,
+     "end": 63.92
+    },
+    {
+     "word": "into",
+     "start": 63.92,
+     "end": 64.32
+    },
+    {
+     "word": "an",
+     "start": 64.32,
+     "end": 64.5
+    },
+    {
+     "word": "empty",
+     "start": 64.5,
+     "end": 65.0
+    },
+    {
+     "word": "washing",
+     "start": 65.0,
+     "end": 65.48
+    },
+    {
+     "word": "basket.",
+     "start": 65.48,
+     "end": 66.0
+    },
+    {
+     "word": "Both",
+     "start": 66.58,
+     "end": 66.94
+    },
+    {
+     "word": "children",
+     "start": 66.94,
+     "end": 67.38
+    },
+    {
+     "word": "laughed",
+     "start": 67.38,
+     "end": 67.76
+    },
+    {
+     "word": "so",
+     "start": 67.76,
+     "end": 68.22
+    },
+    {
+     "word": "hard",
+     "start": 68.22,
+     "end": 68.62
+    },
+    {
+     "word": "that",
+     "start": 68.62,
+     "end": 68.84
+    },
+    {
+     "word": "they",
+     "start": 68.84,
+     "end": 69.0
+    },
+    {
+     "word": "had",
+     "start": 69.0,
+     "end": 69.16
+    },
+    {
+     "word": "to",
+     "start": 69.16,
+     "end": 69.28
+    },
+    {
+     "word": "sit",
+     "start": 69.28,
+     "end": 69.56
+    },
+    {
+     "word": "down",
+     "start": 69.56,
+     "end": 69.96
+    },
+    {
+     "word": "before",
+     "start": 69.96,
+     "end": 70.26
+    },
+    {
+     "word": "trying",
+     "start": 70.26,
+     "end": 70.72
+    },
+    {
+     "word": "again.",
+     "start": 70.72,
+     "end": 71.12
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 72.08,
+   "end": 88.96,
+   "words": [
+    {
+     "word": "Afterward,",
+     "start": 72.08,
+     "end": 72.88
+    },
+    {
+     "word": "they",
+     "start": 73.0,
+     "end": 73.22
+    },
+    {
+     "word": "played",
+     "start": 73.22,
+     "end": 73.52
+    },
+    {
+     "word": "the",
+     "start": 73.52,
+     "end": 73.74
+    },
+    {
+     "word": "recording",
+     "start": 73.74,
+     "end": 74.18
+    },
+    {
+     "word": "together.",
+     "start": 74.18,
+     "end": 74.68
+    },
+    {
+     "word": "Grandfather",
+     "start": 75.42,
+     "end": 75.92
+    },
+    {
+     "word": "asked",
+     "start": 75.92,
+     "end": 76.36
+    },
+    {
+     "word": "Talia",
+     "start": 76.36,
+     "end": 76.84
+    },
+    {
+     "word": "to",
+     "start": 76.84,
+     "end": 77.12
+    },
+    {
+     "word": "remove",
+     "start": 77.12,
+     "end": 77.56
+    },
+    {
+     "word": "a",
+     "start": 77.56,
+     "end": 77.8
+    },
+    {
+     "word": "detail",
+     "start": 77.8,
+     "end": 78.16
+    },
+    {
+     "word": "about",
+     "start": 78.16,
+     "end": 78.6
+    },
+    {
+     "word": "his",
+     "start": 78.6,
+     "end": 78.86
+    },
+    {
+     "word": "cousin.",
+     "start": 78.86,
+     "end": 79.28
+    },
+    {
+     "word": "She",
+     "start": 79.84,
+     "end": 80.1
+    },
+    {
+     "word": "did,",
+     "start": 80.1,
+     "end": 80.42
+    },
+    {
+     "word": "then",
+     "start": 80.78,
+     "end": 81.02
+    },
+    {
+     "word": "checked",
+     "start": 81.02,
+     "end": 81.44
+    },
+    {
+     "word": "the",
+     "start": 81.44,
+     "end": 81.68
+    },
+    {
+     "word": "edited",
+     "start": 81.68,
+     "end": 82.02
+    },
+    {
+     "word": "version",
+     "start": 82.02,
+     "end": 82.5
+    },
+    {
+     "word": "with",
+     "start": 82.5,
+     "end": 82.9
+    },
+    {
+     "word": "him.",
+     "start": 82.9,
+     "end": 83.12
+    },
+    {
+     "word": "He",
+     "start": 83.54,
+     "end": 83.92
+    },
+    {
+     "word": "chose",
+     "start": 83.92,
+     "end": 84.22
+    },
+    {
+     "word": "a",
+     "start": 84.22,
+     "end": 84.42
+    },
+    {
+     "word": "short",
+     "start": 84.42,
+     "end": 84.8
+    },
+    {
+     "word": "part",
+     "start": 84.8,
+     "end": 85.16
+    },
+    {
+     "word": "for",
+     "start": 85.16,
+     "end": 85.42
+    },
+    {
+     "word": "her",
+     "start": 85.42,
+     "end": 85.6
+    },
+    {
+     "word": "class",
+     "start": 85.6,
+     "end": 85.98
+    },
+    {
+     "word": "and",
+     "start": 85.98,
+     "end": 86.34
+    },
+    {
+     "word": "kept",
+     "start": 86.34,
+     "end": 87.0
+    },
+    {
+     "word": "the",
+     "start": 87.0,
+     "end": 87.2
+    },
+    {
+     "word": "longer",
+     "start": 87.2,
+     "end": 87.6
+    },
+    {
+     "word": "memory",
+     "start": 87.6,
+     "end": 88.1
+    },
+    {
+     "word": "for",
+     "start": 88.1,
+     "end": 88.38
+    },
+    {
+     "word": "the",
+     "start": 88.38,
+     "end": 88.52
+    },
+    {
+     "word": "family.",
+     "start": 88.52,
+     "end": 88.96
+    }
+   ]
+  },
+  {
+   "paragraph": 5,
+   "start": 89.68,
+   "end": 109.58,
+   "words": [
+    {
+     "word": "At",
+     "start": 89.68,
+     "end": 90.22
+    },
+    {
+     "word": "school,",
+     "start": 90.22,
+     "end": 90.66
+    },
+    {
+     "word": "Talia",
+     "start": 91.1,
+     "end": 91.38
+    },
+    {
+     "word": "shared",
+     "start": 91.38,
+     "end": 91.76
+    },
+    {
+     "word": "the",
+     "start": 91.76,
+     "end": 91.96
+    },
+    {
+     "word": "approved",
+     "start": 91.96,
+     "end": 92.36
+    },
+    {
+     "word": "clip",
+     "start": 92.36,
+     "end": 92.82
+    },
+    {
+     "word": "beside",
+     "start": 92.82,
+     "end": 93.26
+    },
+    {
+     "word": "a",
+     "start": 93.26,
+     "end": 93.5
+    },
+    {
+     "word": "copy",
+     "start": 93.5,
+     "end": 93.82
+    },
+    {
+     "word": "of",
+     "start": 93.82,
+     "end": 94.02
+    },
+    {
+     "word": "the",
+     "start": 94.02,
+     "end": 94.16
+    },
+    {
+     "word": "photograph.",
+     "start": 94.16,
+     "end": 94.64
+    },
+    {
+     "word": "Her",
+     "start": 95.52,
+     "end": 95.64
+    },
+    {
+     "word": "grandfather's",
+     "start": 95.64,
+     "end": 96.44
+    },
+    {
+     "word": "squeaky-bell",
+     "start": 96.44,
+     "end": 97.02
+    },
+    {
+     "word": "impression",
+     "start": 97.26,
+     "end": 97.86
+    },
+    {
+     "word": "made",
+     "start": 97.86,
+     "end": 98.26
+    },
+    {
+     "word": "everyone",
+     "start": 98.26,
+     "end": 98.92
+    },
+    {
+     "word": "smile.",
+     "start": 98.92,
+     "end": 99.62
+    },
+    {
+     "word": "She",
+     "start": 100.38,
+     "end": 100.6
+    },
+    {
+     "word": "had",
+     "start": 100.6,
+     "end": 100.76
+    },
+    {
+     "word": "saved",
+     "start": 100.76,
+     "end": 101.1
+    },
+    {
+     "word": "something",
+     "start": 101.1,
+     "end": 101.4
+    },
+    {
+     "word": "important",
+     "start": 101.4,
+     "end": 102.16
+    },
+    {
+     "word": "without",
+     "start": 102.56,
+     "end": 102.94
+    },
+    {
+     "word": "claiming",
+     "start": 102.94,
+     "end": 103.54
+    },
+    {
+     "word": "every",
+     "start": 103.54,
+     "end": 104.28
+    },
+    {
+     "word": "part",
+     "start": 104.28,
+     "end": 104.7
+    },
+    {
+     "word": "of",
+     "start": 104.7,
+     "end": 104.88
+    },
+    {
+     "word": "it.",
+     "start": 104.88,
+     "end": 105.08
+    },
+    {
+     "word": "The",
+     "start": 105.7,
+     "end": 105.88
+    },
+    {
+     "word": "storyteller",
+     "start": 105.88,
+     "end": 106.58
+    },
+    {
+     "word": "still",
+     "start": 106.58,
+     "end": 107.02
+    },
+    {
+     "word": "had",
+     "start": 107.02,
+     "end": 107.34
+    },
+    {
+     "word": "a",
+     "start": 107.34,
+     "end": 107.48
+    },
+    {
+     "word": "say",
+     "start": 107.48,
+     "end": 107.82
+    },
+    {
+     "word": "in",
+     "start": 107.82,
+     "end": 108.16
+    },
+    {
+     "word": "where",
+     "start": 108.16,
+     "end": 108.46
+    },
+    {
+     "word": "his",
+     "start": 108.46,
+     "end": 108.74
+    },
+    {
+     "word": "words",
+     "start": 108.74,
+     "end": 109.12
+    },
+    {
+     "word": "traveled.",
+     "start": 109.12,
+     "end": 109.58
+    }
+   ]
+  }
+ ]
+}

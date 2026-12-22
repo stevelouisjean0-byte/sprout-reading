@@ -1,0 +1,444 @@
+{
+ "storyId": "the-library-cat",
+ "duration": 33.02,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 5.5,
+   "words": [
+    {
+     "word": "Ana",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "word": "visits",
+     "start": 0.24,
+     "end": 0.52
+    },
+    {
+     "word": "the",
+     "start": 0.52,
+     "end": 0.84
+    },
+    {
+     "word": "library",
+     "start": 0.84,
+     "end": 1.18
+    },
+    {
+     "word": "in",
+     "start": 1.18,
+     "end": 1.58
+    },
+    {
+     "word": "her",
+     "start": 1.58,
+     "end": 1.78
+    },
+    {
+     "word": "Miami",
+     "start": 1.78,
+     "end": 2.14
+    },
+    {
+     "word": "neighborhood",
+     "start": 2.14,
+     "end": 2.54
+    },
+    {
+     "word": "with",
+     "start": 2.54,
+     "end": 2.84
+    },
+    {
+     "word": "Grandpa.",
+     "start": 2.84,
+     "end": 3.08
+    },
+    {
+     "word": "She",
+     "start": 3.84,
+     "end": 4.06
+    },
+    {
+     "word": "looks",
+     "start": 4.06,
+     "end": 4.36
+    },
+    {
+     "word": "for",
+     "start": 4.36,
+     "end": 4.56
+    },
+    {
+     "word": "a",
+     "start": 4.56,
+     "end": 4.66
+    },
+    {
+     "word": "book",
+     "start": 4.66,
+     "end": 4.84
+    },
+    {
+     "word": "about",
+     "start": 4.84,
+     "end": 5.04
+    },
+    {
+     "word": "the",
+     "start": 5.04,
+     "end": 5.22
+    },
+    {
+     "word": "sea.",
+     "start": 5.22,
+     "end": 5.5
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 6.26,
+   "end": 12.64,
+   "words": [
+    {
+     "word": "Beside",
+     "start": 6.26,
+     "end": 6.6
+    },
+    {
+     "word": "a",
+     "start": 6.6,
+     "end": 6.74
+    },
+    {
+     "word": "low",
+     "start": 6.74,
+     "end": 7.02
+    },
+    {
+     "word": "shelf,",
+     "start": 7.02,
+     "end": 7.38
+    },
+    {
+     "word": "an",
+     "start": 7.66,
+     "end": 7.72
+    },
+    {
+     "word": "orange",
+     "start": 7.72,
+     "end": 8.08
+    },
+    {
+     "word": "cat",
+     "start": 8.08,
+     "end": 8.52
+    },
+    {
+     "word": "sleeps",
+     "start": 8.52,
+     "end": 8.82
+    },
+    {
+     "word": "on",
+     "start": 8.82,
+     "end": 9.08
+    },
+    {
+     "word": "a",
+     "start": 9.08,
+     "end": 9.18
+    },
+    {
+     "word": "cushion.",
+     "start": 9.18,
+     "end": 9.38
+    },
+    {
+     "word": "\u201cThat",
+     "start": 10.08,
+     "end": 10.42
+    },
+    {
+     "word": "is",
+     "start": 10.42,
+     "end": 10.74
+    },
+    {
+     "word": "Mango,\u201d",
+     "start": 10.74,
+     "end": 11.24
+    },
+    {
+     "word": "the",
+     "start": 11.68,
+     "end": 11.82
+    },
+    {
+     "word": "librarian",
+     "start": 11.82,
+     "end": 12.24
+    },
+    {
+     "word": "whispers.",
+     "start": 12.24,
+     "end": 12.64
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 13.6,
+   "end": 21.92,
+   "words": [
+    {
+     "word": "Ana",
+     "start": 13.6,
+     "end": 13.9
+    },
+    {
+     "word": "sits",
+     "start": 13.9,
+     "end": 14.22
+    },
+    {
+     "word": "nearby",
+     "start": 14.22,
+     "end": 14.64
+    },
+    {
+     "word": "and",
+     "start": 14.64,
+     "end": 15.12
+    },
+    {
+     "word": "opens",
+     "start": 15.12,
+     "end": 15.44
+    },
+    {
+     "word": "her",
+     "start": 15.44,
+     "end": 15.64
+    },
+    {
+     "word": "book.",
+     "start": 15.64,
+     "end": 15.88
+    },
+    {
+     "word": "She",
+     "start": 16.5,
+     "end": 16.6
+    },
+    {
+     "word": "reads",
+     "start": 16.6,
+     "end": 16.8
+    },
+    {
+     "word": "softly",
+     "start": 16.8,
+     "end": 17.28
+    },
+    {
+     "word": "about",
+     "start": 17.28,
+     "end": 17.58
+    },
+    {
+     "word": "a",
+     "start": 17.58,
+     "end": 17.74
+    },
+    {
+     "word": "boat.",
+     "start": 17.74,
+     "end": 18.02
+    },
+    {
+     "word": "Mango",
+     "start": 18.72,
+     "end": 19.1
+    },
+    {
+     "word": "opens",
+     "start": 19.1,
+     "end": 19.72
+    },
+    {
+     "word": "one",
+     "start": 19.72,
+     "end": 20.08
+    },
+    {
+     "word": "eye,",
+     "start": 20.08,
+     "end": 20.54
+    },
+    {
+     "word": "then",
+     "start": 20.7,
+     "end": 21.04
+    },
+    {
+     "word": "closes",
+     "start": 21.04,
+     "end": 21.6
+    },
+    {
+     "word": "it.",
+     "start": 21.6,
+     "end": 21.92
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 22.6,
+   "end": 33.02,
+   "words": [
+    {
+     "word": "Grandpa",
+     "start": 22.6,
+     "end": 22.84
+    },
+    {
+     "word": "sits",
+     "start": 22.84,
+     "end": 23.18
+    },
+    {
+     "word": "with",
+     "start": 23.18,
+     "end": 23.42
+    },
+    {
+     "word": "Ana.",
+     "start": 23.42,
+     "end": 23.68
+    },
+    {
+     "word": "They",
+     "start": 24.04,
+     "end": 24.14
+    },
+    {
+     "word": "hear",
+     "start": 24.14,
+     "end": 24.32
+    },
+    {
+     "word": "a",
+     "start": 24.32,
+     "end": 24.46
+    },
+    {
+     "word": "low",
+     "start": 24.46,
+     "end": 24.82
+    },
+    {
+     "word": "purr.",
+     "start": 24.82,
+     "end": 25.52
+    },
+    {
+     "word": "\u201cI",
+     "start": 25.98,
+     "end": 26.3
+    },
+    {
+     "word": "think",
+     "start": 26.3,
+     "end": 26.54
+    },
+    {
+     "word": "Mango",
+     "start": 26.54,
+     "end": 27.04
+    },
+    {
+     "word": "likes",
+     "start": 27.04,
+     "end": 27.56
+    },
+    {
+     "word": "this",
+     "start": 27.56,
+     "end": 27.88
+    },
+    {
+     "word": "part,\u201d",
+     "start": 27.88,
+     "end": 28.18
+    },
+    {
+     "word": "Ana",
+     "start": 28.6,
+     "end": 28.8
+    },
+    {
+     "word": "whispers.",
+     "start": 28.8,
+     "end": 29.22
+    },
+    {
+     "word": "She",
+     "start": 30.02,
+     "end": 30.12
+    },
+    {
+     "word": "turns",
+     "start": 30.12,
+     "end": 30.42
+    },
+    {
+     "word": "the",
+     "start": 30.42,
+     "end": 30.58
+    },
+    {
+     "word": "page",
+     "start": 30.58,
+     "end": 30.8
+    },
+    {
+     "word": "slowly,",
+     "start": 30.8,
+     "end": 31.16
+    },
+    {
+     "word": "and",
+     "start": 31.16,
+     "end": 31.88
+    },
+    {
+     "word": "they",
+     "start": 31.88,
+     "end": 32.14
+    },
+    {
+     "word": "read",
+     "start": 32.14,
+     "end": 32.42
+    },
+    {
+     "word": "on",
+     "start": 32.42,
+     "end": 32.66
+    },
+    {
+     "word": "together.",
+     "start": 32.66,
+     "end": 33.02
+    }
+   ]
+  }
+ ]
+}

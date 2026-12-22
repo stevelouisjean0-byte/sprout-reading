@@ -1,0 +1,1273 @@
+{
+ "storyId": "the-museum-of-small-things",
+ "duration": 105.26,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 19.2,
+   "words": [
+    {
+     "word": "\u00c9mile",
+     "start": 0.0,
+     "end": 0.48
+    },
+    {
+     "word": "was",
+     "start": 0.48,
+     "end": 0.84
+    },
+    {
+     "word": "preparing",
+     "start": 0.84,
+     "end": 1.36
+    },
+    {
+     "word": "a",
+     "start": 1.36,
+     "end": 1.6
+    },
+    {
+     "word": "small",
+     "start": 1.6,
+     "end": 2.02
+    },
+    {
+     "word": "memory",
+     "start": 2.02,
+     "end": 2.52
+    },
+    {
+     "word": "display",
+     "start": 2.52,
+     "end": 3.04
+    },
+    {
+     "word": "for",
+     "start": 3.04,
+     "end": 3.34
+    },
+    {
+     "word": "his",
+     "start": 3.34,
+     "end": 3.52
+    },
+    {
+     "word": "class",
+     "start": 3.52,
+     "end": 3.9
+    },
+    {
+     "word": "in",
+     "start": 3.9,
+     "end": 4.18
+    },
+    {
+     "word": "Montr\u00e9al.",
+     "start": 4.18,
+     "end": 4.5
+    },
+    {
+     "word": "His",
+     "start": 5.6,
+     "end": 5.84
+    },
+    {
+     "word": "Haitian",
+     "start": 5.84,
+     "end": 6.36
+    },
+    {
+     "word": "Canadian",
+     "start": 6.36,
+     "end": 6.76
+    },
+    {
+     "word": "family",
+     "start": 6.76,
+     "end": 7.26
+    },
+    {
+     "word": "helped",
+     "start": 7.26,
+     "end": 7.56
+    },
+    {
+     "word": "him",
+     "start": 7.56,
+     "end": 7.72
+    },
+    {
+     "word": "choose",
+     "start": 7.72,
+     "end": 8.06
+    },
+    {
+     "word": "three",
+     "start": 8.06,
+     "end": 8.44
+    },
+    {
+     "word": "objects:",
+     "start": 8.44,
+     "end": 8.96
+    },
+    {
+     "word": "an",
+     "start": 9.52,
+     "end": 9.66
+    },
+    {
+     "word": "old",
+     "start": 9.66,
+     "end": 9.8
+    },
+    {
+     "word": "bus",
+     "start": 9.8,
+     "end": 10.16
+    },
+    {
+     "word": "ticket,",
+     "start": 10.16,
+     "end": 10.52
+    },
+    {
+     "word": "a",
+     "start": 10.96,
+     "end": 11.12
+    },
+    {
+     "word": "recipe",
+     "start": 11.12,
+     "end": 11.44
+    },
+    {
+     "word": "notebook,",
+     "start": 11.44,
+     "end": 11.94
+    },
+    {
+     "word": "and",
+     "start": 12.36,
+     "end": 12.68
+    },
+    {
+     "word": "a",
+     "start": 12.68,
+     "end": 12.88
+    },
+    {
+     "word": "toy",
+     "start": 12.88,
+     "end": 13.12
+    },
+    {
+     "word": "boat.",
+     "start": 13.12,
+     "end": 13.4
+    },
+    {
+     "word": "He",
+     "start": 14.24,
+     "end": 14.44
+    },
+    {
+     "word": "wrote",
+     "start": 14.44,
+     "end": 14.64
+    },
+    {
+     "word": "one",
+     "start": 14.64,
+     "end": 15.1
+    },
+    {
+     "word": "bold",
+     "start": 15.1,
+     "end": 15.58
+    },
+    {
+     "word": "label",
+     "start": 15.58,
+     "end": 16.02
+    },
+    {
+     "word": "for",
+     "start": 16.02,
+     "end": 16.26
+    },
+    {
+     "word": "each:",
+     "start": 16.26,
+     "end": 16.54
+    },
+    {
+     "word": "travel,",
+     "start": 17.06,
+     "end": 17.38
+    },
+    {
+     "word": "food,",
+     "start": 17.82,
+     "end": 18.2
+    },
+    {
+     "word": "and",
+     "start": 18.68,
+     "end": 18.8
+    },
+    {
+     "word": "play.",
+     "start": 18.8,
+     "end": 19.2
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 20.24,
+   "end": 33.64,
+   "words": [
+    {
+     "word": "Then",
+     "start": 20.24,
+     "end": 20.64
+    },
+    {
+     "word": "he",
+     "start": 20.64,
+     "end": 21.0
+    },
+    {
+     "word": "asked",
+     "start": 21.0,
+     "end": 21.32
+    },
+    {
+     "word": "his",
+     "start": 21.32,
+     "end": 21.56
+    },
+    {
+     "word": "grandmother",
+     "start": 21.56,
+     "end": 21.96
+    },
+    {
+     "word": "about",
+     "start": 21.96,
+     "end": 22.28
+    },
+    {
+     "word": "the",
+     "start": 22.28,
+     "end": 22.46
+    },
+    {
+     "word": "bus",
+     "start": 22.46,
+     "end": 22.68
+    },
+    {
+     "word": "ticket.",
+     "start": 22.68,
+     "end": 22.98
+    },
+    {
+     "word": "She",
+     "start": 23.62,
+     "end": 23.86
+    },
+    {
+     "word": "had",
+     "start": 23.86,
+     "end": 24.08
+    },
+    {
+     "word": "kept",
+     "start": 24.08,
+     "end": 24.38
+    },
+    {
+     "word": "it",
+     "start": 24.38,
+     "end": 24.56
+    },
+    {
+     "word": "from",
+     "start": 24.56,
+     "end": 24.74
+    },
+    {
+     "word": "the",
+     "start": 24.74,
+     "end": 24.88
+    },
+    {
+     "word": "day",
+     "start": 24.88,
+     "end": 25.06
+    },
+    {
+     "word": "she",
+     "start": 25.06,
+     "end": 25.24
+    },
+    {
+     "word": "started",
+     "start": 25.24,
+     "end": 25.56
+    },
+    {
+     "word": "a",
+     "start": 25.56,
+     "end": 25.76
+    },
+    {
+     "word": "new",
+     "start": 25.76,
+     "end": 25.88
+    },
+    {
+     "word": "job.",
+     "start": 25.88,
+     "end": 26.24
+    },
+    {
+     "word": "\u00c9mile's",
+     "start": 27.12,
+     "end": 27.66
+    },
+    {
+     "word": "uncle",
+     "start": 27.66,
+     "end": 27.98
+    },
+    {
+     "word": "remembered",
+     "start": 27.98,
+     "end": 28.44
+    },
+    {
+     "word": "that",
+     "start": 28.44,
+     "end": 28.8
+    },
+    {
+     "word": "evening",
+     "start": 28.8,
+     "end": 29.06
+    },
+    {
+     "word": "too.",
+     "start": 29.06,
+     "end": 29.42
+    },
+    {
+     "word": "He",
+     "start": 29.96,
+     "end": 30.18
+    },
+    {
+     "word": "had",
+     "start": 30.18,
+     "end": 30.36
+    },
+    {
+     "word": "waited",
+     "start": 30.36,
+     "end": 30.7
+    },
+    {
+     "word": "by",
+     "start": 30.7,
+     "end": 30.98
+    },
+    {
+     "word": "the",
+     "start": 30.98,
+     "end": 31.12
+    },
+    {
+     "word": "window,",
+     "start": 31.12,
+     "end": 31.44
+    },
+    {
+     "word": "eager",
+     "start": 31.82,
+     "end": 32.18
+    },
+    {
+     "word": "to",
+     "start": 32.18,
+     "end": 32.46
+    },
+    {
+     "word": "hear",
+     "start": 32.46,
+     "end": 32.68
+    },
+    {
+     "word": "about",
+     "start": 32.68,
+     "end": 32.86
+    },
+    {
+     "word": "her",
+     "start": 32.86,
+     "end": 33.06
+    },
+    {
+     "word": "first",
+     "start": 33.06,
+     "end": 33.32
+    },
+    {
+     "word": "day.",
+     "start": 33.32,
+     "end": 33.64
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 34.48,
+   "end": 50.96,
+   "words": [
+    {
+     "word": "The",
+     "start": 34.48,
+     "end": 34.76
+    },
+    {
+     "word": "ticket",
+     "start": 34.76,
+     "end": 35.08
+    },
+    {
+     "word": "meant",
+     "start": 35.08,
+     "end": 35.48
+    },
+    {
+     "word": "a",
+     "start": 35.48,
+     "end": 35.74
+    },
+    {
+     "word": "beginning",
+     "start": 35.74,
+     "end": 36.18
+    },
+    {
+     "word": "to",
+     "start": 36.18,
+     "end": 36.58
+    },
+    {
+     "word": "Grandmother",
+     "start": 36.58,
+     "end": 36.98
+    },
+    {
+     "word": "and",
+     "start": 36.98,
+     "end": 37.82
+    },
+    {
+     "word": "a",
+     "start": 37.82,
+     "end": 38.06
+    },
+    {
+     "word": "long",
+     "start": 38.06,
+     "end": 38.44
+    },
+    {
+     "word": "afternoon",
+     "start": 38.44,
+     "end": 38.92
+    },
+    {
+     "word": "of",
+     "start": 38.92,
+     "end": 39.14
+    },
+    {
+     "word": "waiting",
+     "start": 39.14,
+     "end": 39.5
+    },
+    {
+     "word": "to",
+     "start": 39.5,
+     "end": 39.86
+    },
+    {
+     "word": "his",
+     "start": 39.86,
+     "end": 40.04
+    },
+    {
+     "word": "uncle.",
+     "start": 40.04,
+     "end": 40.3
+    },
+    {
+     "word": "Neither",
+     "start": 41.1,
+     "end": 41.56
+    },
+    {
+     "word": "memory",
+     "start": 41.56,
+     "end": 42.04
+    },
+    {
+     "word": "canceled",
+     "start": 42.04,
+     "end": 42.68
+    },
+    {
+     "word": "the",
+     "start": 42.68,
+     "end": 43.0
+    },
+    {
+     "word": "other.",
+     "start": 43.0,
+     "end": 43.22
+    },
+    {
+     "word": "\u00c9mile",
+     "start": 44.04,
+     "end": 44.42
+    },
+    {
+     "word": "crossed",
+     "start": 44.42,
+     "end": 44.88
+    },
+    {
+     "word": "out",
+     "start": 44.88,
+     "end": 45.24
+    },
+    {
+     "word": "his",
+     "start": 45.24,
+     "end": 45.46
+    },
+    {
+     "word": "single",
+     "start": 45.46,
+     "end": 45.84
+    },
+    {
+     "word": "label",
+     "start": 45.84,
+     "end": 46.18
+    },
+    {
+     "word": "and",
+     "start": 46.18,
+     "end": 46.76
+    },
+    {
+     "word": "made",
+     "start": 46.76,
+     "end": 46.94
+    },
+    {
+     "word": "room",
+     "start": 46.94,
+     "end": 47.22
+    },
+    {
+     "word": "for",
+     "start": 47.22,
+     "end": 47.48
+    },
+    {
+     "word": "two",
+     "start": 47.48,
+     "end": 47.94
+    },
+    {
+     "word": "short",
+     "start": 47.94,
+     "end": 48.38
+    },
+    {
+     "word": "accounts,",
+     "start": 48.38,
+     "end": 48.94
+    },
+    {
+     "word": "each",
+     "start": 49.28,
+     "end": 49.68
+    },
+    {
+     "word": "with",
+     "start": 49.68,
+     "end": 49.92
+    },
+    {
+     "word": "its",
+     "start": 49.92,
+     "end": 50.12
+    },
+    {
+     "word": "teller's",
+     "start": 50.12,
+     "end": 50.68
+    },
+    {
+     "word": "name.",
+     "start": 50.68,
+     "end": 50.96
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 51.92,
+   "end": 69.42,
+   "words": [
+    {
+     "word": "The",
+     "start": 51.92,
+     "end": 52.34
+    },
+    {
+     "word": "recipe",
+     "start": 52.34,
+     "end": 52.78
+    },
+    {
+     "word": "notebook",
+     "start": 52.78,
+     "end": 53.22
+    },
+    {
+     "word": "caused",
+     "start": 53.22,
+     "end": 53.68
+    },
+    {
+     "word": "another",
+     "start": 53.68,
+     "end": 54.04
+    },
+    {
+     "word": "surprise.",
+     "start": 54.04,
+     "end": 54.6
+    },
+    {
+     "word": "His",
+     "start": 55.2,
+     "end": 55.58
+    },
+    {
+     "word": "father",
+     "start": 55.58,
+     "end": 55.98
+    },
+    {
+     "word": "remembered",
+     "start": 55.98,
+     "end": 56.42
+    },
+    {
+     "word": "learning",
+     "start": 56.42,
+     "end": 56.96
+    },
+    {
+     "word": "to",
+     "start": 56.96,
+     "end": 57.22
+    },
+    {
+     "word": "cook",
+     "start": 57.22,
+     "end": 57.54
+    },
+    {
+     "word": "from",
+     "start": 57.54,
+     "end": 57.78
+    },
+    {
+     "word": "its",
+     "start": 57.78,
+     "end": 57.94
+    },
+    {
+     "word": "pages.",
+     "start": 57.94,
+     "end": 58.3
+    },
+    {
+     "word": "His",
+     "start": 59.02,
+     "end": 59.18
+    },
+    {
+     "word": "aunt",
+     "start": 59.18,
+     "end": 59.58
+    },
+    {
+     "word": "remembered",
+     "start": 59.58,
+     "end": 60.08
+    },
+    {
+     "word": "spilling",
+     "start": 60.08,
+     "end": 60.76
+    },
+    {
+     "word": "juice",
+     "start": 60.76,
+     "end": 61.24
+    },
+    {
+     "word": "across",
+     "start": 61.24,
+     "end": 61.62
+    },
+    {
+     "word": "a",
+     "start": 61.62,
+     "end": 61.88
+    },
+    {
+     "word": "corner",
+     "start": 61.88,
+     "end": 62.26
+    },
+    {
+     "word": "while",
+     "start": 62.26,
+     "end": 62.64
+    },
+    {
+     "word": "copying",
+     "start": 62.64,
+     "end": 63.18
+    },
+    {
+     "word": "a",
+     "start": 63.18,
+     "end": 63.42
+    },
+    {
+     "word": "recipe.",
+     "start": 63.42,
+     "end": 63.84
+    },
+    {
+     "word": "The",
+     "start": 64.6,
+     "end": 64.82
+    },
+    {
+     "word": "stain",
+     "start": 64.82,
+     "end": 65.24
+    },
+    {
+     "word": "that",
+     "start": 65.24,
+     "end": 65.58
+    },
+    {
+     "word": "\u00c9mile",
+     "start": 65.58,
+     "end": 66.02
+    },
+    {
+     "word": "had",
+     "start": 66.02,
+     "end": 66.28
+    },
+    {
+     "word": "nearly",
+     "start": 66.28,
+     "end": 66.72
+    },
+    {
+     "word": "hidden",
+     "start": 66.72,
+     "end": 67.24
+    },
+    {
+     "word": "was",
+     "start": 67.24,
+     "end": 67.78
+    },
+    {
+     "word": "part",
+     "start": 67.78,
+     "end": 68.22
+    },
+    {
+     "word": "of",
+     "start": 68.22,
+     "end": 68.42
+    },
+    {
+     "word": "the",
+     "start": 68.42,
+     "end": 68.54
+    },
+    {
+     "word": "notebook's",
+     "start": 68.54,
+     "end": 69.12
+    },
+    {
+     "word": "story.",
+     "start": 69.12,
+     "end": 69.42
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 70.34,
+   "end": 86.48,
+   "words": [
+    {
+     "word": "The",
+     "start": 70.34,
+     "end": 70.58
+    },
+    {
+     "word": "toy",
+     "start": 70.58,
+     "end": 70.82
+    },
+    {
+     "word": "boat",
+     "start": 70.82,
+     "end": 71.3
+    },
+    {
+     "word": "carried",
+     "start": 71.3,
+     "end": 71.74
+    },
+    {
+     "word": "\u00c9mile's",
+     "start": 71.74,
+     "end": 72.44
+    },
+    {
+     "word": "own",
+     "start": 72.44,
+     "end": 72.7
+    },
+    {
+     "word": "memory",
+     "start": 72.7,
+     "end": 73.14
+    },
+    {
+     "word": "of",
+     "start": 73.14,
+     "end": 73.38
+    },
+    {
+     "word": "a",
+     "start": 73.38,
+     "end": 73.54
+    },
+    {
+     "word": "rainy",
+     "start": 73.54,
+     "end": 73.94
+    },
+    {
+     "word": "afternoon.",
+     "start": 73.94,
+     "end": 74.58
+    },
+    {
+     "word": "He",
+     "start": 75.24,
+     "end": 75.48
+    },
+    {
+     "word": "and",
+     "start": 75.48,
+     "end": 75.66
+    },
+    {
+     "word": "his",
+     "start": 75.66,
+     "end": 75.82
+    },
+    {
+     "word": "cousin",
+     "start": 75.82,
+     "end": 76.16
+    },
+    {
+     "word": "had",
+     "start": 76.16,
+     "end": 76.42
+    },
+    {
+     "word": "repaired",
+     "start": 76.42,
+     "end": 76.94
+    },
+    {
+     "word": "its",
+     "start": 76.94,
+     "end": 77.2
+    },
+    {
+     "word": "loose",
+     "start": 77.2,
+     "end": 77.52
+    },
+    {
+     "word": "sail",
+     "start": 77.52,
+     "end": 78.0
+    },
+    {
+     "word": "before",
+     "start": 78.0,
+     "end": 78.34
+    },
+    {
+     "word": "floating",
+     "start": 78.34,
+     "end": 78.84
+    },
+    {
+     "word": "it",
+     "start": 78.84,
+     "end": 79.1
+    },
+    {
+     "word": "in",
+     "start": 79.1,
+     "end": 79.22
+    },
+    {
+     "word": "a",
+     "start": 79.22,
+     "end": 79.34
+    },
+    {
+     "word": "basin.",
+     "start": 79.34,
+     "end": 79.66
+    },
+    {
+     "word": "With",
+     "start": 80.36,
+     "end": 80.72
+    },
+    {
+     "word": "his",
+     "start": 80.72,
+     "end": 80.96
+    },
+    {
+     "word": "relatives'",
+     "start": 80.96,
+     "end": 81.58
+    },
+    {
+     "word": "permission,",
+     "start": 81.58,
+     "end": 81.96
+    },
+    {
+     "word": "he",
+     "start": 82.5,
+     "end": 82.64
+    },
+    {
+     "word": "arranged",
+     "start": 82.64,
+     "end": 83.14
+    },
+    {
+     "word": "the",
+     "start": 83.14,
+     "end": 83.36
+    },
+    {
+     "word": "objects",
+     "start": 83.36,
+     "end": 83.78
+    },
+    {
+     "word": "beside",
+     "start": 83.78,
+     "end": 84.18
+    },
+    {
+     "word": "photographs",
+     "start": 84.18,
+     "end": 84.74
+    },
+    {
+     "word": "and",
+     "start": 84.74,
+     "end": 85.36
+    },
+    {
+     "word": "their",
+     "start": 85.36,
+     "end": 85.5
+    },
+    {
+     "word": "different",
+     "start": 85.5,
+     "end": 85.88
+    },
+    {
+     "word": "descriptions.",
+     "start": 85.88,
+     "end": 86.48
+    }
+   ]
+  },
+  {
+   "paragraph": 5,
+   "start": 87.3,
+   "end": 105.26,
+   "words": [
+    {
+     "word": "At",
+     "start": 87.3,
+     "end": 87.76
+    },
+    {
+     "word": "school,",
+     "start": 87.76,
+     "end": 88.08
+    },
+    {
+     "word": "a",
+     "start": 88.44,
+     "end": 88.58
+    },
+    {
+     "word": "classmate",
+     "start": 88.58,
+     "end": 89.16
+    },
+    {
+     "word": "asked",
+     "start": 89.16,
+     "end": 89.52
+    },
+    {
+     "word": "which",
+     "start": 89.52,
+     "end": 89.88
+    },
+    {
+     "word": "label",
+     "start": 89.88,
+     "end": 90.36
+    },
+    {
+     "word": "was",
+     "start": 90.36,
+     "end": 90.64
+    },
+    {
+     "word": "the",
+     "start": 90.64,
+     "end": 90.8
+    },
+    {
+     "word": "right",
+     "start": 90.8,
+     "end": 91.1
+    },
+    {
+     "word": "one.",
+     "start": 91.1,
+     "end": 91.54
+    },
+    {
+     "word": "\u00c9mile",
+     "start": 92.24,
+     "end": 92.64
+    },
+    {
+     "word": "pointed",
+     "start": 92.64,
+     "end": 93.08
+    },
+    {
+     "word": "to",
+     "start": 93.08,
+     "end": 93.34
+    },
+    {
+     "word": "the",
+     "start": 93.34,
+     "end": 93.46
+    },
+    {
+     "word": "names",
+     "start": 93.46,
+     "end": 93.9
+    },
+    {
+     "word": "beneath",
+     "start": 93.9,
+     "end": 94.22
+    },
+    {
+     "word": "the",
+     "start": 94.22,
+     "end": 94.44
+    },
+    {
+     "word": "accounts.",
+     "start": 94.44,
+     "end": 94.8
+    },
+    {
+     "word": "\u201cThey",
+     "start": 95.6,
+     "end": 95.78
+    },
+    {
+     "word": "are",
+     "start": 95.78,
+     "end": 95.96
+    },
+    {
+     "word": "right",
+     "start": 95.96,
+     "end": 96.22
+    },
+    {
+     "word": "for",
+     "start": 96.22,
+     "end": 96.46
+    },
+    {
+     "word": "different",
+     "start": 96.46,
+     "end": 96.96
+    },
+    {
+     "word": "reasons,\u201d",
+     "start": 96.96,
+     "end": 97.72
+    },
+    {
+     "word": "he",
+     "start": 97.96,
+     "end": 98.04
+    },
+    {
+     "word": "explained.",
+     "start": 98.04,
+     "end": 98.46
+    },
+    {
+     "word": "His",
+     "start": 99.4,
+     "end": 99.6
+    },
+    {
+     "word": "museum",
+     "start": 99.6,
+     "end": 100.22
+    },
+    {
+     "word": "had",
+     "start": 100.22,
+     "end": 100.48
+    },
+    {
+     "word": "not",
+     "start": 100.48,
+     "end": 100.66
+    },
+    {
+     "word": "grown",
+     "start": 100.66,
+     "end": 101.04
+    },
+    {
+     "word": "larger,",
+     "start": 101.04,
+     "end": 101.74
+    },
+    {
+     "word": "but",
+     "start": 102.28,
+     "end": 102.48
+    },
+    {
+     "word": "it",
+     "start": 102.48,
+     "end": 102.78
+    },
+    {
+     "word": "had",
+     "start": 102.78,
+     "end": 102.92
+    },
+    {
+     "word": "gained",
+     "start": 102.92,
+     "end": 103.38
+    },
+    {
+     "word": "more",
+     "start": 103.38,
+     "end": 103.94
+    },
+    {
+     "word": "than",
+     "start": 103.94,
+     "end": 104.2
+    },
+    {
+     "word": "one",
+     "start": 104.2,
+     "end": 104.52
+    },
+    {
+     "word": "point",
+     "start": 104.52,
+     "end": 104.8
+    },
+    {
+     "word": "of",
+     "start": 104.8,
+     "end": 104.96
+    },
+    {
+     "word": "view.",
+     "start": 104.96,
+     "end": 105.26
+    }
+   ]
+  }
+ ]
+}

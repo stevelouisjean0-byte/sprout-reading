@@ -1,0 +1,836 @@
+{
+ "storyId": "the-rooftop-garden",
+ "duration": 72.48,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 14.72,
+   "words": [
+    {
+     "word": "Rafi",
+     "start": 0.0,
+     "end": 0.6
+    },
+    {
+     "word": "liked",
+     "start": 0.6,
+     "end": 1.16
+    },
+    {
+     "word": "visiting",
+     "start": 1.16,
+     "end": 1.66
+    },
+    {
+     "word": "the",
+     "start": 1.66,
+     "end": 1.98
+    },
+    {
+     "word": "enclosed",
+     "start": 1.98,
+     "end": 2.4
+    },
+    {
+     "word": "rooftop",
+     "start": 2.4,
+     "end": 3.04
+    },
+    {
+     "word": "of",
+     "start": 3.04,
+     "end": 3.44
+    },
+    {
+     "word": "his",
+     "start": 3.44,
+     "end": 3.62
+    },
+    {
+     "word": "apartment",
+     "start": 3.62,
+     "end": 4.06
+    },
+    {
+     "word": "building",
+     "start": 4.06,
+     "end": 4.56
+    },
+    {
+     "word": "in",
+     "start": 4.56,
+     "end": 5.02
+    },
+    {
+     "word": "Dhaka",
+     "start": 5.02,
+     "end": 5.46
+    },
+    {
+     "word": "with",
+     "start": 5.46,
+     "end": 6.16
+    },
+    {
+     "word": "his",
+     "start": 6.16,
+     "end": 6.36
+    },
+    {
+     "word": "grandmother.",
+     "start": 6.36,
+     "end": 6.74
+    },
+    {
+     "word": "One",
+     "start": 7.7,
+     "end": 7.96
+    },
+    {
+     "word": "morning,",
+     "start": 7.96,
+     "end": 8.4
+    },
+    {
+     "word": "neighbors",
+     "start": 8.88,
+     "end": 9.32
+    },
+    {
+     "word": "gathered",
+     "start": 9.32,
+     "end": 9.74
+    },
+    {
+     "word": "there",
+     "start": 9.74,
+     "end": 10.16
+    },
+    {
+     "word": "with",
+     "start": 10.16,
+     "end": 10.44
+    },
+    {
+     "word": "empty",
+     "start": 10.44,
+     "end": 10.96
+    },
+    {
+     "word": "plant",
+     "start": 10.96,
+     "end": 11.34
+    },
+    {
+     "word": "containers.",
+     "start": 11.34,
+     "end": 12.0
+    },
+    {
+     "word": "They",
+     "start": 12.76,
+     "end": 12.92
+    },
+    {
+     "word": "wanted",
+     "start": 12.92,
+     "end": 13.2
+    },
+    {
+     "word": "to",
+     "start": 13.2,
+     "end": 13.46
+    },
+    {
+     "word": "grow",
+     "start": 13.46,
+     "end": 13.7
+    },
+    {
+     "word": "a",
+     "start": 13.7,
+     "end": 13.88
+    },
+    {
+     "word": "garden",
+     "start": 13.88,
+     "end": 14.24
+    },
+    {
+     "word": "together.",
+     "start": 14.24,
+     "end": 14.72
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 15.78,
+   "end": 29.5,
+   "words": [
+    {
+     "word": "Everyone",
+     "start": 15.78,
+     "end": 16.14
+    },
+    {
+     "word": "had",
+     "start": 16.14,
+     "end": 16.5
+    },
+    {
+     "word": "a",
+     "start": 16.5,
+     "end": 16.64
+    },
+    {
+     "word": "different",
+     "start": 16.64,
+     "end": 16.92
+    },
+    {
+     "word": "idea.",
+     "start": 16.92,
+     "end": 17.44
+    },
+    {
+     "word": "One",
+     "start": 18.16,
+     "end": 18.36
+    },
+    {
+     "word": "neighbor",
+     "start": 18.36,
+     "end": 18.66
+    },
+    {
+     "word": "wanted",
+     "start": 18.66,
+     "end": 19.16
+    },
+    {
+     "word": "flowers",
+     "start": 19.16,
+     "end": 19.64
+    },
+    {
+     "word": "beside",
+     "start": 19.64,
+     "end": 20.08
+    },
+    {
+     "word": "the",
+     "start": 20.08,
+     "end": 20.38
+    },
+    {
+     "word": "door.",
+     "start": 20.38,
+     "end": 20.76
+    },
+    {
+     "word": "Another",
+     "start": 21.32,
+     "end": 21.62
+    },
+    {
+     "word": "wanted",
+     "start": 21.62,
+     "end": 22.16
+    },
+    {
+     "word": "leafy",
+     "start": 22.16,
+     "end": 22.68
+    },
+    {
+     "word": "greens",
+     "start": 22.68,
+     "end": 23.1
+    },
+    {
+     "word": "along",
+     "start": 23.1,
+     "end": 23.46
+    },
+    {
+     "word": "the",
+     "start": 23.46,
+     "end": 23.7
+    },
+    {
+     "word": "wall.",
+     "start": 23.7,
+     "end": 24.04
+    },
+    {
+     "word": "Rafi",
+     "start": 24.74,
+     "end": 25.3
+    },
+    {
+     "word": "noticed",
+     "start": 25.3,
+     "end": 25.66
+    },
+    {
+     "word": "that",
+     "start": 25.66,
+     "end": 26.06
+    },
+    {
+     "word": "their",
+     "start": 26.06,
+     "end": 26.32
+    },
+    {
+     "word": "drawings",
+     "start": 26.32,
+     "end": 26.74
+    },
+    {
+     "word": "left",
+     "start": 26.74,
+     "end": 27.16
+    },
+    {
+     "word": "no",
+     "start": 27.16,
+     "end": 27.64
+    },
+    {
+     "word": "clear",
+     "start": 27.64,
+     "end": 28.08
+    },
+    {
+     "word": "path",
+     "start": 28.08,
+     "end": 28.48
+    },
+    {
+     "word": "between",
+     "start": 28.48,
+     "end": 28.92
+    },
+    {
+     "word": "the",
+     "start": 28.92,
+     "end": 29.2
+    },
+    {
+     "word": "pots.",
+     "start": 29.2,
+     "end": 29.5
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 30.48,
+   "end": 43.96,
+   "words": [
+    {
+     "word": "He",
+     "start": 30.48,
+     "end": 30.66
+    },
+    {
+     "word": "asked",
+     "start": 30.66,
+     "end": 30.98
+    },
+    {
+     "word": "them",
+     "start": 30.98,
+     "end": 31.2
+    },
+    {
+     "word": "to",
+     "start": 31.2,
+     "end": 31.38
+    },
+    {
+     "word": "mark",
+     "start": 31.38,
+     "end": 31.66
+    },
+    {
+     "word": "a",
+     "start": 31.66,
+     "end": 31.86
+    },
+    {
+     "word": "walkway",
+     "start": 31.86,
+     "end": 32.4
+    },
+    {
+     "word": "first.",
+     "start": 32.4,
+     "end": 32.76
+    },
+    {
+     "word": "Grandmother",
+     "start": 33.66,
+     "end": 34.24
+    },
+    {
+     "word": "tried",
+     "start": 34.24,
+     "end": 34.62
+    },
+    {
+     "word": "the",
+     "start": 34.62,
+     "end": 34.86
+    },
+    {
+     "word": "path",
+     "start": 34.86,
+     "end": 35.26
+    },
+    {
+     "word": "with",
+     "start": 35.26,
+     "end": 35.48
+    },
+    {
+     "word": "her",
+     "start": 35.48,
+     "end": 35.66
+    },
+    {
+     "word": "walking",
+     "start": 35.66,
+     "end": 36.0
+    },
+    {
+     "word": "stick.",
+     "start": 36.0,
+     "end": 36.38
+    },
+    {
+     "word": "They",
+     "start": 37.1,
+     "end": 37.36
+    },
+    {
+     "word": "moved",
+     "start": 37.36,
+     "end": 37.66
+    },
+    {
+     "word": "two",
+     "start": 37.66,
+     "end": 38.02
+    },
+    {
+     "word": "containers",
+     "start": 38.02,
+     "end": 38.66
+    },
+    {
+     "word": "farther",
+     "start": 38.66,
+     "end": 39.14
+    },
+    {
+     "word": "apart",
+     "start": 39.14,
+     "end": 39.68
+    },
+    {
+     "word": "so",
+     "start": 39.68,
+     "end": 40.32
+    },
+    {
+     "word": "she",
+     "start": 40.32,
+     "end": 40.5
+    },
+    {
+     "word": "could",
+     "start": 40.5,
+     "end": 40.66
+    },
+    {
+     "word": "pass",
+     "start": 40.66,
+     "end": 41.02
+    },
+    {
+     "word": "comfortably",
+     "start": 41.02,
+     "end": 41.68
+    },
+    {
+     "word": "without",
+     "start": 41.68,
+     "end": 42.38
+    },
+    {
+     "word": "brushing",
+     "start": 42.38,
+     "end": 42.88
+    },
+    {
+     "word": "against",
+     "start": 42.88,
+     "end": 43.36
+    },
+    {
+     "word": "the",
+     "start": 43.36,
+     "end": 43.58
+    },
+    {
+     "word": "plants.",
+     "start": 43.58,
+     "end": 43.96
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 44.84,
+   "end": 58.42,
+   "words": [
+    {
+     "word": "Then",
+     "start": 44.84,
+     "end": 45.24
+    },
+    {
+     "word": "they",
+     "start": 45.24,
+     "end": 45.62
+    },
+    {
+     "word": "read",
+     "start": 45.62,
+     "end": 45.88
+    },
+    {
+     "word": "the",
+     "start": 45.88,
+     "end": 46.06
+    },
+    {
+     "word": "plant",
+     "start": 46.06,
+     "end": 46.32
+    },
+    {
+     "word": "labels",
+     "start": 46.32,
+     "end": 46.82
+    },
+    {
+     "word": "and",
+     "start": 46.82,
+     "end": 47.18
+    },
+    {
+     "word": "watched",
+     "start": 47.18,
+     "end": 47.88
+    },
+    {
+     "word": "where",
+     "start": 47.88,
+     "end": 48.14
+    },
+    {
+     "word": "sunlight",
+     "start": 48.14,
+     "end": 48.58
+    },
+    {
+     "word": "reached",
+     "start": 48.58,
+     "end": 49.14
+    },
+    {
+     "word": "the",
+     "start": 49.14,
+     "end": 49.38
+    },
+    {
+     "word": "roof.",
+     "start": 49.38,
+     "end": 49.64
+    },
+    {
+     "word": "Pots",
+     "start": 50.36,
+     "end": 50.72
+    },
+    {
+     "word": "that",
+     "start": 50.72,
+     "end": 50.98
+    },
+    {
+     "word": "needed",
+     "start": 50.98,
+     "end": 51.26
+    },
+    {
+     "word": "more",
+     "start": 51.26,
+     "end": 51.56
+    },
+    {
+     "word": "light",
+     "start": 51.56,
+     "end": 52.0
+    },
+    {
+     "word": "went",
+     "start": 52.0,
+     "end": 52.38
+    },
+    {
+     "word": "in",
+     "start": 52.38,
+     "end": 52.68
+    },
+    {
+     "word": "sunnier",
+     "start": 52.68,
+     "end": 53.24
+    },
+    {
+     "word": "places.",
+     "start": 53.24,
+     "end": 53.72
+    },
+    {
+     "word": "Rafi",
+     "start": 54.66,
+     "end": 55.08
+    },
+    {
+     "word": "made",
+     "start": 55.08,
+     "end": 55.28
+    },
+    {
+     "word": "a",
+     "start": 55.28,
+     "end": 55.42
+    },
+    {
+     "word": "chart",
+     "start": 55.42,
+     "end": 55.84
+    },
+    {
+     "word": "so",
+     "start": 55.84,
+     "end": 56.3
+    },
+    {
+     "word": "neighbors",
+     "start": 56.3,
+     "end": 56.72
+    },
+    {
+     "word": "could",
+     "start": 56.72,
+     "end": 57.02
+    },
+    {
+     "word": "share",
+     "start": 57.02,
+     "end": 57.34
+    },
+    {
+     "word": "watering",
+     "start": 57.34,
+     "end": 57.82
+    },
+    {
+     "word": "jobs.",
+     "start": 57.82,
+     "end": 58.42
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 59.4,
+   "end": 72.48,
+   "words": [
+    {
+     "word": "By",
+     "start": 59.4,
+     "end": 59.58
+    },
+    {
+     "word": "evening,",
+     "start": 59.58,
+     "end": 59.98
+    },
+    {
+     "word": "the",
+     "start": 60.48,
+     "end": 60.54
+    },
+    {
+     "word": "containers",
+     "start": 60.54,
+     "end": 61.02
+    },
+    {
+     "word": "were",
+     "start": 61.02,
+     "end": 61.38
+    },
+    {
+     "word": "in",
+     "start": 61.38,
+     "end": 61.5
+    },
+    {
+     "word": "place",
+     "start": 61.5,
+     "end": 61.84
+    },
+    {
+     "word": "and",
+     "start": 61.84,
+     "end": 62.48
+    },
+    {
+     "word": "the",
+     "start": 62.48,
+     "end": 62.62
+    },
+    {
+     "word": "walkway",
+     "start": 62.62,
+     "end": 63.1
+    },
+    {
+     "word": "was",
+     "start": 63.1,
+     "end": 63.36
+    },
+    {
+     "word": "clear.",
+     "start": 63.36,
+     "end": 63.72
+    },
+    {
+     "word": "Rafi",
+     "start": 64.5,
+     "end": 64.94
+    },
+    {
+     "word": "added",
+     "start": 64.94,
+     "end": 65.22
+    },
+    {
+     "word": "one",
+     "start": 65.22,
+     "end": 65.62
+    },
+    {
+     "word": "empty",
+     "start": 65.62,
+     "end": 66.18
+    },
+    {
+     "word": "square",
+     "start": 66.18,
+     "end": 66.64
+    },
+    {
+     "word": "to",
+     "start": 66.64,
+     "end": 66.92
+    },
+    {
+     "word": "the",
+     "start": 66.92,
+     "end": 67.06
+    },
+    {
+     "word": "chart",
+     "start": 67.06,
+     "end": 67.44
+    },
+    {
+     "word": "for",
+     "start": 67.44,
+     "end": 68.04
+    },
+    {
+     "word": "a",
+     "start": 68.04,
+     "end": 68.22
+    },
+    {
+     "word": "neighbor",
+     "start": 68.22,
+     "end": 68.44
+    },
+    {
+     "word": "who",
+     "start": 68.44,
+     "end": 68.66
+    },
+    {
+     "word": "was",
+     "start": 68.66,
+     "end": 68.86
+    },
+    {
+     "word": "away.",
+     "start": 68.86,
+     "end": 69.18
+    },
+    {
+     "word": "There",
+     "start": 69.98,
+     "end": 70.14
+    },
+    {
+     "word": "was",
+     "start": 70.14,
+     "end": 70.36
+    },
+    {
+     "word": "room",
+     "start": 70.36,
+     "end": 70.62
+    },
+    {
+     "word": "for",
+     "start": 70.62,
+     "end": 70.88
+    },
+    {
+     "word": "one",
+     "start": 70.88,
+     "end": 71.34
+    },
+    {
+     "word": "more",
+     "start": 71.34,
+     "end": 71.74
+    },
+    {
+     "word": "gardener.",
+     "start": 71.74,
+     "end": 72.48
+    }
+   ]
+  }
+ ]
+}

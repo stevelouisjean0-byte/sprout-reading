@@ -77,7 +77,8 @@
     "wordCount": 72,
     "region": "Europe",
     "setting": "Bristol, England",
-    "genre": "Fiction"
+    "genre": "Fiction",
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "room-on-the-bench",
@@ -157,7 +158,8 @@
     "wordCount": 74,
     "region": "North America",
     "setting": "Houston, United States",
-    "genre": "Fiction"
+    "genre": "Fiction",
+    "narrator": "Kindly Grandmother"
   },
   {
     "id": "the-garden-sign",
@@ -236,7 +238,8 @@
     "wordCount": 117,
     "region": "South America",
     "setting": "Curitiba, Brazil",
-    "genre": "Fiction"
+    "genre": "Fiction",
+    "narrator": "Storyteller"
   },
   {
     "id": "a-better-route",
@@ -315,7 +318,8 @@
     "wordCount": 122,
     "region": "North America",
     "setting": "Portland, United States",
-    "genre": "Fiction"
+    "genre": "Fiction",
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "the-silent-rehearsal",
@@ -395,7 +399,8 @@
     "wordCount": 174,
     "region": "South America",
     "setting": "Salvador, Brazil",
-    "genre": "Fiction"
+    "genre": "Fiction",
+    "narrator": "Soothing & Calm"
   },
   {
     "id": "what-the-rain-revealed",
@@ -474,6 +479,7 @@
     "wordCount": 178,
     "region": "North America",
     "setting": "Toronto, Canada",
-    "genre": "Fiction"
+    "genre": "Fiction",
+    "narrator": "Storyteller"
   }
 ]

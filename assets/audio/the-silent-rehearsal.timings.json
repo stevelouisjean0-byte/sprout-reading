@@ -1,0 +1,911 @@
+{
+ "storyId": "the-silent-rehearsal",
+ "duration": 65.86,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 15.14,
+   "words": [
+    {
+     "word": "At",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "word": "Nia\u2019s",
+     "start": 0.2,
+     "end": 0.64
+    },
+    {
+     "word": "school",
+     "start": 0.64,
+     "end": 0.9
+    },
+    {
+     "word": "in",
+     "start": 0.9,
+     "end": 1.18
+    },
+    {
+     "word": "Salvador,",
+     "start": 1.18,
+     "end": 1.64
+    },
+    {
+     "word": "Brazil,",
+     "start": 1.82,
+     "end": 2.16
+    },
+    {
+     "word": "the",
+     "start": 2.72,
+     "end": 2.86
+    },
+    {
+     "word": "theater",
+     "start": 2.86,
+     "end": 3.2
+    },
+    {
+     "word": "crew",
+     "start": 3.2,
+     "end": 3.5
+    },
+    {
+     "word": "had",
+     "start": 3.5,
+     "end": 3.72
+    },
+    {
+     "word": "one",
+     "start": 3.72,
+     "end": 4.14
+    },
+    {
+     "word": "afternoon",
+     "start": 4.14,
+     "end": 4.64
+    },
+    {
+     "word": "to",
+     "start": 4.64,
+     "end": 4.92
+    },
+    {
+     "word": "test",
+     "start": 4.92,
+     "end": 5.14
+    },
+    {
+     "word": "the",
+     "start": 5.14,
+     "end": 5.3
+    },
+    {
+     "word": "sound",
+     "start": 5.3,
+     "end": 5.62
+    },
+    {
+     "word": "for",
+     "start": 5.62,
+     "end": 5.8
+    },
+    {
+     "word": "a",
+     "start": 5.8,
+     "end": 5.94
+    },
+    {
+     "word": "school",
+     "start": 5.94,
+     "end": 6.12
+    },
+    {
+     "word": "play.",
+     "start": 6.12,
+     "end": 6.46
+    },
+    {
+     "word": "When",
+     "start": 7.1,
+     "end": 7.26
+    },
+    {
+     "word": "the",
+     "start": 7.26,
+     "end": 7.38
+    },
+    {
+     "word": "speakers",
+     "start": 7.38,
+     "end": 7.64
+    },
+    {
+     "word": "stopped",
+     "start": 7.64,
+     "end": 7.94
+    },
+    {
+     "word": "working,",
+     "start": 7.94,
+     "end": 8.32
+    },
+    {
+     "word": "everyone",
+     "start": 8.92,
+     "end": 9.28
+    },
+    {
+     "word": "turned",
+     "start": 9.28,
+     "end": 9.62
+    },
+    {
+     "word": "to",
+     "start": 9.62,
+     "end": 9.84
+    },
+    {
+     "word": "Nia,",
+     "start": 9.84,
+     "end": 10.14
+    },
+    {
+     "word": "who",
+     "start": 10.44,
+     "end": 10.52
+    },
+    {
+     "word": "was",
+     "start": 10.52,
+     "end": 10.78
+    },
+    {
+     "word": "managing",
+     "start": 10.78,
+     "end": 11.22
+    },
+    {
+     "word": "the",
+     "start": 11.22,
+     "end": 11.4
+    },
+    {
+     "word": "rehearsal.",
+     "start": 11.4,
+     "end": 11.72
+    },
+    {
+     "word": "The",
+     "start": 12.52,
+     "end": 12.64
+    },
+    {
+     "word": "repair",
+     "start": 12.64,
+     "end": 12.9
+    },
+    {
+     "word": "team",
+     "start": 12.9,
+     "end": 13.2
+    },
+    {
+     "word": "could",
+     "start": 13.2,
+     "end": 13.44
+    },
+    {
+     "word": "not",
+     "start": 13.44,
+     "end": 13.82
+    },
+    {
+     "word": "arrive",
+     "start": 13.82,
+     "end": 14.2
+    },
+    {
+     "word": "until",
+     "start": 14.2,
+     "end": 14.48
+    },
+    {
+     "word": "the",
+     "start": 14.48,
+     "end": 14.62
+    },
+    {
+     "word": "next",
+     "start": 14.62,
+     "end": 14.82
+    },
+    {
+     "word": "morning.",
+     "start": 14.82,
+     "end": 15.14
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 15.76,
+   "end": 28.74,
+   "words": [
+    {
+     "word": "Nia",
+     "start": 15.76,
+     "end": 16.12
+    },
+    {
+     "word": "looked",
+     "start": 16.12,
+     "end": 16.42
+    },
+    {
+     "word": "at",
+     "start": 16.42,
+     "end": 16.6
+    },
+    {
+     "word": "her",
+     "start": 16.6,
+     "end": 16.7
+    },
+    {
+     "word": "list.",
+     "start": 16.7,
+     "end": 17.06
+    },
+    {
+     "word": "The",
+     "start": 17.62,
+     "end": 17.74
+    },
+    {
+     "word": "crew",
+     "start": 17.74,
+     "end": 17.92
+    },
+    {
+     "word": "still",
+     "start": 17.92,
+     "end": 18.32
+    },
+    {
+     "word": "needed",
+     "start": 18.32,
+     "end": 18.6
+    },
+    {
+     "word": "to",
+     "start": 18.6,
+     "end": 18.8
+    },
+    {
+     "word": "practice",
+     "start": 18.8,
+     "end": 19.1
+    },
+    {
+     "word": "moving",
+     "start": 19.1,
+     "end": 19.42
+    },
+    {
+     "word": "the",
+     "start": 19.42,
+     "end": 19.68
+    },
+    {
+     "word": "scenery,",
+     "start": 19.68,
+     "end": 20.06
+    },
+    {
+     "word": "changing",
+     "start": 20.48,
+     "end": 20.7
+    },
+    {
+     "word": "the",
+     "start": 20.7,
+     "end": 20.88
+    },
+    {
+     "word": "lights,",
+     "start": 20.88,
+     "end": 21.3
+    },
+    {
+     "word": "and",
+     "start": 21.58,
+     "end": 21.62
+    },
+    {
+     "word": "giving",
+     "start": 21.62,
+     "end": 22.14
+    },
+    {
+     "word": "signals",
+     "start": 22.14,
+     "end": 22.62
+    },
+    {
+     "word": "from",
+     "start": 22.62,
+     "end": 22.8
+    },
+    {
+     "word": "backstage.",
+     "start": 22.8,
+     "end": 23.22
+    },
+    {
+     "word": "None",
+     "start": 24.04,
+     "end": 24.44
+    },
+    {
+     "word": "of",
+     "start": 24.44,
+     "end": 24.62
+    },
+    {
+     "word": "those",
+     "start": 24.62,
+     "end": 24.78
+    },
+    {
+     "word": "jobs",
+     "start": 24.78,
+     "end": 25.12
+    },
+    {
+     "word": "required",
+     "start": 25.12,
+     "end": 25.48
+    },
+    {
+     "word": "the",
+     "start": 25.48,
+     "end": 25.72
+    },
+    {
+     "word": "speakers.",
+     "start": 25.72,
+     "end": 26.06
+    },
+    {
+     "word": "She",
+     "start": 26.68,
+     "end": 26.96
+    },
+    {
+     "word": "suggested",
+     "start": 26.96,
+     "end": 27.54
+    },
+    {
+     "word": "a",
+     "start": 27.54,
+     "end": 27.8
+    },
+    {
+     "word": "silent",
+     "start": 27.8,
+     "end": 28.3
+    },
+    {
+     "word": "rehearsal.",
+     "start": 28.3,
+     "end": 28.74
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 29.34,
+   "end": 42.7,
+   "words": [
+    {
+     "word": "At",
+     "start": 29.34,
+     "end": 29.68
+    },
+    {
+     "word": "first,",
+     "start": 29.68,
+     "end": 30.08
+    },
+    {
+     "word": "the",
+     "start": 30.28,
+     "end": 30.5
+    },
+    {
+     "word": "actors",
+     "start": 30.5,
+     "end": 30.9
+    },
+    {
+     "word": "kept",
+     "start": 30.9,
+     "end": 31.14
+    },
+    {
+     "word": "waiting",
+     "start": 31.14,
+     "end": 31.5
+    },
+    {
+     "word": "for",
+     "start": 31.5,
+     "end": 31.76
+    },
+    {
+     "word": "music",
+     "start": 31.76,
+     "end": 32.1
+    },
+    {
+     "word": "that",
+     "start": 32.1,
+     "end": 32.36
+    },
+    {
+     "word": "never",
+     "start": 32.36,
+     "end": 32.8
+    },
+    {
+     "word": "started.",
+     "start": 32.8,
+     "end": 33.22
+    },
+    {
+     "word": "Then",
+     "start": 33.92,
+     "end": 34.16
+    },
+    {
+     "word": "the",
+     "start": 34.16,
+     "end": 34.4
+    },
+    {
+     "word": "crew",
+     "start": 34.4,
+     "end": 34.52
+    },
+    {
+     "word": "agreed",
+     "start": 34.52,
+     "end": 34.84
+    },
+    {
+     "word": "on",
+     "start": 34.84,
+     "end": 35.08
+    },
+    {
+     "word": "clear",
+     "start": 35.08,
+     "end": 35.62
+    },
+    {
+     "word": "hand",
+     "start": 35.62,
+     "end": 35.94
+    },
+    {
+     "word": "signals.",
+     "start": 35.94,
+     "end": 36.36
+    },
+    {
+     "word": "A",
+     "start": 36.82,
+     "end": 36.96
+    },
+    {
+     "word": "raised",
+     "start": 36.96,
+     "end": 37.2
+    },
+    {
+     "word": "palm",
+     "start": 37.2,
+     "end": 37.6
+    },
+    {
+     "word": "meant",
+     "start": 37.6,
+     "end": 37.88
+    },
+    {
+     "word": "pause.",
+     "start": 37.88,
+     "end": 38.3
+    },
+    {
+     "word": "Two",
+     "start": 38.94,
+     "end": 39.12
+    },
+    {
+     "word": "fingers",
+     "start": 39.12,
+     "end": 39.46
+    },
+    {
+     "word": "pointed",
+     "start": 39.46,
+     "end": 39.9
+    },
+    {
+     "word": "toward",
+     "start": 39.9,
+     "end": 40.24
+    },
+    {
+     "word": "the",
+     "start": 40.24,
+     "end": 40.44
+    },
+    {
+     "word": "stage",
+     "start": 40.44,
+     "end": 40.76
+    },
+    {
+     "word": "meant",
+     "start": 40.76,
+     "end": 41.1
+    },
+    {
+     "word": "move",
+     "start": 41.1,
+     "end": 41.64
+    },
+    {
+     "word": "the",
+     "start": 41.64,
+     "end": 41.82
+    },
+    {
+     "word": "next",
+     "start": 41.82,
+     "end": 42.0
+    },
+    {
+     "word": "piece",
+     "start": 42.0,
+     "end": 42.24
+    },
+    {
+     "word": "of",
+     "start": 42.24,
+     "end": 42.4
+    },
+    {
+     "word": "scenery.",
+     "start": 42.4,
+     "end": 42.7
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 43.4,
+   "end": 55.56,
+   "words": [
+    {
+     "word": "Without",
+     "start": 43.4,
+     "end": 43.74
+    },
+    {
+     "word": "music,",
+     "start": 43.74,
+     "end": 44.26
+    },
+    {
+     "word": "Nia",
+     "start": 44.76,
+     "end": 44.9
+    },
+    {
+     "word": "noticed",
+     "start": 44.9,
+     "end": 45.28
+    },
+    {
+     "word": "a",
+     "start": 45.28,
+     "end": 45.5
+    },
+    {
+     "word": "bench",
+     "start": 45.5,
+     "end": 45.98
+    },
+    {
+     "word": "scraping",
+     "start": 45.98,
+     "end": 46.34
+    },
+    {
+     "word": "loudly",
+     "start": 46.34,
+     "end": 46.98
+    },
+    {
+     "word": "across",
+     "start": 46.98,
+     "end": 47.38
+    },
+    {
+     "word": "the",
+     "start": 47.38,
+     "end": 47.6
+    },
+    {
+     "word": "floor.",
+     "start": 47.6,
+     "end": 47.84
+    },
+    {
+     "word": "The",
+     "start": 48.5,
+     "end": 48.64
+    },
+    {
+     "word": "crew",
+     "start": 48.64,
+     "end": 48.82
+    },
+    {
+     "word": "added",
+     "start": 48.82,
+     "end": 49.08
+    },
+    {
+     "word": "soft",
+     "start": 49.08,
+     "end": 49.48
+    },
+    {
+     "word": "pads",
+     "start": 49.48,
+     "end": 49.96
+    },
+    {
+     "word": "under",
+     "start": 49.96,
+     "end": 50.26
+    },
+    {
+     "word": "its",
+     "start": 50.26,
+     "end": 50.42
+    },
+    {
+     "word": "legs.",
+     "start": 50.42,
+     "end": 50.8
+    },
+    {
+     "word": "They",
+     "start": 51.36,
+     "end": 51.52
+    },
+    {
+     "word": "also",
+     "start": 51.52,
+     "end": 51.96
+    },
+    {
+     "word": "discovered",
+     "start": 51.96,
+     "end": 52.46
+    },
+    {
+     "word": "that",
+     "start": 52.46,
+     "end": 52.7
+    },
+    {
+     "word": "one",
+     "start": 52.7,
+     "end": 53.08
+    },
+    {
+     "word": "doorway",
+     "start": 53.08,
+     "end": 53.42
+    },
+    {
+     "word": "was",
+     "start": 53.42,
+     "end": 53.8
+    },
+    {
+     "word": "too",
+     "start": 53.8,
+     "end": 54.16
+    },
+    {
+     "word": "narrow",
+     "start": 54.16,
+     "end": 54.56
+    },
+    {
+     "word": "for",
+     "start": 54.56,
+     "end": 54.86
+    },
+    {
+     "word": "a",
+     "start": 54.86,
+     "end": 55.02
+    },
+    {
+     "word": "large",
+     "start": 55.02,
+     "end": 55.24
+    },
+    {
+     "word": "prop.",
+     "start": 55.24,
+     "end": 55.56
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 56.08,
+   "end": 65.86,
+   "words": [
+    {
+     "word": "By",
+     "start": 56.08,
+     "end": 56.4
+    },
+    {
+     "word": "the",
+     "start": 56.4,
+     "end": 56.52
+    },
+    {
+     "word": "end,",
+     "start": 56.52,
+     "end": 56.86
+    },
+    {
+     "word": "the",
+     "start": 57.18,
+     "end": 57.26
+    },
+    {
+     "word": "sound",
+     "start": 57.26,
+     "end": 57.52
+    },
+    {
+     "word": "was",
+     "start": 57.52,
+     "end": 57.72
+    },
+    {
+     "word": "still",
+     "start": 57.72,
+     "end": 58.1
+    },
+    {
+     "word": "broken,",
+     "start": 58.1,
+     "end": 58.54
+    },
+    {
+     "word": "but",
+     "start": 58.86,
+     "end": 58.92
+    },
+    {
+     "word": "several",
+     "start": 58.92,
+     "end": 59.7
+    },
+    {
+     "word": "other",
+     "start": 59.7,
+     "end": 59.98
+    },
+    {
+     "word": "problems",
+     "start": 59.98,
+     "end": 60.44
+    },
+    {
+     "word": "were",
+     "start": 60.44,
+     "end": 60.6
+    },
+    {
+     "word": "solved.",
+     "start": 60.6,
+     "end": 61.02
+    },
+    {
+     "word": "Nia",
+     "start": 61.58,
+     "end": 61.88
+    },
+    {
+     "word": "marked",
+     "start": 61.88,
+     "end": 62.28
+    },
+    {
+     "word": "the",
+     "start": 62.28,
+     "end": 62.46
+    },
+    {
+     "word": "list",
+     "start": 62.46,
+     "end": 62.78
+    },
+    {
+     "word": "and",
+     "start": 62.78,
+     "end": 63.04
+    },
+    {
+     "word": "left",
+     "start": 63.04,
+     "end": 63.38
+    },
+    {
+     "word": "space",
+     "start": 63.38,
+     "end": 63.68
+    },
+    {
+     "word": "for",
+     "start": 63.68,
+     "end": 63.9
+    },
+    {
+     "word": "one",
+     "start": 63.9,
+     "end": 64.32
+    },
+    {
+     "word": "final",
+     "start": 64.32,
+     "end": 64.9
+    },
+    {
+     "word": "sound",
+     "start": 64.9,
+     "end": 65.22
+    },
+    {
+     "word": "check",
+     "start": 65.22,
+     "end": 65.46
+    },
+    {
+     "word": "tomorrow.",
+     "start": 65.46,
+     "end": 65.86
+    }
+   ]
+  }
+ ]
+}

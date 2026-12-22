@@ -1,0 +1,1233 @@
+{
+ "storyId": "following-the-monarchs",
+ "duration": 123.48,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 22.38,
+   "words": [
+    {
+     "word": "On",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "word": "a",
+     "start": 0.18,
+     "end": 0.34
+    },
+    {
+     "word": "forest",
+     "start": 0.34,
+     "end": 0.66
+    },
+    {
+     "word": "path",
+     "start": 0.66,
+     "end": 1.24
+    },
+    {
+     "word": "in",
+     "start": 1.24,
+     "end": 1.74
+    },
+    {
+     "word": "central",
+     "start": 1.74,
+     "end": 2.14
+    },
+    {
+     "word": "Mexico,",
+     "start": 2.14,
+     "end": 2.78
+    },
+    {
+     "word": "imagine",
+     "start": 3.38,
+     "end": 3.86
+    },
+    {
+     "word": "a",
+     "start": 3.86,
+     "end": 4.2
+    },
+    {
+     "word": "child",
+     "start": 4.2,
+     "end": 4.62
+    },
+    {
+     "word": "looking",
+     "start": 4.62,
+     "end": 5.14
+    },
+    {
+     "word": "up",
+     "start": 5.14,
+     "end": 5.48
+    },
+    {
+     "word": "with",
+     "start": 5.48,
+     "end": 5.78
+    },
+    {
+     "word": "a",
+     "start": 5.78,
+     "end": 5.98
+    },
+    {
+     "word": "local",
+     "start": 5.98,
+     "end": 6.32
+    },
+    {
+     "word": "guide.",
+     "start": 6.32,
+     "end": 6.86
+    },
+    {
+     "word": "Clusters",
+     "start": 7.6,
+     "end": 8.26
+    },
+    {
+     "word": "of",
+     "start": 8.26,
+     "end": 8.72
+    },
+    {
+     "word": "orange",
+     "start": 8.72,
+     "end": 9.24
+    },
+    {
+     "word": "and",
+     "start": 9.24,
+     "end": 9.6
+    },
+    {
+     "word": "black",
+     "start": 9.6,
+     "end": 9.98
+    },
+    {
+     "word": "monarch",
+     "start": 9.98,
+     "end": 10.5
+    },
+    {
+     "word": "butterflies",
+     "start": 10.5,
+     "end": 11.22
+    },
+    {
+     "word": "rest",
+     "start": 11.62,
+     "end": 12.1
+    },
+    {
+     "word": "among",
+     "start": 12.1,
+     "end": 12.64
+    },
+    {
+     "word": "oyamel",
+     "start": 12.64,
+     "end": 13.4
+    },
+    {
+     "word": "fir",
+     "start": 13.4,
+     "end": 13.9
+    },
+    {
+     "word": "trees.",
+     "start": 13.9,
+     "end": 14.34
+    },
+    {
+     "word": "These",
+     "start": 15.4,
+     "end": 15.68
+    },
+    {
+     "word": "mountain",
+     "start": 15.68,
+     "end": 16.18
+    },
+    {
+     "word": "forests",
+     "start": 16.18,
+     "end": 16.76
+    },
+    {
+     "word": "are",
+     "start": 16.76,
+     "end": 17.28
+    },
+    {
+     "word": "winter",
+     "start": 17.28,
+     "end": 17.68
+    },
+    {
+     "word": "homes",
+     "start": 17.68,
+     "end": 18.24
+    },
+    {
+     "word": "for",
+     "start": 18.24,
+     "end": 18.64
+    },
+    {
+     "word": "the",
+     "start": 18.64,
+     "end": 18.8
+    },
+    {
+     "word": "eastern",
+     "start": 18.8,
+     "end": 19.56
+    },
+    {
+     "word": "North",
+     "start": 19.56,
+     "end": 19.9
+    },
+    {
+     "word": "American",
+     "start": 19.9,
+     "end": 20.46
+    },
+    {
+     "word": "migratory",
+     "start": 20.46,
+     "end": 21.36
+    },
+    {
+     "word": "monarch",
+     "start": 21.36,
+     "end": 21.74
+    },
+    {
+     "word": "population.",
+     "start": 21.74,
+     "end": 22.38
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 23.5,
+   "end": 40.86,
+   "words": [
+    {
+     "word": "In",
+     "start": 23.5,
+     "end": 23.84
+    },
+    {
+     "word": "autumn,",
+     "start": 23.84,
+     "end": 24.28
+    },
+    {
+     "word": "many",
+     "start": 24.84,
+     "end": 25.16
+    },
+    {
+     "word": "of",
+     "start": 25.16,
+     "end": 25.4
+    },
+    {
+     "word": "these",
+     "start": 25.4,
+     "end": 25.58
+    },
+    {
+     "word": "monarchs",
+     "start": 25.58,
+     "end": 26.38
+    },
+    {
+     "word": "travel",
+     "start": 26.38,
+     "end": 26.64
+    },
+    {
+     "word": "south",
+     "start": 26.64,
+     "end": 27.2
+    },
+    {
+     "word": "from",
+     "start": 27.2,
+     "end": 27.9
+    },
+    {
+     "word": "parts",
+     "start": 27.9,
+     "end": 28.24
+    },
+    {
+     "word": "of",
+     "start": 28.24,
+     "end": 28.46
+    },
+    {
+     "word": "the",
+     "start": 28.46,
+     "end": 28.6
+    },
+    {
+     "word": "United",
+     "start": 28.6,
+     "end": 28.8
+    },
+    {
+     "word": "States",
+     "start": 28.8,
+     "end": 29.44
+    },
+    {
+     "word": "and",
+     "start": 29.44,
+     "end": 29.72
+    },
+    {
+     "word": "Canada.",
+     "start": 29.72,
+     "end": 30.2
+    },
+    {
+     "word": "The",
+     "start": 31.02,
+     "end": 31.3
+    },
+    {
+     "word": "butterflies",
+     "start": 31.3,
+     "end": 31.82
+    },
+    {
+     "word": "making",
+     "start": 31.82,
+     "end": 32.38
+    },
+    {
+     "word": "that",
+     "start": 32.38,
+     "end": 32.76
+    },
+    {
+     "word": "trip",
+     "start": 32.76,
+     "end": 33.08
+    },
+    {
+     "word": "have",
+     "start": 33.08,
+     "end": 33.66
+    },
+    {
+     "word": "not",
+     "start": 33.66,
+     "end": 33.92
+    },
+    {
+     "word": "visited",
+     "start": 33.92,
+     "end": 34.54
+    },
+    {
+     "word": "the",
+     "start": 34.54,
+     "end": 34.88
+    },
+    {
+     "word": "winter",
+     "start": 34.88,
+     "end": 35.2
+    },
+    {
+     "word": "forest",
+     "start": 35.2,
+     "end": 35.8
+    },
+    {
+     "word": "before.",
+     "start": 35.8,
+     "end": 36.22
+    },
+    {
+     "word": "Their",
+     "start": 37.18,
+     "end": 37.36
+    },
+    {
+     "word": "journey",
+     "start": 37.36,
+     "end": 37.8
+    },
+    {
+     "word": "connects",
+     "start": 37.8,
+     "end": 38.28
+    },
+    {
+     "word": "places",
+     "start": 38.28,
+     "end": 39.0
+    },
+    {
+     "word": "far",
+     "start": 39.0,
+     "end": 39.68
+    },
+    {
+     "word": "apart",
+     "start": 39.68,
+     "end": 40.22
+    },
+    {
+     "word": "on",
+     "start": 40.22,
+     "end": 40.52
+    },
+    {
+     "word": "a",
+     "start": 40.52,
+     "end": 40.62
+    },
+    {
+     "word": "map.",
+     "start": 40.62,
+     "end": 40.86
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 41.94,
+   "end": 60.52,
+   "words": [
+    {
+     "word": "When",
+     "start": 41.94,
+     "end": 42.22
+    },
+    {
+     "word": "spring",
+     "start": 42.22,
+     "end": 42.54
+    },
+    {
+     "word": "arrives,",
+     "start": 42.54,
+     "end": 43.06
+    },
+    {
+     "word": "butterflies",
+     "start": 43.78,
+     "end": 44.12
+    },
+    {
+     "word": "leave",
+     "start": 44.12,
+     "end": 44.82
+    },
+    {
+     "word": "the",
+     "start": 44.82,
+     "end": 45.1
+    },
+    {
+     "word": "wintering",
+     "start": 45.1,
+     "end": 45.7
+    },
+    {
+     "word": "areas",
+     "start": 45.7,
+     "end": 46.16
+    },
+    {
+     "word": "and",
+     "start": 46.16,
+     "end": 46.6
+    },
+    {
+     "word": "move",
+     "start": 46.6,
+     "end": 46.82
+    },
+    {
+     "word": "north.",
+     "start": 46.82,
+     "end": 47.2
+    },
+    {
+     "word": "They",
+     "start": 47.96,
+     "end": 48.16
+    },
+    {
+     "word": "lay",
+     "start": 48.16,
+     "end": 48.38
+    },
+    {
+     "word": "eggs",
+     "start": 48.38,
+     "end": 48.8
+    },
+    {
+     "word": "on",
+     "start": 48.8,
+     "end": 49.02
+    },
+    {
+     "word": "milkweed",
+     "start": 49.02,
+     "end": 49.72
+    },
+    {
+     "word": "along",
+     "start": 49.72,
+     "end": 50.0
+    },
+    {
+     "word": "the",
+     "start": 50.0,
+     "end": 50.24
+    },
+    {
+     "word": "way.",
+     "start": 50.24,
+     "end": 50.5
+    },
+    {
+     "word": "The",
+     "start": 51.28,
+     "end": 51.44
+    },
+    {
+     "word": "adults",
+     "start": 51.44,
+     "end": 51.88
+    },
+    {
+     "word": "do",
+     "start": 51.88,
+     "end": 52.24
+    },
+    {
+     "word": "not",
+     "start": 52.24,
+     "end": 52.44
+    },
+    {
+     "word": "all",
+     "start": 52.44,
+     "end": 52.92
+    },
+    {
+     "word": "travel",
+     "start": 52.92,
+     "end": 53.44
+    },
+    {
+     "word": "to",
+     "start": 53.44,
+     "end": 53.7
+    },
+    {
+     "word": "the",
+     "start": 53.7,
+     "end": 53.88
+    },
+    {
+     "word": "farthest",
+     "start": 53.88,
+     "end": 54.66
+    },
+    {
+     "word": "northern",
+     "start": 54.66,
+     "end": 55.1
+    },
+    {
+     "word": "breeding",
+     "start": 55.1,
+     "end": 55.66
+    },
+    {
+     "word": "grounds",
+     "start": 55.66,
+     "end": 56.12
+    },
+    {
+     "word": "themselves.",
+     "start": 56.12,
+     "end": 56.76
+    },
+    {
+     "word": "Their",
+     "start": 57.24,
+     "end": 57.7
+    },
+    {
+     "word": "young",
+     "start": 57.7,
+     "end": 58.1
+    },
+    {
+     "word": "continue",
+     "start": 58.1,
+     "end": 58.94
+    },
+    {
+     "word": "the",
+     "start": 58.94,
+     "end": 59.26
+    },
+    {
+     "word": "population's",
+     "start": 59.26,
+     "end": 60.16
+    },
+    {
+     "word": "journey.",
+     "start": 60.16,
+     "end": 60.52
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 61.5,
+   "end": 84.22,
+   "words": [
+    {
+     "word": "Caterpillars",
+     "start": 61.5,
+     "end": 62.42
+    },
+    {
+     "word": "feed",
+     "start": 62.42,
+     "end": 62.82
+    },
+    {
+     "word": "on",
+     "start": 62.82,
+     "end": 63.06
+    },
+    {
+     "word": "milkweed,",
+     "start": 63.06,
+     "end": 63.72
+    },
+    {
+     "word": "then",
+     "start": 64.12,
+     "end": 64.34
+    },
+    {
+     "word": "change",
+     "start": 64.34,
+     "end": 64.64
+    },
+    {
+     "word": "into",
+     "start": 64.64,
+     "end": 64.98
+    },
+    {
+     "word": "butterflies.",
+     "start": 64.98,
+     "end": 65.54
+    },
+    {
+     "word": "Across",
+     "start": 66.46,
+     "end": 66.78
+    },
+    {
+     "word": "spring",
+     "start": 66.78,
+     "end": 67.36
+    },
+    {
+     "word": "and",
+     "start": 67.36,
+     "end": 67.66
+    },
+    {
+     "word": "summer,",
+     "start": 67.66,
+     "end": 68.06
+    },
+    {
+     "word": "several",
+     "start": 68.54,
+     "end": 69.04
+    },
+    {
+     "word": "generations",
+     "start": 69.04,
+     "end": 69.78
+    },
+    {
+     "word": "help",
+     "start": 69.78,
+     "end": 70.32
+    },
+    {
+     "word": "spread",
+     "start": 70.32,
+     "end": 70.82
+    },
+    {
+     "word": "the",
+     "start": 70.82,
+     "end": 71.06
+    },
+    {
+     "word": "population",
+     "start": 71.06,
+     "end": 71.76
+    },
+    {
+     "word": "northward.",
+     "start": 71.76,
+     "end": 72.42
+    },
+    {
+     "word": "Later,",
+     "start": 73.22,
+     "end": 73.66
+    },
+    {
+     "word": "a",
+     "start": 74.22,
+     "end": 74.4
+    },
+    {
+     "word": "new",
+     "start": 74.4,
+     "end": 74.7
+    },
+    {
+     "word": "migrating",
+     "start": 74.7,
+     "end": 75.42
+    },
+    {
+     "word": "generation",
+     "start": 75.42,
+     "end": 75.88
+    },
+    {
+     "word": "heads",
+     "start": 75.88,
+     "end": 76.54
+    },
+    {
+     "word": "south.",
+     "start": 76.54,
+     "end": 76.98
+    },
+    {
+     "word": "The",
+     "start": 77.86,
+     "end": 78.04
+    },
+    {
+     "word": "butterflies",
+     "start": 78.04,
+     "end": 78.5
+    },
+    {
+     "word": "returning",
+     "start": 78.5,
+     "end": 79.22
+    },
+    {
+     "word": "in",
+     "start": 79.22,
+     "end": 79.54
+    },
+    {
+     "word": "autumn",
+     "start": 79.54,
+     "end": 79.94
+    },
+    {
+     "word": "are",
+     "start": 80.18,
+     "end": 80.64
+    },
+    {
+     "word": "not",
+     "start": 80.64,
+     "end": 80.8
+    },
+    {
+     "word": "simply",
+     "start": 80.8,
+     "end": 81.32
+    },
+    {
+     "word": "the",
+     "start": 81.32,
+     "end": 81.58
+    },
+    {
+     "word": "same",
+     "start": 81.58,
+     "end": 82.06
+    },
+    {
+     "word": "individuals",
+     "start": 82.06,
+     "end": 82.76
+    },
+    {
+     "word": "that",
+     "start": 82.76,
+     "end": 83.16
+    },
+    {
+     "word": "left",
+     "start": 83.16,
+     "end": 83.62
+    },
+    {
+     "word": "in",
+     "start": 83.62,
+     "end": 83.88
+    },
+    {
+     "word": "spring.",
+     "start": 83.88,
+     "end": 84.22
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 85.02,
+   "end": 102.32,
+   "words": [
+    {
+     "word": "Not",
+     "start": 85.02,
+     "end": 85.44
+    },
+    {
+     "word": "every",
+     "start": 85.44,
+     "end": 86.08
+    },
+    {
+     "word": "monarch",
+     "start": 86.08,
+     "end": 86.46
+    },
+    {
+     "word": "follows",
+     "start": 86.46,
+     "end": 86.96
+    },
+    {
+     "word": "this",
+     "start": 86.96,
+     "end": 87.36
+    },
+    {
+     "word": "route.",
+     "start": 87.36,
+     "end": 87.68
+    },
+    {
+     "word": "Western",
+     "start": 88.26,
+     "end": 88.74
+    },
+    {
+     "word": "populations",
+     "start": 88.74,
+     "end": 89.34
+    },
+    {
+     "word": "have",
+     "start": 89.34,
+     "end": 89.92
+    },
+    {
+     "word": "different",
+     "start": 89.92,
+     "end": 90.34
+    },
+    {
+     "word": "patterns,",
+     "start": 90.34,
+     "end": 90.92
+    },
+    {
+     "word": "and",
+     "start": 90.92,
+     "end": 91.32
+    },
+    {
+     "word": "some",
+     "start": 91.32,
+     "end": 91.98
+    },
+    {
+     "word": "monarch",
+     "start": 91.98,
+     "end": 92.42
+    },
+    {
+     "word": "populations",
+     "start": 92.42,
+     "end": 93.16
+    },
+    {
+     "word": "do",
+     "start": 93.16,
+     "end": 93.54
+    },
+    {
+     "word": "not",
+     "start": 93.54,
+     "end": 93.84
+    },
+    {
+     "word": "make",
+     "start": 93.84,
+     "end": 94.22
+    },
+    {
+     "word": "a",
+     "start": 94.22,
+     "end": 94.42
+    },
+    {
+     "word": "long",
+     "start": 94.42,
+     "end": 94.84
+    },
+    {
+     "word": "seasonal",
+     "start": 94.84,
+     "end": 95.38
+    },
+    {
+     "word": "migration.",
+     "start": 95.38,
+     "end": 96.18
+    },
+    {
+     "word": "Even",
+     "start": 96.9,
+     "end": 97.4
+    },
+    {
+     "word": "a",
+     "start": 97.4,
+     "end": 97.64
+    },
+    {
+     "word": "familiar",
+     "start": 97.64,
+     "end": 98.12
+    },
+    {
+     "word": "animal",
+     "start": 98.12,
+     "end": 98.72
+    },
+    {
+     "word": "name",
+     "start": 98.72,
+     "end": 99.12
+    },
+    {
+     "word": "can",
+     "start": 99.12,
+     "end": 99.48
+    },
+    {
+     "word": "include",
+     "start": 99.48,
+     "end": 100.3
+    },
+    {
+     "word": "groups",
+     "start": 100.3,
+     "end": 100.74
+    },
+    {
+     "word": "that",
+     "start": 100.74,
+     "end": 101.02
+    },
+    {
+     "word": "live",
+     "start": 101.02,
+     "end": 101.24
+    },
+    {
+     "word": "in",
+     "start": 101.24,
+     "end": 101.44
+    },
+    {
+     "word": "different",
+     "start": 101.44,
+     "end": 101.86
+    },
+    {
+     "word": "ways.",
+     "start": 101.86,
+     "end": 102.32
+    }
+   ]
+  },
+  {
+   "paragraph": 5,
+   "start": 103.28,
+   "end": 123.48,
+   "words": [
+    {
+     "word": "The",
+     "start": 103.28,
+     "end": 103.68
+    },
+    {
+     "word": "guide",
+     "start": 103.68,
+     "end": 104.0
+    },
+    {
+     "word": "might",
+     "start": 104.0,
+     "end": 104.42
+    },
+    {
+     "word": "point",
+     "start": 104.42,
+     "end": 104.84
+    },
+    {
+     "word": "out",
+     "start": 104.84,
+     "end": 105.18
+    },
+    {
+     "word": "that",
+     "start": 105.18,
+     "end": 105.5
+    },
+    {
+     "word": "a",
+     "start": 105.5,
+     "end": 105.78
+    },
+    {
+     "word": "winter",
+     "start": 105.78,
+     "end": 106.08
+    },
+    {
+     "word": "forest",
+     "start": 106.08,
+     "end": 106.62
+    },
+    {
+     "word": "is",
+     "start": 106.62,
+     "end": 107.14
+    },
+    {
+     "word": "only",
+     "start": 107.14,
+     "end": 107.78
+    },
+    {
+     "word": "one",
+     "start": 107.78,
+     "end": 108.18
+    },
+    {
+     "word": "part",
+     "start": 108.18,
+     "end": 108.56
+    },
+    {
+     "word": "of",
+     "start": 108.56,
+     "end": 108.76
+    },
+    {
+     "word": "the",
+     "start": 108.76,
+     "end": 108.88
+    },
+    {
+     "word": "story.",
+     "start": 108.88,
+     "end": 109.3
+    },
+    {
+     "word": "Monarchs",
+     "start": 110.02,
+     "end": 110.82
+    },
+    {
+     "word": "also",
+     "start": 110.82,
+     "end": 111.2
+    },
+    {
+     "word": "need",
+     "start": 111.2,
+     "end": 111.58
+    },
+    {
+     "word": "milkweed",
+     "start": 111.58,
+     "end": 112.24
+    },
+    {
+     "word": "for",
+     "start": 112.24,
+     "end": 112.48
+    },
+    {
+     "word": "their",
+     "start": 112.48,
+     "end": 112.68
+    },
+    {
+     "word": "young",
+     "start": 112.68,
+     "end": 113.12
+    },
+    {
+     "word": "and",
+     "start": 113.12,
+     "end": 113.74
+    },
+    {
+     "word": "nectar",
+     "start": 113.74,
+     "end": 114.16
+    },
+    {
+     "word": "from",
+     "start": 114.16,
+     "end": 114.62
+    },
+    {
+     "word": "flowers",
+     "start": 114.62,
+     "end": 115.08
+    },
+    {
+     "word": "for",
+     "start": 115.08,
+     "end": 115.44
+    },
+    {
+     "word": "adults.",
+     "start": 115.44,
+     "end": 115.96
+    },
+    {
+     "word": "Protecting",
+     "start": 116.68,
+     "end": 117.38
+    },
+    {
+     "word": "their",
+     "start": 117.38,
+     "end": 117.56
+    },
+    {
+     "word": "journey",
+     "start": 117.56,
+     "end": 118.04
+    },
+    {
+     "word": "means",
+     "start": 118.04,
+     "end": 118.46
+    },
+    {
+     "word": "caring",
+     "start": 118.46,
+     "end": 119.06
+    },
+    {
+     "word": "for",
+     "start": 119.06,
+     "end": 119.36
+    },
+    {
+     "word": "many",
+     "start": 119.36,
+     "end": 119.92
+    },
+    {
+     "word": "places",
+     "start": 119.92,
+     "end": 120.48
+    },
+    {
+     "word": "along",
+     "start": 120.48,
+     "end": 120.9
+    },
+    {
+     "word": "it,",
+     "start": 120.9,
+     "end": 121.24
+    },
+    {
+     "word": "not",
+     "start": 121.6,
+     "end": 121.78
+    },
+    {
+     "word": "just",
+     "start": 121.78,
+     "end": 122.12
+    },
+    {
+     "word": "the",
+     "start": 122.12,
+     "end": 122.46
+    },
+    {
+     "word": "final",
+     "start": 122.46,
+     "end": 122.88
+    },
+    {
+     "word": "destination.",
+     "start": 122.88,
+     "end": 123.48
+    }
+   ]
+  }
+ ]
+}

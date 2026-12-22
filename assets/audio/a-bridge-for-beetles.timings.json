@@ -1,0 +1,781 @@
+{
+ "storyId": "a-bridge-for-beetles",
+ "duration": 65.72,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 13.48,
+   "words": [
+    {
+     "word": "Selam",
+     "start": 0.0,
+     "end": 0.56
+    },
+    {
+     "word": "and",
+     "start": 0.56,
+     "end": 0.92
+    },
+    {
+     "word": "her",
+     "start": 0.92,
+     "end": 1.1
+    },
+    {
+     "word": "friend",
+     "start": 1.1,
+     "end": 1.44
+    },
+    {
+     "word": "Hana",
+     "start": 1.44,
+     "end": 1.9
+    },
+    {
+     "word": "watered",
+     "start": 1.9,
+     "end": 3.02
+    },
+    {
+     "word": "seedlings",
+     "start": 3.02,
+     "end": 3.5
+    },
+    {
+     "word": "in",
+     "start": 3.5,
+     "end": 3.74
+    },
+    {
+     "word": "their",
+     "start": 3.74,
+     "end": 3.92
+    },
+    {
+     "word": "school",
+     "start": 3.92,
+     "end": 4.28
+    },
+    {
+     "word": "garden",
+     "start": 4.28,
+     "end": 4.74
+    },
+    {
+     "word": "in",
+     "start": 4.74,
+     "end": 5.06
+    },
+    {
+     "word": "Addis",
+     "start": 5.06,
+     "end": 5.52
+    },
+    {
+     "word": "Ababa.",
+     "start": 5.52,
+     "end": 5.86
+    },
+    {
+     "word": "A",
+     "start": 6.66,
+     "end": 6.82
+    },
+    {
+     "word": "narrow",
+     "start": 6.82,
+     "end": 7.14
+    },
+    {
+     "word": "channel",
+     "start": 7.14,
+     "end": 7.68
+    },
+    {
+     "word": "carried",
+     "start": 7.68,
+     "end": 8.12
+    },
+    {
+     "word": "water",
+     "start": 8.12,
+     "end": 8.6
+    },
+    {
+     "word": "between",
+     "start": 8.6,
+     "end": 8.98
+    },
+    {
+     "word": "two",
+     "start": 8.98,
+     "end": 9.36
+    },
+    {
+     "word": "beds.",
+     "start": 9.36,
+     "end": 9.78
+    },
+    {
+     "word": "Beside",
+     "start": 10.54,
+     "end": 10.98
+    },
+    {
+     "word": "it,",
+     "start": 10.98,
+     "end": 11.26
+    },
+    {
+     "word": "a",
+     "start": 11.62,
+     "end": 11.7
+    },
+    {
+     "word": "beetle",
+     "start": 11.7,
+     "end": 12.06
+    },
+    {
+     "word": "kept",
+     "start": 12.06,
+     "end": 12.5
+    },
+    {
+     "word": "turning",
+     "start": 12.5,
+     "end": 13.02
+    },
+    {
+     "word": "around.",
+     "start": 13.02,
+     "end": 13.48
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 14.36,
+   "end": 26.4,
+   "words": [
+    {
+     "word": "Selam",
+     "start": 14.36,
+     "end": 14.78
+    },
+    {
+     "word": "watched",
+     "start": 14.78,
+     "end": 15.32
+    },
+    {
+     "word": "before",
+     "start": 15.32,
+     "end": 15.64
+    },
+    {
+     "word": "moving",
+     "start": 15.64,
+     "end": 16.0
+    },
+    {
+     "word": "closer.",
+     "start": 16.0,
+     "end": 16.46
+    },
+    {
+     "word": "The",
+     "start": 17.22,
+     "end": 17.34
+    },
+    {
+     "word": "beetle",
+     "start": 17.34,
+     "end": 17.6
+    },
+    {
+     "word": "walked",
+     "start": 17.6,
+     "end": 18.08
+    },
+    {
+     "word": "to",
+     "start": 18.08,
+     "end": 18.42
+    },
+    {
+     "word": "the",
+     "start": 18.42,
+     "end": 18.52
+    },
+    {
+     "word": "wet",
+     "start": 18.52,
+     "end": 18.82
+    },
+    {
+     "word": "edge,",
+     "start": 18.82,
+     "end": 19.28
+    },
+    {
+     "word": "paused,",
+     "start": 19.76,
+     "end": 20.28
+    },
+    {
+     "word": "and",
+     "start": 20.8,
+     "end": 20.88
+    },
+    {
+     "word": "turned",
+     "start": 20.88,
+     "end": 21.26
+    },
+    {
+     "word": "again.",
+     "start": 21.26,
+     "end": 21.64
+    },
+    {
+     "word": "Hana",
+     "start": 22.6,
+     "end": 22.92
+    },
+    {
+     "word": "found",
+     "start": 22.92,
+     "end": 23.34
+    },
+    {
+     "word": "a",
+     "start": 23.34,
+     "end": 23.52
+    },
+    {
+     "word": "fallen",
+     "start": 23.52,
+     "end": 23.9
+    },
+    {
+     "word": "twig",
+     "start": 23.9,
+     "end": 24.34
+    },
+    {
+     "word": "on",
+     "start": 24.34,
+     "end": 24.52
+    },
+    {
+     "word": "the",
+     "start": 24.52,
+     "end": 24.62
+    },
+    {
+     "word": "path",
+     "start": 24.62,
+     "end": 24.92
+    },
+    {
+     "word": "and",
+     "start": 24.92,
+     "end": 25.2
+    },
+    {
+     "word": "showed",
+     "start": 25.2,
+     "end": 25.64
+    },
+    {
+     "word": "it",
+     "start": 25.64,
+     "end": 25.82
+    },
+    {
+     "word": "to",
+     "start": 25.82,
+     "end": 25.92
+    },
+    {
+     "word": "their",
+     "start": 25.92,
+     "end": 26.06
+    },
+    {
+     "word": "teacher.",
+     "start": 26.06,
+     "end": 26.4
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 27.24,
+   "end": 37.96,
+   "words": [
+    {
+     "word": "With",
+     "start": 27.24,
+     "end": 27.58
+    },
+    {
+     "word": "permission,",
+     "start": 27.58,
+     "end": 28.12
+    },
+    {
+     "word": "they",
+     "start": 28.58,
+     "end": 28.72
+    },
+    {
+     "word": "rested",
+     "start": 28.72,
+     "end": 29.2
+    },
+    {
+     "word": "the",
+     "start": 29.2,
+     "end": 29.44
+    },
+    {
+     "word": "twig",
+     "start": 29.44,
+     "end": 29.8
+    },
+    {
+     "word": "across",
+     "start": 29.8,
+     "end": 30.22
+    },
+    {
+     "word": "the",
+     "start": 30.22,
+     "end": 30.66
+    },
+    {
+     "word": "little",
+     "start": 30.66,
+     "end": 30.86
+    },
+    {
+     "word": "gap.",
+     "start": 30.86,
+     "end": 31.18
+    },
+    {
+     "word": "Both",
+     "start": 31.8,
+     "end": 32.14
+    },
+    {
+     "word": "ends",
+     "start": 32.14,
+     "end": 32.56
+    },
+    {
+     "word": "touched",
+     "start": 32.56,
+     "end": 32.98
+    },
+    {
+     "word": "dry",
+     "start": 32.98,
+     "end": 33.52
+    },
+    {
+     "word": "soil.",
+     "start": 33.52,
+     "end": 33.94
+    },
+    {
+     "word": "They",
+     "start": 34.6,
+     "end": 34.9
+    },
+    {
+     "word": "did",
+     "start": 34.9,
+     "end": 35.06
+    },
+    {
+     "word": "not",
+     "start": 35.06,
+     "end": 35.4
+    },
+    {
+     "word": "pick",
+     "start": 35.4,
+     "end": 35.68
+    },
+    {
+     "word": "up",
+     "start": 35.68,
+     "end": 35.84
+    },
+    {
+     "word": "the",
+     "start": 35.84,
+     "end": 35.98
+    },
+    {
+     "word": "beetle",
+     "start": 35.98,
+     "end": 36.22
+    },
+    {
+     "word": "or",
+     "start": 36.22,
+     "end": 36.66
+    },
+    {
+     "word": "push",
+     "start": 36.66,
+     "end": 37.08
+    },
+    {
+     "word": "it",
+     "start": 37.08,
+     "end": 37.22
+    },
+    {
+     "word": "toward",
+     "start": 37.22,
+     "end": 37.44
+    },
+    {
+     "word": "the",
+     "start": 37.44,
+     "end": 37.64
+    },
+    {
+     "word": "crossing.",
+     "start": 37.64,
+     "end": 37.96
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 38.88,
+   "end": 50.9,
+   "words": [
+    {
+     "word": "For",
+     "start": 38.88,
+     "end": 39.16
+    },
+    {
+     "word": "a",
+     "start": 39.16,
+     "end": 39.28
+    },
+    {
+     "word": "while,",
+     "start": 39.28,
+     "end": 39.58
+    },
+    {
+     "word": "nothing",
+     "start": 40.02,
+     "end": 40.36
+    },
+    {
+     "word": "happened.",
+     "start": 40.36,
+     "end": 40.8
+    },
+    {
+     "word": "The",
+     "start": 41.6,
+     "end": 41.72
+    },
+    {
+     "word": "friends",
+     "start": 41.72,
+     "end": 42.02
+    },
+    {
+     "word": "returned",
+     "start": 42.02,
+     "end": 42.58
+    },
+    {
+     "word": "to",
+     "start": 42.58,
+     "end": 42.9
+    },
+    {
+     "word": "their",
+     "start": 42.9,
+     "end": 43.06
+    },
+    {
+     "word": "watering.",
+     "start": 43.06,
+     "end": 43.46
+    },
+    {
+     "word": "When",
+     "start": 44.16,
+     "end": 44.5
+    },
+    {
+     "word": "Selam",
+     "start": 44.5,
+     "end": 44.9
+    },
+    {
+     "word": "glanced",
+     "start": 44.9,
+     "end": 45.34
+    },
+    {
+     "word": "back,",
+     "start": 45.34,
+     "end": 45.68
+    },
+    {
+     "word": "the",
+     "start": 46.18,
+     "end": 46.26
+    },
+    {
+     "word": "beetle",
+     "start": 46.26,
+     "end": 46.52
+    },
+    {
+     "word": "was",
+     "start": 46.52,
+     "end": 46.76
+    },
+    {
+     "word": "halfway",
+     "start": 46.76,
+     "end": 47.24
+    },
+    {
+     "word": "along",
+     "start": 47.24,
+     "end": 47.66
+    },
+    {
+     "word": "the",
+     "start": 47.66,
+     "end": 47.88
+    },
+    {
+     "word": "twig.",
+     "start": 47.88,
+     "end": 48.24
+    },
+    {
+     "word": "Soon",
+     "start": 48.9,
+     "end": 49.38
+    },
+    {
+     "word": "it",
+     "start": 49.7,
+     "end": 49.86
+    },
+    {
+     "word": "reached",
+     "start": 49.86,
+     "end": 50.18
+    },
+    {
+     "word": "the",
+     "start": 50.18,
+     "end": 50.4
+    },
+    {
+     "word": "other",
+     "start": 50.4,
+     "end": 50.54
+    },
+    {
+     "word": "side.",
+     "start": 50.54,
+     "end": 50.9
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 51.7,
+   "end": 65.72,
+   "words": [
+    {
+     "word": "Hana",
+     "start": 51.7,
+     "end": 52.04
+    },
+    {
+     "word": "wanted",
+     "start": 52.04,
+     "end": 52.44
+    },
+    {
+     "word": "to",
+     "start": 52.44,
+     "end": 52.62
+    },
+    {
+     "word": "call",
+     "start": 52.62,
+     "end": 52.86
+    },
+    {
+     "word": "their",
+     "start": 52.86,
+     "end": 53.08
+    },
+    {
+     "word": "bridge",
+     "start": 53.08,
+     "end": 53.6
+    },
+    {
+     "word": "a",
+     "start": 53.6,
+     "end": 53.86
+    },
+    {
+     "word": "success.",
+     "start": 53.86,
+     "end": 54.38
+    },
+    {
+     "word": "Selam",
+     "start": 55.28,
+     "end": 55.8
+    },
+    {
+     "word": "drew",
+     "start": 55.8,
+     "end": 56.22
+    },
+    {
+     "word": "what",
+     "start": 56.22,
+     "end": 56.56
+    },
+    {
+     "word": "they",
+     "start": 56.56,
+     "end": 56.72
+    },
+    {
+     "word": "had",
+     "start": 56.72,
+     "end": 56.86
+    },
+    {
+     "word": "seen",
+     "start": 56.86,
+     "end": 57.18
+    },
+    {
+     "word": "in",
+     "start": 57.18,
+     "end": 57.4
+    },
+    {
+     "word": "their",
+     "start": 57.4,
+     "end": 57.56
+    },
+    {
+     "word": "garden",
+     "start": 57.56,
+     "end": 57.88
+    },
+    {
+     "word": "notebook.",
+     "start": 57.88,
+     "end": 58.32
+    },
+    {
+     "word": "\u201cLet\u2019s",
+     "start": 59.32,
+     "end": 59.68
+    },
+    {
+     "word": "leave",
+     "start": 59.68,
+     "end": 59.82
+    },
+    {
+     "word": "room",
+     "start": 59.82,
+     "end": 60.14
+    },
+    {
+     "word": "for",
+     "start": 60.14,
+     "end": 60.5
+    },
+    {
+     "word": "another",
+     "start": 60.5,
+     "end": 61.0
+    },
+    {
+     "word": "observation,\u201d",
+     "start": 61.0,
+     "end": 61.9
+    },
+    {
+     "word": "she",
+     "start": 62.24,
+     "end": 62.34
+    },
+    {
+     "word": "said.",
+     "start": 62.34,
+     "end": 62.6
+    },
+    {
+     "word": "\u201cWe",
+     "start": 63.26,
+     "end": 63.46
+    },
+    {
+     "word": "might",
+     "start": 63.46,
+     "end": 63.72
+    },
+    {
+     "word": "see",
+     "start": 63.72,
+     "end": 64.04
+    },
+    {
+     "word": "a",
+     "start": 64.04,
+     "end": 64.18
+    },
+    {
+     "word": "different",
+     "start": 64.18,
+     "end": 64.64
+    },
+    {
+     "word": "insect",
+     "start": 64.64,
+     "end": 65.16
+    },
+    {
+     "word": "tomorrow.\u201d",
+     "start": 65.16,
+     "end": 65.72
+    }
+   ]
+  }
+ ]
+}

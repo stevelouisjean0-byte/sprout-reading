@@ -1,0 +1,896 @@
+{
+ "storyId": "the-snow-day-invention",
+ "duration": 75.9,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 15.18,
+   "words": [
+    {
+     "word": "Noah\u2019s",
+     "start": 0.0,
+     "end": 0.58
+    },
+    {
+     "word": "Cree",
+     "start": 0.0,
+     "end": 0.58
+    },
+    {
+     "word": "family",
+     "start": 0.92,
+     "end": 1.4
+    },
+    {
+     "word": "lived",
+     "start": 1.4,
+     "end": 1.86
+    },
+    {
+     "word": "in",
+     "start": 1.86,
+     "end": 2.28
+    },
+    {
+     "word": "an",
+     "start": 2.28,
+     "end": 2.42
+    },
+    {
+     "word": "apartment",
+     "start": 2.42,
+     "end": 2.9
+    },
+    {
+     "word": "in",
+     "start": 2.9,
+     "end": 3.32
+    },
+    {
+     "word": "Winnipeg.",
+     "start": 3.32,
+     "end": 4.08
+    },
+    {
+     "word": "After",
+     "start": 4.74,
+     "end": 5.14
+    },
+    {
+     "word": "a",
+     "start": 5.14,
+     "end": 5.4
+    },
+    {
+     "word": "snowy",
+     "start": 5.4,
+     "end": 5.92
+    },
+    {
+     "word": "walk,",
+     "start": 5.92,
+     "end": 6.26
+    },
+    {
+     "word": "he",
+     "start": 6.78,
+     "end": 6.96
+    },
+    {
+     "word": "and",
+     "start": 6.96,
+     "end": 7.18
+    },
+    {
+     "word": "his",
+     "start": 7.18,
+     "end": 7.36
+    },
+    {
+     "word": "sister",
+     "start": 7.36,
+     "end": 7.74
+    },
+    {
+     "word": "Elise",
+     "start": 7.74,
+     "end": 8.1
+    },
+    {
+     "word": "left",
+     "start": 8.1,
+     "end": 8.66
+    },
+    {
+     "word": "their",
+     "start": 8.66,
+     "end": 8.94
+    },
+    {
+     "word": "boots",
+     "start": 8.94,
+     "end": 9.26
+    },
+    {
+     "word": "by",
+     "start": 9.26,
+     "end": 9.56
+    },
+    {
+     "word": "the",
+     "start": 9.56,
+     "end": 9.7
+    },
+    {
+     "word": "door.",
+     "start": 9.7,
+     "end": 10.02
+    },
+    {
+     "word": "A",
+     "start": 10.76,
+     "end": 10.9
+    },
+    {
+     "word": "little",
+     "start": 10.9,
+     "end": 11.04
+    },
+    {
+     "word": "later,",
+     "start": 11.04,
+     "end": 11.54
+    },
+    {
+     "word": "Noah",
+     "start": 12.04,
+     "end": 12.26
+    },
+    {
+     "word": "found",
+     "start": 12.26,
+     "end": 12.64
+    },
+    {
+     "word": "a",
+     "start": 12.64,
+     "end": 12.8
+    },
+    {
+     "word": "wet",
+     "start": 12.8,
+     "end": 13.18
+    },
+    {
+     "word": "patch",
+     "start": 13.18,
+     "end": 13.58
+    },
+    {
+     "word": "spreading",
+     "start": 13.58,
+     "end": 14.14
+    },
+    {
+     "word": "across",
+     "start": 14.14,
+     "end": 14.52
+    },
+    {
+     "word": "the",
+     "start": 14.52,
+     "end": 14.86
+    },
+    {
+     "word": "floor.",
+     "start": 14.86,
+     "end": 15.18
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 15.96,
+   "end": 29.24,
+   "words": [
+    {
+     "word": "He",
+     "start": 15.96,
+     "end": 16.14
+    },
+    {
+     "word": "fetched",
+     "start": 16.14,
+     "end": 16.56
+    },
+    {
+     "word": "a",
+     "start": 16.56,
+     "end": 16.68
+    },
+    {
+     "word": "towel",
+     "start": 16.68,
+     "end": 17.08
+    },
+    {
+     "word": "while",
+     "start": 17.08,
+     "end": 17.5
+    },
+    {
+     "word": "Elise",
+     "start": 17.5,
+     "end": 17.86
+    },
+    {
+     "word": "moved",
+     "start": 17.86,
+     "end": 18.28
+    },
+    {
+     "word": "the",
+     "start": 18.28,
+     "end": 18.54
+    },
+    {
+     "word": "boots.",
+     "start": 18.54,
+     "end": 18.84
+    },
+    {
+     "word": "\u201cThey",
+     "start": 19.54,
+     "end": 19.72
+    },
+    {
+     "word": "need",
+     "start": 19.72,
+     "end": 19.94
+    },
+    {
+     "word": "a",
+     "start": 19.94,
+     "end": 20.1
+    },
+    {
+     "word": "parking",
+     "start": 20.1,
+     "end": 20.56
+    },
+    {
+     "word": "place,\u201d",
+     "start": 20.56,
+     "end": 21.02
+    },
+    {
+     "word": "Noah",
+     "start": 21.28,
+     "end": 21.52
+    },
+    {
+     "word": "said.",
+     "start": 21.52,
+     "end": 21.88
+    },
+    {
+     "word": "He",
+     "start": 22.64,
+     "end": 22.82
+    },
+    {
+     "word": "found",
+     "start": 22.82,
+     "end": 23.06
+    },
+    {
+     "word": "an",
+     "start": 23.06,
+     "end": 23.28
+    },
+    {
+     "word": "empty",
+     "start": 23.28,
+     "end": 23.74
+    },
+    {
+     "word": "cardboard",
+     "start": 23.74,
+     "end": 24.24
+    },
+    {
+     "word": "box",
+     "start": 24.24,
+     "end": 24.84
+    },
+    {
+     "word": "and",
+     "start": 24.84,
+     "end": 25.42
+    },
+    {
+     "word": "drew",
+     "start": 25.42,
+     "end": 25.7
+    },
+    {
+     "word": "four",
+     "start": 25.7,
+     "end": 26.24
+    },
+    {
+     "word": "spaces",
+     "start": 26.24,
+     "end": 26.88
+    },
+    {
+     "word": "inside",
+     "start": 26.88,
+     "end": 27.52
+    },
+    {
+     "word": "it,",
+     "start": 27.52,
+     "end": 27.88
+    },
+    {
+     "word": "one",
+     "start": 27.88,
+     "end": 28.28
+    },
+    {
+     "word": "for",
+     "start": 28.28,
+     "end": 28.56
+    },
+    {
+     "word": "each",
+     "start": 28.56,
+     "end": 28.92
+    },
+    {
+     "word": "boot.",
+     "start": 28.92,
+     "end": 29.24
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 29.94,
+   "end": 44.12,
+   "words": [
+    {
+     "word": "At",
+     "start": 29.94,
+     "end": 30.22
+    },
+    {
+     "word": "first,",
+     "start": 30.22,
+     "end": 30.68
+    },
+    {
+     "word": "the",
+     "start": 31.12,
+     "end": 31.18
+    },
+    {
+     "word": "box",
+     "start": 31.18,
+     "end": 31.44
+    },
+    {
+     "word": "looked",
+     "start": 31.44,
+     "end": 31.7
+    },
+    {
+     "word": "perfect.",
+     "start": 31.7,
+     "end": 32.4
+    },
+    {
+     "word": "Then",
+     "start": 33.06,
+     "end": 33.36
+    },
+    {
+     "word": "the",
+     "start": 33.36,
+     "end": 33.54
+    },
+    {
+     "word": "melting",
+     "start": 33.54,
+     "end": 34.04
+    },
+    {
+     "word": "snow",
+     "start": 34.04,
+     "end": 34.58
+    },
+    {
+     "word": "softened",
+     "start": 34.58,
+     "end": 35.34
+    },
+    {
+     "word": "its",
+     "start": 35.34,
+     "end": 35.52
+    },
+    {
+     "word": "bottom.",
+     "start": 35.52,
+     "end": 35.96
+    },
+    {
+     "word": "Noah",
+     "start": 36.7,
+     "end": 36.96
+    },
+    {
+     "word": "pressed",
+     "start": 36.96,
+     "end": 37.5
+    },
+    {
+     "word": "a",
+     "start": 37.5,
+     "end": 37.76
+    },
+    {
+     "word": "finger",
+     "start": 37.76,
+     "end": 38.2
+    },
+    {
+     "word": "against",
+     "start": 38.2,
+     "end": 38.64
+    },
+    {
+     "word": "one",
+     "start": 38.64,
+     "end": 39.04
+    },
+    {
+     "word": "corner.",
+     "start": 39.04,
+     "end": 39.54
+    },
+    {
+     "word": "\u201cOur",
+     "start": 40.32,
+     "end": 40.5
+    },
+    {
+     "word": "parking",
+     "start": 40.5,
+     "end": 40.98
+    },
+    {
+     "word": "lot",
+     "start": 40.98,
+     "end": 41.28
+    },
+    {
+     "word": "needs",
+     "start": 41.28,
+     "end": 41.56
+    },
+    {
+     "word": "a",
+     "start": 41.56,
+     "end": 41.78
+    },
+    {
+     "word": "different",
+     "start": 41.78,
+     "end": 42.28
+    },
+    {
+     "word": "floor,\u201d",
+     "start": 42.28,
+     "end": 42.88
+    },
+    {
+     "word": "he",
+     "start": 43.1,
+     "end": 43.22
+    },
+    {
+     "word": "told",
+     "start": 43.22,
+     "end": 43.44
+    },
+    {
+     "word": "his",
+     "start": 43.44,
+     "end": 43.74
+    },
+    {
+     "word": "sister.",
+     "start": 43.74,
+     "end": 44.12
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 44.94,
+   "end": 58.42,
+   "words": [
+    {
+     "word": "With",
+     "start": 44.94,
+     "end": 45.2
+    },
+    {
+     "word": "Dad\u2019s",
+     "start": 45.2,
+     "end": 45.7
+    },
+    {
+     "word": "help,",
+     "start": 45.7,
+     "end": 46.0
+    },
+    {
+     "word": "they",
+     "start": 46.42,
+     "end": 46.54
+    },
+    {
+     "word": "found",
+     "start": 46.54,
+     "end": 46.8
+    },
+    {
+     "word": "a",
+     "start": 46.8,
+     "end": 47.04
+    },
+    {
+     "word": "sturdy",
+     "start": 47.04,
+     "end": 47.48
+    },
+    {
+     "word": "plastic",
+     "start": 47.48,
+     "end": 48.12
+    },
+    {
+     "word": "lid",
+     "start": 48.12,
+     "end": 48.58
+    },
+    {
+     "word": "from",
+     "start": 48.58,
+     "end": 48.86
+    },
+    {
+     "word": "an",
+     "start": 48.86,
+     "end": 49.06
+    },
+    {
+     "word": "old",
+     "start": 49.06,
+     "end": 49.4
+    },
+    {
+     "word": "storage",
+     "start": 49.4,
+     "end": 49.86
+    },
+    {
+     "word": "box.",
+     "start": 49.86,
+     "end": 50.32
+    },
+    {
+     "word": "Its",
+     "start": 50.98,
+     "end": 51.14
+    },
+    {
+     "word": "raised",
+     "start": 51.14,
+     "end": 51.62
+    },
+    {
+     "word": "rim",
+     "start": 51.62,
+     "end": 52.04
+    },
+    {
+     "word": "could",
+     "start": 52.04,
+     "end": 52.3
+    },
+    {
+     "word": "hold",
+     "start": 52.3,
+     "end": 52.64
+    },
+    {
+     "word": "the",
+     "start": 52.64,
+     "end": 52.86
+    },
+    {
+     "word": "small",
+     "start": 52.86,
+     "end": 53.18
+    },
+    {
+     "word": "puddles.",
+     "start": 53.18,
+     "end": 53.8
+    },
+    {
+     "word": "They",
+     "start": 54.46,
+     "end": 54.64
+    },
+    {
+     "word": "kept",
+     "start": 54.64,
+     "end": 54.88
+    },
+    {
+     "word": "Noah\u2019s",
+     "start": 54.88,
+     "end": 55.38
+    },
+    {
+     "word": "drawing",
+     "start": 55.38,
+     "end": 55.76
+    },
+    {
+     "word": "beside",
+     "start": 55.76,
+     "end": 56.22
+    },
+    {
+     "word": "it",
+     "start": 56.22,
+     "end": 56.64
+    },
+    {
+     "word": "to",
+     "start": 56.64,
+     "end": 56.88
+    },
+    {
+     "word": "show",
+     "start": 56.88,
+     "end": 57.24
+    },
+    {
+     "word": "where",
+     "start": 57.24,
+     "end": 57.5
+    },
+    {
+     "word": "the",
+     "start": 57.5,
+     "end": 57.62
+    },
+    {
+     "word": "boots",
+     "start": 57.62,
+     "end": 57.88
+    },
+    {
+     "word": "belonged.",
+     "start": 57.88,
+     "end": 58.42
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 59.24,
+   "end": 75.9,
+   "words": [
+    {
+     "word": "After",
+     "start": 59.24,
+     "end": 59.64
+    },
+    {
+     "word": "their",
+     "start": 59.64,
+     "end": 59.88
+    },
+    {
+     "word": "next",
+     "start": 59.88,
+     "end": 60.24
+    },
+    {
+     "word": "walk,",
+     "start": 60.24,
+     "end": 60.66
+    },
+    {
+     "word": "the",
+     "start": 61.16,
+     "end": 61.22
+    },
+    {
+     "word": "boots",
+     "start": 61.22,
+     "end": 61.5
+    },
+    {
+     "word": "stood",
+     "start": 61.5,
+     "end": 61.88
+    },
+    {
+     "word": "on",
+     "start": 61.88,
+     "end": 62.1
+    },
+    {
+     "word": "the",
+     "start": 62.1,
+     "end": 62.22
+    },
+    {
+     "word": "lid",
+     "start": 62.22,
+     "end": 62.5
+    },
+    {
+     "word": "and",
+     "start": 62.5,
+     "end": 63.0
+    },
+    {
+     "word": "the",
+     "start": 63.0,
+     "end": 63.12
+    },
+    {
+     "word": "floor",
+     "start": 63.12,
+     "end": 63.4
+    },
+    {
+     "word": "stayed",
+     "start": 63.4,
+     "end": 63.76
+    },
+    {
+     "word": "dry.",
+     "start": 63.76,
+     "end": 64.22
+    },
+    {
+     "word": "Dad",
+     "start": 64.98,
+     "end": 65.18
+    },
+    {
+     "word": "helped",
+     "start": 65.18,
+     "end": 65.58
+    },
+    {
+     "word": "empty",
+     "start": 65.58,
+     "end": 66.08
+    },
+    {
+     "word": "and",
+     "start": 66.08,
+     "end": 66.48
+    },
+    {
+     "word": "dry",
+     "start": 66.48,
+     "end": 66.82
+    },
+    {
+     "word": "the",
+     "start": 66.82,
+     "end": 67.02
+    },
+    {
+     "word": "tray.",
+     "start": 67.02,
+     "end": 67.44
+    },
+    {
+     "word": "Elise",
+     "start": 68.14,
+     "end": 68.3
+    },
+    {
+     "word": "added",
+     "start": 68.3,
+     "end": 68.82
+    },
+    {
+     "word": "a",
+     "start": 68.82,
+     "end": 69.1
+    },
+    {
+     "word": "tiny",
+     "start": 69.1,
+     "end": 69.54
+    },
+    {
+     "word": "paper",
+     "start": 69.54,
+     "end": 69.92
+    },
+    {
+     "word": "sign",
+     "start": 69.92,
+     "end": 70.42
+    },
+    {
+     "word": "to",
+     "start": 70.42,
+     "end": 70.64
+    },
+    {
+     "word": "the",
+     "start": 70.64,
+     "end": 70.78
+    },
+    {
+     "word": "wall:",
+     "start": 70.78,
+     "end": 71.12
+    },
+    {
+     "word": "\u201cBoot",
+     "start": 71.72,
+     "end": 72.2
+    },
+    {
+     "word": "parking.",
+     "start": 72.2,
+     "end": 72.82
+    },
+    {
+     "word": "Four",
+     "start": 73.24,
+     "end": 73.62
+    },
+    {
+     "word": "spaces.",
+     "start": 73.62,
+     "end": 74.14
+    },
+    {
+     "word": "No",
+     "start": 74.66,
+     "end": 74.98
+    },
+    {
+     "word": "wheels",
+     "start": 74.98,
+     "end": 75.44
+    },
+    {
+     "word": "needed.\u201d",
+     "start": 75.44,
+     "end": 75.9
+    }
+   ]
+  }
+ ]
+}
