@@ -4,6 +4,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { Icon, SproutLogo, TrioWelcomeHero } from './Artwork';
 import { useReadingVoice } from './useReadingVoice';
+import { SoundCheck } from './SoundCheck';
 import { welcomeLine } from './spoken-library';
 import { C, F, R, Text } from './ui';
 
@@ -85,6 +86,7 @@ export function WelcomeScreen({ onStart, onParent, quiet }: { quiet?: boolean; o
           <Text style={{fontFamily:F.ui, fontSize:16, fontWeight:'700', color:C.greenDark}}>{voice.speaking ? 'Stop welcome' : 'Hear welcome'}</Text>
         </Pressable>
         {!!voice.error && <Text accessibilityRole="alert" style={{color:C.white, backgroundColor:C.forest, padding:8}}>{voice.error}</Text>}
+        <SoundCheck playing={voice.speaking} stop={() => { if (voice.speaking) void voice.stop(); }}/>
         {onParent && <Pressable accessibilityRole="button" accessibilityLabel="Open grown-up area" onPress={() => { voice.reset(); onParent(); }}
           style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center', opacity: pressed ? .65 : 1 })}>
           <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: '#FFE9B0' }}>For grown-ups</Text>

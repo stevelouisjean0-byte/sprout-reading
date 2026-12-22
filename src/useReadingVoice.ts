@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 import { requireOptionalNativeModule } from 'expo';
-import { playClips, prepareSound } from './play-clip';
+import { prepareSound } from './play-clip';
 import { recordedPrompt } from './spoken-library';
 import type { Clip } from './audio-plan';
 
@@ -334,10 +334,12 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
       backgrounded.current = document.hidden;
       if (document.hidden) cancel(false);
     };
+    const pageShow = () => { backgrounded.current = document.hidden; };
     const pageHide = () => { backgrounded.current = true; cancel(false); };
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', visibility);
       globalThis.addEventListener?.('pagehide', pageHide);
+      globalThis.addEventListener?.('pageshow', pageShow);
     }
     return () => {
       mounted.current = false;
@@ -346,6 +348,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
       if (Platform.OS === 'web' && typeof document !== 'undefined') {
         document.removeEventListener('visibilitychange', visibility);
         globalThis.removeEventListener?.('pagehide', pageHide);
+        globalThis.removeEventListener?.('pageshow', pageShow);
       }
     };
   }, [cancel, owner]);
@@ -431,7 +434,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
   const playRecording = useCallback(async (clips: Clip[], rate = .82) => {
     if (!mounted.current || backgrounded.current) return;
     // The browser must see the gesture even if the microphone takes time to close.
-    if (clips.length) prepareSound();
+    const play = clips.length ? prepareSound() : null;
     const token = ++action.current;
     const currentEpoch = epoch.current;
     const current = () => mounted.current && !backgrounded.current && token === action.current && currentEpoch === epoch.current;
@@ -443,7 +446,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
       }
       if (activePlayback) await activePlayback.cancel();
       if (!current()) return;
-      if (!clips.length) {
+      if (!play) {
         update({ status: 'idle', speaking: false, spokenCharIndex: null, error: 'No recording for this text yet. Try reading it together.' });
         return;
       }
@@ -462,7 +465,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
       activePlayback = playback;
       const fail = () => done('Audio couldn’t play. Check your volume and connection, then tap to retry.');
       try {
-        cancel = playClips(clips, rate, {
+        cancel = play(clips, rate, {
           position: char => { if (!finished && current()) update({ spokenCharIndex: char }); },
           end: () => done(), fail,
         });

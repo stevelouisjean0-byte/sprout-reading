@@ -3,7 +3,7 @@ import { cursor, speedFor, type Clip, type SoundEvents } from './audio-plan.ts';
 
 // Browsers need a user gesture. Native playback instead activates the audio
 // session after speech recognition has fully released its microphone.
-export function prepareSound() {}
+export function prepareSound() { return playClips; }
 
 export function playClips(clips: Clip[], rate: number, events: SoundEvents) {
   let closed = false;
