@@ -58,3 +58,13 @@ test('weekly summaries ignore invalid and future dates, duplicates, and invalid 
   const result = getWeeklySummary([item, item, { ...item, id: '2', completedAt: 'invalid' }, { ...item, id: '3', completedAt: new Date(2020, 0, 15, 16).toISOString() }, { ...item, id: '4', seconds: -5 }], -1, new Date(2020, 0, 15, 14));
   assert.equal(result.thisWeek.lessons, 2); assert.equal(result.thisWeek.seconds, 60); assert.equal(result.wordsCount, 0);
 });
+
+test('family suggestions describe the actual number of lessons and practice rounds', () => {
+  const one = lesson('1', 'a', 3, 1);
+  const two = lesson('2', 'b', 3, 2);
+  assert.match(buildLearningPlan(stories, 'Starting', [one], []).reason, /last Starting lesson\./);
+  assert.match(buildLearningPlan(stories, 'Starting', [one, two], []).reason, /last 2 Starting lessons/);
+  const practice = { activity: 'vocabulary', correct: 1, total: 3, completedAt: one.completedAt };
+  assert.match(buildLearningPlan(stories, 'Starting', [], [practice]).reason, /last word-meaning activity,/);
+  assert.match(buildLearningPlan(stories, 'Starting', [], [practice, practice]).reason, /last 2 word-meaning activities,/);
+});

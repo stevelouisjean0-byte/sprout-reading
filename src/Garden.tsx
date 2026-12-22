@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Pressable, View } from 'react-native';
 import Svg, { Path, Ellipse, Circle, G, Rect } from 'react-native-svg';
 import { Body, Button, C, F, Heading, Label, R, Text, BuddyBadge } from './ui';
-import { checks, garden, suggestedGroup, skillReport } from './growth';
+import { checks, checkInResult, garden, skillReport } from './growth';
 import type { Level, PracticeResult, Story } from './types';
 
 export function HappyBuddy({ size = 76, still = false }: { size?: number; still?: boolean }) {
@@ -162,16 +162,12 @@ export function Garden({
 }
 
 export function CheckIn({ apply }: { apply: (level: Level) => void }) {
-  const [index, setIndex] = useState(-1),
-    [scores, setScores] = useState<number[]>([]);
+  const [answers, setAnswers] = useState<number[] | null>(null);
   const [applied, setApplied] = useState<Level>();
   function reset() {
-    setIndex(-1);
-    setScores([]);
+    setAnswers(null);
   }
-  const current = checks[Math.floor(index / 2)],
-    step = index % 2;
-  if (index < 0)
+  if (!answers)
     return (
       <View style={{ gap: 8 }}>
         <Heading style={{ fontSize: 22, lineHeight: 28 }}>Find a starting point</Heading>
@@ -185,27 +181,21 @@ export function CheckIn({ apply }: { apply: (level: Level) => void }) {
           label={applied ? 'Try the check-in again' : 'Start reading check-in'}
           onPress={() => {
             setApplied(undefined);
-            setIndex(0);
+            setAnswers([]);
           }}
         />
       </View>
     );
-  if (!current) {
-    const group = suggestedGroup(scores);
+  const result = checkInResult(answers);
+  if (result) {
+    const { scores, group, practice } = result;
     return (
       <View style={{ gap: 10 }}>
         <Heading>Try {group}</Heading>
         <Body>{scores.map((v, i) => 'Passage ' + (i + 1) + ' · ' + v + '/2').join('     ')}</Body>
-        <Body>
-          {scores[0] < 2
-            ? 'Begin with Little books in Practice. Read a line together, then try a short story.'
-            : group === 'Growing'
-              ? 'Try a longer story and talk about why a character acts.'
-              : group === 'Stretching'
-                ? 'Try a story with clues to put together.'
-                : 'Try a short story and talk about what happened.'}{' '}
-          Your choice applies to this reader only.
-        </Body>
+        <Label>TRY TOGETHER</Label>
+        <Body>{practice}</Body>
+        <Body>Your choice applies to this reader only.</Body>
         <Button
           label={'Use ' + group}
           onPress={() => {
@@ -218,6 +208,9 @@ export function CheckIn({ apply }: { apply: (level: Level) => void }) {
       </View>
     );
   }
+  const index = answers.length;
+  const current = checks[Math.floor(index / 2)],
+    step = index % 2;
   const [q, ...choices] = current.prompts[step];
   return (
     <View style={{ gap: 10 }}>
@@ -231,13 +224,7 @@ export function CheckIn({ apply }: { apply: (level: Level) => void }) {
           key={q + c}
           secondary
           label={c}
-          onPress={() => {
-            const result = [...scores],
-              part = Math.floor(index / 2);
-            result[part] = (result[part] ?? 0) + Number(i === current.answers[step]);
-            setScores(result);
-            setIndex(step === 1 && result[part] < 2 ? checks.length * 2 : index + 1);
-          }}
+          onPress={() => setAnswers([...answers, i])}
         />
       ))}
       <Button quiet label="Stop check-in" onPress={reset} />

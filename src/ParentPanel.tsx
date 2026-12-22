@@ -9,6 +9,8 @@ import {CheckIn,SkillReport} from './Garden';
 import {topics} from './growth';
 import { Icon } from './Artwork';
 import { buildLearningPlan, getWeeklySummary } from './learning-plan';
+import { familyActivity } from './family-activity';
+import { listeningAllowed } from './listening-state';
 import { localDateKey } from './reading-engine';
 
 type Props = { data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
@@ -77,6 +79,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
   const weekly = getWeeklySummary(readerSessions, savedWordCount);
   const plan = buildLearningPlan(stories, reader.level, readerSessions, readerPractices);
   const plannedStory = stories.find((story) => story.id === plan.storyId);
+  const together = plannedStory && familyActivity(plannedStory, plan.focus);
   const weekPractices = readerPractices.filter((practice) => {
     const date = new Date(practice.completedAt);
     if (!Number.isFinite(date.getTime()) || date.getTime() > Date.now()) return false;
@@ -172,8 +175,16 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
               <Text style={s.fieldLabel}>A next step for {reader.name}</Text>
               <Text style={s.planTitle}>{plan.headline}</Text>
               <Text style={s.description}>{plan.reason}</Text>
-              {plannedStory && <View style={s.suggestedStory}><Icon name="book" size={19} color={C.green} /><View style={{ flex: 1, gap: 4 }}><Text style={s.caption}>Suggested story</Text><Text style={s.suggestedTitle}>{plannedStory.title}</Text></View></View>}
-              <Text style={s.caption}>Suggested activity: {activityNames[plan.practiceActivity] ?? 'Reading practice'}. Suggestions use completed answers. You choose the reading group.</Text>
+              {plannedStory && together && <View style={s.suggestedStory}>
+                <Icon name="book" size={19} color={C.green} />
+                <View style={{ flex: 1, gap: 6 }}>
+                  <Text style={s.fieldLabel}>Try this together</Text>
+                  <Text style={s.suggestedTitle}>{plannedStory.title}</Text>
+                  <Text style={s.description}>{together.practice} Ask “{together.question}”</Text>
+                  <Text style={s.caption}>No microphone needed.</Text>
+                </View>
+              </View>}
+              <Text style={s.caption}>For more practice, try {activityNames[plan.practiceActivity] ?? 'Reading practice'}. You choose the reading group.</Text>
             </View>
           </View>
 
@@ -214,9 +225,17 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
           </View>
 
           <View style={s.section}>
-            <View style={s.switchRow}><View style={{ flex: 1, gap: 6 }}><Heading style={s.sectionTitle}>Listening practice</Heading><Text style={s.caption}>Applies to every reader on this device.</Text></View><Switch accessibilityLabel="Enable listening practice for this device" value={data.settings.voiceEnabled} trackColor={{ false: C.lineDark, true: C.green }} thumbColor={C.white} onValueChange={(voiceEnabled) => setData((current) => ({ ...current, settings: { ...current.settings, voiceEnabled } }))} /></View>
-            <Text style={s.description}>Read to me, word help and games play without microphone access. This switch only lets Sprout listen while a child reads aloud. Your device’s speech service may process speech online. Sprout does not save the child’s audio or transcripts.</Text>
-            <Text style={s.caption}>Word highlighting supports practice. Speech recognition can miss words, accents, or self-corrections; it does not measure pronunciation or diagnose reading difficulties.</Text>
+            {listeningAllowed(Platform.OS) ? <>
+              <View style={s.switchRow}>
+                <View style={{ flex: 1, gap: 6 }}><Heading style={s.sectionTitle}>Listening practice</Heading><Text style={s.caption}>Optional for all readers on this device.</Text></View>
+                <Switch accessibilityLabel="Enable listening practice for this device" hitSlop={10} value={data.settings.voiceEnabled} trackColor={{ false: C.lineDark, true: C.green }} thumbColor={C.white} onValueChange={(voiceEnabled) => setData((current) => ({ ...current, settings: { ...current.settings, voiceEnabled } }))} />
+              </View>
+              <Text style={s.description}>Listening can highlight words as your child reads aloud. It can miss words and never affects scores. Your device’s speech service may process speech online.</Text>
+              <Text style={s.caption}>Sprout saves no recordings or speech text. Grown-ups can see whether listening was used in the progress report.</Text>
+            </> : <>
+              <Heading style={s.sectionTitle}>Listening practice</Heading>
+              <Text style={s.description}>Listening is off in the browser. You can still read aloud, use Read to me and get word help without a microphone.</Text>
+            </>}
           </View>
 
           <View style={s.section}>

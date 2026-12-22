@@ -88,3 +88,8 @@ export function currentWordIndex(words: {start: number; end: number}[], char: nu
   if (char === null) return -1;
   return words.findIndex(w => w.start <= char && char < w.end);
 }
+
+/** The stars on screen and the saved result use the same first answers. */
+export function storyScore(questions: { correctIndex: number }[], answers: number[]) {
+  return questions.reduce((sum, question, i) => sum + Number(answers[i] === question.correctIndex), 0);
+}

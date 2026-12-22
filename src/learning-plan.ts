@@ -37,6 +37,7 @@ export function buildLearningPlan(stories: Story[], level: Level, sessions: Sess
   const currentIds = new Set(stories.filter(s => s.level === level).map(s => s.id));
   const lastThree = history.filter(s => currentIds.has(s.storyId)).slice(0, 3);
   const score = sumScores(lastThree);
+  const span = lastThree.length === 1 ? `last ${level} lesson` : `last ${lastThree.length} ${level} lessons`;
   const nextBand = bands[bands.indexOf(level) + 1];
   const ready = lastThree.length === 3 && score.correct / score.total >= 0.8
     && new Set(lastThree.map(s => s.storyId)).size >= 2
@@ -52,7 +53,7 @@ export function buildLearningPlan(stories: Story[], level: Level, sessions: Sess
     const revisit = [...lastThree].sort((a, b) => a.correct / a.total - b.correct / b.total)[0];
     return { ...base, headline: 'Let’s look back together', storyId: revisit.storyId,
       focus: 'comprehension', practiceActivity: 'sentences',
-      reason: `You answered ${score.correct} of ${score.total} questions correctly in your last ${lastThree.length} ${level} ${lastThree.length === 1 ? 'lesson' : 'lessons'}. Listen to this story, reread it, and find the words that support each answer.` };
+      reason: `You answered ${score.correct} of ${score.total} questions correctly in your ${span}. Read the story again and look for clues together.` };
   }
   const practiceNames = { phonics: 'word-sound', vocabulary: 'word-meaning', sentences: 'sentence-building' };
   const practiceOptions = Object.entries(practiceNames).map(([activity, label]) => {
@@ -62,16 +63,17 @@ export function buildLearningPlan(stories: Story[], level: Level, sessions: Sess
     .sort((a, b) => a.score.correct / a.score.total - b.score.correct / b.score.total);
   if (practiceOptions.length > 0) {
     const p = practiceOptions[0];
+    const activities = p.attempts.length === 1 ? `${p.label} activity` : `${p.attempts.length} ${p.label} activities`;
     return { ...base, headline: 'A little extra practice', practiceActivity: p.activity,
       focus: p.activity === 'sentences' ? 'comprehension' : p.activity as 'phonics' | 'vocabulary',
-      reason: `In your last ${p.attempts.length} ${p.label} ${p.attempts.length === 1 ? 'activity' : 'activities'}, you answered ${p.score.correct} of ${p.score.total} correctly. Try another short ${p.label} activity, then enjoy a story.` };
+      reason: `In your last ${activities}, you answered ${p.score.correct} of ${p.score.total} correctly. Try another short ${p.label} activity, then enjoy a story.` };
   }
   if (ready) return { ...base, headline: 'Curious about a new reading group?',
     reason: `You answered ${score.correct} of ${score.total} questions correctly across your last 3 ${level} lessons, including at least 2 different stories. A grown-up can explore ${nextBand} with you. Your selected group stays ${level}.` };
   const unread = !history.some(s => s.storyId === recommendation.id);
   return { ...base, headline: unread ? 'A new story is waiting' : 'Make a favorite feel familiar',
     reason: lastThree.length === 0 ? base.reason
-      : `Your last ${lastThree.length} ${level} ${lastThree.length === 1 ? 'lesson included' : 'lessons included'} ${score.correct} correct answers out of ${score.total}. ${unread ? 'Try a different story' : 'Revisit a familiar story'} and talk about what happens. Suggestions use completed practice; a grown-up chooses your reading group.` };
+      : `You answered ${score.correct} of ${score.total} questions correctly in your ${span}. ${unread ? 'Try a new story' : 'Revisit a familiar story'} and talk about what happens.` };
 }
 
 /** Last seven local calendar days including today, compared with the seven before them. */
