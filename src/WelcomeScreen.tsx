@@ -1,0 +1,70 @@
+import React from 'react';
+import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import { VideoView, useVideoPlayer } from 'expo-video';
+import { Icon, SproutLogo, TrioWelcomeHero } from './Artwork';
+import { C, F, R, Text } from './ui';
+
+const welcomeVideo = require('../assets/video/welcome-loop.mp4');
+
+const LEVEL_PILLS = [
+  { label: 'Starting', dot: C.green },
+  { label: 'Growing', dot: C.sunDark },
+  { label: 'Stretching', dot: C.coral },
+];
+
+/**
+ * The welcome gate: Milo, Luna & Bibi greet the reader at the entrance to the
+ * storybook park. The looping welcome film plays over the painted hero art,
+ * which stays on screen as the poster if the film cannot play.
+ */
+export function WelcomeScreen({ onStart, onParent }: { onStart: () => void; onParent?: () => void }) {
+  const { width, height } = useWindowDimensions();
+  const compact = width < 600;
+  const player = useVideoPlayer(welcomeVideo, p => { p.loop = true; p.muted = true; p.play(); });
+  return <View style={{ flex: 1, backgroundColor: C.forest }}>
+    <View style={StyleSheet.absoluteFill}><TrioWelcomeHero width={width} height={height} /></View>
+    <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false}
+      accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+    <Svg pointerEvents="none" width={width} height={height} style={StyleSheet.absoluteFill} accessible={false}>
+      <Defs>
+        <LinearGradient id="welcomeTop" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor="#0C2A1E" stopOpacity=".38" /><Stop offset="1" stopColor="#0C2A1E" stopOpacity="0" />
+        </LinearGradient>
+        <LinearGradient id="welcomeBottom" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor="#08231A" stopOpacity="0" /><Stop offset="1" stopColor="#08231A" stopOpacity=".88" />
+        </LinearGradient>
+      </Defs>
+      <Rect width={width} height={height * .3} fill="url(#welcomeTop)" />
+      <Rect y={height * .45} width={width} height={height * .55} fill="url(#welcomeBottom)" />
+    </Svg>
+    <View style={{ flex: 1, paddingHorizontal: compact ? 22 : 40, paddingTop: compact ? 30 : 44, paddingBottom: compact ? 26 : 38, justifyContent: 'space-between', alignItems: 'center' }}>
+      <View style={{ alignItems: 'center', gap: 10 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9, backgroundColor: C.white, paddingLeft: 8, paddingRight: 16, paddingVertical: 6, borderRadius: R.pill }}>
+          <SproutLogo size={30} />
+          <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 19, lineHeight: 24, color: C.greenDark }}>sprout</Text>
+        </View>
+        <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: compact ? 50 : 66, lineHeight: compact ? 56 : 74, color: C.white, textAlign: 'center', textShadowColor: 'rgba(8,35,26,0.45)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 10 }}>Sprout Reading</Text>
+        <Text style={{ fontFamily: F.ui, fontSize: compact ? 17 : 19, lineHeight: 25, fontWeight: '700', color: '#FFF3CF', textAlign: 'center' }}>A world in every story.</Text>
+      </View>
+      <View style={{ alignItems: 'center', gap: 16, width: '100%' }}>
+        <Text style={{ fontFamily: F.display, fontSize: compact ? 21 : 24, lineHeight: 29, fontWeight: '600', color: C.white, textAlign: 'center', maxWidth: 460 }}>Milo, Luna & Bibi can’t wait to read with you!</Text>
+        <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
+          {LEVEL_PILLS.map(l => <View key={l.label} style={{ flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: '#FFFFFFE6', borderRadius: R.pill, paddingHorizontal: 13, paddingVertical: 7 }}>
+            <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: l.dot }} />
+            <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 19, fontWeight: '800', color: C.ink }}>{l.label}</Text>
+          </View>)}
+        </View>
+        <Pressable accessibilityRole="button" accessibilityLabel="Start Reading" onPress={onStart}
+          style={({ pressed }) => ({ width: '100%', maxWidth: 430, minHeight: 68, borderRadius: 22, backgroundColor: C.sun, borderBottomWidth: 5, borderBottomColor: C.sunDark, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 11, transform: [{ translateY: pressed ? 2 : 0 }], opacity: pressed ? .95 : 1 })}>
+          <Icon name="book" size={25} color={C.sunInk} weight={2.4} />
+          <Text style={{ fontFamily: F.display, fontSize: 22, lineHeight: 28, fontWeight: '600', color: C.sunInk }}>Start Reading</Text>
+        </Pressable>
+        {onParent && <Pressable accessibilityRole="button" accessibilityLabel="Open grown-up area" onPress={onParent}
+          style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center', opacity: pressed ? .65 : 1 })}>
+          <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: '#FFE9B0' }}>For grown-ups</Text>
+        </Pressable>}
+      </View>
+    </View>
+  </View>;
+}

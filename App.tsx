@@ -9,8 +9,9 @@ import {Level,Session,Story,Vocabulary,ReadingComfort} from './src/types';
 import {useAppData} from './src/useAppData';
 import {computeStreak,localDateKey,normalize,storyMatches} from './src/reading-engine';
 import {Icon,SproutLogo,StoryArt} from './src/Artwork';
-import {Body,BuddyBadge,Button,C,F,R,LEVEL,Chip,Empty,Heading,IconButton,Label,Pill,Stat,Text,fontFiles,fontState,shadow,styles} from './src/ui';
-import {BookCard,FeaturedStory,LevelMeta,ProgressRing,ReadingWeek,SectionHeading,ShelfTabs,TextLink} from './src/Premium';
+import {Body,BuddyBadge,Button,C,F,R,LEVEL,Chip,Empty,Heading,IconButton,Label,Pill,Stat,Text,TrioBadge,fontFiles,fontState,shadow,styles} from './src/ui';
+import {BookCard,FeaturedStory,HomeHero,LevelLandCard,LevelMeta,ProgressRing,ReadingWeek,SectionHeading,ShelfTabs,TextLink} from './src/Premium';
+import {WelcomeScreen} from './src/WelcomeScreen';
 import {ReaderScreen} from './src/ReaderScreen';
 import {ParentPanel} from './src/ParentPanel';
 import {WordSheet} from './src/WordSheet';
@@ -37,6 +38,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const {width}=useWindowDimensions();
   const desktop=width>=1100;const compact=width<600;
   const {data,setData,ready,saveError,resetData}=useAppData();
+  const [welcomed,setWelcomed]=useState(false);
   const [tab,setTab]=useState<Tab>('home');
   const [parentOpen,setParentOpen]=useState(false);
   const [parentGateOpen,setParentGateOpen]=useState(false);
@@ -183,6 +185,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       paused={parentOpen||parentGateOpen||customEditorOpen||wordModal!==null}
       onExit={()=>{setStoryId(null);setTab(readerReturnTab);}}
       onBookmark={saveBookmark} onFinish={onFinish} onWord={(word,s,curated)=>setWordModal({word,story:s,curated})} onParent={openParent}/>
+    :!welcomed?<WelcomeScreen onStart={()=>setWelcomed(true)} onParent={openParent}/>
     :<View style={{flex:1,flexDirection:'row',backgroundColor:C.paper}}>
       {desktop&&!immersive&&<View style={{width:224,backgroundColor:C.white,borderRightWidth:1,borderColor:C.line}}><ScrollView contentContainerStyle={{flexGrow:1,paddingTop:30}} showsVerticalScrollIndicator={false}>
         <View style={{paddingHorizontal:24,marginBottom:34}}>{wordmark(36)}</View>
@@ -194,7 +197,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
         </View>
         <View style={{flex:1,minHeight:20}}/>
         <View style={{marginHorizontal:14,marginBottom:14,padding:16,borderRadius:R.lg,backgroundColor:C.paper,alignItems:'center',gap:8}}>
-          <BuddyBadge size={76}/>
+          <TrioBadge size={76}/>
           <Text style={{fontFamily:F.display,fontSize:18,lineHeight:24,color:C.ink,textAlign:'center'}}>A world in every story.</Text>
           <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:19,color:C.muted,textAlign:'center'}}>Made for curious minds.</Text>
         </View>
@@ -216,14 +219,9 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
             {saveError&&<Pressable accessibilityRole="button" onPress={openParent} style={{backgroundColor:C.coralTint,padding:16,borderRadius:R.md}}><Text style={{fontFamily:F.ui,fontSize:14,lineHeight:22,fontWeight:'700',color:C.coralInk}}>{saveError} Open the grown-up area for details.</Text></Pressable>}
 
             {tab==='home'&&<>
-              <View style={[styles.between,{gap:14}]}>
-                <View style={{gap:4,flex:1}}>
-                  <Heading style={pageTitle}>Hello, {reader.name}!</Heading>
-                  <Body>{hasBookmark?'Pick up where you left off.':'Read a story or choose one from the library.'}</Body>
-                </View>
-                {compact?<BuddyBadge size={70}/>
-                  :<View style={[styles.row,{gap:14}]}><View style={{alignItems:'flex-end',gap:2}}><Text style={{fontFamily:F.display,fontSize:22,lineHeight:28,color:C.ink}}>{new Date().toLocaleDateString(undefined,{weekday:'long'})}</Text><Text style={styles.small}>{new Date().toLocaleDateString(undefined,{month:'long',day:'numeric'})}</Text></View><BuddyBadge size={72}/></View>}
-              </View>
+              <HomeHero name={reader.name} width={contentWidth} compact={compact}
+                dateLabel={new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}
+                line={hasBookmark?'Pick up where you left off — Milo, Luna & Bibi saved your page.':'Milo, Luna & Bibi picked out stories just for you.'}/>
               <View style={{flexDirection:splitHero?'row':'column',gap:splitHero?28:18,alignItems:'stretch'}}>
                 <View style={{width:heroWidth,gap:6}}>
                   <FeaturedStory story={continueStory} width={heroWidth} resumePage={hasBookmark?Math.min(bookmark!.page+1,continueStory.paragraphs.length):undefined} onRead={()=>startStory(continueStory.id)} favorite={favorites.has(continueStory.id)} onFavorite={()=>toggleFavorite(continueStory.id)}/>
@@ -233,6 +231,15 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                 {splitHero&&<View style={{width:310,gap:20}}>{dailyRhythm}{practiceCard}</View>}
               </View>
               {!splitHero&&dailyRhythm}
+              <View style={{gap:16}}>
+                <SectionHeading title="Explore the reading lands" detail="Three lands. One just right for you."/>
+                <View style={{flexDirection:contentWidth>=850?'row':'column',gap:compact?14:20}}>
+                  {(['Starting','Growing','Stretching'] as Level[]).map(level=>{
+                    const cover=stories.find(s=>s.level===level);
+                    return <View key={level} style={{flex:contentWidth>=850?1:undefined}}><LevelLandCard level={level} count={stories.filter(s=>s.level===level).length} coverId={cover?.id} onPress={()=>{resetLibrary();setFilter(level);navigate('library');}}/></View>;
+                  })}
+                </View>
+              </View>
               <View style={{gap:16}}><SectionHeading title="More for you" detail={'More stories in '+reader.level+'.'} action="Browse all" onAction={()=>{resetLibrary();navigate('library');}}/><View style={{flexDirection:'row',flexWrap:'wrap',columnGap:gap,rowGap:24}}>{homeStories.map(s=>renderBook(s,homeBookWidth))}</View></View>
               <View style={{gap:16}}><SectionHeading title="A world of stories" detail="Different places. So much to discover."/>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:14,paddingBottom:6}}>{collections.map((collection,index)=>{
