@@ -1,0 +1,1352 @@
+[
+  {
+    "id": "the-last-seat-on-the-ferry",
+    "title": "The Last Seat on the Ferry",
+    "subtitle": "Deniz discovers that a useful offer begins with a question.",
+    "level": "Stretching",
+    "category": "Perspective",
+    "readingMinutes": 4,
+    "themeColor": "#DDECF2",
+    "paragraphs": [
+      "Deniz and her grandfather stepped into a ferry cabin in Istanbul. Through the windows, the city slipped past in pale morning light. Only one seat was empty. Deniz hurried toward it, then noticed three passengers standing nearby.",
+      "A woman held a sleeping baby. A man rested one hand on a walking stick. A student balanced a bulky drawing folder. Deniz thought she knew who needed the seat most, but her grandfather touched her shoulder gently.",
+      "“You can offer help without deciding what someone needs,” he said. Deniz turned to the woman. “Would sitting here help?” The woman smiled. “Thank you, but my baby settles better when I stand. Please ask someone else.”",
+      "The man with the walking stick welcomed the offer. He sat down carefully. The student explained that she did not need a seat; she needed somewhere safe for her folder. Deniz had not expected two different answers.",
+      "With permission from the student, Grandfather held the folder upright beside his knees. Deniz moved her backpack out of the aisle. Another passenger shifted a bag, making more room for people to pass through the busy cabin.",
+      "Outside, a gull wheeled above the water. Inside, nobody had needed a complicated announcement. Deniz had asked, listened, and made a little space. When the ferry reached their stop, the student waved goodbye with both hands free."
+    ],
+    "vocabulary": [
+      {
+        "word": "passengers",
+        "definition": "People traveling in a vehicle, such as a bus or ferry.",
+        "hint": "Several people are riding across the water."
+      },
+      {
+        "word": "bulky",
+        "definition": "Large and difficult to carry or fit into a space.",
+        "hint": "The drawing folder takes up a lot of room."
+      },
+      {
+        "word": "permission",
+        "definition": "An answer that says an action is allowed.",
+        "hint": "Grandfather checks before holding someone else's folder."
+      },
+      {
+        "word": "aisle",
+        "definition": "A passage between rows of seats.",
+        "hint": "Deniz moves her bag so people can walk through."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does the woman choose to remain standing?",
+        "options": [
+          "She is saving the seat for the student.",
+          "Her baby settles better when she stands.",
+          "She cannot see the water from the seat."
+        ],
+        "correctIndex": 1,
+        "evidence": "my baby settles better when I stand.",
+        "explanation": "The woman explains her own reason, which differs from what Deniz expected."
+      },
+      {
+        "question": "What help does the student actually need?",
+        "options": [
+          "Someone to carry her walking stick.",
+          "A seat beside the window.",
+          "A safe place for her drawing folder."
+        ],
+        "correctIndex": 2,
+        "evidence": "she did not need a seat; she needed somewhere safe for her folder.",
+        "explanation": "Asking reveals that the folder, rather than standing, is the student's difficulty."
+      },
+      {
+        "question": "What makes Deniz's help useful?",
+        "options": [
+          "She listens to what people say they need.",
+          "She decides that everyone needs the same help.",
+          "She asks the passengers to leave the ferry."
+        ],
+        "correctIndex": 0,
+        "evidence": "Deniz had asked, listened, and made a little space.",
+        "explanation": "Her questions let different passengers explain the help that works for them."
+      }
+    ],
+    "wordCount": 223
+  },
+  {
+    "id": "a-message-in-two-languages",
+    "title": "A Message in Two Languages",
+    "subtitle": "An invitation can say the right words and still need a second look.",
+    "level": "Stretching",
+    "category": "Communication",
+    "readingMinutes": 5,
+    "themeColor": "#F4E7D5",
+    "paragraphs": [
+      "Julien and Isabel were making invitations for a family reading evening at their Miami school. Julien's Haitian American family used English and Haitian Creole at home. Isabel's Cuban American family used English and Spanish. They wanted more families to feel included.",
+      "Their first draft said, “Drop in for stories.” Isabel frowned. She pictured someone dropping a book. Julien laughed, then stopped. A familiar phrase could become confusing when they translated each word separately. They needed to carry the meaning across.",
+      "They changed the sentence to, “Come listen to stories with us.” With their teacher's help, they asked adult speakers to review versions in Haitian Creole and Spanish. Each reviewer checked the invitation's meaning, date, time, and meeting place. Each invitation paired English with one other language.",
+      "One reviewer noticed that the room number had disappeared from a draft. Another suggested friendlier wording. Julien recorded each change on a checklist. Isabel added a simple map and a picture of the school entrance to every version.",
+      "The children had started with two home languages besides English, but other families used more. They left space to request another version and asked the office how to arrange help. They did not pretend that one invitation would suit everyone.",
+      "On reading night, Julien watched a grandmother follow the map toward the library. Isabel greeted a family carrying their invitation. Their work had become more than a translation exercise: it was a welcome that people could actually use."
+    ],
+    "vocabulary": [
+      {
+        "word": "draft",
+        "definition": "An early version of something that can still be changed.",
+        "hint": "The first invitation is not ready to send."
+      },
+      {
+        "word": "translated",
+        "definition": "Changed words from one language into another.",
+        "hint": "The children want the message to work in several languages."
+      },
+      {
+        "word": "reviewer",
+        "definition": "Someone who checks work and suggests improvements.",
+        "hint": "Adult speakers check the meaning and details."
+      },
+      {
+        "word": "included",
+        "definition": "Made part of a group or activity.",
+        "hint": "The children want more families to feel welcome."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why do Julien and Isabel replace “Drop in for stories”?",
+        "options": [
+          "The phrase could be confusing when translated word by word.",
+          "The event no longer includes any stories.",
+          "Their school does not allow short sentences."
+        ],
+        "correctIndex": 0,
+        "evidence": "A familiar phrase could become confusing when they translated each word separately.",
+        "explanation": "They choose clearer wording so the intended message can travel across languages."
+      },
+      {
+        "question": "What practical problem does a reviewer find?",
+        "options": [
+          "The library has no books.",
+          "A room number is missing from a draft.",
+          "Every invitation has the wrong picture."
+        ],
+        "correctIndex": 1,
+        "evidence": "One reviewer noticed that the room number had disappeared from a draft.",
+        "explanation": "Checking details helps families find the event, not just understand its purpose."
+      },
+      {
+        "question": "Why do the children offer a way to request another version?",
+        "options": [
+          "They want every family to learn Spanish first.",
+          "They have canceled the translated invitations.",
+          "Some families use languages not yet included."
+        ],
+        "correctIndex": 2,
+        "evidence": "other families used more.",
+        "explanation": "The existing versions do not cover every family's language, so the children leave room for more help."
+      }
+    ],
+    "wordCount": 242
+  },
+  {
+    "id": "the-baobabs-long-story",
+    "title": "The Baobab’s Long Story",
+    "subtitle": "A broad tree has a busy life that changes with the seasons.",
+    "level": "Stretching",
+    "category": "Nature facts",
+    "readingMinutes": 4,
+    "themeColor": "#EBDCC2",
+    "paragraphs": [
+      "Picture a baobab beside a community garden in Senegal. Its broad trunk rises above the garden beds, and thick branches spread across the sky. This African tree belongs to a species that grows in many places with a seasonal dry period.",
+      "A baobab does not always wear a green crown. During much of the dry season, it can stand without leaves. Dropping leaves helps conserve water. Bare branches alone are therefore not proof that the tree has died.",
+      "The trunk is more than a striking shape. It contains tissues that can store water. This is different from a ready-made pool of drinking water inside a hollow tree. The stored moisture is part of the tree's living system, which changes through the year.",
+      "At night, fruit bats can visit large baobab flowers for sweet nectar. As the bats move between flowers, they can carry pollen. That transfer helps the tree produce seeds. An animal looking for a meal can also help a plant.",
+      "Folds and hollows in baobabs can provide shelter for small animals. A tree can be part of a habitat, offering different kinds of space and resources. Its importance is not limited to the outline of its enormous trunk.",
+      "An observer could return to the garden and sketch the same branch each month. Leaves, flowers, and visiting animals might change between drawings. Comparing those records would reveal a seasonal story that one afternoon beneath the tree could never tell."
+    ],
+    "vocabulary": [
+      {
+        "word": "seasonal",
+        "definition": "Changing with, or happening during, a particular part of the year.",
+        "hint": "The tree's leaves change as wet and dry periods change."
+      },
+      {
+        "word": "conserve",
+        "definition": "To use something carefully so less is wasted.",
+        "hint": "Dropping leaves helps the tree use less water."
+      },
+      {
+        "word": "pollen",
+        "definition": "Tiny grains from a flower that help plants make seeds.",
+        "hint": "Bats can carry these grains between flowers."
+      },
+      {
+        "word": "habitat",
+        "definition": "A place that provides what a living thing needs.",
+        "hint": "A baobab can offer shelter and food resources."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why might a healthy baobab have bare branches?",
+        "options": [
+          "All baobabs remain leafless forever.",
+          "It may have dropped leaves during a dry period.",
+          "Its trunk has stopped holding living tissue."
+        ],
+        "correctIndex": 1,
+        "evidence": "During much of the dry season, it can stand without leaves.",
+        "explanation": "Seasonal leaf loss can be a normal way for the tree to conserve water."
+      },
+      {
+        "question": "How can a bat help the baobab while feeding?",
+        "options": [
+          "It can carry pollen between flowers.",
+          "It can build new branches for the tree.",
+          "It can turn the trunk into a hollow bottle."
+        ],
+        "correctIndex": 0,
+        "evidence": "As the bats move between flowers, they can carry pollen.",
+        "explanation": "Moving pollen between flowers supports seed production."
+      },
+      {
+        "question": "Why would monthly sketches tell more than one visit?",
+        "options": [
+          "A drawing makes a tree grow more quickly.",
+          "Every visiting animal stays on the same branch.",
+          "The records could show changes over time."
+        ],
+        "correctIndex": 2,
+        "evidence": "Leaves, flowers, and visiting animals might change between drawings.",
+        "explanation": "Records from different times can reveal patterns that a single visit misses."
+      }
+    ],
+    "wordCount": 240
+  },
+  {
+    "id": "the-water-watchers",
+    "title": "The Water Watchers",
+    "subtitle": "A small drip leads to a careful school investigation.",
+    "level": "Stretching",
+    "category": "Science adventure",
+    "readingMinutes": 5,
+    "themeColor": "#DDEEE5",
+    "paragraphs": [
+      "At their school in Nairobi, Amina and Peter heard a tap dripping after everyone had left the courtyard. Peter guessed that the leak wasted a whole bucket each hour. Amina pointed at his empty notebook. “That is a guess. Let's collect evidence.”",
+      "Their teacher helped them place a marked container under the tap. Amina watched a timer while Peter recorded the amount collected in one minute. They repeated the measurement twice, using the same container and the same length of time.",
+      "The results were close, though not exactly equal. Instead of choosing the largest number, they kept all three readings. They also noted the date and described the steady drip. Their notes would help another person understand what they had actually done.",
+      "The teacher reported the leak to the school caretaker. Amina and Peter did not pull apart the tap or try to tighten its fittings. While the caretaker repaired it, they prepared a second page with spaces for new measurements.",
+      "After the repair, the teacher checked that the area was safe. The children placed their container in the same position and repeated the timed checks. This time, no drops fell into it. They could compare the two sets of observations fairly.",
+      "Their display showed the method beside the results. Peter crossed out his original bucket guess, but left it readable. Amina liked that detail. Their investigation showed more than a repaired tap: it showed how a question could improve an answer."
+    ],
+    "vocabulary": [
+      {
+        "word": "evidence",
+        "definition": "Information that helps show whether an idea is supported.",
+        "hint": "The children collect measurements instead of relying on a guess."
+      },
+      {
+        "word": "measurement",
+        "definition": "A number found by checking an amount or size.",
+        "hint": "Peter records how much water enters the container."
+      },
+      {
+        "word": "caretaker",
+        "definition": "A person who looks after a building or place.",
+        "hint": "An adult who works at the school repairs the tap."
+      },
+      {
+        "word": "compare",
+        "definition": "To examine things together to find similarities or differences.",
+        "hint": "The children look at readings from before and after the repair."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why do the children use the same container and timing?",
+        "options": [
+          "To make the leak look larger.",
+          "To avoid writing down their observations.",
+          "To make the measurements easier to compare fairly."
+        ],
+        "correctIndex": 2,
+        "evidence": "using the same container and the same length of time.",
+        "explanation": "Keeping these conditions the same helps the children compare water collected before and after repair."
+      },
+      {
+        "question": "Who repairs the leaking tap?",
+        "options": [
+          "The school caretaker.",
+          "Peter, using tools from home.",
+          "Amina, while Peter holds the pipe."
+        ],
+        "correctIndex": 0,
+        "evidence": "While the caretaker repaired it, they prepared a second page",
+        "explanation": "The children handle the records while an adult handles the repair."
+      },
+      {
+        "question": "Why does Peter leave his crossed-out guess readable?",
+        "options": [
+          "The guess is more reliable than the measurements.",
+          "It helps show how evidence changed his first idea.",
+          "He wants to hide the results of the experiment."
+        ],
+        "correctIndex": 1,
+        "evidence": "Their investigation showed more than a repaired tap: it showed how a question could improve an answer.",
+        "explanation": "Keeping the first guess beside the evidence shows the development of their thinking."
+      }
+    ],
+    "wordCount": 242
+  },
+  {
+    "id": "the-invention-club",
+    "title": "The Invention Club",
+    "subtitle": "The best design begins with the person who will use it.",
+    "level": "Stretching",
+    "category": "Inclusive design",
+    "readingMinutes": 4,
+    "themeColor": "#E2E7F0",
+    "paragraphs": [
+      "Kavya arrived at her invention club in Chennai carrying a sketch of a book stand. She had drawn tall legs and a wide shelf. Her classmate Dev, who used a wheelchair, had suggested a stand for their shared reading table.",
+      "“I made it taller for you,” Kavya said. Dev studied the sketch. “Height is only one part,” he replied. “May I show you how I reach the pages?” Kavya slid her notebook toward him and handed him the pencil.",
+      "Dev drew a shelf that could tilt and a base that left space near his chair. He wanted to move the stand himself and turn pages without stretching across a deep ledge. Together, they listed those needs before choosing materials.",
+      "The group built a cardboard prototype. During the first test, the book slid forward when Dev tilted it. Another classmate suggested a small removable clip. Kavya wanted to glue it in place, but Dev asked to test it first.",
+      "The clip held the book, yet covered part of a sentence. They moved it to the edge and tried again. Each revision solved a specific problem. Their teacher helped with the final cutting, while the children checked the stand's balance.",
+      "By the end, several classmates wanted to use the adjustable stand. Dev signed the design sheet beside Kavya and the others. Her first sketch stayed pinned above the table, with his pencil marks crossing it. Those marks were part of the invention."
+    ],
+    "vocabulary": [
+      {
+        "word": "prototype",
+        "definition": "An early model used to try out a design.",
+        "hint": "The club first makes the stand from cardboard."
+      },
+      {
+        "word": "tilt",
+        "definition": "To lean or move something to an angle.",
+        "hint": "Dev changes the angle of the book."
+      },
+      {
+        "word": "revision",
+        "definition": "A change made to improve something.",
+        "hint": "Moving the clip is one change to the design."
+      },
+      {
+        "word": "adjustable",
+        "definition": "Able to be changed to fit different needs.",
+        "hint": "Readers can change parts of the finished stand."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Dev ask Kavya to do before choosing the design?",
+        "options": [
+          "Build the tallest stand possible.",
+          "Watch how he reaches the pages.",
+          "Make all the decisions without him."
+        ],
+        "correctIndex": 1,
+        "evidence": "May I show you how I reach the pages?",
+        "explanation": "Dev wants the design to reflect his own experience using the reading table."
+      },
+      {
+        "question": "Why do they move the clip to the edge?",
+        "options": [
+          "The cardboard has changed color.",
+          "Dev no longer wants to read.",
+          "The clip covers part of a sentence."
+        ],
+        "correctIndex": 2,
+        "evidence": "The clip held the book, yet covered part of a sentence.",
+        "explanation": "The first position solved slipping but created a new reading problem."
+      },
+      {
+        "question": "What do Dev's pencil marks show?",
+        "options": [
+          "He helped design the stand.",
+          "He copied a finished invention from a book.",
+          "He decided that testing was unnecessary."
+        ],
+        "correctIndex": 0,
+        "evidence": "Dev signed the design sheet beside Kavya and the others.",
+        "explanation": "His suggestions, tests, and signature show that he is a co-designer."
+      }
+    ],
+    "wordCount": 240
+  },
+  {
+    "id": "a-story-worth-saving",
+    "title": "A Story Worth Saving",
+    "subtitle": "Talia learns that saving a memory also means respecting its teller.",
+    "level": "Stretching",
+    "category": "Family and memory",
+    "readingMinutes": 5,
+    "themeColor": "#EFE0D6",
+    "paragraphs": [
+      "Talia, a Diné girl living in Arizona, found a photograph of her grandfather beside a bicycle. The tires looked enormous next to the small boy in the picture. She wanted to record his memory for a school project about family objects.",
+      "Before opening the recorder on her tablet, Talia asked whether he wanted to tell the story. She explained who would hear it. Grandfather agreed to talk about his first bicycle, but wanted to listen to the recording before she shared it.",
+      "He remembered saving coins in a jar and choosing a secondhand blue bicycle. Its bell made a weak, squeaky sound. Talia nearly interrupted to ask about the price, then noticed him smiling at the photograph. She waited for him to continue.",
+      "He described practicing in a quiet yard with his cousin. When the bicycle finally stayed upright, he rode straight into an empty washing basket. Both children laughed so hard that they had to sit down before trying again.",
+      "Afterward, they played the recording together. Grandfather asked Talia to remove a detail about his cousin. She did, then checked the edited version with him. He chose a short part for her class and kept the longer memory for the family.",
+      "At school, Talia shared the approved clip beside a copy of the photograph. Her grandfather's squeaky-bell impression made everyone smile. She had saved something important without claiming every part of it. The storyteller still had a say in where his words traveled."
+    ],
+    "vocabulary": [
+      {
+        "word": "recording",
+        "definition": "Sound or pictures saved so they can be played again.",
+        "hint": "Talia and her grandfather listen to his saved voice."
+      },
+      {
+        "word": "secondhand",
+        "definition": "Previously owned or used by someone else.",
+        "hint": "Grandfather's blue bicycle was not brand new."
+      },
+      {
+        "word": "approved",
+        "definition": "Agreed that something was acceptable or allowed.",
+        "hint": "Grandfather chooses what Talia may share with her class."
+      },
+      {
+        "word": "detail",
+        "definition": "A small part of a larger story or description.",
+        "hint": "Grandfather asks to remove one part about his cousin."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Talia explain before she starts recording?",
+        "options": [
+          "How much the old bicycle cost.",
+          "Who will hear the recording.",
+          "Why her class dislikes photographs."
+        ],
+        "correctIndex": 1,
+        "evidence": "She explained who would hear it.",
+        "explanation": "Grandfather can decide about recording when he understands its intended audience."
+      },
+      {
+        "question": "What does Talia do when Grandfather asks for a change?",
+        "options": [
+          "She shares the original recording anyway.",
+          "She throws away the photograph.",
+          "She removes the detail and checks the edited version with him."
+        ],
+        "correctIndex": 2,
+        "evidence": "She did, then checked the edited version with him.",
+        "explanation": "Talia follows his request and makes sure the revised recording is acceptable."
+      },
+      {
+        "question": "Which idea best explains the ending?",
+        "options": [
+          "The person telling a memory should help choose how it is shared.",
+          "A funny memory belongs to anyone who records it.",
+          "Family stories are useful only when every detail is public."
+        ],
+        "correctIndex": 0,
+        "evidence": "The storyteller still had a say in where his words traveled.",
+        "explanation": "Grandfather keeps control of what is shared even after Talia records his memory."
+      }
+    ],
+    "wordCount": 244
+  },
+  {
+    "id": "why-the-coral-reef-matters",
+    "title": "Why the Coral Reef Matters",
+    "subtitle": "Tiny animals help build an underwater neighborhood.",
+    "level": "Stretching",
+    "category": "Ocean facts",
+    "readingMinutes": 4,
+    "themeColor": "#D8EDF0",
+    "paragraphs": [
+      "Off the coast of Belize, coral reefs form part of a rich marine landscape. A reef may look like a collection of colorful rocks or underwater plants. Yet many of its builders are small animals called coral polyps.",
+      "Reef-building polyps make hard skeletons. Over time, the remains of those skeletons contribute to the reef's structure. Living coral grows on the surface. The solid shapes below are therefore connected to many generations of tiny animals, rather than one enormous creature.",
+      "Many reef-building corals have tiny algae living inside their tissues. The algae use sunlight to make food and share some with the coral. The coral provides a protected place to live. This close partnership helps both living things.",
+      "The reef also provides habitat for fish and many other animals. Its branches, gaps, and sheltered spaces offer places to feed or hide. A small fish slipping between coral branches is using a structure that living creatures helped build.",
+      "That busy neighborhood faces pressures. Unusually warm water can stress corals, causing them to lose their algae and turn pale. This is called bleaching. A bleached coral is not necessarily dead, but continued stress can make survival much harder.",
+      "Pollution and damage to the reef can create further problems. Protecting a reef means considering its living connections, not just its bright appearance. Healthy water, careful human activity, and protection of surrounding habitats all matter to this underwater community."
+    ],
+    "vocabulary": [
+      {
+        "word": "polyps",
+        "definition": "Small, soft-bodied animals that include the individual animals in a coral colony.",
+        "hint": "These tiny animals help build a reef."
+      },
+      {
+        "word": "algae",
+        "definition": "Simple living things that usually grow in water and can use sunlight to make food.",
+        "hint": "Tiny algae inside many corals share food with them."
+      },
+      {
+        "word": "habitat",
+        "definition": "A place that provides what a living thing needs.",
+        "hint": "Reef spaces give fish places to feed and hide."
+      },
+      {
+        "word": "bleaching",
+        "definition": "The paling of coral when it loses the algae living in its tissues.",
+        "hint": "Heat stress can lead to this change in color."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What are the living builders described in the passage?",
+        "options": [
+          "Tiny animals called coral polyps.",
+          "Large underwater flowering plants.",
+          "Rocks that move around by themselves."
+        ],
+        "correctIndex": 0,
+        "evidence": "many of its builders are small animals called coral polyps.",
+        "explanation": "Corals can look like rocks or plants, but their living polyps are animals."
+      },
+      {
+        "question": "How do algae help many reef-building corals?",
+        "options": [
+          "They carry the coral onto beaches.",
+          "They share food made using sunlight.",
+          "They turn fish into hard skeletons."
+        ],
+        "correctIndex": 1,
+        "evidence": "The algae use sunlight to make food and share some with the coral.",
+        "explanation": "The coral and algae benefit from a close partnership."
+      },
+      {
+        "question": "Why does protecting a reef involve more than its colors?",
+        "options": [
+          "Only brightly colored animals use reefs.",
+          "Every pale coral is already dead.",
+          "The reef supports many connected living things."
+        ],
+        "correctIndex": 2,
+        "evidence": "Protecting a reef means considering its living connections, not just its bright appearance.",
+        "explanation": "Corals, algae, fish, water conditions, and nearby habitats are connected."
+      }
+    ],
+    "wordCount": 234
+  },
+  {
+    "id": "the-chessboard-at-the-park",
+    "title": "The Chessboard at the Park",
+    "subtitle": "A surprising move gives two friends a better question.",
+    "level": "Stretching",
+    "category": "Friendship",
+    "readingMinutes": 5,
+    "themeColor": "#E5EAD8",
+    "paragraphs": [
+      "Ani and Daniel met at a chess table in their Los Angeles park. Their families had roots in Armenia and Korea, and the friends often swapped stories about family visits. Today, however, they wanted to solve a mystery on the board.",
+      "Their neighbor, Mr. Brooks, was playing a practice game with them. He moved a knight away from the center. “Why would you go backward?” Ani asked. Daniel thought their team must be winning. They began planning an attack immediately.",
+      "Mr. Brooks rested his hands beside the board. “Would you like my explanation, or a clue?” They chose a clue. He asked them to notice what the knight could protect from its new square. Ani leaned closer and studied the other pieces.",
+      "The knight now guarded a rook that Daniel had hoped to capture. Moving away from the center had strengthened another part of the position. Daniel erased the arrow he had drawn in their notebook. Their first interpretation had missed something important.",
+      "They restarted from the position before the surprising move. This time, they discussed two possible replies and what each might allow Mr. Brooks to do. They still disagreed, but their disagreement became more useful when they pointed to evidence on the board.",
+      "When the park lights came on, they packed away the pieces. Ani wrote one question at the top of a fresh page: “What changed?” Next Saturday, she wanted to ask it before deciding that a backward move meant a backward step."
+    ],
+    "vocabulary": [
+      {
+        "word": "interpretation",
+        "definition": "An explanation of what something means.",
+        "hint": "The friends first explain the knight's move in the wrong way."
+      },
+      {
+        "word": "guarded",
+        "definition": "Protected something from danger or attack.",
+        "hint": "The knight helps defend the rook."
+      },
+      {
+        "word": "position",
+        "definition": "The arrangement or location of things.",
+        "hint": "The players study where the chess pieces are."
+      },
+      {
+        "word": "evidence",
+        "definition": "Information that supports an idea or explanation.",
+        "hint": "The friends point to pieces rather than simply guessing."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What useful job does the knight do after moving?",
+        "options": [
+          "It leaves the chessboard.",
+          "It guards a rook.",
+          "It changes into a different piece."
+        ],
+        "correctIndex": 1,
+        "evidence": "The knight now guarded a rook that Daniel had hoped to capture.",
+        "explanation": "The move protects another piece, even though the knight leaves the center."
+      },
+      {
+        "question": "Why does Mr. Brooks offer a clue?",
+        "options": [
+          "To help the friends work out the move's purpose.",
+          "To stop them from looking at the board.",
+          "To make them forget the rules of the game."
+        ],
+        "correctIndex": 0,
+        "evidence": "He asked them to notice what the knight could protect from its new square.",
+        "explanation": "His question directs their attention while leaving the thinking to them."
+      },
+      {
+        "question": "What will Ani try to do differently next time?",
+        "options": [
+          "Treat every backward move as a mistake.",
+          "Choose a reply before looking at the pieces.",
+          "Check what a move changes before judging it."
+        ],
+        "correctIndex": 2,
+        "evidence": "she wanted to ask it before deciding that a backward move meant a backward step.",
+        "explanation": "Ani learns to examine a move's effect rather than judge only its direction."
+      }
+    ],
+    "wordCount": 246
+  },
+  {
+    "id": "the-garden-on-the-bus",
+    "title": "The Garden on the Bus",
+    "subtitle": "Farah helps make room for books, plants, and people.",
+    "level": "Stretching",
+    "category": "Community",
+    "readingMinutes": 5,
+    "themeColor": "#DFEBD8",
+    "paragraphs": [
+      "Behind a community center in London stood a retired bus. Adults had parked and secured it there for a neighborhood project. Farah, a Bangladeshi British girl who loved reading outdoors, joined the group planning to turn it into a stationary reading garden.",
+      "The first drawing was crowded with tall plants and bookcases. Farah loved the leafy picture, but wondered where people would sit. Her neighbor Jo used a wheelchair and asked how readers would enter and move comfortably through the bus.",
+      "The group invited Jo to help revise the plan. They marked a clear route and asked qualified adults to design the entrance. Some seats would be removed, while others would stay. The project needed to welcome people, not simply look attractive.",
+      "Farah suggested keeping the tallest plants outside the windows. Lower plants could sit in separate trays away from the books. A volunteer librarian recommended smaller shelves, with sturdy seating nearby. Slowly, the drawing gained empty spaces that were useful rather than unfinished.",
+      "On opening day, sunlight filtered through the plants outside. Jo rolled toward a low shelf and chose a mystery book. Farah settled across the aisle with a comic. A child beside her watched a bee visiting a flower through the window.",
+      "The bus would never follow its old route again. Now, people could travel through stories while staying in one place. Farah looked around at the clear space between the seats. That part of their garden had needed careful planning too."
+    ],
+    "vocabulary": [
+      {
+        "word": "retired",
+        "definition": "No longer being used for its former job.",
+        "hint": "The bus no longer carries passengers along a route."
+      },
+      {
+        "word": "stationary",
+        "definition": "Staying in one place instead of moving.",
+        "hint": "The reading bus remains parked at the community center."
+      },
+      {
+        "word": "revise",
+        "definition": "To change a plan or piece of work to improve it.",
+        "hint": "The group changes its crowded first drawing."
+      },
+      {
+        "word": "qualified",
+        "definition": "Having the training or skills needed for a job.",
+        "hint": "Trained adults work on the accessible entrance."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What problem does Jo help the group consider?",
+        "options": [
+          "Whether the bus can win a race.",
+          "How to remove every book from the project.",
+          "How readers can enter and move through the bus."
+        ],
+        "correctIndex": 2,
+        "evidence": "asked how readers would enter and move comfortably through the bus.",
+        "explanation": "Jo helps the group plan access and space, not just decoration."
+      },
+      {
+        "question": "Where does Farah suggest putting the tallest plants?",
+        "options": [
+          "Outside the windows.",
+          "Across the entrance.",
+          "In front of every bookshelf."
+        ],
+        "correctIndex": 0,
+        "evidence": "Farah suggested keeping the tallest plants outside the windows.",
+        "explanation": "This leaves more usable room inside while keeping plants part of the garden."
+      },
+      {
+        "question": "Why are the empty spaces in the plan useful?",
+        "options": [
+          "They prove that the group forgot to finish.",
+          "They leave room for people to move and use the library.",
+          "They allow the bus to start its old route again."
+        ],
+        "correctIndex": 1,
+        "evidence": "The project needed to welcome people, not simply look attractive.",
+        "explanation": "Clear space is part of making the reading garden usable and welcoming."
+      }
+    ],
+    "wordCount": 245
+  },
+  {
+    "id": "following-the-monarchs",
+    "title": "Following the Monarchs",
+    "subtitle": "One famous butterfly journey belongs to several generations.",
+    "level": "Stretching",
+    "category": "Animal facts",
+    "readingMinutes": 4,
+    "themeColor": "#F3E1C8",
+    "paragraphs": [
+      "On a forest path in central Mexico, imagine a child looking up with a local guide. Clusters of orange and black monarch butterflies rest among oyamel fir trees. These mountain forests are winter homes for the eastern North American migratory monarch population.",
+      "In autumn, many of these monarchs travel south from parts of the United States and Canada. The butterflies making that trip have not visited the winter forest before. Their journey connects places far apart on a map.",
+      "When spring arrives, butterflies leave the wintering areas and move north. They lay eggs on milkweed along the way. The adults do not all travel to the farthest northern breeding grounds themselves. Their young continue the population's journey.",
+      "Caterpillars feed on milkweed, then change into butterflies. Across spring and summer, several generations help spread the population northward. Later, a new migrating generation heads south. The butterflies returning in autumn are not simply the same individuals that left in spring.",
+      "Not every monarch follows this route. Western populations have different patterns, and some monarch populations do not make a long seasonal migration. Even a familiar animal name can include groups that live in different ways.",
+      "The guide might point out that a winter forest is only one part of the story. Monarchs also need milkweed for their young and nectar from flowers for adults. Protecting their journey means caring for many places along it, not just the final destination."
+    ],
+    "vocabulary": [
+      {
+        "word": "migration",
+        "definition": "A seasonal journey between places where animals live.",
+        "hint": "Some monarchs travel south for the winter."
+      },
+      {
+        "word": "generations",
+        "definition": "Groups of living things that follow one another as parents and young.",
+        "hint": "The spring and summer journey involves parents, their young, and later young."
+      },
+      {
+        "word": "nectar",
+        "definition": "A sweet liquid made by flowers that some animals drink.",
+        "hint": "Adult monarchs visit flowers for food."
+      },
+      {
+        "word": "destination",
+        "definition": "The place someone or something is traveling toward.",
+        "hint": "The winter forest is one stopping place in a much larger journey."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How does the eastern population spread north in spring and summer?",
+        "options": [
+          "Every butterfly stays in the same winter tree.",
+          "Several generations continue the journey.",
+          "Only the butterflies that arrived the previous autumn travel the entire route."
+        ],
+        "correctIndex": 1,
+        "evidence": "Across spring and summer, several generations help spread the population northward.",
+        "explanation": "The northward journey involves successive generations, not only the same adults."
+      },
+      {
+        "question": "Which statement about all monarchs is supported?",
+        "options": [
+          "They all spend winter in the same Mexican forest.",
+          "They all migrate exactly the same distance.",
+          "Different monarch populations can have different movement patterns."
+        ],
+        "correctIndex": 2,
+        "evidence": "Not every monarch follows this route.",
+        "explanation": "The passage distinguishes the eastern migration from other monarch populations."
+      },
+      {
+        "question": "Why protect places along the route as well as the winter forest?",
+        "options": [
+          "Monarchs need food and habitat during other parts of their lives.",
+          "Milkweed can grow only inside the winter forest.",
+          "Adult butterflies never need food while traveling."
+        ],
+        "correctIndex": 0,
+        "evidence": "Monarchs also need milkweed for their young and nectar from flowers for adults.",
+        "explanation": "Different life stages need resources in more than one place."
+      }
+    ],
+    "wordCount": 237
+  },
+  {
+    "id": "the-day-the-river-changed",
+    "title": "The Day the River Changed",
+    "subtitle": "Linh finds that a careful note can hold a question open.",
+    "level": "Stretching",
+    "category": "Observation",
+    "readingMinutes": 5,
+    "themeColor": "#DFE7EA",
+    "paragraphs": [
+      "The morning after heavy rain, Linh walked with her class along a safe riverside boardwalk in Cần Thơ. The river looked browner than it had during their previous visit. “The water must be dirty from a broken pipe,” a classmate announced.",
+      "Linh wrote the sentence in her notebook, then hesitated. They had not seen a broken pipe. Their teacher drew two headings on a page: observations and possible explanations. The class could describe the color without already knowing what had caused it.",
+      "They compared a photograph from last week with the view from the same marked spot. Linh noted the browner water and the recent rain. Another student noticed floating leaves. They stayed behind the railing and did not touch or taste the water.",
+      "The teacher explained that rain could wash soil from land into a river, but that possibility was not a finding about this particular day. Water color alone could not tell them whether it was safe. They would need more information.",
+      "Back at school, Linh changed her first sentence. Under observations, she wrote what the class had seen. Under questions, she asked where the extra material might have come from. The teacher helped them prepare those questions for a local water educator.",
+      "Linh's page contained fewer confident claims than her classmate's first announcement. It also contained a photograph, a date, a location, and questions someone could investigate. When she closed the notebook, the mystery remained, but their next step was much clearer."
+    ],
+    "vocabulary": [
+      {
+        "word": "observations",
+        "definition": "Things noticed or recorded by looking, listening, or measuring.",
+        "hint": "The river's visible color belongs under this heading."
+      },
+      {
+        "word": "explanations",
+        "definition": "Ideas about why something happened or how it works.",
+        "hint": "A broken pipe is one suggested reason, not something the class saw."
+      },
+      {
+        "word": "hesitated",
+        "definition": "Paused because of uncertainty.",
+        "hint": "Linh stops before treating the first guess as a fact."
+      },
+      {
+        "word": "investigate",
+        "definition": "To examine something carefully to learn more.",
+        "hint": "The class gathers records and asks questions about the change."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which statement is an observation from the class visit?",
+        "options": [
+          "The river looks browner than last time.",
+          "A broken pipe caused the change.",
+          "The water is safe to drink."
+        ],
+        "correctIndex": 0,
+        "evidence": "The river looked browner than it had during their previous visit.",
+        "explanation": "The children can see the color change, while its cause and safety remain unknown."
+      },
+      {
+        "question": "Why does the teacher separate observations from explanations?",
+        "options": [
+          "To prevent anyone from asking a question.",
+          "To distinguish what the class saw from what it guessed.",
+          "To prove that rain never affects rivers."
+        ],
+        "correctIndex": 1,
+        "evidence": "The class could describe the color without already knowing what had caused it.",
+        "explanation": "A careful description does not require pretending to know the cause."
+      },
+      {
+        "question": "What makes Linh's final notes useful?",
+        "options": [
+          "They replace every question with a confident answer.",
+          "They show that photographs cannot help investigations.",
+          "They record details and questions that can be followed up."
+        ],
+        "correctIndex": 2,
+        "evidence": "It also contained a photograph, a date, a location, and questions someone could investigate.",
+        "explanation": "Specific records give the next investigator a clear starting point."
+      }
+    ],
+    "wordCount": 245
+  },
+  {
+    "id": "the-museum-of-small-things",
+    "title": "The Museum of Small Things",
+    "subtitle": "Émile discovers that an object can hold more than one story.",
+    "level": "Stretching",
+    "category": "Family and memory",
+    "readingMinutes": 5,
+    "themeColor": "#F0E2DA",
+    "paragraphs": [
+      "Émile was preparing a small memory display for his class in Montréal. His Haitian Canadian family helped him choose three objects: an old bus ticket, a recipe notebook, and a toy boat. He wrote one bold label for each: travel, food, and play.",
+      "Then he asked his grandmother about the bus ticket. She had kept it from the day she started a new job. Émile's uncle remembered that evening too. He had waited by the window, eager to hear about her first day.",
+      "The ticket meant a beginning to Grandmother and a long afternoon of waiting to his uncle. Neither memory canceled the other. Émile crossed out his single label and made room for two short accounts, each with its teller's name.",
+      "The recipe notebook caused another surprise. His father remembered learning to cook from its pages. His aunt remembered spilling juice across a corner while copying a recipe. The stain that Émile had nearly hidden was part of the notebook's story.",
+      "The toy boat carried Émile's own memory of a rainy afternoon. He and his cousin had repaired its loose sail before floating it in a basin. With his relatives' permission, he arranged the objects beside photographs and their different descriptions.",
+      "At school, a classmate asked which label was the right one. Émile pointed to the names beneath the accounts. “They are right for different reasons,” he explained. His museum had not grown larger, but it had gained more than one point of view."
+    ],
+    "vocabulary": [
+      {
+        "word": "display",
+        "definition": "An arrangement of things for people to look at.",
+        "hint": "Émile places objects and descriptions together for his class."
+      },
+      {
+        "word": "accounts",
+        "definition": "Descriptions of events told by people.",
+        "hint": "Two relatives describe memories connected to the ticket."
+      },
+      {
+        "word": "permission",
+        "definition": "Agreement that someone may do something.",
+        "hint": "Émile asks before sharing his relatives' descriptions."
+      },
+      {
+        "word": "repaired",
+        "definition": "Fixed something that was broken or not working properly.",
+        "hint": "Émile and his cousin fix the toy boat's sail."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Émile replace his single label for the ticket?",
+        "options": [
+          "The ticket has become impossible to see.",
+          "He no longer wants any family stories.",
+          "Two relatives connect it with different memories."
+        ],
+        "correctIndex": 2,
+        "evidence": "Neither memory canceled the other.",
+        "explanation": "He makes room for both memories instead of treating one as the only meaning."
+      },
+      {
+        "question": "What does the stain in the notebook remind his aunt of?",
+        "options": [
+          "Spilling juice while copying a recipe.",
+          "Losing the notebook on a bus.",
+          "Buying a toy boat at school."
+        ],
+        "correctIndex": 0,
+        "evidence": "His aunt remembered spilling juice across a corner while copying a recipe.",
+        "explanation": "A mark Émile almost hid helps his aunt tell a particular memory."
+      },
+      {
+        "question": "What does the ending suggest about family objects?",
+        "options": [
+          "Every object must have one correct label.",
+          "One object can have meaning from several points of view.",
+          "Only new objects are worth displaying."
+        ],
+        "correctIndex": 1,
+        "evidence": "His museum had not grown larger, but it had gained more than one point of view.",
+        "explanation": "Listening to several people adds perspectives without adding more objects."
+      }
+    ],
+    "wordCount": 245
+  },
+  {
+    "id": "how-a-city-stays-cool",
+    "title": "How a City Stays Cool",
+    "subtitle": "Shade, surfaces, and careful measurements all have a part to play.",
+    "level": "Stretching",
+    "category": "Everyday science",
+    "readingMinutes": 5,
+    "themeColor": "#DEECE4",
+    "paragraphs": [
+      "Walk along a sunny street in Singapore and then beneath a broad tree canopy. The change can feel immediate. City surfaces such as roads and buildings absorb energy from sunlight. The heat they store can contribute to warmer surroundings.",
+      "Trees help in more than one way. Their shade blocks some sunlight from reaching people and surfaces. Trees also release water through their leaves. This evaporation can provide cooling, although the effect depends on conditions such as weather and the surrounding buildings.",
+      "Another approach uses reflective coatings on roofs, walls, or pavement. These surfaces reflect more of the Sun's energy and absorb less. Researchers in Singapore have tested such coatings outdoors. A coating does not remove every source of heat, but it can contribute to cooling.",
+      "How could students compare two places fairly? Their teacher could provide matching air-temperature sensors, protected from direct sunshine but open to airflow. The students would use the same height and measurement times. A hot sensor in sunlight would not measure only the air.",
+      "They would also record conditions, including clouds and wind, and repeat the comparison. One reading cannot describe every afternoon. Nor is the temperature of a pavement surface the same thing as the temperature of the air above it.",
+      "A cooler city therefore needs more than one clever object. Trees, shade, suitable surfaces, and thoughtful street design can work together. Careful measurements help people discover which changes are useful in a particular place, instead of assuming that every street needs exactly the same plan."
+    ],
+    "vocabulary": [
+      {
+        "word": "canopy",
+        "definition": "An overhead covering formed by branches and leaves.",
+        "hint": "The tree's leafy covering shades the street."
+      },
+      {
+        "word": "evaporation",
+        "definition": "The change of liquid water into water vapor.",
+        "hint": "Water leaving leaves can help cool their surroundings."
+      },
+      {
+        "word": "reflective",
+        "definition": "Able to send light or energy back instead of absorbing it.",
+        "hint": "Special coatings reflect more of the Sun's energy."
+      },
+      {
+        "word": "conditions",
+        "definition": "The circumstances present at a particular time and place.",
+        "hint": "Clouds and wind can affect the students' readings."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why should air-temperature sensors be protected from direct sunshine?",
+        "options": [
+          "Sunlight makes the numbers disappear.",
+          "The Sun can heat the sensor as well as the surrounding air.",
+          "All measurements must happen after sunset."
+        ],
+        "correctIndex": 1,
+        "evidence": "A hot sensor in sunlight would not measure only the air.",
+        "explanation": "Shielding the sensor helps keep sunlight from distorting an air-temperature comparison."
+      },
+      {
+        "question": "How can reflective coatings help with city heat?",
+        "options": [
+          "They absorb every kind of energy.",
+          "They prevent trees from releasing water.",
+          "They reflect more solar energy and absorb less."
+        ],
+        "correctIndex": 2,
+        "evidence": "These surfaces reflect more of the Sun's energy and absorb less.",
+        "explanation": "Reflecting more energy can reduce how much the coated surface heats up."
+      },
+      {
+        "question": "Why do the students repeat their measurements?",
+        "options": [
+          "One reading cannot show conditions on every afternoon.",
+          "Repeating a measurement makes every place the same temperature.",
+          "Clouds and wind never affect a comparison."
+        ],
+        "correctIndex": 0,
+        "evidence": "One reading cannot describe every afternoon.",
+        "explanation": "Repeating the comparison helps account for changing weather and other conditions."
+      }
+    ],
+    "wordCount": 251
+  },
+  {
+    "id": "the-long-way-home",
+    "title": "The Long Way Home",
+    "subtitle": "A closed bridge changes Hani's route and her way of reading a map.",
+    "level": "Stretching",
+    "category": "Problem solving",
+    "readingMinutes": 5,
+    "themeColor": "#E2E8EF",
+    "paragraphs": [
+      "Hani and her father were cycling home through Minneapolis when they reached a closed bridge. Hani, a Somali American girl who loved planning routes, opened their map. Its blue line still crossed the bridge, but a barrier clearly blocked the path ahead.",
+      "“The map is useful, but the sign tells us what is happening now,” Dad said. They stopped in a safe place to examine the posted detour. One nearby shortcut involved stairs. Another route followed a wider path to a different crossing.",
+      "Hani traced both possibilities with her finger. The stairs looked shorter on the map, but carrying bicycles would be awkward. The wider route also connected with a ramp. They chose it and checked the direction of the next detour arrow before setting off.",
+      "At a busy stretch, they walked their bicycles beside other people. Hani began noticing features that the thin line on her map did not show: a rough corner, a drinking fountain, and benches where someone could pause along the way.",
+      "Then a long wall appeared beside the path. A community mural showed neighbors planting trees and sharing books. Dad stopped with her in a clear space away from passing bicycles. Hani took a photograph to show her family when they got home.",
+      "The detour added time, and Hani did not pretend otherwise. She marked the route with notes about the ramp and the mural. A useful map, she decided, could describe more than distance. It could help someone understand the journey."
+    ],
+    "vocabulary": [
+      {
+        "word": "barrier",
+        "definition": "Something placed to block or separate an area.",
+        "hint": "It prevents riders from using the closed bridge."
+      },
+      {
+        "word": "detour",
+        "definition": "A different route used when the usual one is unavailable.",
+        "hint": "Hani and Dad find another crossing."
+      },
+      {
+        "word": "features",
+        "definition": "Noticeable parts or qualities of something.",
+        "hint": "Hani notices benches and a fountain along the path."
+      },
+      {
+        "word": "mural",
+        "definition": "A large picture painted on a wall.",
+        "hint": "The wall shows neighbors helping their community."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why do Hani and Dad follow the posted detour rather than the map's blue line?",
+        "options": [
+          "The map shows a completely different city.",
+          "The mural has moved the bridge.",
+          "The barrier and signs show a current closure."
+        ],
+        "correctIndex": 2,
+        "evidence": "Its blue line still crossed the bridge, but a barrier clearly blocked the path ahead.",
+        "explanation": "The map has not reflected the temporary closure that they can see."
+      },
+      {
+        "question": "Why do they choose the wider route?",
+        "options": [
+          "It avoids carrying the bicycles on stairs and connects with a ramp.",
+          "It is guaranteed to be the shortest route on every map.",
+          "It has no other people using it."
+        ],
+        "correctIndex": 0,
+        "evidence": "The stairs looked shorter on the map, but carrying bicycles would be awkward.",
+        "explanation": "They consider how usable the route is, not just its distance."
+      },
+      {
+        "question": "What does Hani add to make her map more helpful?",
+        "options": [
+          "A claim that the detour takes no extra time.",
+          "Notes about features along the route.",
+          "An arrow through the closed barrier."
+        ],
+        "correctIndex": 1,
+        "evidence": "She marked the route with notes about the ramp and the mural.",
+        "explanation": "The notes describe useful and interesting parts of the journey."
+      }
+    ],
+    "wordCount": 247
+  },
+  {
+    "id": "stars-over-the-desert",
+    "title": "Stars over the Desert",
+    "subtitle": "A dark sky reveals clues about light, distance, and motion.",
+    "level": "Stretching",
+    "category": "Space facts",
+    "readingMinutes": 5,
+    "themeColor": "#E3E0ED",
+    "paragraphs": [
+      "Picture a child and a local astronomy guide at a safe viewing site in Namibia. On a clear night, far from bright artificial lights, faint stars become easier to see. Darkness does not create more stars. It reveals light that a bright sky can hide.",
+      "Light from streets and buildings can scatter through the atmosphere, producing a glow called light pollution. That glow makes faint objects harder to notice. Even without a telescope, people can begin exploring the sky by finding a suitable dark place.",
+      "Not every star looks the same. Some appear brighter than others because of differences in how much light they produce and how far away they are. A bright-looking star is therefore not always the closest star. Appearance offers clues, but needs careful interpretation.",
+      "Stars can also have different colors. Hotter stars can look blue or white, while cooler stars can appear orange or red. The colors are not painted onto a flat sky; they are connected to the physical properties of distant suns.",
+      "If the child sketches a star's position above the horizon and checks later, it may appear to have shifted. Earth's rotation changes the direction we face into space. That turning is the main reason the stars seem to move across the sky during a night.",
+      "The guide can help compare the sketches without inventing a story about every dot. There is already plenty to wonder about. A simple drawing, an observation time, and a patient second look can turn an evening of looking upward into an investigation."
+    ],
+    "vocabulary": [
+      {
+        "word": "faint",
+        "definition": "Not bright or strong; difficult to notice.",
+        "hint": "Some stars are easier to see when the sky is dark."
+      },
+      {
+        "word": "atmosphere",
+        "definition": "The layer of gases surrounding a planet.",
+        "hint": "Artificial light can scatter through the air around Earth."
+      },
+      {
+        "word": "horizon",
+        "definition": "The line where the sky seems to meet the land or sea.",
+        "hint": "The child uses it as a reference when sketching."
+      },
+      {
+        "word": "rotation",
+        "definition": "Turning around an axis.",
+        "hint": "Earth's turning changes our view of the sky."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does a darker sky make more stars visible?",
+        "options": [
+          "It makes new stars form that evening.",
+          "It allows faint starlight to stand out more clearly.",
+          "It moves every star closer to Earth."
+        ],
+        "correctIndex": 1,
+        "evidence": "It reveals light that a bright sky can hide.",
+        "explanation": "Reducing artificial sky glow helps observers notice existing faint stars."
+      },
+      {
+        "question": "Why is a bright-looking star not always the nearest one?",
+        "options": [
+          "Brightness also depends on how much light the star produces.",
+          "All stars produce exactly the same amount of light.",
+          "Distance has no effect on how a star looks."
+        ],
+        "correctIndex": 0,
+        "evidence": "because of differences in how much light they produce and how far away they are.",
+        "explanation": "Both a star's light output and its distance affect its apparent brightness."
+      },
+      {
+        "question": "What mainly makes stars seem to cross the sky during one night?",
+        "options": [
+          "The horizon slides across the desert.",
+          "The stars all circle the telescope.",
+          "Earth turns, changing the direction observers face."
+        ],
+        "correctIndex": 2,
+        "evidence": "Earth's rotation changes the direction we face into space.",
+        "explanation": "The changing view comes mainly from Earth's rotation."
+      }
+    ],
+    "wordCount": 255
+  },
+  {
+    "id": "the-sound-of-a-team",
+    "title": "The Sound of a Team",
+    "subtitle": "Leila's group finds that making space can change the music.",
+    "level": "Stretching",
+    "category": "Creativity",
+    "readingMinutes": 5,
+    "themeColor": "#F0E1D5",
+    "paragraphs": [
+      "Leila was helping arrange a piece for her school concert in Honolulu. She played piano, her friend Min played a shaker, and Rosa played a small drum. Leila's Filipino American family and Min's Korean American family were both coming to hear the performance.",
+      "At rehearsal, everyone played through the introduction at once. The music sounded busy, but something was missing. Rosa tapped a different rhythm softly on her knee. Leila noticed it only when the piano stopped. “Was that an idea for our piece?” she asked.",
+      "Rosa nodded. She had tried to show the pattern earlier, but the louder instruments covered it. Min set down the shaker. The group listened while Rosa played three clear taps followed by a pause. The silence after them seemed to invite an answer.",
+      "They tried placing Rosa's rhythm at the start, then answering it with the piano. Min joined after the answer instead of playing throughout. Their teacher recorded both versions so the group could compare them. In the new version, each part was easier to hear.",
+      "Leila had thought arranging meant adding more sounds. Now she crossed out several notes and left room around Rosa's taps. The group wrote all three names on the music sheet. Each person had changed how the piece worked.",
+      "On concert night, Leila waited with her hands above the keys. Three taps sounded from the drum, followed by that small, expectant pause. She answered on the piano. From the front row, she could see someone beginning to tap a foot."
+    ],
+    "vocabulary": [
+      {
+        "word": "rhythm",
+        "definition": "A pattern of sounds and pauses in music.",
+        "hint": "Rosa plays three taps followed by silence."
+      },
+      {
+        "word": "rehearsal",
+        "definition": "A practice session before a performance.",
+        "hint": "The children try different versions before concert night."
+      },
+      {
+        "word": "arranging",
+        "definition": "Choosing how the parts of a piece of music fit together.",
+        "hint": "Leila changes when each instrument plays."
+      },
+      {
+        "word": "expectant",
+        "definition": "Waiting with attention for something to happen.",
+        "hint": "The pause makes the next musical answer feel ready to begin."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why had Rosa's idea been hard to hear earlier?",
+        "options": [
+          "The louder instruments covered her rhythm.",
+          "She had no way to make a sound.",
+          "The group was outside during the concert."
+        ],
+        "correctIndex": 0,
+        "evidence": "the louder instruments covered it.",
+        "explanation": "Pausing the other instruments gives Rosa's idea space to be heard."
+      },
+      {
+        "question": "What change makes the new version clearer?",
+        "options": [
+          "Every instrument plays louder all the time.",
+          "The instruments enter at different moments.",
+          "The group removes Rosa's part completely."
+        ],
+        "correctIndex": 1,
+        "evidence": "In the new version, each part was easier to hear.",
+        "explanation": "The drum begins, the piano answers, and the shaker joins later, leaving space for each part."
+      },
+      {
+        "question": "Why do they write all three names on the music sheet?",
+        "options": [
+          "Each child owns a different copy of the same instrument.",
+          "They want to keep the arrangement secret.",
+          "All three helped shape the piece."
+        ],
+        "correctIndex": 2,
+        "evidence": "Each person had changed how the piece worked.",
+        "explanation": "The names recognize the group's shared contribution."
+      }
+    ],
+    "wordCount": 252
+  },
+  {
+    "id": "the-book-bicycle",
+    "title": "The Book Bicycle",
+    "subtitle": "Kwame helps plan a reading route around people, not just streets.",
+    "level": "Stretching",
+    "category": "Community",
+    "readingMinutes": 5,
+    "themeColor": "#EBE7D5",
+    "paragraphs": [
+      "Kwame's neighborhood reading club in Accra had a new bicycle book cart. An adult volunteer named Ama would pedal it between community stops. Kwame studied the map and proudly drew the shortest possible route. “We can visit four places,” he announced.",
+      "At the planning meeting, neighbors asked practical questions. Would children need to cross a busy road? Was there shade for reading? Where could the books stay dry if rain arrived? Kwame's neat line did not answer any of those questions.",
+      "Ama walked the possible route with the group before taking out the cart. They chose two welcoming stops with sheltered space and easier access. The route became longer, but the stops could work for more readers. Kwame marked the reasons beside each choice.",
+      "Choosing books required listening too. Some children wanted animal facts, while others asked for comics or stories they could read with younger siblings. The club packed a mixture in covered containers. Kwame made a list so borrowed books could find their way back.",
+      "On the first afternoon, Ama pedaled slowly toward the community courtyard. Kwame helped set out books after the cart was parked. A short shower arrived, and the readers moved beneath the shelter. Their pages stayed dry while conversation continued around the tables.",
+      "Only two stops appeared on the day's record, instead of four. Beside them, Kwame wrote the books people had requested for next time. The route had grown longer, but his plan had become more useful. It now showed something about the readers along it."
+    ],
+    "vocabulary": [
+      {
+        "word": "route",
+        "definition": "A path followed when traveling from one place to another.",
+        "hint": "Kwame draws the bicycle cart's journey on a map."
+      },
+      {
+        "word": "access",
+        "definition": "A way to reach or use a place or resource.",
+        "hint": "The group checks whether readers can comfortably reach each stop."
+      },
+      {
+        "word": "sheltered",
+        "definition": "Protected from weather or other surrounding conditions.",
+        "hint": "The reading stops have places to keep rain off the books."
+      },
+      {
+        "word": "requested",
+        "definition": "Asked for something.",
+        "hint": "Readers name books they would like the club to bring next time."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does the group change Kwame's shortest route?",
+        "options": [
+          "The club has decided to stop sharing books.",
+          "A longer route can provide more useful reading stops.",
+          "Ama wants to avoid every sheltered place."
+        ],
+        "correctIndex": 1,
+        "evidence": "The route became longer, but the stops could work for more readers.",
+        "explanation": "Access, shade, and protection from rain matter along with distance."
+      },
+      {
+        "question": "What helps the reading session continue during the shower?",
+        "options": [
+          "The children leave all the books beside the road.",
+          "The rain immediately repairs the bicycle.",
+          "The readers move beneath the shelter."
+        ],
+        "correctIndex": 2,
+        "evidence": "the readers moved beneath the shelter.",
+        "explanation": "Planning a protected space lets people continue reading while the pages stay dry."
+      },
+      {
+        "question": "Why does Kwame record requests at the end?",
+        "options": [
+          "To help choose books for a future visit.",
+          "To replace every book with a map.",
+          "To prove that all readers like the same stories."
+        ],
+        "correctIndex": 0,
+        "evidence": "Kwame wrote the books people had requested for next time.",
+        "explanation": "Readers' requests give the club information for planning its next visit."
+      }
+    ],
+    "wordCount": 253
+  },
+  {
+    "id": "a-fair-test",
+    "title": "A Fair Test",
+    "subtitle": "Two surprising readings send Maia and Sione back to their method.",
+    "level": "Stretching",
+    "category": "Science adventure",
+    "readingMinutes": 5,
+    "themeColor": "#E2EBE7",
+    "paragraphs": [
+      "Maia and Sione were comparing rain gauges at their school in Wellington. Maia was Māori, and Sione was a Samoan New Zealander. They worked together on the science table, where two matching containers waited beside a ruler and their carefully drawn recording sheet.",
+      "After a rainy afternoon, the gauges held different amounts of water. Maia wondered whether Sione had read the scale incorrectly. Before repeating the measurement, their teacher asked them to describe where they had placed each container.",
+      "One gauge had stood beneath the edge of a tree's branches. The other had stood in an open part of the garden. Branches could block some rain or drip extra water into a container. The different positions made the comparison difficult to interpret.",
+      "The children checked that both containers began empty and stood upright at the same height. With their teacher, they chose two nearby open positions away from branches and buildings. They also agreed to put the gauges out and collect them at the same times.",
+      "When another shower passed, the readings were much closer. Small differences remained, so they checked their measurements together instead of choosing the number they liked best. They recorded the new placement as carefully as the amount of water.",
+      "Maia added a note beside their first result: “Different positions.” She did not erase it. Sione drew the new setup underneath. Their display now showed how changing a method could improve a test, and why a surprising result was a reason to look again."
+    ],
+    "vocabulary": [
+      {
+        "word": "gauges",
+        "definition": "Instruments used to measure an amount or level.",
+        "hint": "The containers measure collected rain."
+      },
+      {
+        "word": "scale",
+        "definition": "A set of marked divisions used for measuring.",
+        "hint": "The children read marks to find the water amount."
+      },
+      {
+        "word": "interpret",
+        "definition": "To explain or understand the meaning of something.",
+        "hint": "Different locations make the first results hard to explain."
+      },
+      {
+        "word": "method",
+        "definition": "A planned way of doing something.",
+        "hint": "The children change how and where they set up the test."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What makes the first comparison difficult to interpret?",
+        "options": [
+          "The children use a notebook to record numbers.",
+          "Both containers stand in the same open place.",
+          "One gauge is near branches while the other is in the open."
+        ],
+        "correctIndex": 2,
+        "evidence": "The different positions made the comparison difficult to interpret.",
+        "explanation": "The gauges may receive rain differently because of their placement."
+      },
+      {
+        "question": "Which change makes the second test fairer?",
+        "options": [
+          "Using matching conditions and the same collection times.",
+          "Keeping whichever reading is larger.",
+          "Placing one gauge under a roof."
+        ],
+        "correctIndex": 0,
+        "evidence": "They also agreed to put the gauges out and collect them at the same times.",
+        "explanation": "Matching placement conditions and timing removes avoidable differences between the gauges."
+      },
+      {
+        "question": "Why do Maia and Sione keep the first result in their display?",
+        "options": [
+          "They want to hide the change in method.",
+          "It shows how checking the method helped improve the test.",
+          "It proves that the first setup was the best one."
+        ],
+        "correctIndex": 1,
+        "evidence": "Their display now showed how changing a method could improve a test",
+        "explanation": "Keeping the first result helps explain what they changed and why."
+      }
+    ],
+    "wordCount": 248
+  }
+]

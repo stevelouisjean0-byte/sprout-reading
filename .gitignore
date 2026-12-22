@@ -1,0 +1,25 @@
+node_modules/
+.expo/
+dist/
+ios/
+android/
+.sites-runtime/
+.env
+.env.*
+*.keystore
+*.p12
+*.mobileprovision
+*.log
+
+# Local downloadable archive; source and artwork are versioned individually.
+deliverables/
+
+# Local signing material and build artifacts
+*.p8
+*.pem
+*.key
+*.cer
+*.ipa
+*.aab
+*.apk
+credentials.json

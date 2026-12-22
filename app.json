@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "Sprout Reading",
+    "slug": "sprout-reading-mobile",
+    "version": "0.3.0",
+    "orientation": "default",
+    "scheme": "sproutreading",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.stevenlouisjean.sproutreading",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "Allow Sprout Reading to turn spoken reading into words for practice. Your device's speech service may process audio online.",
+        "NSMicrophoneUsageDescription": "Allow Sprout Reading to listen while you practice reading aloud.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyTrackingDomains": [],
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "CA92.1"
+            ]
+          }
+        ]
+      }
+    },
+    "android": {
+      "package": "com.stevenlouisjean.sproutreading",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#E8F5EF"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "Sprout Reading — App Preview",
+      "description": "A world of stories. Original multicultural reading, skill practice, and a comfortable reading space for children.",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow Sprout Reading to listen while you practice reading aloud.",
+          "speechRecognitionPermission": "Allow Sprout Reading to turn spoken reading into words for practice. Your device's speech service may process audio online.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ]
+    ],
+    "experiments": {
+      "baseUrl": ""
+    },
+    "extra": {
+      "eas": {
+        "projectId": "4b910d19-8089-46b5-8a8e-233b1ccd5b74"
+      }
+    },
+    "owner": "stevelouisjeans-team"
+  }
+}

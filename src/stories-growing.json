@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "the-map-in-the-attic",
+    "title": "The Map in the Attic",
+    "subtitle": "Two cousins follow clues into a family memory.",
+    "level": "Growing",
+    "category": "Adventure",
+    "readingMinutes": 3,
+    "themeColor": "#DDEDE7",
+    "paragraphs": [
+      "Inés and her cousin Tomás helped her grandmother sort boxes in their San Juan home. In the attic, Inés found a folded paper tucked inside an empty picture frame.",
+      "It was a map of the courtyard. Small symbols marked a bench, a tap, and a tree. A red star sat beside something shaped like a turtle.",
+      "The cousins hurried downstairs, but the courtyard looked different. The bench had moved. Then Tomás spotted the old water tap. That landmark was still in the same place.",
+      "They turned the map until the tap and tree lined up. Under a broad leaf, Inés found a stone turtle with faded blue paint. She brushed away the loose leaves.",
+      "Grandmother smiled when she saw it. She had painted the turtle with her brother many years before. The cousins left it by the tree and drew its spot on a new map."
+    ],
+    "vocabulary": [
+      {
+        "word": "attic",
+        "definition": "A space inside a house just below its roof.",
+        "hint": "The cousins find the old boxes upstairs."
+      },
+      {
+        "word": "symbols",
+        "definition": "Small marks or pictures that stand for things.",
+        "hint": "The map uses pictures for the bench and tree."
+      },
+      {
+        "word": "landmark",
+        "definition": "Something easy to recognize that helps you find a place.",
+        "hint": "The old tap helps the cousins use the map."
+      },
+      {
+        "word": "faded",
+        "definition": "Less bright or strong in color than before.",
+        "hint": "The old blue paint is no longer very bright."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why is the old tap useful?",
+        "options": [
+          "It helps them match the map to the courtyard.",
+          "It washes the turtle clean.",
+          "It points to the attic."
+        ],
+        "correctIndex": 0,
+        "evidence": "That landmark was still in the same place.",
+        "explanation": "The bench moved, but the tap stayed in place and helped them line up the map."
+      },
+      {
+        "question": "What do the cousins find under the leaf?",
+        "options": [
+          "A folded picture frame",
+          "A painted stone turtle",
+          "A small water tap"
+        ],
+        "correctIndex": 1,
+        "evidence": "Under a broad leaf, Inés found a stone turtle with faded blue paint.",
+        "explanation": "The map leads them to the stone turtle."
+      },
+      {
+        "question": "Why does Grandmother smile at the turtle?",
+        "options": [
+          "It shows that the bench is new.",
+          "It means the attic is empty.",
+          "It reminds her of painting with her brother."
+        ],
+        "correctIndex": 2,
+        "evidence": "She had painted the turtle with her brother many years before.",
+        "explanation": "The turtle brings back a family memory."
+      }
+    ],
+    "wordCount": 146
+  },
+  {
+    "id": "the-night-the-lights-went-out",
+    "title": "The Night the Lights Went Out",
+    "subtitle": "A dark evening makes room for a shared story.",
+    "level": "Growing",
+    "category": "Problem solving",
+    "readingMinutes": 3,
+    "themeColor": "#E4E9F8",
+    "paragraphs": [
+      "Arun was building a puzzle when the lights went out in his Edison, New Jersey, home. The room grew quiet. His little sister reached for his hand.",
+      "Dad checked his phone for an update while Mum brought a battery lantern. Arun placed his puzzle pieces in a box so nobody would step on them in the dark.",
+      "He set a flashlight beside the sofa and invited his sister to choose a story. She wanted a dragon, but Arun could not find their dragon book without leaving the room.",
+      "“We can make one,” he said. He began with a dragon who had lost its roar. His sister added a tiny bird that could hear the missing sound inside a shell.",
+      "Everyone took a turn. When the lights returned, Dad reached for the switch. “One more minute,” Arun asked. The dragon still needed to open the shell, and nobody wanted to miss the ending."
+    ],
+    "vocabulary": [
+      {
+        "word": "lantern",
+        "definition": "A light that can be carried or set down.",
+        "hint": "Mum brings one that runs on a battery."
+      },
+      {
+        "word": "invited",
+        "definition": "Asked someone to join in.",
+        "hint": "Arun asks his sister to choose a story."
+      },
+      {
+        "word": "roar",
+        "definition": "A loud, deep sound.",
+        "hint": "The story dragon has lost this sound."
+      },
+      {
+        "word": "ending",
+        "definition": "The final part of a story or event.",
+        "hint": "The family wants to know what happens last."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Arun put the puzzle pieces away?",
+        "options": [
+          "So his sister can start a new puzzle",
+          "So nobody steps on them in the dark",
+          "So Dad can take them outside"
+        ],
+        "correctIndex": 1,
+        "evidence": "Arun placed his puzzle pieces in a box so nobody would step on them in the dark.",
+        "explanation": "He clears the floor while the room is dark."
+      },
+      {
+        "question": "How does the family get a dragon story?",
+        "options": [
+          "They find the missing book.",
+          "They hear it on Dad’s phone.",
+          "They invent it together."
+        ],
+        "correctIndex": 2,
+        "evidence": "Everyone took a turn.",
+        "explanation": "Arun starts an invented story, and the family adds to it."
+      },
+      {
+        "question": "Why does Arun ask for one more minute?",
+        "options": [
+          "He wants to finish the story.",
+          "He wants to hide the lantern.",
+          "He wants to restart the puzzle."
+        ],
+        "correctIndex": 0,
+        "evidence": "The dragon still needed to open the shell, and nobody wanted to miss the ending.",
+        "explanation": "The family is curious about the dragon’s ending even after the lights return."
+      }
+    ],
+    "wordCount": 152
+  },
+  {
+    "id": "a-bridge-for-beetles",
+    "title": "A Bridge for Beetles",
+    "subtitle": "A tiny crossing gives two gardeners a new question.",
+    "level": "Growing",
+    "category": "Nature and care",
+    "readingMinutes": 3,
+    "themeColor": "#F7E7CF",
+    "paragraphs": [
+      "Selam and her friend Hana watered seedlings in their school garden in Addis Ababa. A narrow channel carried water between two beds. Beside it, a beetle kept turning around.",
+      "Selam watched before moving closer. The beetle walked to the wet edge, paused, and turned again. Hana found a fallen twig on the path and showed it to their teacher.",
+      "With permission, they rested the twig across the little gap. Both ends touched dry soil. They did not pick up the beetle or push it toward the crossing.",
+      "For a while, nothing happened. The friends returned to their watering. When Selam glanced back, the beetle was halfway along the twig. Soon it reached the other side.",
+      "Hana wanted to call their bridge a success. Selam drew what they had seen in their garden notebook. “Let’s leave room for another observation,” she said. “We might see a different insect tomorrow.”"
+    ],
+    "vocabulary": [
+      {
+        "word": "seedlings",
+        "definition": "Young plants that have recently started to grow.",
+        "hint": "The children water the small plants."
+      },
+      {
+        "word": "channel",
+        "definition": "A narrow path that water can flow through.",
+        "hint": "Water runs between the garden beds."
+      },
+      {
+        "word": "permission",
+        "definition": "Being told that you may do something.",
+        "hint": "The teacher agrees to their twig idea."
+      },
+      {
+        "word": "observation",
+        "definition": "Something you notice by looking or listening carefully.",
+        "hint": "Selam records what the beetle does."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What makes the twig a possible crossing?",
+        "options": [
+          "One end floats down the channel.",
+          "It covers every plant in the bed.",
+          "Both ends rest on dry soil across the gap."
+        ],
+        "correctIndex": 2,
+        "evidence": "Both ends touched dry soil.",
+        "explanation": "The twig connects the two dry sides."
+      },
+      {
+        "question": "How do the friends let the beetle choose its own path?",
+        "options": [
+          "They leave it alone and watch.",
+          "They carry it over the water.",
+          "They push it onto the twig."
+        ],
+        "correctIndex": 0,
+        "evidence": "They did not pick up the beetle or push it toward the crossing.",
+        "explanation": "They place the twig and allow the beetle to move on its own."
+      },
+      {
+        "question": "Why does Selam leave room in the notebook?",
+        "options": [
+          "They forgot where the garden is.",
+          "They may notice something new another day.",
+          "They want to erase the drawing."
+        ],
+        "correctIndex": 1,
+        "evidence": "We might see a different insect tomorrow.",
+        "explanation": "Another day could bring another observation."
+      }
+    ],
+    "wordCount": 148
+  },
+  {
+    "id": "how-butterflies-grow",
+    "title": "How Butterflies Grow",
+    "subtitle": "Look closely at four stages of a butterfly’s life.",
+    "level": "Growing",
+    "category": "Nature facts",
+    "readingMinutes": 3,
+    "themeColor": "#DDEFF1",
+    "paragraphs": [
+      "In a school garden in Singapore, a butterfly rests near a caterpillar on a leaf. These insects look very different, yet a butterfly’s life includes both forms. It changes through four stages.",
+      "Its life begins as an egg. A small caterpillar hatches from the egg. This growing stage is also called a larva. It eats and sheds its outer skin as it gets larger.",
+      "The next stage is the pupa, called a chrysalis in butterflies. A chrysalis may look still from the outside. Inside, important changes are taking place as the adult butterfly develops.",
+      "Finally, an adult butterfly emerges. Many adult butterflies drink nectar from flowers, while their caterpillars eat the leaves of particular plants. A garden can provide food for both stages.",
+      "The students sketch what they notice without disturbing the insects. They draw an egg, a caterpillar, a chrysalis, and an adult. Their pictures show a life cycle, with changes that happen over time."
+    ],
+    "vocabulary": [
+      {
+        "word": "stages",
+        "definition": "Different steps or parts in a process.",
+        "hint": "The butterfly has four parts in its life cycle."
+      },
+      {
+        "word": "larva",
+        "definition": "An early growing form of an insect.",
+        "hint": "A butterfly’s larva is a caterpillar."
+      },
+      {
+        "word": "chrysalis",
+        "definition": "The pupa stage of a butterfly.",
+        "hint": "The adult develops during this stage."
+      },
+      {
+        "word": "nectar",
+        "definition": "A sweet liquid made by flowers.",
+        "hint": "Many adult butterflies drink it."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What comes directly after the egg stage?",
+        "options": [
+          "The caterpillar stage",
+          "The adult stage",
+          "The chrysalis stage"
+        ],
+        "correctIndex": 0,
+        "evidence": "A small caterpillar hatches from the egg.",
+        "explanation": "The caterpillar comes out of the egg."
+      },
+      {
+        "question": "What is happening inside a chrysalis?",
+        "options": [
+          "A flower is making nectar.",
+          "The adult butterfly is developing.",
+          "The butterfly is laying a new egg."
+        ],
+        "correctIndex": 1,
+        "evidence": "Inside, important changes are taking place as the adult butterfly develops.",
+        "explanation": "A still-looking chrysalis contains a developing butterfly."
+      },
+      {
+        "question": "Why can a garden need both flowers and leafy plants?",
+        "options": [
+          "All butterfly stages only eat flowers.",
+          "Caterpillars need leaves only for drawing.",
+          "Different butterfly stages may eat different foods."
+        ],
+        "correctIndex": 2,
+        "evidence": "Many adult butterflies drink nectar from flowers, while their caterpillars eat the leaves of particular plants.",
+        "explanation": "Flowers and leaves can provide food at different stages."
+      }
+    ],
+    "wordCount": 156
+  },
+  {
+    "id": "the-secret-of-the-tide-pool",
+    "title": "The Secret of the Tide Pool",
+    "subtitle": "A small pool holds a changing ocean neighborhood.",
+    "level": "Growing",
+    "category": "Ocean facts",
+    "readingMinutes": 3,
+    "themeColor": "#EDE3F3",
+    "paragraphs": [
+      "At a rocky shore near Cape Town, Lindiwe’s class stops beside a tide pool. Their teacher chooses a safe place to stand. The sea has moved back, but water remains between the rocks.",
+      "A tide pool forms where seawater stays in a hollow as the tide falls. This place lies between land and sea. The tide returns later and brings seawater over the rocks again.",
+      "Lindiwe first notices a small crab. Then she spots an anemone attached to a rock. Pools can shelter many kinds of living things, including snails, seaweed, and small fish.",
+      "Life here changes through the day. Sunlight can warm the shallow water. When the tide comes in, waves move across the shore. Animals that live here must cope with these changing conditions.",
+      "The class observes without collecting anything. Lindiwe draws the crab where she found it. Her page looks busy now. The pool’s secret was all the life she had nearly overlooked."
+    ],
+    "vocabulary": [
+      {
+        "word": "hollow",
+        "definition": "A low or empty place in a surface.",
+        "hint": "Seawater remains in this low place."
+      },
+      {
+        "word": "anemone",
+        "definition": "A soft sea animal with tentacles around its mouth.",
+        "hint": "Lindiwe sees one attached to a rock."
+      },
+      {
+        "word": "shelter",
+        "definition": "To give a place to live or find protection.",
+        "hint": "Many living things can use a tide pool."
+      },
+      {
+        "word": "observes",
+        "definition": "Watches carefully to learn something.",
+        "hint": "The class looks without taking the animals."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why is there water in the pool at low tide?",
+        "options": [
+          "The crab carries water from the sea.",
+          "Seawater remains in a hollow.",
+          "A river fills every pool."
+        ],
+        "correctIndex": 1,
+        "evidence": "A tide pool forms where seawater stays in a hollow as the tide falls.",
+        "explanation": "The hollow holds some seawater after the tide falls."
+      },
+      {
+        "question": "Which change can happen while the tide is out?",
+        "options": [
+          "Ocean waves always cover the whole pool.",
+          "The water always stays at one temperature.",
+          "Sunlight can warm the water."
+        ],
+        "correctIndex": 2,
+        "evidence": "Sunlight can warm the shallow water.",
+        "explanation": "The shallow pool can become warmer in sunlight."
+      },
+      {
+        "question": "How does Lindiwe keep a record while leaving the pool as it is?",
+        "options": [
+          "She draws the crab in its home.",
+          "She takes the crab to school.",
+          "She moves the anemone to the path."
+        ],
+        "correctIndex": 0,
+        "evidence": "Lindiwe draws the crab where she found it.",
+        "explanation": "Drawing lets her remember what she saw without collecting an animal."
+      }
+    ],
+    "wordCount": 156
+  },
+  {
+    "id": "the-robot-with-a-job",
+    "title": "The Robot with a Job",
+    "subtitle": "A small library helper needs a steadier design.",
+    "level": "Growing",
+    "category": "Making things",
+    "readingMinutes": 3,
+    "themeColor": "#DDEDE7",
+    "paragraphs": [
+      "Mei’s school team in Seattle wanted their robot to have a useful job. They chose to carry returned books from a table to a nearby shelf. Mei drew a little basket above its wheels.",
+      "The first model moved well with an empty basket. When the team added three books, the basket wobbled at the first turn. A book slid onto the classroom mat.",
+      "“It worked before,” Mei said. Her teammate Luis pointed to the empty test. “Before, it had no books.” They wrote down the load they had used each time.",
+      "The team lowered the basket and tried the same three books again. This time, the robot made the turn without dropping them. They repeated the trip to see whether it stayed steady.",
+      "On library day, the robot carried two books at a time while the children guided it. Mei kept the first drawing beside the new one. The difference showed how much they had learned by testing."
+    ],
+    "vocabulary": [
+      {
+        "word": "model",
+        "definition": "An early version made to try an idea.",
+        "hint": "The first robot design is tested in class."
+      },
+      {
+        "word": "wobbled",
+        "definition": "Moved unsteadily from side to side.",
+        "hint": "The basket shakes when books are added."
+      },
+      {
+        "word": "load",
+        "definition": "The things being carried.",
+        "hint": "The books make up the robot’s load."
+      },
+      {
+        "word": "steady",
+        "definition": "Firm and not moving from side to side.",
+        "hint": "The team wants the basket to stay this way."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What did the first successful test leave out?",
+        "options": [
+          "The robot’s wheels",
+          "The classroom mat",
+          "Books in the basket"
+        ],
+        "correctIndex": 2,
+        "evidence": "The first model moved well with an empty basket.",
+        "explanation": "The empty test did not show how the robot would handle a book load."
+      },
+      {
+        "question": "What design change does the team make?",
+        "options": [
+          "They lower the basket.",
+          "They remove all the wheels.",
+          "They raise the shelf."
+        ],
+        "correctIndex": 0,
+        "evidence": "The team lowered the basket and tried the same three books again.",
+        "explanation": "Lowering the basket is the change they test."
+      },
+      {
+        "question": "Why does Mei keep both drawings?",
+        "options": [
+          "She plans to stop using the robot.",
+          "They show how testing changed the design.",
+          "They show that the books are missing."
+        ],
+        "correctIndex": 1,
+        "evidence": "The difference showed how much they had learned by testing.",
+        "explanation": "The two drawings make the design improvement visible."
+      }
+    ],
+    "wordCount": 158
+  },
+  {
+    "id": "the-soup-day-surprise",
+    "title": "The Soup-Day Surprise",
+    "subtitle": "A missing ingredient changes one family’s lunch.",
+    "level": "Growing",
+    "category": "Family",
+    "readingMinutes": 3,
+    "themeColor": "#E4E9F8",
+    "paragraphs": [
+      "Every Saturday, Sami helped his grandmother make lunch in her kitchen in Paris. Today she planned their favorite vegetable soup. Sami washed carrots while she read the recipe on a card.",
+      "Then she opened the cupboard. The small pasta shapes were gone. Sami thought soup day might have to wait. His grandmother set a tin of cooked white beans on the counter.",
+      "“What do you think of these?” she asked. Sami liked beans, but he had never tried them in this soup. He rinsed them in a sieve while she prepared the hot pot.",
+      "At lunch, he tasted a spoonful after it had cooled. The beans made the soup feel different, and the carrots were still sweet. His grandmother asked which version he preferred.",
+      "Sami thought for a moment. “Can we keep both?” he asked. On the back of the recipe, they wrote their new idea. Next Saturday, he would get to choose which soup they made."
+    ],
+    "vocabulary": [
+      {
+        "word": "recipe",
+        "definition": "Instructions for preparing food.",
+        "hint": "Grandmother follows the directions on a card."
+      },
+      {
+        "word": "cupboard",
+        "definition": "A storage space with shelves and doors.",
+        "hint": "The pasta is usually kept there."
+      },
+      {
+        "word": "sieve",
+        "definition": "A tool with small holes that lets water drain away.",
+        "hint": "Sami uses it to rinse the beans."
+      },
+      {
+        "word": "preferred",
+        "definition": "Liked or chose more than another option.",
+        "hint": "Grandmother asks which soup Sami likes best."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What ingredient is missing?",
+        "options": [
+          "The small pasta shapes",
+          "The carrots",
+          "The cooked white beans"
+        ],
+        "correctIndex": 0,
+        "evidence": "The small pasta shapes were gone.",
+        "explanation": "They have carrots and beans, but no pasta shapes."
+      },
+      {
+        "question": "What does Sami do with the beans?",
+        "options": [
+          "He puts them back in the cupboard.",
+          "He rinses them in a sieve.",
+          "He grows them in the garden."
+        ],
+        "correctIndex": 1,
+        "evidence": "He rinsed them in a sieve while she prepared the hot pot.",
+        "explanation": "Sami helps with rinsing while his grandmother handles the hot pot."
+      },
+      {
+        "question": "What does “Can we keep both?” tell us?",
+        "options": [
+          "Sami wants two empty cupboards.",
+          "Sami wants to stop making soup.",
+          "Sami likes having two soup choices."
+        ],
+        "correctIndex": 2,
+        "evidence": "On the back of the recipe, they wrote their new idea.",
+        "explanation": "They keep the original recipe and record the new version, giving Sami a choice."
+      }
+    ],
+    "wordCount": 157
+  },
+  {
+    "id": "a-letter-for-grandpa",
+    "title": "A Letter for Grandpa",
+    "subtitle": "Ada finds the details that make a letter feel close.",
+    "level": "Growing",
+    "category": "Family",
+    "readingMinutes": 3,
+    "themeColor": "#F7E7CF",
+    "paragraphs": [
+      "Ada sat by her bedroom window in London with a blank sheet of paper. She wanted to tell her grandfather in Ibadan about her new school garden. Her first sentence was simply, “It is nice.”",
+      "She read it aloud and frowned. Grandpa would not know what “nice” looked like. Ada closed her eyes and remembered the garden after rain: wet leaves, dark soil, and a robin beside the fence.",
+      "She added those details. Then she described the curved path that led to the vegetable beds. In one corner, her class had placed a bench where they could sit and read.",
+      "Ada drew a small plan beneath her letter. She marked the bench with a star and added a question: “What can you see from your window today?”",
+      "Before putting the letter in an envelope, she read it to Dad. This time, the garden seemed to fill the room. Ada hoped Grandpa’s reply would bring a little of his own day back to her."
+    ],
+    "vocabulary": [
+      {
+        "word": "details",
+        "definition": "Small pieces of information that help explain something.",
+        "hint": "Ada adds what the leaves, soil, and path look like."
+      },
+      {
+        "word": "curved",
+        "definition": "Bent smoothly rather than straight.",
+        "hint": "The garden path bends toward the beds."
+      },
+      {
+        "word": "envelope",
+        "definition": "A folded paper cover for a letter.",
+        "hint": "Ada puts her finished letter inside it."
+      },
+      {
+        "word": "reply",
+        "definition": "An answer to a message or question.",
+        "hint": "Ada hopes Grandpa will write back."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Ada change “It is nice”?",
+        "options": [
+          "It tells Grandpa too much about the soil.",
+          "It does not help Grandpa picture the garden.",
+          "It asks too many questions."
+        ],
+        "correctIndex": 1,
+        "evidence": "Grandpa would not know what “nice” looked like.",
+        "explanation": "Ada needs specific details so Grandpa can imagine the place."
+      },
+      {
+        "question": "What does the star in Ada’s drawing mark?",
+        "options": [
+          "The bedroom window",
+          "The wet leaves",
+          "The reading bench"
+        ],
+        "correctIndex": 2,
+        "evidence": "She marked the bench with a star",
+        "explanation": "The star shows where the bench is in her garden plan."
+      },
+      {
+        "question": "Why does Ada ask about Grandpa’s window?",
+        "options": [
+          "She wants to learn about his day too.",
+          "She needs him to repair the school bench.",
+          "She wants him to copy her drawing."
+        ],
+        "correctIndex": 0,
+        "evidence": "Ada hoped Grandpa’s reply would bring a little of his own day back to her.",
+        "explanation": "Her question invites Grandpa to share his own everyday view."
+      }
+    ],
+    "wordCount": 163
+  },
+  {
+    "id": "the-tree-that-shares",
+    "title": "The Tree That Shares",
+    "subtitle": "One city tree has many different neighbors.",
+    "level": "Growing",
+    "category": "Nature facts",
+    "readingMinutes": 3,
+    "themeColor": "#DDEFF1",
+    "paragraphs": [
+      "In a Nairobi park, Kamau settles on a bench beneath a large tree. Its branches spread above the path. On a sunny afternoon, the shade makes this a comfortable place to pause.",
+      "People are only some of the tree’s visitors. A bird rests on a branch while an insect moves across the bark. Trees can offer animals food, shelter, and places to build nests.",
+      "The leaves form a leafy roof called a canopy. They block some sunlight from reaching the ground. Trees also release water vapor from their leaves, which can help cool the surrounding air.",
+      "Kamau’s sister notices that the birds and insects use different parts of the tree. She watches a bird disappear among the leaves. Below it, a line of ants follows a crack in the trunk.",
+      "They sketch their observations from the bench. A single tree can be part of many lives at once. Caring for trees in a city helps keep these living spaces available for people and wildlife."
+    ],
+    "vocabulary": [
+      {
+        "word": "shade",
+        "definition": "An area where direct sunlight is blocked.",
+        "hint": "The branches and leaves shelter the bench from the sun."
+      },
+      {
+        "word": "bark",
+        "definition": "The outer covering of a tree’s trunk and branches.",
+        "hint": "An insect moves across this surface."
+      },
+      {
+        "word": "canopy",
+        "definition": "The upper layer made by a tree’s branches and leaves.",
+        "hint": "It forms the tree’s leafy roof."
+      },
+      {
+        "word": "wildlife",
+        "definition": "Animals living freely in nature.",
+        "hint": "The park’s birds and insects are wildlife."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the tree’s canopy?",
+        "options": [
+          "The bench beneath it",
+          "The soil around its roots",
+          "Its upper branches and leaves"
+        ],
+        "correctIndex": 2,
+        "evidence": "The leaves form a leafy roof called a canopy.",
+        "explanation": "The canopy is the tree’s upper leafy layer."
+      },
+      {
+        "question": "How can the tree help cool its surroundings?",
+        "options": [
+          "By shading the ground and releasing water vapor",
+          "By moving the bench into the sun",
+          "By making every leaf turn into ice"
+        ],
+        "correctIndex": 0,
+        "evidence": "They block some sunlight from reaching the ground. Trees also release water vapor from their leaves, which can help cool the surrounding air.",
+        "explanation": "The story describes both shade and water vapor as ways trees can cool nearby areas."
+      },
+      {
+        "question": "What main idea do the children’s observations support?",
+        "options": [
+          "Only people use trees in cities.",
+          "One tree can support many different lives.",
+          "Every animal uses exactly the same branch."
+        ],
+        "correctIndex": 1,
+        "evidence": "A single tree can be part of many lives at once.",
+        "explanation": "People, birds, and insects all use the tree in different ways."
+      }
+    ],
+    "wordCount": 164
+  },
+  {
+    "id": "the-rooftop-garden",
+    "title": "The Rooftop Garden",
+    "subtitle": "Rafi helps a shared garden leave room for everyone.",
+    "level": "Growing",
+    "category": "Community",
+    "readingMinutes": 3,
+    "themeColor": "#EDE3F3",
+    "paragraphs": [
+      "Rafi liked visiting the enclosed rooftop of his apartment building in Dhaka with his grandmother. One morning, neighbors gathered there with empty plant containers. They wanted to grow a garden together.",
+      "Everyone had a different idea. One neighbor wanted flowers beside the door. Another wanted leafy greens along the wall. Rafi noticed that their drawings left no clear path between the pots.",
+      "He asked them to mark a walkway first. Grandmother tried the path with her walking stick. They moved two containers farther apart so she could pass comfortably without brushing against the plants.",
+      "Then they read the plant labels and watched where sunlight reached the roof. Pots that needed more light went in sunnier places. Rafi made a chart so neighbors could share watering jobs.",
+      "By evening, the containers were in place and the walkway was clear. Rafi added one empty square to the chart for a neighbor who was away. There was room for one more gardener."
+    ],
+    "vocabulary": [
+      {
+        "word": "enclosed",
+        "definition": "Surrounded by walls, fences, or another boundary.",
+        "hint": "The rooftop has a safe boundary around it."
+      },
+      {
+        "word": "containers",
+        "definition": "Things that hold or store something.",
+        "hint": "The neighbors grow plants in pots and other containers."
+      },
+      {
+        "word": "walkway",
+        "definition": "A path kept clear for people to walk along.",
+        "hint": "Rafi wants space between the plants."
+      },
+      {
+        "word": "chart",
+        "definition": "A way to organize information so it is easy to see.",
+        "hint": "It shows who will help with watering."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What problem does Rafi notice in the first drawings?",
+        "options": [
+          "There is no clear path between the pots.",
+          "Every container is already full of flowers.",
+          "The roof has no sunlight at all."
+        ],
+        "correctIndex": 0,
+        "evidence": "Rafi noticed that their drawings left no clear path between the pots.",
+        "explanation": "The plant plans need space for people to move around."
+      },
+      {
+        "question": "How do they make the path more comfortable for Grandmother?",
+        "options": [
+          "They ask her to leave her walking stick downstairs.",
+          "They move two containers farther apart.",
+          "They fill the walkway with smaller pots."
+        ],
+        "correctIndex": 1,
+        "evidence": "They moved two containers farther apart so she could pass comfortably",
+        "explanation": "They widen the path so Grandmother can use it comfortably."
+      },
+      {
+        "question": "Why does Rafi leave an empty square on the chart?",
+        "options": [
+          "To show where to leave an empty pot",
+          "To cancel the watering jobs",
+          "To include a neighbor who is away"
+        ],
+        "correctIndex": 2,
+        "evidence": "Rafi added one empty square to the chart for a neighbor who was away.",
+        "explanation": "The space welcomes another neighbor into the shared work."
+      }
+    ],
+    "wordCount": 159
+  },
+  {
+    "id": "the-great-paper-plane-test",
+    "title": "The Great Paper-Plane Test",
+    "subtitle": "Two designers ask what makes a test fair.",
+    "level": "Growing",
+    "category": "Science adventure",
+    "readingMinutes": 3,
+    "themeColor": "#DDEDE7",
+    "paragraphs": [
+      "Beatriz and her classmate Ivo folded paper planes in their São Paulo classroom. Beatriz made wide wings. Ivo made narrow ones. Both wanted to know which design would travel farther.",
+      "In the schoolyard, Ivo threw his plane hard while Beatriz tossed hers gently. Ivo’s plane went farther. Beatriz looked at their notes. “We changed the wings and the way we threw,” she said.",
+      "They decided to compare the designs more carefully. They used matching sheets of paper, marked one starting line, and asked the same person to make all the throws with a similar motion.",
+      "Each plane flew three times. They measured from the line to where it landed and recorded every distance. On one flight, the narrow plane turned sideways and stopped sooner than expected.",
+      "The wide plane traveled farther on two of the three flights. Beatriz wrote that result instead of calling it the best plane ever. Next time, they would repeat the test indoors, away from the breeze."
+    ],
+    "vocabulary": [
+      {
+        "word": "design",
+        "definition": "A plan for how something is made or shaped.",
+        "hint": "The planes have different wing shapes."
+      },
+      {
+        "word": "compare",
+        "definition": "To look at things together to notice differences or similarities.",
+        "hint": "The children compare how far the planes fly."
+      },
+      {
+        "word": "measured",
+        "definition": "Found the size, length, or amount of something.",
+        "hint": "They find the distance from the starting line."
+      },
+      {
+        "word": "recorded",
+        "definition": "Wrote down or saved information.",
+        "hint": "They keep every flight distance in their notes."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why do the children change their first test?",
+        "options": [
+          "They used the same starting line every time.",
+          "They changed both the wings and the way they threw.",
+          "They measured too many flights."
+        ],
+        "correctIndex": 1,
+        "evidence": "We changed the wings and the way we threw",
+        "explanation": "Two differences made the first result harder to explain."
+      },
+      {
+        "question": "How many times does each plane fly in the new test?",
+        "options": [
+          "Once",
+          "Six times",
+          "Three times"
+        ],
+        "correctIndex": 2,
+        "evidence": "Each plane flew three times.",
+        "explanation": "Repeating the flight gives them more than one result for each design."
+      },
+      {
+        "question": "Why is Beatriz careful about her conclusion?",
+        "options": [
+          "Their results describe these flights, and they still have more to test.",
+          "The wide plane never moved at all.",
+          "They forgot to record any distances."
+        ],
+        "correctIndex": 0,
+        "evidence": "Beatriz wrote that result instead of calling it the best plane ever.",
+        "explanation": "She reports the observed result without claiming it will happen every time."
+      }
+    ],
+    "wordCount": 161
+  },
+  {
+    "id": "the-owl-after-dark",
+    "title": "The Owl After Dark",
+    "subtitle": "A quiet evening reveals a skilled hunter.",
+    "level": "Growing",
+    "category": "Animal facts",
+    "readingMinutes": 3,
+    "themeColor": "#E4E9F8",
+    "paragraphs": [
+      "At dusk, Amina and her British Pakistani family walk along a path beside an English meadow. A pale barn owl moves above the grass. They stop at a distance and watch without calling to it.",
+      "Barn owls often hunt in dim light. Their eyes help them see movement, and their hearing helps them find small animals hidden in grass. A mouse can make sounds too faint for Amina to notice.",
+      "The owl’s soft feathers help make its flight quiet. Quiet wings let it listen for prey and approach without making much noise. Its heart-shaped face helps direct sound toward its ears.",
+      "Many owls are active at night, but owls do not all keep the same hours. Some kinds hunt during daylight. Watching one species does not tell us everything about all the others.",
+      "Amina follows the barn owl with her eyes until it glides beyond a hedge. On the walk home, she remembers the pale wings and the quiet space beneath them. The meadow has become a place full of sounds she cannot hear."
+    ],
+    "vocabulary": [
+      {
+        "word": "dusk",
+        "definition": "The time when daylight fades in the evening.",
+        "hint": "Amina sees the owl as the day grows dim."
+      },
+      {
+        "word": "faint",
+        "definition": "Very quiet, weak, or hard to notice.",
+        "hint": "A mouse can make a very small sound."
+      },
+      {
+        "word": "prey",
+        "definition": "An animal hunted by another animal for food.",
+        "hint": "The owl listens for small animals in the grass."
+      },
+      {
+        "word": "glides",
+        "definition": "Moves smoothly through the air with little flapping.",
+        "hint": "The owl moves beyond the hedge."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which sense helps a barn owl find animals hidden in grass?",
+        "options": [
+          "Taste",
+          "Touch through its wings",
+          "Hearing"
+        ],
+        "correctIndex": 2,
+        "evidence": "their hearing helps them find small animals hidden in grass.",
+        "explanation": "Sounds help the owl locate animals it may not see clearly."
+      },
+      {
+        "question": "Why is quiet flight useful to the owl?",
+        "options": [
+          "It helps the owl listen and approach prey.",
+          "It makes the grass grow taller.",
+          "It makes every animal sleep."
+        ],
+        "correctIndex": 0,
+        "evidence": "Quiet wings let it listen for prey and approach without making much noise.",
+        "explanation": "Quiet flight supports both listening and approaching."
+      },
+      {
+        "question": "Which statement about owls does the passage support?",
+        "options": [
+          "Every owl hunts only at night.",
+          "Some kinds hunt in daylight.",
+          "All owls hunt at exactly the same time."
+        ],
+        "correctIndex": 1,
+        "evidence": "Some kinds hunt during daylight.",
+        "explanation": "Different kinds of owls can be active at different times."
+      }
+    ],
+    "wordCount": 174
+  },
+  {
+    "id": "milo-and-the-museum",
+    "title": "Milo and the Museum",
+    "subtitle": "The smallest display leads to the biggest question.",
+    "level": "Growing",
+    "category": "Discovery",
+    "readingMinutes": 3,
+    "themeColor": "#F7E7CF",
+    "paragraphs": [
+      "Milo had one plan for his museum visit in Melbourne: find the biggest dinosaur skeleton. He and his mum followed the signs past glass cases that he barely looked at.",
+      "When they reached the skeleton, Milo tipped his head back. Its tail seemed to stretch across the room. He drew a tiny version in his notebook, then turned to find another giant.",
+      "Beside the next doorway, a small fossil caught his eye. A leaf shape lay in a piece of rock. Milo leaned closer to the case. The thin lines looked like the leaves on his street.",
+      "A museum guide explained that fossils can preserve traces of plants as well as animals. Milo wondered what the place had looked like when that leaf was alive. Had there been a whole forest?",
+      "He added the leaf to his notebook and wrote his new question underneath. At home, Mum asked which display he liked best. Milo held his fingers a short distance apart. “This big,” he said, opening the page."
+    ],
+    "vocabulary": [
+      {
+        "word": "skeleton",
+        "definition": "The framework of bones inside an animal’s body.",
+        "hint": "Milo first looks for the biggest dinosaur bones."
+      },
+      {
+        "word": "fossil",
+        "definition": "Preserved remains or traces of life from long ago.",
+        "hint": "The leaf shape in rock is a clue to a past plant."
+      },
+      {
+        "word": "traces",
+        "definition": "Marks or signs that something was there.",
+        "hint": "A fossil can keep a sign of an ancient plant."
+      },
+      {
+        "word": "display",
+        "definition": "Objects arranged so people can look at them.",
+        "hint": "The museum shows the fossil in a case."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Milo plan to find first?",
+        "options": [
+          "The biggest dinosaur skeleton",
+          "A drawing of his street",
+          "A tiny fossil leaf"
+        ],
+        "correctIndex": 0,
+        "evidence": "Milo had one plan for his museum visit in Melbourne: find the biggest dinosaur skeleton.",
+        "explanation": "He starts his visit looking for the largest dinosaur display."
+      },
+      {
+        "question": "What new question does the small fossil give him?",
+        "options": [
+          "How can he take the glass case home?",
+          "What was the place like when the leaf was alive?",
+          "Which dinosaur is standing outside?"
+        ],
+        "correctIndex": 1,
+        "evidence": "Milo wondered what the place had looked like when that leaf was alive.",
+        "explanation": "The leaf makes him curious about an ancient environment."
+      },
+      {
+        "question": "What does Milo’s small finger gesture show at the end?",
+        "options": [
+          "The dinosaur skeleton had shrunk.",
+          "His notebook had no drawings.",
+          "The small fossil became his favorite display."
+        ],
+        "correctIndex": 2,
+        "evidence": "Milo held his fingers a short distance apart. “This big,” he said, opening the page.",
+        "explanation": "His gesture points back to the small fossil he drew, rather than the giant skeleton."
+      }
+    ],
+    "wordCount": 168
+  },
+  {
+    "id": "the-team-with-no-captain",
+    "title": "The Team with No Captain",
+    "subtitle": "A soccer team discovers more than one way to lead.",
+    "level": "Growing",
+    "category": "Teamwork",
+    "readingMinutes": 3,
+    "themeColor": "#DDEFF1",
+    "paragraphs": [
+      "Nia arrived at a Toronto park for her new soccer team’s first practice. Everyone wanted to begin, but nobody knew who would organize the warm-up. Three players started giving instructions at once.",
+      "The coach asked them to sit in a circle and listen. Nia suggested that each person name one job they enjoyed. Leo liked keeping time. Amara liked explaining stretches. Nia liked checking that everyone had a partner.",
+      "They divided those jobs and began again. This time, Leo watched the clock while Amara led the stretches. Nia noticed a player standing alone and invited him to join her pair.",
+      "During the small practice game, they still missed passes and called for the ball at the same time. At the break, they agreed on a simple signal: say a teammate’s name before passing.",
+      "They tried the signal in the next round. One careful pass reached its player, and then another did. After practice, Nia wrote everyone’s job on a card. Next week, they would swap roles and try something new."
+    ],
+    "vocabulary": [
+      {
+        "word": "organize",
+        "definition": "To put plans or activities in a helpful order.",
+        "hint": "The team needs someone to arrange the warm-up."
+      },
+      {
+        "word": "suggested",
+        "definition": "Offered an idea for others to consider.",
+        "hint": "Nia gives the team an idea about choosing jobs."
+      },
+      {
+        "word": "signal",
+        "definition": "A word, sound, or action that sends a message.",
+        "hint": "Saying a name tells a teammate a pass is coming."
+      },
+      {
+        "word": "roles",
+        "definition": "Different jobs or parts people take in an activity.",
+        "hint": "The players will try different jobs next week."
+      }
+    ],
+    "questions": [
+      {
+        "question": "How does Nia help the team choose jobs?",
+        "options": [
+          "She keeps every job for herself.",
+          "She asks each person to name a job they enjoy.",
+          "She chooses only the tallest players."
+        ],
+        "correctIndex": 1,
+        "evidence": "Nia suggested that each person name one job they enjoyed.",
+        "explanation": "The players listen to what each person likes doing."
+      },
+      {
+        "question": "What signal do the players agree to use?",
+        "options": [
+          "Clap whenever someone sits down.",
+          "Call three instructions at once.",
+          "Say a teammate’s name before passing."
+        ],
+        "correctIndex": 2,
+        "evidence": "say a teammate’s name before passing.",
+        "explanation": "The name helps the receiving player know that a pass is coming."
+      },
+      {
+        "question": "What will happen to the jobs next week?",
+        "options": [
+          "The players will swap roles.",
+          "Nia will do every job alone.",
+          "The team will stop warming up."
+        ],
+        "correctIndex": 0,
+        "evidence": "Next week, they would swap roles and try something new.",
+        "explanation": "Changing jobs gives everyone a chance to try another role."
+      }
+    ],
+    "wordCount": 170
+  },
+  {
+    "id": "where-rain-comes-from",
+    "title": "Where Rain Comes From",
+    "subtitle": "Follow water from the ground to a cloud and back.",
+    "level": "Growing",
+    "category": "Weather facts",
+    "readingMinutes": 3,
+    "themeColor": "#EDE3F3",
+    "paragraphs": [
+      "From a covered porch in Costa Rica, Lucía watches clouds above the green hills. Soon, drops patter on the roof. The rain is part of a journey that water takes through the world.",
+      "The sun supplies energy that helps liquid water become water vapor, an invisible gas. This change is called evaporation. Water can evaporate from oceans, lakes, puddles, and other wet surfaces.",
+      "When moist air cools, some water vapor changes into tiny liquid droplets. This process is condensation. Clouds contain tiny water droplets, ice crystals, or both. The water has changed form again.",
+      "In some clouds, little droplets meet and join to make larger drops. When drops grow large enough to fall through the air, they can reach the ground as rain.",
+      "Some rain soaks into soil. Some flows into streams and rivers. Water may return to the air through evaporation later. This movement is part of the water cycle, with many paths rather than one single starting place."
+    ],
+    "vocabulary": [
+      {
+        "word": "evaporation",
+        "definition": "The change from liquid water to water vapor.",
+        "hint": "Sunlight helps water leave a puddle as gas."
+      },
+      {
+        "word": "condensation",
+        "definition": "The change from water vapor to liquid water.",
+        "hint": "Tiny droplets form as moist air cools."
+      },
+      {
+        "word": "droplets",
+        "definition": "Very small drops of liquid.",
+        "hint": "Tiny ones can be part of a cloud."
+      },
+      {
+        "word": "cycle",
+        "definition": "A pattern of changes or events that can happen again.",
+        "hint": "Water moves between the ground and air in different ways."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What happens during evaporation?",
+        "options": [
+          "Water vapor becomes liquid water.",
+          "Liquid water becomes ice.",
+          "Liquid water becomes water vapor."
+        ],
+        "correctIndex": 2,
+        "evidence": "The sun supplies energy that helps liquid water become water vapor, an invisible gas. This change is called evaporation.",
+        "explanation": "Evaporation changes liquid water into water vapor, which is a gas."
+      },
+      {
+        "question": "What does condensation form from water vapor?",
+        "options": [
+          "Tiny liquid droplets",
+          "More invisible water vapor",
+          "Only solid ice"
+        ],
+        "correctIndex": 0,
+        "evidence": "When moist air cools, some water vapor changes into tiny liquid droplets.",
+        "explanation": "Cooling moist air can cause vapor to become small drops of liquid."
+      },
+      {
+        "question": "What can happen to rain after it reaches the ground?",
+        "options": [
+          "It must stay in the same puddle forever.",
+          "It can soak into soil or flow into streams.",
+          "It can never return to the air."
+        ],
+        "correctIndex": 1,
+        "evidence": "Some rain soaks into soil. Some flows into streams and rivers.",
+        "explanation": "Rain can follow different paths after reaching the ground."
+      }
+    ],
+    "wordCount": 160
+  },
+  {
+    "id": "the-neighborhood-radio",
+    "title": "The Neighborhood Radio",
+    "subtitle": "Joël learns which details a listener needs first.",
+    "level": "Growing",
+    "category": "Community",
+    "readingMinutes": 3,
+    "themeColor": "#DDEDE7",
+    "paragraphs": [
+      "Joël’s aunt worked at a small community radio station in Cap-Haïtien. She invited him to record an announcement about a new reading club. He arrived with a page full of ideas.",
+      "His first recording described colorful books, comfortable chairs, and stories about distant places. When he finished, his aunt asked, “If I heard only that message, would I know how to join?”",
+      "Joël checked his page. He had forgotten the day, the time, and the meeting place. The club would meet on Wednesday at four, in the library room beside the main entrance.",
+      "He revised the announcement so those details came first. Then he added one sentence about the stories. His aunt played the recording back, and Joël noticed that he had rushed the word “Wednesday.”",
+      "On the next try, he spoke slowly enough for each detail to be heard. He smiled when his aunt gave him a nod through the studio window. This time, his invitation could help someone find the club."
+    ],
+    "vocabulary": [
+      {
+        "word": "announcement",
+        "definition": "A message that shares news with a group.",
+        "hint": "Joël records a message about the reading club."
+      },
+      {
+        "word": "recording",
+        "definition": "Sound saved so it can be heard again.",
+        "hint": "His aunt plays his spoken message back."
+      },
+      {
+        "word": "revised",
+        "definition": "Changed something to improve it.",
+        "hint": "Joël puts the missing details into his message."
+      },
+      {
+        "word": "invitation",
+        "definition": "A message asking someone to come or join.",
+        "hint": "The radio message welcomes people to the club."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What important information is missing from Joël’s first recording?",
+        "options": [
+          "The day, time, and meeting place",
+          "The color of every book",
+          "The name of every story character"
+        ],
+        "correctIndex": 0,
+        "evidence": "He had forgotten the day, the time, and the meeting place.",
+        "explanation": "Listeners need these details to know how to join."
+      },
+      {
+        "question": "Why does Joël record the message once more?",
+        "options": [
+          "The club has moved to a different city.",
+          "He rushed the word “Wednesday.”",
+          "His aunt cannot find any books."
+        ],
+        "correctIndex": 1,
+        "evidence": "Joël noticed that he had rushed the word “Wednesday.”",
+        "explanation": "He wants the meeting day to be clear to listeners."
+      },
+      {
+        "question": "What makes the revised invitation more useful?",
+        "options": [
+          "It contains more descriptions but no time.",
+          "It makes the message harder to follow.",
+          "It helps listeners find and join the club."
+        ],
+        "correctIndex": 2,
+        "evidence": "This time, his invitation could help someone find the club.",
+        "explanation": "Clear details turn an exciting idea into an invitation people can use."
+      }
+    ],
+    "wordCount": 163
+  },
+  {
+    "id": "a-market-full-of-math",
+    "title": "A Market Full of Math",
+    "subtitle": "Salma checks a fruit plan before the basket fills.",
+    "level": "Growing",
+    "category": "Everyday math",
+    "readingMinutes": 3,
+    "themeColor": "#E4E9F8",
+    "paragraphs": [
+      "Salma and her father brought a basket to their neighborhood market in Rabat. They had a budget of thirty dirhams for fruit and bread. Salma carried a short shopping list.",
+      "At one stall, apples cost four dirhams each and oranges cost three each. These were the prices on the vendor’s signs that morning. Salma first planned to buy five apples and four oranges.",
+      "She worked out the total: twenty dirhams for the apples and twelve for the oranges. Thirty-two was more than their budget, even before buying bread. She crossed out the first plan.",
+      "Her second plan had three apples and four oranges. Twelve plus twelve made twenty-four. That left six dirhams for bread. Dad asked her to check each quantity as the vendor filled their basket.",
+      "Salma counted three apples, then four oranges. The vendor repeated the total, and Dad paid. Salma folded her list with the change inside. Her careful counting had helped their shopping plan fit the money they had."
+    ],
+    "vocabulary": [
+      {
+        "word": "budget",
+        "definition": "The amount of money planned for spending.",
+        "hint": "Salma and Dad have thirty dirhams to use."
+      },
+      {
+        "word": "vendor",
+        "definition": "A person who sells things.",
+        "hint": "This person sells the fruit at the stall."
+      },
+      {
+        "word": "total",
+        "definition": "The amount when all parts are added together.",
+        "hint": "Salma adds the cost of apples and oranges."
+      },
+      {
+        "word": "quantity",
+        "definition": "How many or how much of something there is.",
+        "hint": "Salma checks the number of each fruit."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Salma change her first plan?",
+        "options": [
+          "The vendor has no oranges.",
+          "The fruit would cost more than their budget.",
+          "Dad wants an empty basket."
+        ],
+        "correctIndex": 1,
+        "evidence": "Thirty-two was more than their budget, even before buying bread.",
+        "explanation": "The first fruit plan costs thirty-two, but they only have thirty dirhams altogether."
+      },
+      {
+        "question": "How much does the fruit in the second plan cost?",
+        "options": [
+          "Twelve dirhams",
+          "Thirty-two dirhams",
+          "Twenty-four dirhams"
+        ],
+        "correctIndex": 2,
+        "evidence": "Twelve plus twelve made twenty-four.",
+        "explanation": "Three apples cost twelve and four oranges cost twelve, making twenty-four."
+      },
+      {
+        "question": "Why is leaving six dirhams useful?",
+        "options": [
+          "They can use it to buy bread.",
+          "They must pay twice for the apples.",
+          "They need to buy the same fruit again."
+        ],
+        "correctIndex": 0,
+        "evidence": "That left six dirhams for bread.",
+        "explanation": "The new plan leaves some of the budget for the other item on their list."
+      }
+    ],
+    "wordCount": 163
+  },
+  {
+    "id": "the-snow-day-invention",
+    "title": "The Snow-Day Invention",
+    "subtitle": "Noah designs a parking place for snowy boots.",
+    "level": "Growing",
+    "category": "Making things",
+    "readingMinutes": 3,
+    "themeColor": "#F7E7CF",
+    "paragraphs": [
+      "Noah’s Cree family lived in an apartment in Winnipeg. After a snowy walk, he and his sister Elise left their boots by the door. A little later, Noah found a wet patch spreading across the floor.",
+      "He fetched a towel while Elise moved the boots. “They need a parking place,” Noah said. He found an empty cardboard box and drew four spaces inside it, one for each boot.",
+      "At first, the box looked perfect. Then the melting snow softened its bottom. Noah pressed a finger against one corner. “Our parking lot needs a different floor,” he told his sister.",
+      "With Dad’s help, they found a sturdy plastic lid from an old storage box. Its raised rim could hold the small puddles. They kept Noah’s drawing beside it to show where the boots belonged.",
+      "After their next walk, the boots stood on the lid and the floor stayed dry. Dad helped empty and dry the tray. Elise added a tiny paper sign to the wall: “Boot parking. Four spaces. No wheels needed.”"
+    ],
+    "vocabulary": [
+      {
+        "word": "patch",
+        "definition": "A small area that looks different from the area around it.",
+        "hint": "The wet spot spreads across the floor."
+      },
+      {
+        "word": "softened",
+        "definition": "Became less hard or firm.",
+        "hint": "Melted snow makes the cardboard lose its firmness."
+      },
+      {
+        "word": "sturdy",
+        "definition": "Strong enough to hold up well.",
+        "hint": "The plastic lid makes a better base."
+      },
+      {
+        "word": "rim",
+        "definition": "The raised edge around something.",
+        "hint": "The lid’s edge helps contain small puddles."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does the cardboard box need to be changed?",
+        "options": [
+          "It has too many wheels.",
+          "The boots cannot fit inside the apartment.",
+          "Melting snow softens its bottom."
+        ],
+        "correctIndex": 2,
+        "evidence": "Then the melting snow softened its bottom.",
+        "explanation": "Wet cardboard is not a good floor for their boot parking place."
+      },
+      {
+        "question": "What part of the plastic lid helps hold the water?",
+        "options": [
+          "Its raised rim",
+          "Noah’s paper drawing",
+          "The apartment wall"
+        ],
+        "correctIndex": 0,
+        "evidence": "Its raised rim could hold the small puddles.",
+        "explanation": "The raised edge helps keep the water on the lid."
+      },
+      {
+        "question": "How do they know their second design is useful?",
+        "options": [
+          "The cardboard becomes wetter than before.",
+          "The boots stand on it and the floor stays dry.",
+          "The paper sign changes the weather."
+        ],
+        "correctIndex": 1,
+        "evidence": "the boots stood on the lid and the floor stayed dry.",
+        "explanation": "The result shows that the tray is doing the job they wanted."
+      }
+    ],
+    "wordCount": 171
+  }
+]

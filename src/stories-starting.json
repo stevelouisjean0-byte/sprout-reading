@@ -1,0 +1,1316 @@
+[
+  {
+    "id": "the-red-kite",
+    "title": "The Red Kite",
+    "subtitle": "A little repair gives a favorite kite another turn.",
+    "level": "Starting",
+    "category": "Adventure",
+    "readingMinutes": 2,
+    "themeColor": "#E7EFF9",
+    "paragraphs": [
+      "Nico and his grandma, Abuela, take a red kite to a park in San Antonio. A rip runs along one edge.",
+      "“We can mend it,” Abuela says. Nico holds the kite flat while she adds a patch. He ties its long tail.",
+      "His friend Jo holds the kite up. Nico takes the string. A gust lifts the kite into the blue sky.",
+      "Nico feels a tug. The red tail dances over the grass. “It flies!” he calls. Abuela and Jo clap."
+    ],
+    "vocabulary": [
+      {
+        "word": "rip",
+        "definition": "A torn place in something.",
+        "hint": "Look at the damaged edge of the kite."
+      },
+      {
+        "word": "mend",
+        "definition": "To fix something that is torn or broken.",
+        "hint": "Abuela adds a patch to fix the rip."
+      },
+      {
+        "word": "tail",
+        "definition": "A long, thin part at the back of a kite.",
+        "hint": "Nico ties this part on before the kite flies."
+      },
+      {
+        "word": "tug",
+        "definition": "A short pull.",
+        "hint": "Nico feels the kite pull on the string."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What needs to be fixed on the kite?",
+        "options": [
+          "Its color",
+          "A rip along an edge",
+          "Its missing string"
+        ],
+        "correctIndex": 1,
+        "evidence": "A rip runs along one edge.",
+        "explanation": "The edge is torn, so the kite needs a patch."
+      },
+      {
+        "question": "How does Jo help launch the kite?",
+        "options": [
+          "Jo cuts the string.",
+          "Jo sits on the kite.",
+          "Jo holds the kite up."
+        ],
+        "correctIndex": 2,
+        "evidence": "His friend Jo holds the kite up.",
+        "explanation": "Jo holds the kite while Nico gets ready with the string."
+      },
+      {
+        "question": "What happens after the patch is added?",
+        "options": [
+          "The kite flies.",
+          "The kite turns blue.",
+          "Nico leaves the kite at home."
+        ],
+        "correctIndex": 0,
+        "evidence": "A gust lifts the kite into the blue sky.",
+        "explanation": "The repaired kite rises into the sky with help from the wind."
+      }
+    ],
+    "wordCount": 81
+  },
+  {
+    "id": "a-home-for-pip",
+    "title": "A Home for Pip",
+    "subtitle": "Adjoa makes room for a small visitor.",
+    "level": "Starting",
+    "category": "Kindness",
+    "readingMinutes": 2,
+    "themeColor": "#E9F4EE",
+    "paragraphs": [
+      "Pip is a small bird that sings in Adjoa’s yard in Accra. Adjoa wants to make a place for Pip.",
+      "She gives Dad smooth pieces of wood. He builds a bird box. Adjoa helps hold the box while Dad checks it.",
+      "They hang it in a quiet spot with some shade. Then they sit far away to watch.",
+      "Pip lands on a branch nearby. “Will Pip go in?” Adjoa asks. Dad smiles. “We can be patient.” The box is ready when Pip is."
+    ],
+    "vocabulary": [
+      {
+        "word": "smooth",
+        "definition": "Even and without rough spots.",
+        "hint": "The pieces of wood feel this way."
+      },
+      {
+        "word": "box",
+        "definition": "A container with sides, a bottom, and often a top.",
+        "hint": "Dad builds one with a place for a bird to enter."
+      },
+      {
+        "word": "shade",
+        "definition": "A place where something blocks direct sunlight.",
+        "hint": "The quiet spot does not get full sun."
+      },
+      {
+        "word": "patient",
+        "definition": "Able to wait calmly.",
+        "hint": "Adjoa can wait and let Pip choose when to visit."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Who builds the bird box?",
+        "options": [
+          "Adjoa alone",
+          "A neighbor",
+          "Dad"
+        ],
+        "correctIndex": 2,
+        "evidence": "She gives Dad smooth pieces of wood. He builds a bird box.",
+        "explanation": "Dad puts the pieces together to make the bird box."
+      },
+      {
+        "question": "Where do Adjoa and Dad sit to watch?",
+        "options": [
+          "Far away from the box",
+          "Right beside the entrance",
+          "Under the branch beside Pip"
+        ],
+        "correctIndex": 0,
+        "evidence": "Then they sit far away to watch.",
+        "explanation": "They watch from a distance and give the bird space."
+      },
+      {
+        "question": "What does Dad suggest when Pip stays on a branch?",
+        "options": [
+          "Calling Pip loudly",
+          "Waiting calmly",
+          "Moving the box at once"
+        ],
+        "correctIndex": 1,
+        "evidence": "Dad smiles. “We can be patient.”",
+        "explanation": "Dad suggests being patient, which means waiting calmly."
+      }
+    ],
+    "wordCount": 83
+  },
+  {
+    "id": "the-missing-mitten",
+    "title": "The Missing Mitten",
+    "subtitle": "Min follows a tiny trail in his classroom.",
+    "level": "Starting",
+    "category": "Mystery",
+    "readingMinutes": 2,
+    "themeColor": "#FBEADE",
+    "paragraphs": [
+      "Min puts on his yellow coat at school in Toronto. One red mitten is in his pocket. The other is gone.",
+      "He checks under his desk. No mitten. He checks his bag. No mitten there, either.",
+      "Then Min sees a bit of red wool by the coat rack. He bends down. A mitten is caught behind a boot.",
+      "Min looks at its white stripe. It matches the mitten in his pocket! He puts on both mittens and joins his class outside."
+    ],
+    "vocabulary": [
+      {
+        "word": "mitten",
+        "definition": "A hand cover with a place for the thumb.",
+        "hint": "Min needs one for each hand."
+      },
+      {
+        "word": "pocket",
+        "definition": "A small part of clothing used to hold things.",
+        "hint": "Min finds one mitten inside this part of his coat."
+      },
+      {
+        "word": "rack",
+        "definition": "A stand or frame used to hold things.",
+        "hint": "Coats hang here in Min’s classroom."
+      },
+      {
+        "word": "stripe",
+        "definition": "A long, narrow line of color.",
+        "hint": "This white line helps Min recognize his mitten."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where is Min’s missing mitten?",
+        "options": [
+          "Behind a boot",
+          "Inside his bag",
+          "Under his desk"
+        ],
+        "correctIndex": 0,
+        "evidence": "A mitten is caught behind a boot.",
+        "explanation": "Min finds the mitten by the coat rack, caught behind a boot."
+      },
+      {
+        "question": "Which clue helps Min know the mitten is his?",
+        "options": [
+          "A blue button",
+          "A white stripe",
+          "A green tag"
+        ],
+        "correctIndex": 1,
+        "evidence": "Min looks at its white stripe. It matches the mitten in his pocket!",
+        "explanation": "The same white stripe appears on both of Min’s mittens."
+      },
+      {
+        "question": "What does Min do first when he starts looking?",
+        "options": [
+          "He checks his bag.",
+          "He goes outside.",
+          "He checks under his desk."
+        ],
+        "correctIndex": 2,
+        "evidence": "He checks under his desk. No mitten. He checks his bag.",
+        "explanation": "Min looks under the desk before he looks in his bag."
+      }
+    ],
+    "wordCount": 81
+  },
+  {
+    "id": "tiny-seeds-big-change",
+    "title": "Tiny Seeds, Big Change",
+    "subtitle": "Watch a bean plant begin.",
+    "level": "Starting",
+    "category": "Nature facts",
+    "readingMinutes": 2,
+    "themeColor": "#E9F4EE",
+    "paragraphs": [
+      "Imani and Gran plant bean seeds in their garden in Jamaica. They keep the soil damp, with room for air.",
+      "With water, air, and warmth, a bean seed can begin to grow. Its outer coat splits open.",
+      "A small root comes out first. It grows down into the soil. A shoot grows up and carries the first leaves.",
+      "Imani returns each day to look for changes. At last, green leaves rise above the soil. A small seed has started a new plant."
+    ],
+    "vocabulary": [
+      {
+        "word": "seed",
+        "definition": "A plant part that can grow into a new plant.",
+        "hint": "Imani and Gran put bean seeds into the soil."
+      },
+      {
+        "word": "coat",
+        "definition": "An outside covering.",
+        "hint": "The seed’s outer covering splits as growth begins."
+      },
+      {
+        "word": "root",
+        "definition": "A plant part that usually grows into the soil.",
+        "hint": "This part comes out first and grows downward."
+      },
+      {
+        "word": "shoot",
+        "definition": "A new growing stem with leaves.",
+        "hint": "This part grows up toward the soil surface."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What can help the bean seed begin to grow?",
+        "options": [
+          "Dry soil and cold air",
+          "Water, air, and warmth",
+          "Lots of water with no air"
+        ],
+        "correctIndex": 1,
+        "evidence": "With water, air, and warmth, a bean seed can begin to grow.",
+        "explanation": "The passage names water, air, and warmth as conditions that help the bean seed grow."
+      },
+      {
+        "question": "Which part comes out of the seed first?",
+        "options": [
+          "A flower",
+          "A leaf",
+          "A small root"
+        ],
+        "correctIndex": 2,
+        "evidence": "A small root comes out first.",
+        "explanation": "The root emerges before the shoot carries the first leaves upward."
+      },
+      {
+        "question": "Why does Imani return to the garden each day?",
+        "options": [
+          "To look for changes",
+          "To move every seed",
+          "To pick bean pods at once"
+        ],
+        "correctIndex": 0,
+        "evidence": "Imani returns each day to look for changes.",
+        "explanation": "She watches over time so she can notice the plant growing."
+      }
+    ],
+    "wordCount": 82
+  },
+  {
+    "id": "a-moonlit-look",
+    "title": "A Moonlit Look",
+    "subtitle": "A bright crescent leads to a space discovery.",
+    "level": "Starting",
+    "category": "Space facts",
+    "readingMinutes": 2,
+    "themeColor": "#E9E6F6",
+    "paragraphs": [
+      "Noor stands with Dad on a roof terrace in Cairo. She looks through binoculars at a thin crescent Moon.",
+      "The Moon is shaped like a ball. Its rocky surface reflects light from the Sun. That light lets us see it.",
+      "Half of the Moon is lit by the Sun. As the Moon moves around Earth, we see different amounts of that bright half.",
+      "Tonight, Noor sees a curved sliver. She draws it in her notebook. On another night, she may see a different shape."
+    ],
+    "vocabulary": [
+      {
+        "word": "crescent",
+        "definition": "A thin, curved shape like a narrow slice of a circle.",
+        "hint": "This is the Moon shape Noor sees tonight."
+      },
+      {
+        "word": "surface",
+        "definition": "The outside of something.",
+        "hint": "Sunlight bounces from the Moon’s rocky outside."
+      },
+      {
+        "word": "reflects",
+        "definition": "Bounces light back from a surface.",
+        "hint": "This is how sunlight reaches us from the Moon."
+      },
+      {
+        "word": "binoculars",
+        "definition": "A tool you look through with both eyes to see distant things more clearly.",
+        "hint": "Noor uses these to look at the Moon."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where does the light we see from the Moon come from?",
+        "options": [
+          "Cairo’s street lamps",
+          "The Earth’s street lights",
+          "The Sun"
+        ],
+        "correctIndex": 2,
+        "evidence": "Its rocky surface reflects light from the Sun.",
+        "explanation": "Sunlight reflects from the Moon’s surface."
+      },
+      {
+        "question": "What shape is the Moon itself?",
+        "options": [
+          "A ball",
+          "A flat plate",
+          "A thin curved strip"
+        ],
+        "correctIndex": 0,
+        "evidence": "The Moon is shaped like a ball.",
+        "explanation": "Its shape stays like a ball even when only a crescent is visible."
+      },
+      {
+        "question": "What explains the different Moon shapes in the passage?",
+        "options": [
+          "The Moon itself grows and shrinks.",
+          "We see different amounts of its bright half.",
+          "Earth’s shadow covers it every night."
+        ],
+        "correctIndex": 1,
+        "evidence": "As the Moon moves around Earth, we see different amounts of that bright half.",
+        "explanation": "The visible amount of the sunlit half changes as the Moon moves around Earth."
+      }
+    ],
+    "wordCount": 84
+  },
+  {
+    "id": "the-busy-bee",
+    "title": "The Busy Bee",
+    "subtitle": "A flower visit helps more than one living thing.",
+    "level": "Starting",
+    "category": "Nature facts",
+    "readingMinutes": 2,
+    "themeColor": "#FAEDCF",
+    "paragraphs": [
+      "Alma hears a buzz in a garden in Oaxaca. A bee lands on a flower. Alma watches from the path.",
+      "The bee drinks sweet nectar. A little yellow dust clings to its body. That dust is pollen.",
+      "Next, the bee visits another flower of the same kind. Some pollen rubs off. Moving pollen this way can help the plant make seeds.",
+      "Alma stays back as the bee lifts off again. The bee finds food, and the flowers get help along the way."
+    ],
+    "vocabulary": [
+      {
+        "word": "nectar",
+        "definition": "A sweet liquid made by flowers.",
+        "hint": "The bee drinks this for food."
+      },
+      {
+        "word": "pollen",
+        "definition": "A fine powder from plants that helps them make seeds.",
+        "hint": "Some of this powder sticks to the bee."
+      },
+      {
+        "word": "clings",
+        "definition": "Sticks or holds on.",
+        "hint": "The pollen stays on the bee’s body as it moves."
+      },
+      {
+        "word": "buzz",
+        "definition": "A low humming sound.",
+        "hint": "Alma hears this sound before she sees the bee."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does the bee drink?",
+        "options": [
+          "Nectar",
+          "Water from the path",
+          "Juice from a fallen fruit"
+        ],
+        "correctIndex": 0,
+        "evidence": "The bee drinks sweet nectar.",
+        "explanation": "Nectar is the sweet flower liquid the bee drinks."
+      },
+      {
+        "question": "How can the bee help the flowers?",
+        "options": [
+          "By carrying water to them",
+          "By moving pollen between them",
+          "By digging in their soil"
+        ],
+        "correctIndex": 1,
+        "evidence": "Some pollen rubs off. Moving pollen this way can help the plant make seeds.",
+        "explanation": "The bee carries pollen, and that transfer can help plants make seeds."
+      },
+      {
+        "question": "Where does Alma watch the bee?",
+        "options": [
+          "Right beside the flower",
+          "From a bench inside the house",
+          "From the path"
+        ],
+        "correctIndex": 2,
+        "evidence": "Alma watches from the path.",
+        "explanation": "Alma stays on the path and gives the bee room."
+      }
+    ],
+    "wordCount": 82
+  },
+  {
+    "id": "the-library-cat",
+    "title": "The Library Cat",
+    "subtitle": "Ana finds a very quiet reading partner.",
+    "level": "Starting",
+    "category": "Friendship",
+    "readingMinutes": 2,
+    "themeColor": "#FBEADE",
+    "paragraphs": [
+      "Ana visits the library in her Miami neighborhood with Grandpa. She looks for a book about the sea.",
+      "Beside a low shelf, an orange cat sleeps on a cushion. “That is Mango,” the librarian whispers.",
+      "Ana sits nearby and opens her book. She reads softly about a boat. Mango opens one eye, then closes it.",
+      "Grandpa sits with Ana. They hear a low purr. “I think Mango likes this part,” Ana whispers. She turns the page slowly, and they read on together."
+    ],
+    "vocabulary": [
+      {
+        "word": "library",
+        "definition": "A place where people can read or borrow books.",
+        "hint": "Ana and Grandpa go here to find a book."
+      },
+      {
+        "word": "shelf",
+        "definition": "A flat surface used to hold books or other things.",
+        "hint": "Mango sleeps near one that is low to the floor."
+      },
+      {
+        "word": "cushion",
+        "definition": "A soft pad used for resting or sitting.",
+        "hint": "Mango is sleeping on this soft pad."
+      },
+      {
+        "word": "purr",
+        "definition": "A soft, low sound a cat makes.",
+        "hint": "Ana and Grandpa hear this sound from Mango."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What kind of book does Ana look for?",
+        "options": [
+          "A book about gardens",
+          "A book about the sea",
+          "A book about snow"
+        ],
+        "correctIndex": 1,
+        "evidence": "She looks for a book about the sea.",
+        "explanation": "Ana wants to read about the sea."
+      },
+      {
+        "question": "What is the library cat’s name?",
+        "options": [
+          "Nico",
+          "Alma",
+          "Mango"
+        ],
+        "correctIndex": 2,
+        "evidence": "“That is Mango,” the librarian whispers.",
+        "explanation": "The librarian tells Ana that the orange cat is named Mango."
+      },
+      {
+        "question": "Which detail shows Ana is being quiet near the cat?",
+        "options": [
+          "She reads softly.",
+          "She reads very quickly.",
+          "She stands by the door."
+        ],
+        "correctIndex": 0,
+        "evidence": "She reads softly about a boat.",
+        "explanation": "Ana uses a soft voice while Mango rests nearby."
+      }
+    ],
+    "wordCount": 82
+  },
+  {
+    "id": "maxs-first-swim",
+    "title": "Max’s First Swim",
+    "subtitle": "Max chooses one small step in the pool.",
+    "level": "Starting",
+    "category": "Courage",
+    "readingMinutes": 2,
+    "themeColor": "#E7EFF9",
+    "paragraphs": [
+      "Max sits at the edge of a swimming pool in Sydney. A trained swim teacher stays beside him. His dad watches from a seat.",
+      "Max feels nervous. “Can I start with my feet?” he asks. The teacher nods. Max dips his toes in.",
+      "Next, the teacher holds a floating board steady. With help, Max makes two small kicks in the water.",
+      "“That is enough for today,” Max says. He is still a bit nervous, but he smiles. He has tried something new at his own pace."
+    ],
+    "vocabulary": [
+      {
+        "word": "edge",
+        "definition": "The place where a surface ends.",
+        "hint": "Max starts at the side of the pool."
+      },
+      {
+        "word": "nervous",
+        "definition": "Worried or unsure about what may happen.",
+        "hint": "Max feels this way before trying the water."
+      },
+      {
+        "word": "steady",
+        "definition": "Held still without shaking or tipping.",
+        "hint": "The teacher keeps the board in this position."
+      },
+      {
+        "word": "kicks",
+        "definition": "Movements made by pushing out with the legs or feet.",
+        "hint": "Max makes two small leg movements in the water."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Max choose to try first?",
+        "options": [
+          "Making two small kicks",
+          "Holding a floating board",
+          "Putting his feet in the water"
+        ],
+        "correctIndex": 2,
+        "evidence": "“Can I start with my feet?” he asks. The teacher nods. Max dips his toes in.",
+        "explanation": "Max starts by dipping his toes in while the teacher stays beside him."
+      },
+      {
+        "question": "How does the swim teacher help Max?",
+        "options": [
+          "By holding the board steady",
+          "By calling from a distant seat",
+          "By asking Max to swim alone"
+        ],
+        "correctIndex": 0,
+        "evidence": "Next, the teacher holds a floating board steady.",
+        "explanation": "The teacher supports the board as Max practices."
+      },
+      {
+        "question": "What does Max decide at the end?",
+        "options": [
+          "He wants to swim the whole pool now.",
+          "He has done enough for today.",
+          "He wants to try a race now."
+        ],
+        "correctIndex": 1,
+        "evidence": "“That is enough for today,” Max says.",
+        "explanation": "Max chooses to finish after trying a small new skill."
+      }
+    ],
+    "wordCount": 86
+  },
+  {
+    "id": "a-snack-to-share",
+    "title": "A Snack to Share",
+    "subtitle": "A spare apple makes room for a new friend.",
+    "level": "Starting",
+    "category": "Kindness",
+    "readingMinutes": 2,
+    "themeColor": "#FAEDCF",
+    "paragraphs": [
+      "At a school picnic in Birmingham, Zara has an extra apple. A new classmate, Rae, sits at the next table.",
+      "Zara waves. “Would you like to sit here?” Rae brings her lunch and water bottle over.",
+      "“Would you like to share my apples?” Zara asks. Rae smiles and says yes. Each girl takes an apple.",
+      "Crunch! They take a bite at the same time and laugh. Then Rae shows Zara a drawing of her dog. Their picnic has room for a story, too."
+    ],
+    "vocabulary": [
+      {
+        "word": "picnic",
+        "definition": "A meal eaten outdoors.",
+        "hint": "Zara’s class eats lunch outside."
+      },
+      {
+        "word": "extra",
+        "definition": "More than is needed.",
+        "hint": "Zara has another apple she can offer."
+      },
+      {
+        "word": "share",
+        "definition": "To give someone part of what you have.",
+        "hint": "Zara offers Rae one of the apples."
+      },
+      {
+        "word": "crunch",
+        "definition": "A crisp, cracking sound.",
+        "hint": "The apples make this sound when the girls bite them."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Zara have extra?",
+        "options": [
+          "An apple",
+          "A lunch box",
+          "A water bottle"
+        ],
+        "correctIndex": 0,
+        "evidence": "At a school picnic in Birmingham, Zara has an extra apple.",
+        "explanation": "Zara has an apple she can share."
+      },
+      {
+        "question": "How does Zara welcome Rae?",
+        "options": [
+          "She shows Rae the other table.",
+          "She invites Rae to sit with her.",
+          "She waits for Rae to ask first."
+        ],
+        "correctIndex": 1,
+        "evidence": "Zara waves. “Would you like to sit here?”",
+        "explanation": "Zara invites her new classmate to join her at the table."
+      },
+      {
+        "question": "What does Rae show Zara?",
+        "options": [
+          "A picture of the school",
+          "A drawing of a flower",
+          "A drawing of her dog"
+        ],
+        "correctIndex": 2,
+        "evidence": "Then Rae shows Zara a drawing of her dog.",
+        "explanation": "After sharing apples, Rae shares something about her dog through a drawing."
+      }
+    ],
+    "wordCount": 83
+  },
+  {
+    "id": "the-color-hunt",
+    "title": "The Color Hunt",
+    "subtitle": "There are colors to find at every turn.",
+    "level": "Starting",
+    "category": "Adventure",
+    "readingMinutes": 2,
+    "themeColor": "#FBEADE",
+    "paragraphs": [
+      "“Find something blue,” Maya says. She and her little brother, Eli, start a color hunt in Minneapolis. Mom comes with them.",
+      "Maya rolls along the smooth park path in her wheelchair. Eli walks beside her. He spots a bright blue mural on a wall.",
+      "“Now find red,” Eli says. Maya points to a leaf near the next bend.",
+      "For brown, they look high and low. Then Mom wiggles her brown boots. Both children laugh. Their color hunt was right at their feet!"
+    ],
+    "vocabulary": [
+      {
+        "word": "smooth",
+        "definition": "Even, with no rough bumps.",
+        "hint": "The park path feels this way under Maya’s wheels."
+      },
+      {
+        "word": "mural",
+        "definition": "A large picture made on a wall.",
+        "hint": "Eli finds a blue picture on a wall."
+      },
+      {
+        "word": "bright",
+        "definition": "Strong and easy to notice in color.",
+        "hint": "The blue picture stands out."
+      },
+      {
+        "word": "bend",
+        "definition": "A place where a path changes direction.",
+        "hint": "Maya spots a leaf near a turn in the path."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What blue thing does Eli find?",
+        "options": [
+          "A kite",
+          "A mural on a wall",
+          "Mom’s boots"
+        ],
+        "correctIndex": 1,
+        "evidence": "He spots a bright blue mural on a wall.",
+        "explanation": "Eli notices the blue wall picture."
+      },
+      {
+        "question": "What red thing does Maya spot?",
+        "options": [
+          "A ball",
+          "A mitten",
+          "A leaf"
+        ],
+        "correctIndex": 2,
+        "evidence": "“Now find red,” Eli says. Maya points to a leaf near the next bend.",
+        "explanation": "Maya finds a red leaf when it is her turn to look."
+      },
+      {
+        "question": "Where do they find something brown?",
+        "options": [
+          "On Mom’s feet",
+          "Inside Eli’s bag",
+          "At the top of a tree"
+        ],
+        "correctIndex": 0,
+        "evidence": "Then Mom wiggles her brown boots.",
+        "explanation": "Mom’s brown boots provide the last color."
+      }
+    ],
+    "wordCount": 82
+  },
+  {
+    "id": "what-makes-a-shadow",
+    "title": "What Makes a Shadow?",
+    "subtitle": "Light and a ball reveal a dark shape.",
+    "level": "Starting",
+    "category": "Science facts",
+    "readingMinutes": 2,
+    "themeColor": "#E7EFF9",
+    "paragraphs": [
+      "Tomi and Kemi take a ball into their sunny school yard in Lagos. They see shadows on the ground.",
+      "Light travels in straight lines. Tomi’s body blocks some sunlight. His shadow falls on the ground, on the side away from the Sun.",
+      "A shadow is an area with less light. The ground is the surface where this shadow appears. The ball casts a shadow, too.",
+      "Tomi takes a step, and his shadow moves. Kemi lifts the ball. Its shadow changes place. They watch the dark shapes follow their movements."
+    ],
+    "vocabulary": [
+      {
+        "word": "shadow",
+        "definition": "A darker area made when something blocks light.",
+        "hint": "Tomi sees this shape on the ground."
+      },
+      {
+        "word": "blocks",
+        "definition": "Stops something from passing through.",
+        "hint": "Tomi’s body stops some sunlight from reaching the ground."
+      },
+      {
+        "word": "surface",
+        "definition": "The outside or top part of something.",
+        "hint": "The ground gives the shadow a place to appear."
+      },
+      {
+        "word": "casts",
+        "definition": "Makes a shadow fall on a surface.",
+        "hint": "The ball makes a shadow on the ground."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What makes Tomi’s shadow?",
+        "options": [
+          "Sunlight reflecting from his shirt",
+          "A dark drawing on the ground",
+          "His body blocking sunlight"
+        ],
+        "correctIndex": 2,
+        "evidence": "Tomi’s body blocks some sunlight. His shadow falls on the ground, on the side away from the Sun.",
+        "explanation": "His body prevents some sunlight from reaching the ground."
+      },
+      {
+        "question": "Where do the children see the shadows?",
+        "options": [
+          "On the ground",
+          "On a classroom wall",
+          "On the roof"
+        ],
+        "correctIndex": 0,
+        "evidence": "They see shadows on the ground.",
+        "explanation": "The ground is the surface on which these shadows fall."
+      },
+      {
+        "question": "What happens when Tomi takes a step?",
+        "options": [
+          "His shadow stays in exactly the same place.",
+          "His shadow moves.",
+          "The ball’s shadow disappears."
+        ],
+        "correctIndex": 1,
+        "evidence": "Tomi takes a step, and his shadow moves.",
+        "explanation": "The place where his body blocks sunlight changes when he moves."
+      }
+    ],
+    "wordCount": 89
+  },
+  {
+    "id": "the-rainy-day-band",
+    "title": "The Rainy-Day Band",
+    "subtitle": "Two siblings make music one turn at a time.",
+    "level": "Starting",
+    "category": "Creativity",
+    "readingMinutes": 2,
+    "themeColor": "#E9E6F6",
+    "paragraphs": [
+      "Rain taps on the window of Luz and Mateo’s home in New York. Luz taps a plastic bowl with a wooden spoon.",
+      "Her brother taps another bowl. Tap, tap! They make a rhythm together. Then both try to lead at once.",
+      "“Let’s take turns,” Luz says. They agree to keep the sound gentle while Mom is on the phone.",
+      "Mateo taps twice. Luz copies him. Then she adds a pause before her next tap. They grin and try the new beat. Outside, the rain keeps playing, too."
+    ],
+    "vocabulary": [
+      {
+        "word": "rhythm",
+        "definition": "A pattern of sounds and pauses in music.",
+        "hint": "The children make a pattern with their taps."
+      },
+      {
+        "word": "agree",
+        "definition": "To decide together or have the same idea.",
+        "hint": "Luz and Mateo both choose to play softly."
+      },
+      {
+        "word": "gentle",
+        "definition": "Soft or not too strong.",
+        "hint": "The children keep their sounds soft."
+      },
+      {
+        "word": "pause",
+        "definition": "A short stop before continuing.",
+        "hint": "Luz leaves a little space before the next tap."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What do Luz and Mateo use to make music?",
+        "options": [
+          "Bowls and spoons",
+          "Drums and drumsticks",
+          "Cups and a table"
+        ],
+        "correctIndex": 0,
+        "evidence": "Luz taps a plastic bowl with a wooden spoon.",
+        "explanation": "Luz starts the music by tapping a bowl with a wooden spoon."
+      },
+      {
+        "question": "Why do they keep the sound gentle?",
+        "options": [
+          "A baby is asleep.",
+          "Mom is on the phone.",
+          "Their neighbor asks them to stop."
+        ],
+        "correctIndex": 1,
+        "evidence": "They agree to keep the sound gentle while Mom is on the phone.",
+        "explanation": "Playing softly helps them enjoy the music while Mom uses the phone."
+      },
+      {
+        "question": "What new idea does Luz add to the beat?",
+        "options": [
+          "A faster tap each time",
+          "A louder sound at the end",
+          "A pause before a tap"
+        ],
+        "correctIndex": 2,
+        "evidence": "Then she adds a pause before her next tap.",
+        "explanation": "Luz changes the rhythm by leaving a short quiet space."
+      }
+    ],
+    "wordCount": 87
+  },
+  {
+    "id": "a-nest-in-the-tree",
+    "title": "A Nest in the Tree",
+    "subtitle": "A tiny builder carries one piece at a time.",
+    "level": "Starting",
+    "category": "Nature facts",
+    "readingMinutes": 2,
+    "themeColor": "#E9F4EE",
+    "paragraphs": [
+      "Haru and his sister watch a bird in a garden in Kyoto. Dad stands with them on the path. The bird carries grass in its beak.",
+      "Many birds build nests for their eggs and young. Some use grass and small twigs. A nest can hold the eggs in one place.",
+      "This bird sets its grass on a branch and flies away. Soon it returns with another piece.",
+      "The children stay back so the bird has space to work. Little by little, the nest takes shape among the summer leaves."
+    ],
+    "vocabulary": [
+      {
+        "word": "beak",
+        "definition": "The hard part of a bird’s mouth.",
+        "hint": "The bird carries grass with this part."
+      },
+      {
+        "word": "nest",
+        "definition": "A place many birds make for eggs and young birds.",
+        "hint": "The bird builds this from small pieces."
+      },
+      {
+        "word": "twigs",
+        "definition": "Small, thin branches.",
+        "hint": "Some birds use these pieces when building nests."
+      },
+      {
+        "word": "young",
+        "definition": "Baby or not yet fully grown animals.",
+        "hint": "A nest can be used while birds raise their young."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does the bird carry in its beak?",
+        "options": [
+          "A leaf",
+          "Grass",
+          "Food for a chick"
+        ],
+        "correctIndex": 1,
+        "evidence": "The bird carries grass in its beak.",
+        "explanation": "The children see the bird carrying grass for its nest."
+      },
+      {
+        "question": "Why do many birds build nests?",
+        "options": [
+          "To store food all winter",
+          "To sleep in every day of the year",
+          "For their eggs and young"
+        ],
+        "correctIndex": 2,
+        "evidence": "Many birds build nests for their eggs and young.",
+        "explanation": "Nests are used when many birds lay eggs and raise young birds."
+      },
+      {
+        "question": "Why do the children stay back?",
+        "options": [
+          "To give the bird space to work",
+          "To see deep inside the nest",
+          "To collect the pieces it drops"
+        ],
+        "correctIndex": 0,
+        "evidence": "The children stay back so the bird has space to work.",
+        "explanation": "Watching from a distance gives the bird room to continue building."
+      }
+    ],
+    "wordCount": 89
+  },
+  {
+    "id": "the-little-boat",
+    "title": "The Little Boat",
+    "subtitle": "Ece finds a better place for a tiny load.",
+    "level": "Starting",
+    "category": "Problem solving",
+    "readingMinutes": 2,
+    "themeColor": "#D9EDEE",
+    "paragraphs": [
+      "Ece sets a leaf boat on a shallow puddle in a courtyard in Izmir. A twig in the center holds its leaf sail. Her aunt watches nearby.",
+      "Her cousin Deniz adds a stone near one edge. The boat tips. “It needs balance,” Ece says.",
+      "They take the stone off and move it closer to the center. Now the boat stays flat on the water.",
+      "A light breeze pushes it across the puddle. “Captain Leaf is ready!” Deniz says. They wave as their boat crosses its tiny sea."
+    ],
+    "vocabulary": [
+      {
+        "word": "shallow",
+        "definition": "Not deep.",
+        "hint": "The puddle holds only a little water."
+      },
+      {
+        "word": "balance",
+        "definition": "A steady position that keeps something from tipping.",
+        "hint": "Ece wants the boat to stay flat."
+      },
+      {
+        "word": "center",
+        "definition": "The middle part of something.",
+        "hint": "They move the stone toward this part of the boat."
+      },
+      {
+        "word": "breeze",
+        "definition": "A light wind.",
+        "hint": "This gives the little boat a gentle push."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What makes the boat tip at first?",
+        "options": [
+          "The breeze pushes it too hard.",
+          "A second leaf lands on it.",
+          "The stone is near one edge."
+        ],
+        "correctIndex": 2,
+        "evidence": "Her cousin Deniz adds a stone near one edge. The boat tips.",
+        "explanation": "The stone’s position near an edge makes the boat tip in this story."
+      },
+      {
+        "question": "What change helps the boat stay flat?",
+        "options": [
+          "Moving the stone closer to the center",
+          "Adding more water to the boat",
+          "Moving the stone back to the edge"
+        ],
+        "correctIndex": 0,
+        "evidence": "They take the stone off and move it closer to the center. Now the boat stays flat on the water.",
+        "explanation": "Moving the stone toward the middle gives the leaf boat better balance."
+      },
+      {
+        "question": "What moves the boat across the puddle?",
+        "options": [
+          "A push from their aunt",
+          "A light breeze",
+          "The children blowing on it"
+        ],
+        "correctIndex": 1,
+        "evidence": "A light breeze pushes it across the puddle.",
+        "explanation": "A gentle wind moves their leaf boat."
+      }
+    ],
+    "wordCount": 87
+  },
+  {
+    "id": "meet-the-penguins",
+    "title": "Meet the Penguins",
+    "subtitle": "Discover birds that move through sea and ice.",
+    "level": "Starting",
+    "category": "Animal facts",
+    "readingMinutes": 2,
+    "themeColor": "#E7EFF9",
+    "paragraphs": [
+      "Emperor penguins live in Antarctica. They are birds with feathers. Their strong flippers help them swim.",
+      "In the sea, a penguin uses its flippers to push through the water. Its feet and tail help it steer. It dives to look for food.",
+      "On the ice, thick feathers help keep heat close to its body. Emperor penguins may also huddle together against the cold.",
+      "A huddle is a group packed close together. The penguins share warmth and shelter one another from the wind. Staying together can help them keep warm."
+    ],
+    "vocabulary": [
+      {
+        "word": "feathers",
+        "definition": "The light coverings that grow on a bird’s body.",
+        "hint": "These help protect a penguin and hold in warmth."
+      },
+      {
+        "word": "flippers",
+        "definition": "Flat limbs used to move through water.",
+        "hint": "A penguin’s wings have this shape for swimming."
+      },
+      {
+        "word": "steer",
+        "definition": "To control the direction of movement.",
+        "hint": "The penguin uses its feet and tail to help turn."
+      },
+      {
+        "word": "huddle",
+        "definition": "A group staying close together.",
+        "hint": "Emperor penguins gather close to share warmth."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What kind of animal is an emperor penguin?",
+        "options": [
+          "A bird",
+          "A fish",
+          "A seal"
+        ],
+        "correctIndex": 0,
+        "evidence": "They are birds with feathers.",
+        "explanation": "Emperor penguins are birds, even though they move through water using flippers."
+      },
+      {
+        "question": "What pushes a penguin through the water?",
+        "options": [
+          "Its feet and tail alone",
+          "Its flippers",
+          "A push from the ice"
+        ],
+        "correctIndex": 1,
+        "evidence": "In the sea, a penguin uses its flippers to push through the water.",
+        "explanation": "The penguin uses its flippers to swim."
+      },
+      {
+        "question": "How can huddling help emperor penguins?",
+        "options": [
+          "It helps them swim faster.",
+          "It helps them find food.",
+          "It helps them keep warm."
+        ],
+        "correctIndex": 2,
+        "evidence": "The penguins share warmth and shelter one another from the wind.",
+        "explanation": "Staying close helps the penguins conserve warmth in the cold."
+      }
+    ],
+    "wordCount": 89
+  },
+  {
+    "id": "the-lost-button",
+    "title": "The Lost Button",
+    "subtitle": "Rosie and Grandpa get a favorite shirt ready.",
+    "level": "Starting",
+    "category": "Family",
+    "readingMinutes": 2,
+    "themeColor": "#FBEADE",
+    "paragraphs": [
+      "Rosie’s Cherokee family is getting ready for a photo at home in Oklahoma. Grandpa’s blue shirt has a gap. One button is missing.",
+      "Rosie looks beside his chair. She spots the blue button under a book. “Found it!” she calls.",
+      "Grandpa brings his sewing basket. “White thread or blue?” he asks. Rosie picks blue to match the shirt.",
+      "Grandpa handles the needle and sews the button back on. Rosie watches the small repair. Soon the shirt is ready, and so are their smiles."
+    ],
+    "vocabulary": [
+      {
+        "word": "button",
+        "definition": "A small piece used to fasten clothing.",
+        "hint": "One is missing from Grandpa’s shirt."
+      },
+      {
+        "word": "thread",
+        "definition": "A thin strand used for sewing.",
+        "hint": "Rosie chooses a blue strand to match the shirt."
+      },
+      {
+        "word": "needle",
+        "definition": "A thin sewing tool with a pointed end and a hole for thread.",
+        "hint": "Grandpa uses this tool to sew on the button."
+      },
+      {
+        "word": "repair",
+        "definition": "Work that fixes something damaged or broken.",
+        "hint": "Sewing the button back makes the shirt ready again."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where does Rosie find the button?",
+        "options": [
+          "Inside the sewing basket",
+          "Under a book",
+          "Inside Grandpa’s pocket"
+        ],
+        "correctIndex": 1,
+        "evidence": "She spots the blue button under a book.",
+        "explanation": "The missing button is beside Grandpa’s chair, under a book."
+      },
+      {
+        "question": "Why does Rosie choose blue thread?",
+        "options": [
+          "It will stand out from the shirt.",
+          "It is the only thread left.",
+          "It matches the shirt."
+        ],
+        "correctIndex": 2,
+        "evidence": "Rosie picks blue to match the shirt.",
+        "explanation": "Rosie chooses the color that matches Grandpa’s blue shirt."
+      },
+      {
+        "question": "Who handles the needle?",
+        "options": [
+          "Grandpa",
+          "Rosie",
+          "Rosie’s cousin"
+        ],
+        "correctIndex": 0,
+        "evidence": "Grandpa handles the needle and sews the button back on.",
+        "explanation": "Grandpa does the sewing while Rosie watches the repair."
+      }
+    ],
+    "wordCount": 83
+  },
+  {
+    "id": "a-kind-hello",
+    "title": "A Kind Hello",
+    "subtitle": "Two ideas grow on one page.",
+    "level": "Starting",
+    "category": "Friendship",
+    "readingMinutes": 2,
+    "themeColor": "#E9E6F6",
+    "paragraphs": [
+      "Lina is new to her school in Ottawa. She likes to draw. Her sketchbook has birds, trees, and houses inside.",
+      "Ben sees her open page. “Want to draw a town with me?” he asks. Lina nods. They share the page.",
+      "Ben draws a road beside a river. Lina has an idea. She adds a bridge so the road can reach the other side.",
+      "“Now we can add a park,” Ben says. Lina draws tall trees. When the bell rings, they write both names on their picture."
+    ],
+    "vocabulary": [
+      {
+        "word": "sketchbook",
+        "definition": "A book with pages for drawings.",
+        "hint": "Lina brings one filled with pictures."
+      },
+      {
+        "word": "share",
+        "definition": "To use or enjoy something together.",
+        "hint": "Both children draw on the same page."
+      },
+      {
+        "word": "idea",
+        "definition": "A thought or plan for what to do.",
+        "hint": "Lina thinks of adding a way across the river."
+      },
+      {
+        "word": "bridge",
+        "definition": "A structure that lets people cross over something.",
+        "hint": "Lina draws one over the river."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Lina enjoy doing?",
+        "options": [
+          "Singing",
+          "Building with blocks",
+          "Drawing"
+        ],
+        "correctIndex": 2,
+        "evidence": "She likes to draw.",
+        "explanation": "Drawing is something Lina already enjoys when she starts at the new school."
+      },
+      {
+        "question": "What does Lina add to help the road cross the river?",
+        "options": [
+          "A bridge",
+          "A boat",
+          "A tunnel"
+        ],
+        "correctIndex": 0,
+        "evidence": "She adds a bridge so the road can reach the other side.",
+        "explanation": "Her bridge connects the road across the river."
+      },
+      {
+        "question": "Which detail shows the picture belongs to both children?",
+        "options": [
+          "Ben draws the road first.",
+          "They write both names on it.",
+          "Lina owns the sketchbook."
+        ],
+        "correctIndex": 1,
+        "evidence": "When the bell rings, they write both names on their picture.",
+        "explanation": "Both names appear because the children created the picture together."
+      }
+    ],
+    "wordCount": 86
+  },
+  {
+    "id": "wheels-that-help",
+    "title": "Wheels That Help",
+    "subtitle": "Different rides share a useful shape.",
+    "level": "Starting",
+    "category": "Everyday science",
+    "readingMinutes": 2,
+    "themeColor": "#D9EDEE",
+    "paragraphs": [
+      "Thandi pedals her bike along a path in Cape Town. Sipho rolls beside her in his wheelchair. A delivery cart passes slowly.",
+      "All three have round wheels. Wheels roll as they turn. Rolling can make a heavy load easier to move than dragging it along the ground.",
+      "A force is a push or a pull. Thandi uses her feet to pedal. Sipho pushes the rims of his wheels with his hands.",
+      "They follow the clear, smooth path together. Different wheels are helping people move through their neighborhood."
+    ],
+    "vocabulary": [
+      {
+        "word": "round",
+        "definition": "Shaped like a circle or ball.",
+        "hint": "A wheel has a circular shape."
+      },
+      {
+        "word": "roll",
+        "definition": "To move by turning over and over.",
+        "hint": "Wheels turn as a bike, chair, or cart moves."
+      },
+      {
+        "word": "load",
+        "definition": "Something being carried or moved.",
+        "hint": "A cart can carry something heavy."
+      },
+      {
+        "word": "force",
+        "definition": "A push or a pull.",
+        "hint": "Pedaling and pushing apply a force to help move the wheels."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What do the bike, wheelchair, and cart all have?",
+        "options": [
+          "Round wheels",
+          "Exactly two wheels",
+          "Foot pedals"
+        ],
+        "correctIndex": 0,
+        "evidence": "All three have round wheels.",
+        "explanation": "All three use wheels, even though they are different kinds of equipment."
+      },
+      {
+        "question": "What is a force?",
+        "options": [
+          "A heavy load",
+          "A push or a pull",
+          "A round shape"
+        ],
+        "correctIndex": 1,
+        "evidence": "A force is a push or a pull.",
+        "explanation": "The passage defines a force as a push or a pull."
+      },
+      {
+        "question": "How does Sipho move his wheelchair in this passage?",
+        "options": [
+          "By using foot pedals",
+          "By pressing a motor button",
+          "By pushing his wheel rims"
+        ],
+        "correctIndex": 2,
+        "evidence": "Sipho pushes the rims of his wheels with his hands.",
+        "explanation": "Sipho uses his hands on the wheel rims to move along the path."
+      }
+    ],
+    "wordCount": 87
+  }
+]

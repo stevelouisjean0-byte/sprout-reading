@@ -1,0 +1,26 @@
+node_modules/
+.expo/
+dist/
+ios/
+android/
+.sites-runtime/
+.env
+.env.*
+*.keystore
+*.p12
+*.mobileprovision
+*.log
+
+# Local downloadable archive; source and artwork are versioned individually.
+deliverables/
+
+.git/
+.openai/
+*.key
+*.p8
+*.pem
+*.cer
+*.zip
+*.ipa
+docs/
+tests/

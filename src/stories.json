@@ -1,0 +1,479 @@
+[
+  {
+    "id": "light-on-the-path",
+    "title": "A Light on the Path",
+    "subtitle": "A small light makes a big difference.",
+    "level": "Starting",
+    "category": "Community",
+    "readingMinutes": 2,
+    "themeColor": "#DCEEE6",
+    "paragraphs": [
+      "Max’s family is from Trinidad. Now they live in Bristol, England. Max and Dad walk on a path. It is dark. Max has a small lamp.",
+      "The light falls on a rock. “Look,” Max says. Dad steps past the rock.",
+      "A man and his dog come by. Max lifts the lamp. Now they can see the rock too.",
+      "“Thanks,” says the man.",
+      "The lamp is small. But it can help a lot."
+    ],
+    "vocabulary": [
+      {
+        "word": "path",
+        "definition": "A way for people to walk.",
+        "hint": "Max and Dad walk along it."
+      },
+      {
+        "word": "lamp",
+        "definition": "Something that gives light.",
+        "hint": "Max holds it to see in the dark."
+      },
+      {
+        "word": "rock",
+        "definition": "A hard piece of stone.",
+        "hint": "Max sees it on the path."
+      },
+      {
+        "word": "lifts",
+        "definition": "Moves something up.",
+        "hint": "Max moves the lamp up to help others see."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does the light help Max see?",
+        "options": [
+          "A lost bag",
+          "A rock",
+          "A new house",
+          "A pond"
+        ],
+        "correctIndex": 1,
+        "evidence": "The light falls on a rock.",
+        "explanation": "The lamp lights up a rock on the path."
+      },
+      {
+        "question": "Why does Max lift the lamp?",
+        "options": [
+          "To make the dog bark",
+          "To look at the sky",
+          "To help the man and dog see the rock",
+          "To turn the lamp off"
+        ],
+        "correctIndex": 2,
+        "evidence": "Max lifts the lamp. Now they can see the rock too.",
+        "explanation": "Max lifts the light so the man and his dog can see the rock."
+      },
+      {
+        "question": "Which idea best fits the story?",
+        "options": [
+          "A small action can help others.",
+          "It is best to walk alone.",
+          "Every path has a lamp.",
+          "Dogs do not like lights."
+        ],
+        "correctIndex": 0,
+        "evidence": "The lamp is small. But it can help a lot.",
+        "explanation": "Max uses a small lamp to help other people on the path."
+      }
+    ],
+    "wordCount": 72,
+    "region": "Europe",
+    "setting": "Bristol, England",
+    "genre": "Fiction"
+  },
+  {
+    "id": "room-on-the-bench",
+    "title": "Room on the Bench",
+    "subtitle": "One simple change welcomes a new teammate.",
+    "level": "Starting",
+    "category": "Friendship",
+    "readingMinutes": 2,
+    "themeColor": "#F8E4CE",
+    "paragraphs": [
+      "Sam’s family is from Brazil. She plays soccer in Houston. The team takes a break. Sam puts a bag on a bench. Sam sits down.",
+      "A new player stands by the gate. There is no room to sit.",
+      "Sam picks up the bag. “Sit with us,” Sam says.",
+      "The new player sits down. They tell jokes and talk about the game.",
+      "Then it is time to play. Sam walks back with a new friend."
+    ],
+    "vocabulary": [
+      {
+        "word": "bench",
+        "definition": "A long seat for more than one person.",
+        "hint": "Sam puts a bag on it."
+      },
+      {
+        "word": "gate",
+        "definition": "A part of a fence that opens and closes.",
+        "hint": "The new player stands beside it."
+      },
+      {
+        "word": "break",
+        "definition": "A short time to stop and rest.",
+        "hint": "The team rests before playing again."
+      },
+      {
+        "word": "player",
+        "definition": "Someone who takes part in a game.",
+        "hint": "This new person is on Sam’s team."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What takes up room on the bench?",
+        "options": [
+          "A ball",
+          "A coat",
+          "A bag",
+          "A box"
+        ],
+        "correctIndex": 2,
+        "evidence": "Sam puts a bag on a bench.",
+        "explanation": "Sam puts a bag on the seat."
+      },
+      {
+        "question": "How does Sam make room for the new player?",
+        "options": [
+          "Sam picks up the bag.",
+          "Sam asks the team to leave.",
+          "Sam brings a new bench.",
+          "Sam moves the gate."
+        ],
+        "correctIndex": 0,
+        "evidence": "Sam picks up the bag.",
+        "explanation": "Lifting the bag makes a place for the new player to sit."
+      },
+      {
+        "question": "How does Sam help the new player feel welcome?",
+        "options": [
+          "By hiding the bag",
+          "By ending the game",
+          "By walking away",
+          "By asking the player to sit with the team"
+        ],
+        "correctIndex": 3,
+        "evidence": "“Sit with us,” Sam says.",
+        "explanation": "Sam makes room and invites the new player to sit with the group."
+      }
+    ],
+    "wordCount": 74,
+    "region": "North America",
+    "setting": "Houston, United States",
+    "genre": "Fiction"
+  },
+  {
+    "id": "the-garden-sign",
+    "title": "The Garden Sign",
+    "subtitle": "A question changes one gardener’s plan.",
+    "level": "Growing",
+    "category": "Nature",
+    "readingMinutes": 2,
+    "themeColor": "#E4EDCE",
+    "paragraphs": [
+      "Mina’s Japanese Brazilian family helps at the community garden in Curitiba on Saturdays. One morning, she notices a row of tiny green shoots beside the fence. She almost pulls them out, thinking they are weeds.",
+      "Then she spots a faded sign. Only three letters are clear: PEA. Mina finds the garden notebook and checks the map inside. That row was planted last week.",
+      "She leaves the shoots in place and makes a fresh sign. She also adds the date and a simple drawing of a pea pod.",
+      "Later, another helper reaches for a shoot. He reads the new sign and stops. Mina smiles. Asking one question saved the plants, and sharing the answer may save them again."
+    ],
+    "vocabulary": [
+      {
+        "word": "community",
+        "definition": "A group of people who live, work, or do things in the same place.",
+        "hint": "Many people help care for this garden."
+      },
+      {
+        "word": "shoots",
+        "definition": "Young stems or small new plants growing above the soil.",
+        "hint": "These are the tiny green parts Mina sees beside the fence."
+      },
+      {
+        "word": "faded",
+        "definition": "Having lost some color or become hard to see.",
+        "hint": "Only three letters on the old sign are clear."
+      },
+      {
+        "word": "planted",
+        "definition": "Put seeds or young plants into soil so they could grow.",
+        "hint": "Someone started this row in the garden the week before."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Mina almost pull out the shoots?",
+        "options": [
+          "She needs them for lunch.",
+          "She thinks they are weeds.",
+          "They are blocking the gate.",
+          "The notebook tells her to."
+        ],
+        "correctIndex": 1,
+        "evidence": "She almost pulls them out, thinking they are weeds.",
+        "explanation": "Mina has not yet discovered that the shoots are pea plants."
+      },
+      {
+        "question": "What helps Mina check what is growing in the row?",
+        "options": [
+          "A weather report",
+          "A letter from a friend",
+          "A map in the garden notebook",
+          "A picture on her phone"
+        ],
+        "correctIndex": 2,
+        "evidence": "Mina finds the garden notebook and checks the map inside.",
+        "explanation": "The garden map lets Mina check the row before she removes anything."
+      },
+      {
+        "question": "Why is Mina’s new sign useful?",
+        "options": [
+          "It makes the plants grow faster.",
+          "It blocks the wind from the fence.",
+          "It tells people to close the garden.",
+          "It helps other people recognize the plants."
+        ],
+        "correctIndex": 3,
+        "evidence": "He reads the new sign and stops.",
+        "explanation": "The clear sign helps another helper avoid pulling out a pea shoot."
+      }
+    ],
+    "wordCount": 117,
+    "region": "South America",
+    "setting": "Curitiba, Brazil",
+    "genre": "Fiction"
+  },
+  {
+    "id": "a-better-route",
+    "title": "A Better Route",
+    "subtitle": "A shortcut is not always the best choice.",
+    "level": "Growing",
+    "category": "Adventure",
+    "readingMinutes": 3,
+    "themeColor": "#DCE8F8",
+    "paragraphs": [
+      "Leo and his aunt, who moved from Ecuador, plan a bike ride to a park in Portland. Their map shows two routes. One follows a busy road. The other winds beside a stream and takes ten minutes longer.",
+      "Leo wants the shortest route because he hopes to reach the basketball court early. His aunt suggests checking both paths before they choose.",
+      "At the busy road, cars pass close to the narrow bike lane. Beside the stream, a wide path runs under shady trees. They decide the extra time is worth it.",
+      "On the way, they spot a turtle resting on a log. Leo stops to take a photo. They reach the park a little later than planned, with something new to remember."
+    ],
+    "vocabulary": [
+      {
+        "word": "routes",
+        "definition": "Different ways to travel from one place to another.",
+        "hint": "The map shows two ways to reach the park."
+      },
+      {
+        "word": "stream",
+        "definition": "A small, flowing body of water.",
+        "hint": "One bike path runs beside this water."
+      },
+      {
+        "word": "narrow",
+        "definition": "Having little space from one side to the other.",
+        "hint": "There is not much room in the bike lane by the busy road."
+      },
+      {
+        "word": "shady",
+        "definition": "Protected from direct sunlight.",
+        "hint": "The trees keep some sunlight off the path."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Leo first prefer the shortest route?",
+        "options": [
+          "He hopes to get to the basketball court early.",
+          "He wants to avoid every tree.",
+          "His bicycle has a flat tire.",
+          "He wants to take a picture of a turtle."
+        ],
+        "correctIndex": 0,
+        "evidence": "Leo wants the shortest route because he hopes to reach the basketball court early.",
+        "explanation": "Getting to the court early matters most to Leo at the start."
+      },
+      {
+        "question": "Which detail helps explain their final choice?",
+        "options": [
+          "The park has no basketball court.",
+          "The stream path has no trees.",
+          "The road has a narrow bike lane near passing cars.",
+          "The stream path is ten minutes shorter."
+        ],
+        "correctIndex": 2,
+        "evidence": "At the busy road, cars pass close to the narrow bike lane.",
+        "explanation": "The close traffic and narrow lane help them decide to take the wider stream path."
+      },
+      {
+        "question": "What unexpected experience do they have on the longer route?",
+        "options": [
+          "They meet a basketball player.",
+          "They see a turtle on a log.",
+          "They find a new bicycle.",
+          "They cross a snowy hill."
+        ],
+        "correctIndex": 1,
+        "evidence": "On the way, they spot a turtle resting on a log.",
+        "explanation": "Seeing the turtle gives Leo a new memory and a chance to take a photo."
+      }
+    ],
+    "wordCount": 122,
+    "region": "North America",
+    "setting": "Portland, United States",
+    "genre": "Fiction"
+  },
+  {
+    "id": "the-silent-rehearsal",
+    "title": "The Silent Rehearsal",
+    "subtitle": "An unexpected problem gives a crew a new idea.",
+    "level": "Stretching",
+    "category": "Creative thinking",
+    "readingMinutes": 3,
+    "themeColor": "#E9DFF6",
+    "paragraphs": [
+      "At Nia’s school in Salvador, Brazil, the theater crew had one afternoon to test the sound for a school play. When the speakers stopped working, everyone turned to Nia, who was managing the rehearsal. The repair team could not arrive until the next morning.",
+      "Nia looked at her list. The crew still needed to practice moving the scenery, changing the lights, and giving signals from backstage. None of those jobs required the speakers. She suggested a silent rehearsal.",
+      "At first, the actors kept waiting for music that never started. Then the crew agreed on clear hand signals. A raised palm meant pause. Two fingers pointed toward the stage meant move the next piece of scenery.",
+      "Without music, Nia noticed a bench scraping loudly across the floor. The crew added soft pads under its legs. They also discovered that one doorway was too narrow for a large prop.",
+      "By the end, the sound was still broken, but several other problems were solved. Nia marked the list and left space for one final sound check tomorrow."
+    ],
+    "vocabulary": [
+      {
+        "word": "rehearsal",
+        "definition": "A practice session before a performance.",
+        "hint": "The crew is preparing for the play before an audience arrives."
+      },
+      {
+        "word": "scenery",
+        "definition": "The objects and backgrounds that show where a stage performance takes place.",
+        "hint": "The crew needs to move parts of the stage setting."
+      },
+      {
+        "word": "signals",
+        "definition": "Actions, sounds, or signs that communicate a message.",
+        "hint": "The crew uses hand movements to tell each other what to do."
+      },
+      {
+        "word": "prop",
+        "definition": "An object used during a performance.",
+        "hint": "This object must fit through a doorway onto the stage."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Nia suggest a silent rehearsal?",
+        "options": [
+          "The audience prefers silent plays.",
+          "The actors have already learned every scene.",
+          "The repair team tells her to cancel the play.",
+          "Several crew jobs can still be practiced without speakers."
+        ],
+        "correctIndex": 3,
+        "evidence": "None of those jobs required the speakers.",
+        "explanation": "The crew can use the afternoon to practice scenery, lighting, and signals while the sound is unavailable."
+      },
+      {
+        "question": "What problem does the quiet rehearsal help Nia notice?",
+        "options": [
+          "A bench scrapes loudly across the floor.",
+          "The stage lights are too bright.",
+          "An actor has lost a costume.",
+          "The audience cannot find seats."
+        ],
+        "correctIndex": 0,
+        "evidence": "Without music, Nia noticed a bench scraping loudly across the floor.",
+        "explanation": "With no music playing, the scraping bench is easier to hear."
+      },
+      {
+        "question": "Which statement best describes the outcome?",
+        "options": [
+          "Every technical problem is fixed that afternoon.",
+          "The crew abandons the play.",
+          "The crew makes progress, but still needs a sound check.",
+          "The actors decide to remove all music permanently."
+        ],
+        "correctIndex": 2,
+        "evidence": "By the end, the sound was still broken, but several other problems were solved.",
+        "explanation": "The silent rehearsal helps the crew improve the show even though the speakers still need repair."
+      }
+    ],
+    "wordCount": 174,
+    "region": "South America",
+    "setting": "Salvador, Brazil",
+    "genre": "Fiction"
+  },
+  {
+    "id": "what-the-rain-revealed",
+    "title": "What the Rain Revealed",
+    "subtitle": "Careful observations lead to a small experiment.",
+    "level": "Stretching",
+    "category": "Discovery",
+    "readingMinutes": 3,
+    "themeColor": "#D5EDEB",
+    "paragraphs": [
+      "Amira’s Pakistani Canadian family volunteers at a community center in Toronto. After a heavy rain, Amira noticed two puddles outside the community center. One covered part of the paved entrance. The other sat in a patch of bare soil near the garden. She wondered which would disappear first.",
+      "Instead of guessing once and walking away, she made a simple observation sheet. She drew both puddles, noted the time, and returned after lunch. The puddle in the soil had become smaller. The one on the pavement looked almost the same.",
+      "Amira showed her notes to the garden volunteer. She asked whether both places received the same amount of sunlight. Amira realized that a tree shaded the entrance for much of the day. The surfaces were different, but so were the conditions around them.",
+      "They planned another comparison using equal amounts of water in two trays, one holding soil and the other a paving stone. This time, they would place the trays side by side. Amira had not answered every question. She had found a better way to investigate one."
+    ],
+    "vocabulary": [
+      {
+        "word": "observation",
+        "definition": "Information gathered by watching or noticing something carefully.",
+        "hint": "Amira records what she can actually see about the puddles."
+      },
+      {
+        "word": "pavement",
+        "definition": "A hard outdoor surface made for walking or driving.",
+        "hint": "This is the paved surface near the entrance."
+      },
+      {
+        "word": "conditions",
+        "definition": "The surrounding features that can affect what happens.",
+        "hint": "Sunlight and shade may affect the puddles as well as the surfaces."
+      },
+      {
+        "word": "investigate",
+        "definition": "To look into a question carefully to learn more.",
+        "hint": "Amira plans a comparison to help her find an answer."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Amira observe when she returns after lunch?",
+        "options": [
+          "Both puddles have frozen.",
+          "The puddle in the soil is smaller.",
+          "The puddle on the pavement has disappeared.",
+          "Both puddles are much larger."
+        ],
+        "correctIndex": 1,
+        "evidence": "The puddle in the soil had become smaller.",
+        "explanation": "His notes show a change in the soil puddle while the pavement puddle looks nearly the same."
+      },
+      {
+        "question": "Why does the volunteer ask about sunlight?",
+        "options": [
+          "She wants Amira to stop taking notes.",
+          "She thinks the garden needs a new tree.",
+          "She knows the rain never reached the entrance.",
+          "Different amounts of sunlight could affect the comparison."
+        ],
+        "correctIndex": 3,
+        "evidence": "The surfaces were different, but so were the conditions around them.",
+        "explanation": "The puddles differ in both their surfaces and their surroundings, so the surface alone may not explain the result."
+      },
+      {
+        "question": "How does the next comparison improve on the first?",
+        "options": [
+          "It uses equal amounts of water and places the trays together.",
+          "It uses much more water on the soil.",
+          "It puts one tray in shade and one far away.",
+          "It stops Amira from recording her observations."
+        ],
+        "correctIndex": 0,
+        "evidence": "They planned another comparison using equal amounts of water in two trays, one holding soil and the other a paving stone. This time, they would place the trays side by side.",
+        "explanation": "Using equal water amounts and nearby locations makes the two situations more alike, helping Amira focus on the surfaces."
+      }
+    ],
+    "wordCount": 178,
+    "region": "North America",
+    "setting": "Toronto, Canada",
+    "genre": "Fiction"
+  }
+]

@@ -1,0 +1,542 @@
+[
+  {
+    "level": "Starting",
+    "id": "the-red-kite",
+    "title": "The Red Kite",
+    "category": "Adventure",
+    "brief": "A Mexican American boy named Nico and his grandmother in San Antonio mend a bright red kite. A friend helps launch it. Modern everyday clothes; a lush city park and red kite in blue sky.",
+    "region": "North America",
+    "setting": "San Antonio, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "a-home-for-pip",
+    "title": "A Home for Pip",
+    "category": "Kindness",
+    "brief": "A Ghanaian girl named Adjoa and her dad in Accra build and hang a small bird box. They watch from a distance. Modern leafy courtyard, smiling girl with a wooden bird box; no bird handled.",
+    "region": "Africa",
+    "setting": "Accra, Ghana",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "the-missing-mitten",
+    "title": "The Missing Mitten",
+    "category": "Mystery",
+    "brief": "A Korean Canadian boy named Min in Toronto finds his missing mitten beside the school coat rack after following small clues. Cozy contemporary classroom, yellow coat, red mitten.",
+    "region": "North America",
+    "setting": "Toronto, Canada",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "tiny-seeds-big-change",
+    "title": "Tiny Seeds, Big Change",
+    "category": "Nature facts",
+    "brief": "Factual simple account of seed germination in a family garden in Jamaica. A young seedling, seed coat, soil and watering can shown naturally; a Jamaican child observes with grandmother. No claims every seed needs light to germinate.",
+    "region": "Caribbean",
+    "setting": "Jamaica",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Starting",
+    "id": "a-moonlit-look",
+    "title": "A Moonlit Look",
+    "category": "Space facts",
+    "brief": "Simple facts about observing the Moon from a rooftop terrace in Cairo, Egypt. A contemporary Egyptian family and young girl look up at a crescent Moon through binoculars; ordinary clothing, elegant city silhouettes.",
+    "region": "Africa",
+    "setting": "Cairo, Egypt",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Starting",
+    "id": "the-busy-bee",
+    "title": "The Busy Bee",
+    "category": "Nature facts",
+    "brief": "Simple factual account of bees visiting flowers and moving pollen in an Oaxaca garden in Mexico. Close view of anatomically plausible bee on a flower; Mexican girl watches at a respectful distance.",
+    "region": "North America",
+    "setting": "Oaxaca, Mexico",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Starting",
+    "id": "the-library-cat",
+    "title": "The Library Cat",
+    "category": "Friendship",
+    "brief": "A Haitian American girl named Ana visits a neighborhood library in Miami with her grandfather and discovers the quiet library cat asleep beside a book. Bright modern shelves, child and grandfather, orange cat.",
+    "region": "North America",
+    "setting": "Miami, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "maxs-first-swim",
+    "title": "Max’s First Swim",
+    "category": "Courage",
+    "brief": "A Filipino Australian boy named Max practices swimming with a qualified instructor at a supervised Sydney pool. He chooses one small safe step at a time. Child at pool edge, instructor nearby, floating board.",
+    "region": "Oceania",
+    "setting": "Sydney, Australia",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "a-snack-to-share",
+    "title": "A Snack to Share",
+    "category": "Kindness",
+    "brief": "A Pakistani British girl named Zara in Birmingham has an extra apple at a school picnic and invites a new classmate to join her. Green park, two children, picnic table, apples and water.",
+    "region": "Europe",
+    "setting": "Birmingham, United Kingdom",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "the-color-hunt",
+    "title": "The Color Hunt",
+    "category": "Adventure",
+    "brief": "Two biracial siblings named Maya and Eli explore colors in their Minneapolis neighborhood with an adult. Older sibling uses a manual wheelchair. Vibrant accessible park path, autumn leaves and blue mural; ordinary happy outing.",
+    "region": "North America",
+    "setting": "Minneapolis, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "what-makes-a-shadow",
+    "title": "What Makes a Shadow?",
+    "category": "Science facts",
+    "brief": "Simple factual explanation of shadows using a sunny school courtyard in Lagos, Nigeria. Nigerian children observe clear shadows cast by bodies and a ball; accurately one sun and matching shadow direction.",
+    "region": "Africa",
+    "setting": "Lagos, Nigeria",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Starting",
+    "id": "the-rainy-day-band",
+    "title": "The Rainy-Day Band",
+    "category": "Creativity",
+    "brief": "A Dominican American brother and sister named Luz and Mateo make a gentle kitchen rhythm on a rainy afternoon in New York, taking turns and agreeing how loud. Modern apartment, safe bowls and wooden spoons, rain at window.",
+    "region": "North America",
+    "setting": "New York, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "a-nest-in-the-tree",
+    "title": "A Nest in the Tree",
+    "category": "Nature facts",
+    "brief": "Factual introduction to bird nests through a garden in Kyoto, Japan. Children watch a small bird carrying grass to a branch from a distance. Cherry-free summer greenery and natural nest, no eggs touched.",
+    "region": "Asia",
+    "setting": "Kyoto, Japan",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Starting",
+    "id": "the-little-boat",
+    "title": "The Little Boat",
+    "category": "Problem solving",
+    "brief": "A Turkish girl named Ece and her cousin in Izmir make a leaf boat for a shallow rain puddle. They solve a balance problem. Safe courtyard puddle, floating leaf and twig, adult nearby.",
+    "region": "Asia",
+    "setting": "İzmir, Türkiye",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "meet-the-penguins",
+    "title": "Meet the Penguins",
+    "category": "Animal facts",
+    "brief": "Simple factual introduction to penguins in Antarctica: birds, feathers, flippers, swimming, staying together. Natural Antarctic penguins on ice beside clear water, no polar bears, no humans among chicks.",
+    "region": "Polar regions",
+    "setting": "Antarctica",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Starting",
+    "id": "the-lost-button",
+    "title": "The Lost Button",
+    "category": "Family",
+    "brief": "A Cherokee girl named Rosie in Oklahoma helps her grandfather find a missing blue shirt button and choose a repair. Contemporary Cherokee family home; ordinary clothes, sewing basket, adult handles needle. No ceremonial imagery.",
+    "region": "North America",
+    "setting": "Oklahoma, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "a-kind-hello",
+    "title": "A Kind Hello",
+    "category": "Friendship",
+    "brief": "A Syrian Canadian girl named Lina starts at a school in Ottawa. Classmate Ben invites her to draw with him, and she contributes her own idea. Diverse modern classroom, child with sketchbook and a friendly classmate.",
+    "region": "North America",
+    "setting": "Ottawa, Canada",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Starting",
+    "id": "wheels-that-help",
+    "title": "Wheels That Help",
+    "category": "Everyday science",
+    "brief": "Simple factual explanation of wheels in a Cape Town neighborhood: bicycle, wheelchair, delivery cart. Black South African children, one using a wheelchair, travel an accessible path; no rescue narrative.",
+    "region": "Africa",
+    "setting": "Cape Town, South Africa",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-map-in-the-attic",
+    "title": "The Map in the Attic",
+    "category": "Adventure",
+    "brief": "A Puerto Rican girl named Inés and her cousin in San Juan find a family garden map and use landmarks to locate an old painted stone. Contemporary home, curious cousins, hand-drawn map with symbols, lush courtyard.",
+    "region": "Caribbean",
+    "setting": "San Juan, Puerto Rico",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-night-the-lights-went-out",
+    "title": "The Night the Lights Went Out",
+    "category": "Problem solving",
+    "brief": "An Indian American boy named Arun in Edison, New Jersey helps his family organize a safe flashlight story night during a brief outage. Warm modern living room, family and battery lantern; no candles or dangerous repairs.",
+    "region": "North America",
+    "setting": "New Jersey, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "a-bridge-for-beetles",
+    "title": "A Bridge for Beetles",
+    "category": "Nature and care",
+    "brief": "An Ethiopian girl named Selam and friend in Addis Ababa notice insects struggling to cross a small garden irrigation channel and use a fallen twig to make a dry crossing, observing gently. Modern school garden, small twig bridge and beetle.",
+    "region": "Africa",
+    "setting": "Addis Ababa, Ethiopia",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "how-butterflies-grow",
+    "title": "How Butterflies Grow",
+    "category": "Nature facts",
+    "brief": "Factual butterfly life cycle grounded in a Singapore school garden. Natural butterfly on a flowering plant with a nearby caterpillar and chrysalis on different leaves, no diagram, no incorrect cocoon claim.",
+    "region": "Asia",
+    "setting": "Singapore",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-secret-of-the-tide-pool",
+    "title": "The Secret of the Tide Pool",
+    "category": "Ocean facts",
+    "brief": "Factual intertidal habitat at a Cape Town rocky shore: tide pools retain seawater and shelter organisms, observe without taking animals. South African child with teacher crouches safely beside pool, anemone and small crab.",
+    "region": "Africa",
+    "setting": "Cape Town, South Africa",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-robot-with-a-job",
+    "title": "The Robot with a Job",
+    "category": "Making things",
+    "brief": "A Chinese American girl named Mei and her school team in Seattle build a small robot that carries returned books. Their first design wobbles, so they test and improve it. Modern makerspace, girl and diverse teammates, small wheeled robot and books.",
+    "region": "North America",
+    "setting": "Seattle, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-soup-day-surprise",
+    "title": "The Soup-Day Surprise",
+    "category": "Family",
+    "brief": "A Moroccan French boy named Sami in Paris helps grandmother adapt vegetable soup when one ingredient is missing. Family preference and creative substitution, not claims about a whole culture. Bright modern kitchen, grandmother stirs, child washes vegetables.",
+    "region": "Europe",
+    "setting": "Paris, France",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "a-letter-for-grandpa",
+    "title": "A Letter for Grandpa",
+    "category": "Family",
+    "brief": "A Nigerian British girl named Ada in London writes a detailed letter to her grandfather in Ibadan and draws her new school garden. Desk by window, letter with no readable text, drawings, family photo.",
+    "region": "Europe",
+    "setting": "London, United Kingdom",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-tree-that-shares",
+    "title": "The Tree That Shares",
+    "category": "Nature facts",
+    "brief": "Factual account of a large urban tree supporting shade, insects and birds in a Nairobi park. Modern Kenyan park, big native tree, bird and insect habitats naturally shown; avoid claiming tree actively gives with intent.",
+    "region": "Africa",
+    "setting": "Nairobi, Kenya",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-rooftop-garden",
+    "title": "The Rooftop Garden",
+    "category": "Community",
+    "brief": "A Bangladeshi boy named Rafi in Dhaka helps neighbors organize a rooftop container garden, matching plants to light and making space for everyone. Safe enclosed rooftop, contemporary city, grandmother and children, potted greens.",
+    "region": "Asia",
+    "setting": "Dhaka, Bangladesh",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-great-paper-plane-test",
+    "title": "The Great Paper-Plane Test",
+    "category": "Science adventure",
+    "brief": "A Brazilian girl named Beatriz in São Paulo and a classmate compare two paper-plane wing designs by changing one thing. Bright modern classroom and open safe schoolyard, paper plane, measuring tape, friendly team.",
+    "region": "South America",
+    "setting": "São Paulo, Brazil",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-owl-after-dark",
+    "title": "The Owl After Dark",
+    "category": "Animal facts",
+    "brief": "Factual owl adaptations, acknowledging not all owls are nocturnal. Barn owl flying above a rural English meadow at dusk; modern British Pakistani child watches with family from a path, no handling.",
+    "region": "Europe",
+    "setting": "England, United Kingdom",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Growing",
+    "id": "milo-and-the-museum",
+    "title": "Milo and the Museum",
+    "category": "Discovery",
+    "brief": "A Vietnamese Australian boy named Milo in Melbourne visits a science museum, initially looks for the biggest dinosaur but notices a small fossil that changes his question. Modern accessible museum, diverse families, dinosaur skeleton and small fossil display.",
+    "region": "Oceania",
+    "setting": "Melbourne, Australia",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-team-with-no-captain",
+    "title": "The Team with No Captain",
+    "category": "Teamwork",
+    "brief": "A Jamaican Canadian girl named Nia in Toronto joins a mixed soccer team; players share specific jobs and listen before choosing roles. Bright city park field, varied children planning together, no exaggerated victory.",
+    "region": "North America",
+    "setting": "Toronto, Canada",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "where-rain-comes-from",
+    "title": "Where Rain Comes From",
+    "category": "Weather facts",
+    "brief": "Factual water-cycle explanation anchored in Costa Rica: evaporation, condensation, drops growing and falling. Contemporary Costa Rican child observes mist and clouds from a covered porch overlooking green hills, no schematic or labels.",
+    "region": "Central America",
+    "setting": "Costa Rica",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-neighborhood-radio",
+    "title": "The Neighborhood Radio",
+    "category": "Community",
+    "brief": "A Haitian boy named Joël in Cap-Haïtien helps his aunt record a short community-radio segment about a new reading club. He revises a message to make it clear. Bright small modern radio studio, headphones, microphone, books, no readable signs.",
+    "region": "Caribbean",
+    "setting": "Cap-Haïtien, Haiti",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "a-market-full-of-math",
+    "title": "A Market Full of Math",
+    "category": "Everyday math",
+    "brief": "A Moroccan girl named Salma in Rabat helps her father plan a fruit purchase within a budget and checks quantities. Contemporary neighborhood produce market, apples and oranges, thoughtful child and friendly vendor; no exoticizing costumes.",
+    "region": "Africa",
+    "setting": "Rabat, Morocco",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Growing",
+    "id": "the-snow-day-invention",
+    "title": "The Snow-Day Invention",
+    "category": "Making things",
+    "brief": "A Cree boy named Noah in Winnipeg works with his sister to make a reused-material boot tray that keeps melted snow off the floor. Contemporary urban Indigenous home, winter boots and clever tray; no ceremonial motifs.",
+    "region": "North America",
+    "setting": "Winnipeg, Canada",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-last-seat-on-the-ferry",
+    "title": "The Last Seat on the Ferry",
+    "category": "Perspective",
+    "brief": "A Turkish girl named Deniz riding a public ferry in Istanbul with her grandfather notices several people need a seat and finds a fair solution by asking rather than assuming. Contemporary ferry cabin, water and distant city, varied passengers.",
+    "region": "Europe & Asia",
+    "setting": "Istanbul, Türkiye",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "a-message-in-two-languages",
+    "title": "A Message in Two Languages",
+    "category": "Communication",
+    "brief": "A Haitian American boy named Julien and a Cuban American classmate named Isabel in Miami make a school event invitation welcoming families who use different home languages. They check meaning with adult speakers instead of literal guesses. Modern classroom, diverse children and adults, invitation paper without text.",
+    "region": "North America",
+    "setting": "Miami, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-baobabs-long-story",
+    "title": "The Baobab’s Long Story",
+    "category": "Nature facts",
+    "brief": "Factual baobab ecology in Senegal; seasonal leaves, broad trunk and animal interactions, careful verified claims, no sensational unverified ages. Wide majestic baobab near a Senegalese community garden, contemporary child observing with notebook.",
+    "region": "Africa",
+    "setting": "Senegal",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-water-watchers",
+    "title": "The Water Watchers",
+    "category": "Science adventure",
+    "brief": "Kenyan schoolchildren Amina and Peter in Nairobi compare water use from a leaking school tap with a repaired one, ask an adult for repairs, and measure fairly. Modern school courtyard, measuring containers, teacher, no child plumbing hazards.",
+    "region": "Africa",
+    "setting": "Nairobi, Kenya",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-invention-club",
+    "title": "The Invention Club",
+    "category": "Inclusive design",
+    "brief": "An Indian girl named Kavya in Chennai and classmates consult a wheelchair-using peer before designing an adjustable book stand. They test and revise based on his feedback. Modern makerspace, child in wheelchair as co-designer, tabletop book stand.",
+    "region": "Asia",
+    "setting": "Chennai, India",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "a-story-worth-saving",
+    "title": "A Story Worth Saving",
+    "category": "Family and memory",
+    "brief": "A Diné (Navajo) girl named Talia in Arizona asks her grandfather permission to record a personal memory of his first bicycle. She learns to listen and let him choose what to share. Contemporary family living room, tablet recorder, grandfather and granddaughter, no ceremonial imagery or invented sacred traditions.",
+    "region": "North America",
+    "setting": "Arizona, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "why-the-coral-reef-matters",
+    "title": "Why the Coral Reef Matters",
+    "category": "Ocean facts",
+    "brief": "Factual coral reef ecosystem in Belize, coral animals with symbiotic algae, habitat and pressures stated carefully. Beautiful healthy Caribbean reef under clear water, accurate coral and tropical fish; no children underwater without equipment.",
+    "region": "Central America",
+    "setting": "Belize",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-chessboard-at-the-park",
+    "title": "The Chessboard at the Park",
+    "category": "Friendship",
+    "brief": "An Armenian American girl named Ani and a Korean American boy named Daniel in Los Angeles play chess with an older neighbor and learn to ask questions about a surprising move. City park chess table, three diverse people thinking warmly; board not used as an exact instructional diagram.",
+    "region": "North America",
+    "setting": "Los Angeles, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-garden-on-the-bus",
+    "title": "The Garden on the Bus",
+    "category": "Community",
+    "brief": "A Bangladeshi British girl named Farah in London helps a neighborhood group turn a retired bus into a stationary reading garden. Group negotiates seating and plants, accessible entry considered. Retired bus safely parked, plants, books and modern multicultural neighbors.",
+    "region": "Europe",
+    "setting": "London, United Kingdom",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "following-the-monarchs",
+    "title": "Following the Monarchs",
+    "category": "Animal facts",
+    "brief": "Factual eastern North American monarch migration to central Mexico, multiple generations on return, not every monarch population migrates same way. Orange monarch butterflies in oyamel forest with Mexican child and guide observing from path, no handling.",
+    "region": "North America",
+    "setting": "Central Mexico",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-day-the-river-changed",
+    "title": "The Day the River Changed",
+    "category": "Observation",
+    "brief": "A Vietnamese girl named Linh in Cần Thơ notices a river looks different after rain and works with teacher to separate observations from guesses. They never taste or touch unsafe water. Safe riverside boardwalk, modern Vietnamese students, notebook, rainy clouds clearing.",
+    "region": "Asia",
+    "setting": "Cần Thơ, Vietnam",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-museum-of-small-things",
+    "title": "The Museum of Small Things",
+    "category": "Family and memory",
+    "brief": "A Haitian Canadian boy named Émile in Montréal curates family objects for a school memory display; he asks relatives what each object means and learns one item can carry different stories. Contemporary family home, bus ticket, recipe notebook, small toy boat, family discussion.",
+    "region": "North America",
+    "setting": "Montréal, Canada",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "how-a-city-stays-cool",
+    "title": "How a City Stays Cool",
+    "category": "Everyday science",
+    "brief": "Factual urban heat and cooling using Singapore: shade, trees, reflective surfaces and measuring conditions. Contemporary Singapore streetscape, green canopy and sunlit pavement, diverse students taking air-temperature readings correctly in shade.",
+    "region": "Asia",
+    "setting": "Singapore",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-long-way-home",
+    "title": "The Long Way Home",
+    "category": "Problem solving",
+    "brief": "A Somali American girl named Hani and her father in Minneapolis take an accessible detour home after a bridge closes, compare a map with signs, and discover a community mural. Modern city bike/walking path, father and daughter with bicycles, safe closed-bridge sign without lettering.",
+    "region": "North America",
+    "setting": "Minneapolis, United States",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "stars-over-the-desert",
+    "title": "Stars over the Desert",
+    "category": "Space facts",
+    "brief": "Factual stargazing in Namibia: low artificial light helps see faint stars, stars differ, Earth rotation changes apparent sky; avoid invented constellations. Namibian child and local astronomy guide at a safe viewing site with telescope, brilliant realistic southern night sky, no labels.",
+    "region": "Africa",
+    "setting": "Namibia",
+    "genre": "Nonfiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-sound-of-a-team",
+    "title": "The Sound of a Team",
+    "category": "Creativity",
+    "brief": "A Filipino American girl named Leila and a Korean American friend in Honolulu arrange a school music piece, making room for a quiet classmate’s rhythmic idea. Contemporary diverse rehearsal room, piano, simple percussion, listening and collaboration; no claims about traditional music.",
+    "region": "Oceania",
+    "setting": "Honolulu, Hawaiʻi",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "the-book-bicycle",
+    "title": "The Book Bicycle",
+    "category": "Community",
+    "brief": "A Ghanaian boy named Kwame in Accra helps a neighborhood reading club plan a bicycle book cart route, balancing distance, access, weather and book choices. Lively contemporary urban neighborhood, adult pedaling book-cart bicycle, kids at community reading stop.",
+    "region": "Africa",
+    "setting": "Accra, Ghana",
+    "genre": "Fiction"
+  },
+  {
+    "level": "Stretching",
+    "id": "a-fair-test",
+    "title": "A Fair Test",
+    "category": "Science adventure",
+    "brief": "A Māori girl named Maia and a Samoan New Zealander classmate named Sione in Wellington compare rain gauges, discover an unfair placement difference and redesign their test. Contemporary school science garden, equal containers and rulers, varied children, no ceremonial costume or motifs.",
+    "region": "Oceania",
+    "setting": "Wellington, New Zealand",
+    "genre": "Fiction"
+  }
+]
