@@ -68,6 +68,13 @@ const pictures = [
   'yarn 🧶',
   'zebra 🦓',
 ];
+const soundPairs = [
+  'apple, ant','ball, bed','cat, cup','dog, door','elephant, egg','fish, fan','grapes, goat',
+  'house, hen','igloo, insect','jellyfish, jam','kite, key','lion, leaf','moon, map','nest, net',
+  'octopus, otter','pear, pen','queen, quick','rabbit, red','sun, sock','turtle, top','umbrella, up',
+  'violin, van','water, web','box, fox','yarn, yes','zebra, zip'
+];
+export const soundTip=(letter:string)=> (letter==='X'?'Hear the end of ':'Hear the start of ')+soundPairs[letter.charCodeAt(0)-65]+'.';
 const numbers = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const sightLines = [
   'I see a kite.',

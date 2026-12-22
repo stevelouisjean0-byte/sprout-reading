@@ -4,12 +4,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { AppData, Level, ReadingComfort, Story } from './types';
 import { Button, C, Chip, F, R, Heading, IconButton, Text } from './ui';
 import { readerFontFamily, readerPalette } from './ReadingComfortSheet';
+import {CheckIn,SkillReport} from './Garden';
+import {topics} from './growth';
 import { Icon } from './Artwork';
 import { buildLearningPlan, getWeeklySummary } from './learning-plan';
 import { localDateKey } from './reading-engine';
 
 type Props = { data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
-const activityNames: Record<string, string> = { phonics: 'Word families', sentences: 'Sentence studio', vocabulary: 'Word detective', alphabet:'ABCs', counting:'Counting', sight:'Sight words', builder:'Vocabulary builder' };
+const activityNames: Record<string, string> = { ...topics, phonics: 'Word families', sentences: 'Sentence studio', vocabulary: 'Word detective', alphabet:'ABCs', counting:'Counting', sight:'Sight words', builder:'Vocabulary builder' };
 const cleanName = (value: string) => value.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').slice(0, 30);
 const duration = (seconds: number) => {
   const total = Math.max(0, Math.floor(seconds));
@@ -151,6 +153,9 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
           </View>
 
           <View style={s.section}>
+            <CheckIn key={reader.id} apply={level=>updateReader({level})}/>
+          </View>
+          <View style={s.section}>
             <View style={{ gap: 6 }}><Heading style={s.sectionTitle}>{reader.name}’s reading week</Heading><Text style={s.caption}>{dateLabel(weekly.thisWeek.startDate)} – {dateLabel(weekly.thisWeek.endDate)}</Text></View>
             <View style={s.summaryGrid}><SummaryStat value={weekly.thisWeek.lessons} label="Story lessons completed" /><SummaryStat value={duration(weekly.thisWeek.seconds)} label="Reading time in completed lessons" /><SummaryStat value={weekly.thisWeek.daysPracticed} label="Days with a completed story" /><SummaryStat value={weekly.thisWeek.total > 0 ? weekly.thisWeek.correct + '/' + weekly.thisWeek.total : '—'} label="Story questions correct on the first try" /></View>
             <View style={{ gap: 8 }}>
@@ -158,6 +163,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
               <Text style={s.caption}>Previous 7 days: {weekly.previousWeek.lessons} story {weekly.previousWeek.lessons === 1 ? 'lesson' : 'lessons'} · {duration(weekly.previousWeek.seconds)} of reading.</Text>
               <Text style={s.caption}>{weekly.wordsCount} {weekly.wordsCount === 1 ? 'word saved' : 'words saved'} overall.</Text>
             </View>
+            <SkillReport history={readerPractices} stories={stories}/>
             <View style={s.nextStep}>
               <Text style={s.fieldLabel}>A next step for {reader.name}</Text>
               <Text style={s.planTitle}>{plan.headline}</Text>
@@ -170,6 +176,11 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
           <View style={s.section}>
             <Heading style={s.sectionTitle}>Practice preferences</Heading>
             <View style={s.field}><Text style={s.fieldLabel}>Reading group</Text><View style={s.chips}>{(['Starting', 'Growing', 'Stretching'] as Level[]).map((level) => <Chip key={level} label={level} selected={reader.level === level} onPress={() => updateReader({ level })} />)}</View><Text style={s.caption}>Starting has short sentences. Growing adds longer stories. Stretching includes more complex ideas. These are practice groups, not grade levels or reading assessments.</Text></View>
+            {([
+              ['groupShelf','Start the library at this group','Opens Library on this reading group. Readers can still explore other levels.'],
+              ['quiet','Calmer practice','Hide the garden and mascot motion. No change to scores or saved work.'],
+              ['spanish','Spanish help · Ayuda en español','Show Spanish directions in games and little books. Reading and word examples stay in English.']
+            ] as const).map(([key,title,detail])=><View key={key} style={s.switchRow}><View style={{flex:1,gap:5}}><Text style={s.fieldLabel}>{title}</Text><Text style={s.caption}>{detail}</Text></View><Switch accessibilityLabel={title} value={!!reader[key]} onValueChange={v=>updateReader({[key]:v})}/></View>)}
             <View style={s.field}><Text style={s.fieldLabel}>Daily reading goal</Text><View style={s.chips}>{[5, 10, 15].map((goal) => <Chip key={goal} label={goal + ' minutes'} selected={reader.goal === goal} onPress={() => updateReader({ goal })} />)}</View></View>
           </View>
 

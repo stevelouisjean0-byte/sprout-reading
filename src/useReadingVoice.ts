@@ -18,7 +18,7 @@ export type ReadingVoice = VoiceState & {
   start: () => Promise<void>;
   stop: () => Promise<void>;
   reset: () => void;
-  speak: (text: string, rate?: number) => Promise<void>;
+  speak: (text: string, rate?: number, language?: string) => Promise<void>;
 };
 
 type BrowserResult = { isFinal: boolean; 0?: { transcript: string } };
@@ -421,7 +421,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     }
   }, [owner, update]);
 
-  const speak = useCallback(async (text: string, rate = 0.8) => {
+  const speak = useCallback(async (text: string, rate = 0.8, language = 'en-US') => {
     const words = text.trim();
     if (!words || !mounted.current || backgrounded.current) return;
     const token = ++action.current;
@@ -461,7 +461,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
       activePlayback = playback;
       try {
         Speech.speak(words, {
-          language: 'en-US', rate: Math.max(0.5, Math.min(1.2, rate)),
+          language, rate: Math.max(0.5, Math.min(1.2, rate)),
           onBoundary: (event: {charIndex:number}) => {
             if(current()&&Number.isFinite(event.charIndex)) update({spokenCharIndex:event.charIndex});
           },

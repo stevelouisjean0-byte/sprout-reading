@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, View, Pressable, useWindowDimensions } from 'react-native';
-import { games, lessons, nextRound, progress, gap, type Game, type Attempt } from './games';
+import { soundTip, games, lessons, nextRound, progress, gap, type Game, type Attempt } from './games';
+import { HappyBuddy } from './Garden';
 import { Icon } from './Artwork';
 import { C, F, R, Heading, Body, BuddyBadge, Button, IconButton, Label, styles, Text } from './ui';
 import { storyCatalog } from './catalog';
@@ -8,6 +9,7 @@ import { useReadingVoice } from './useReadingVoice';
 import type { Level, PracticeResult } from './types';
 
 type Props = {
+  quiet?:boolean;spanish?:boolean;
   level: Level;
   history: PracticeResult[];
   game: Game;
@@ -63,7 +65,7 @@ export function GameShelf({ history, open }: { history: PracticeResult[]; open: 
     </View>
   );
 }
-export function LearningGame({ game, level, history, speechRate, close, onComplete }: Props) {
+export function LearningGame({ quiet,spanish,game, level, history, speechRate, close, onComplete }: Props) {
   const pool = useMemo(() => lessons(game, storyCatalog, level), [game, level]);
   const [round, newRound] = useState(() => nextRound(pool, history, game));
   const [attempts, record] = useState<Attempt[]>([]);
@@ -100,6 +102,7 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
       : counting
         ? prompt + ' Tap each star once.'
         : prompt + ' ' + (harder ? item.hint : item.word);
+  const directions=alphabet?(harder?'Busca la mayúscula.':'Busca la minúscula.'):counting?'Cuenta las estrellas.':sight?'¿Qué palabra falta?':harder?'¿Qué palabra significa esto?':'Elige el significado de la palabra.';
   const title = alphabet
     ? challenge
       ? harder
@@ -218,7 +221,8 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
         <View style={{ maxWidth: 640, width: '100%', alignSelf: 'center', gap: 16 }}>
           {done ? (
             <View style={{ gap: 18, alignItems: 'center', paddingTop: 18 }}>
-              <BuddyBadge size={132} />
+              <HappyBuddy size={116} still={quiet} />
+              {!quiet&&<Text style={styles.body}>Your garden grew one step.</Text>}
               <Heading>Round complete!</Heading>
               <View style={[styles.row, { gap: 8 }]}>
                 {attempts.map((a, n) => (
@@ -278,6 +282,7 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
               ) : (
                 <>
                   {challenge && <Heading>{prompt}</Heading>}
+                  {spanish&&<Button secondary small icon="volume" label={directions} onPress={()=>void voice.speak(directions,speechRate,'es-US')}/>}
                   <View
                     style={{
                       backgroundColor: g.color,
@@ -307,6 +312,7 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
                         {title}
                       </Text>
                     )}
+                    {alphabet&&!challenge&&<Button secondary icon="volume" label={soundTip(item.word)} onPress={()=>say(soundTip(item.word))}/>}
                     {stars}
                     {!challenge && (
                       <Text style={{ fontSize: 22, textAlign: 'center', lineHeight: 32, color: g.ink }}>

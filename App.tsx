@@ -15,6 +15,8 @@ import {ReaderScreen} from './src/ReaderScreen';
 import {ParentPanel} from './src/ParentPanel';
 import {WordSheet} from './src/WordSheet';
 import {ParentGate} from './src/ParentGate';
+import {Garden} from './src/Garden';
+import {garden,type Topic} from './src/growth';
 import {PracticeScreen} from './src/PracticeScreen';
 import {CustomStoryEditor} from './src/CustomStoryEditor';
 import {buildLearningPlan,getWeeklySummary} from './src/learning-plan';
@@ -42,10 +44,12 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const [parentGateOpen,setParentGateOpen]=useState(false);
   const [customEditorOpen,setCustomEditorOpen]=useState(false);
   const [initialActivity,setInitialActivity]=useState<PracticeActivity|undefined>();
+  const [workshop,setWorkshop]=useState<Topic|undefined>();
   const [practiceActive,setPracticeActive]=useState(false);
   const [shelf,setShelf]=useState<'All'|'Unread'|'Favorites'>('All');
   const [genre,setGenre]=useState<'All'|'Fiction'|'Nonfiction'>('All');
   const [region,setRegion]=useState('Everywhere');
+  const [shortOnly,setShortOnly]=useState(false);
   const [filtersOpen,setFiltersOpen]=useState(false);
   const [planOpen,setPlanOpen]=useState(false);
   const [libraryPage,setLibraryPage]=useState(0);
@@ -65,6 +69,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const practices=(data.practices??[]).filter(p=>p.readerId===reader.id);
   const settings={...data.settings,...reader.comfort,textSize:reader.comfort?.textSize??data.settings.textSize,speechRate:reader.comfort?.speechRate??data.settings.speechRate};
   const favorites=new Set((data.favorites??[]).filter(f=>f.readerId===reader.id).map(f=>f.storyId));
+  const stats=garden(sessions,practices,savedWords);
   const plan=buildLearningPlan(stories,reader.level,sessions,practices);
   const weekly=getWeeklySummary(sessions,savedWords.length);
   const recommended=stories.find(s=>s.id===plan.storyId)??stories[0];
@@ -90,8 +95,9 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const wordWidth=contentWidth>=750?(contentWidth-24)/2:contentWidth;
   const story=storyReaderId===reader.id?stories.find(s=>s.id===storyId):undefined;
   const immersive=tab==='practice'&&practiceActive;
-  useEffect(()=>{setStoryId(null);setStoryReaderId(null);setPlanOpen(false);setInitialActivity(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
-  const handlePracticeActivityChange=useCallback((active:boolean)=>{setPracticeActive(active);if(!active)setInitialActivity(undefined);},[]);
+  useEffect(()=>{setStoryId(null);setStoryReaderId(null);setPlanOpen(false);setInitialActivity(undefined);setWorkshop(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
+  useEffect(()=>{setFilter(reader.groupShelf?reader.level:'All');setLibraryPage(0)},[reader.id,reader.level,reader.groupShelf]);
+  const handlePracticeActivityChange=useCallback((active:boolean)=>{setPracticeActive(active);if(!active){setInitialActivity(undefined);setWorkshop(undefined)}},[]);
   useEffect(()=>{
     if(Platform.OS!=='web'||typeof document==='undefined')return;
     const sheet=document.createElement('style');
@@ -105,20 +111,21 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   });};
   const onFinish=(session:Session)=>setData(d=>({...d,sessions:[session,...d.sessions].slice(0,5000),bookmarks:d.bookmarks.filter(b=>!(b.readerId===session.readerId&&b.storyId===session.storyId))}));
   const saveBookmark=(page:number,seconds:number,sentence:number)=>setData(d=>({...d,bookmarks:[...d.bookmarks.filter(b=>b.readerId!==reader.id),{readerId:reader.id,storyId:storyId!,page,seconds,sentence}]}));
-  const visibleStories=stories.filter(s=>(filter==='All'||s.level===filter)&&(shelf==='All'||(shelf==='Unread'?!completed.has(s.id):favorites.has(s.id)))&&(genre==='All'||s.genre===genre)&&(region==='Everywhere'||s.region===region)&&storyMatches(s,search));
-  const filtering=!!search.trim()||filter!=='All'||region!=='Everywhere'||genre!=='All';
+  const visibleStories=stories.filter(s=>(!shortOnly||s.wordCount<=100)&&(filter==='All'||s.level===filter)&&(shelf==='All'||(shelf==='Unread'?!completed.has(s.id):favorites.has(s.id)))&&(genre==='All'||s.genre===genre)&&(region==='Everywhere'||s.region===region)&&storyMatches(s,search));
+  const filtering=shortOnly||!!search.trim()||filter!=='All'||region!=='Everywhere'||genre!=='All';
   const pageCount=Math.max(1,Math.ceil(visibleStories.length/12));
   const safePage=Math.min(libraryPage,pageCount-1);
   const pageStories=visibleStories.slice(safePage*12,safePage*12+12);
-  useEffect(()=>setLibraryPage(0),[filter,search,genre,region,shelf,reader.id]);
-  const navigate=(id:Tab)=>{setInitialActivity(undefined);setPracticeActive(false);setTab(id);};
+  useEffect(()=>setLibraryPage(0),[filter,search,genre,region,shelf,shortOnly,reader.id]);
+  const navigate=(id:Tab)=>{if(id==='library'&&tab!=='library'&&reader.groupShelf)setFilter(reader.level);setWorkshop(undefined);setInitialActivity(undefined);setPracticeActive(false);setTab(id);};
   const openParent=()=>setParentGateOpen(true);
-  const openPractice=(activity?:PracticeActivity)=>{setInitialActivity(activity);setPracticeActive(!!activity);setTab('practice');};
+  const openWorkshop=(topic:Topic)=>{setInitialActivity(undefined);setWorkshop(topic);setPracticeActive(true);setTab('practice')};
+  const openPractice=(activity?:PracticeActivity)=>{setWorkshop(undefined);setInitialActivity(activity);setPracticeActive(!!activity);setTab('practice');};
   const updateComfort=(patch:ReadingComfort)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,comfort:{...r.comfort,...patch}}:r)}));
   const toggleFavorite=(id:string)=>setData(d=>{const list=d.favorites??[];return {...d,favorites:list.some(f=>f.readerId===reader.id&&f.storyId===id)?list.filter(f=>!(f.readerId===reader.id&&f.storyId===id)):[...list,{readerId:reader.id,storyId:id}].slice(-1000)};});
   const savePractice=(result:ActivityResult)=>setData(d=>({...d,practices:[{...result,id:'practice-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),readerId:reader.id},...(d.practices??[])].slice(0,5000)}));
   const renderBook=(s:Story,w:number)=><BookCard key={s.id} story={s} width={w} completed={completed.has(s.id)} favorite={favorites.has(s.id)} onFavorite={()=>toggleFavorite(s.id)} onPress={()=>startStory(s.id)}/>;
-  const resetLibrary=()=>{setSearch('');setFilter('All');setShelf('All');setGenre('All');setRegion('Everywhere');setLibraryPage(0);};
+  const resetLibrary=(all=false)=>{setShortOnly(false);setSearch('');setFilter(all||!reader.groupShelf?'All':reader.level);setShelf('All');setGenre('All');setRegion('Everywhere');setLibraryPage(0);};
   const openCollection=(value:string)=>{resetLibrary();setRegion(value);setFiltersOpen(false);navigate('library');};
   const filteredWords=savedWords.filter(w=>wordFilter==='All'||(wordFilter==='Known'?w.mastered:!w.mastered));
 
@@ -176,7 +183,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
 
   if(!ready||!fontsSettled)return <View style={{flex:1,alignItems:'center',justifyContent:'center',gap:18,backgroundColor:C.paper}}><SproutLogo size={56}/><ActivityIndicator color={C.green}/><Text style={styles.body}>Opening your reading room…</Text></View>;
   return <>
-    {story?<ReaderScreen key={story.id+':'+reader.id} story={story} readerId={reader.id} settings={settings} saveError={!!saveError} onComfortChange={updateComfort}
+    {story?<ReaderScreen quiet={reader.quiet} key={story.id+':'+reader.id} story={story} readerId={reader.id} settings={settings} saveError={!!saveError} onComfortChange={updateComfort}
       initialPage={bookmark?.storyId===story.id?bookmark.page:0}
       initialSentence={bookmark?.storyId===story.id?bookmark.sentence:0}
       initialSeconds={bookmark?.storyId===story.id?bookmark.seconds??0:0}
@@ -210,7 +217,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
             <Text numberOfLines={1} style={{fontFamily:F.ui,fontSize:15,fontWeight:'700',color:C.ink,maxWidth:100,flexShrink:1,minWidth:0}}>{reader.name}</Text><Icon name="chevron-down" size={14} color={C.muted} weight={2.6}/>
           </Pressable>
         </View>}
-        {tab==='practice'?<PracticeScreen key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
+        {tab==='practice'?<PracticeScreen initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
         :<ScrollView key={tab+':'+reader.id+':'+(tab==='library'?safePage:0)} contentContainerStyle={{paddingHorizontal:horizontalPadding,paddingTop:compact?6:14,paddingBottom:40}} keyboardShouldPersistTaps="handled">
           <View onLayout={e=>setMeasuredWidth(e.nativeEvent.layout.width)} style={{width:'100%',maxWidth:1240,alignSelf:'center',gap:compact?22:30}}>
             {saveError&&<Pressable accessibilityRole="button" onPress={openParent} style={{backgroundColor:C.coralTint,padding:16,borderRadius:R.md}}><Text style={{fontFamily:F.ui,fontSize:14,lineHeight:22,fontWeight:'700',color:C.coralInk}}>{saveError} Open the grown-up area for details.</Text></Pressable>}
@@ -232,7 +239,13 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                 </View>
                 {splitHero&&<View style={{width:310,gap:20}}>{dailyRhythm}{practiceCard}</View>}
               </View>
+              {reader.level==='Starting'&&<View style={{...styles.between,backgroundColor:C.mint,gap:12,padding:16,borderRadius:R.lg,flexWrap:'wrap'}}>
+                <View style={{flex:1,minWidth:146,gap:4}}><Label>FIRST STEPS</Label><Heading style={{fontSize:21,lineHeight:26}}>Little books</Heading><Body style={{color:C.greenDark}}>Build a word and read a tiny tale.</Body></View>
+                <Button small label="Try a word" onPress={()=>openWorkshop('blend')}/>
+              </View>}
+              {!sessions.length&&!practices.length&&<TextLink label="Grown-ups · Find a starting level" onPress={openParent}/>}
               {!splitHero&&dailyRhythm}
+              {!reader.quiet&&<Garden compact stats={stats} open={()=>navigate('progress')}/>}
               <View style={{gap:16}}><SectionHeading title="More for you" detail={'More stories in '+reader.level+'.'} action="Browse all" onAction={()=>{resetLibrary();navigate('library');}}/><View style={{flexDirection:'row',flexWrap:'wrap',columnGap:gap,rowGap:24}}>{homeStories.map(s=>renderBook(s,homeBookWidth))}</View></View>
               <View style={{gap:16}}><SectionHeading title="A world of stories" detail="Different places. So much to discover."/>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:14,paddingBottom:6}}>{collections.map((collection,index)=>{
@@ -248,7 +261,8 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
             </>}
 
             {tab==='library'&&<>
-              <Heading style={pageTitle}>Library</Heading>
+              <View style={[styles.between,{gap:8,flexWrap:'wrap'}]}><Heading style={pageTitle}>Library</Heading>
+              <Button secondary small label="Little books" icon="book" onPress={()=>openWorkshop('blend')}/></View>
               <View style={{gap:16}}>
                 <View style={[styles.row,{gap:10,backgroundColor:C.white,borderWidth:1.5,borderColor:C.line,borderRadius:R.lg,paddingLeft:16,paddingRight:6,minHeight:56}]}>
                   <Icon name="search" size={21} color={C.muted} weight={2.3}/><TextInput accessibilityLabel="Search stories" placeholder="Story, topic or place" placeholderTextColor={C.muted} value={search} onChangeText={setSearch} style={{flex:1,minWidth:0,fontFamily:F.ui,fontSize:16,color:C.ink,paddingVertical:15}}/>
@@ -257,13 +271,17 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                 </View>
                 <ShelfTabs items={[{id:'All',label:'All stories'},{id:'Favorites',label:'Favorites'},{id:'Unread',label:'Unread'}]} value={shelf} onChange={setShelf}/>
                 <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['All','Starting','Growing','Stretching'] as const).map(l=><Chip key={l} label={l==='All'?'All levels':l} dot={l==='All'?undefined:LEVEL[l].dot} selected={filter===l} onPress={()=>setFilter(l)}/>)}</View>
+                <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
+                  <Chip label="100 words or fewer" selected={shortOnly} onPress={()=>setShortOnly(v=>!v)}/>
+                  {visibleStories.length>0&&<Chip label="Surprise me" onPress={()=>{const unread=visibleStories.filter(s=>!completed.has(s.id));const pool=unread.length?unread:visibleStories;startStory(pool[Math.floor(Math.random()*pool.length) ].id)}}/>}
+                </View>
                 {filtersOpen&&<View style={[styles.card,{gap:17,padding:18}]}>
                   <View style={{gap:10}}><Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'800',color:C.ink}}>Kind of story</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['All','Fiction','Nonfiction'] as const).map(x=><Chip key={x} label={x==='All'?'All kinds':x} selected={genre===x} onPress={()=>setGenre(x)}/>)}</View></View>
                   <View style={{gap:10}}><Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'800',color:C.ink}}>Explore a place</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{['Everywhere',...new Set(stories.map(s=>s.region).filter((x):x is string=>!!x))].map(x=><Chip key={x} label={x} selected={region===x} onPress={()=>setRegion(x)}/>)}</View></View>
                 </View>}
-                <View style={[styles.between,{gap:12}]}><Text accessibilityLiveRegion="polite" style={[styles.small,{flex:1,fontWeight:'700'}]}>{visibleStories.length} {visibleStories.length===1?'story':'stories'}{region!=='Everywhere'?' · '+region:''}{genre!=='All'?' · '+genre:''}</Text>{(filtering||shelf!=='All')&&<TextLink label="Reset filters" onPress={resetLibrary}/>}</View>
+                <View style={[styles.between,{gap:12}]}><Text accessibilityLiveRegion="polite" style={[styles.small,{flex:1,fontWeight:'700'}]}>{visibleStories.length} {visibleStories.length===1?'story':'stories'}{region!=='Everywhere'?' · '+region:''}{genre!=='All'?' · '+genre:''}</Text>{(filtering||shelf!=='All')&&<TextLink label="Reset filters" onPress={()=>resetLibrary(true)}/>}</View>
               </View>
-              {visibleStories.length===0?<Empty title={filtering?'No stories match.':'No stories on this shelf yet.'} text={shelf==='Favorites'&&!filtering?'Save a story with the heart to keep it here.':'Try a different search or clear a filter.'}><Button secondary label="Show all stories" onPress={resetLibrary}/></Empty>
+              {visibleStories.length===0?<Empty title={filtering?'No stories match.':'No stories on this shelf yet.'} text={shelf==='Favorites'&&!filtering?'Save a story with the heart to keep it here.':'Try a different search or clear a filter.'}><Button secondary label="Show all stories" onPress={()=>resetLibrary(true)}/></Empty>
                 :<View style={{flexDirection:'row',flexWrap:'wrap',columnGap:gap,rowGap:26}}>{pageStories.map(s=>renderBook(s,bookWidth))}</View>}
               {visibleStories.length>12&&<View style={{gap:12,paddingTop:8}}>
                 <Text style={[styles.small,{textAlign:'center',fontWeight:'700'}]}>Page {safePage+1} of {pageCount}</Text>
@@ -277,6 +295,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                 <Heading style={pageTitle}>Saved words</Heading><Body>Listen, practice, and make each word your own.</Body>
               </View>
               <View style={{flexDirection:'row',gap:12}}><Stat tone="mint" value={savedWords.length} label="Words collected" icon="leaf"/><Stat tone="sun" value={savedWords.filter(w=>w.mastered).length} label="Words you know" icon="check"/></View>
+              {savedWords.length>1&&savedWords.some(w=>!w.mastered)&&<Button label="Quiz me on my words" onPress={()=>openWorkshop('review')}/>}
               {savedWords.length>0&&<><ShelfTabs items={[{id:'All',label:'All words'},{id:'Learning',label:'Learning'},{id:'Known',label:'Known'}]} value={wordFilter} onChange={setWordFilter}/>
                 <View style={{flexDirection:'row',flexWrap:'wrap',gap:contentWidth>=750?24:14}}>{filteredWords.map(w=><View key={w.word} style={[styles.card,{width:wordWidth,padding:20,gap:10}]}>
                   <View style={[styles.between,{gap:12}]}><View style={{flex:1,gap:6}}><Heading style={{fontSize:28,lineHeight:35,fontWeight:'600',flexShrink:1}}>{w.word}</Heading>{w.mastered&&<Pill label="You know this" icon="check" tint={C.sunTint} ink={C.sunInk}/>}</View><IconButton name="volume" label={'Hear the word '+w.word} onPress={()=>setWordModal({word:w,story:stories.find(s=>s.id===w.storyId)??stories[0],curated:true})} style={{flexShrink:0,backgroundColor:C.mint,borderWidth:0}}/></View>
@@ -293,6 +312,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                 <View style={{gap:5,flex:1}}><Label>YOUR READING JOURNEY</Label><Heading style={pageTitle}>Look at you grow.</Heading><Body>Every finished story becomes part of your story.</Body></View>
                 {!compact&&<BuddyBadge size={84} tint={C.mint}/>}
               </View>
+              {!reader.quiet&&<Garden stats={stats} open={()=>openPractice()}/>}
               <View style={{flexDirection:'row',gap:compact?10:16}}>
                 <Stat tone="mint" value={completed.size} label="Stories explored" icon="book"/><Stat tone="sky" value={minutesLabel(totalSeconds)} label="Reading minutes" icon="clock"/><Stat tone="sun" value={streak} label="Day streak" icon="leaf"/>
               </View>
@@ -359,7 +379,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     </View>}
     {parentOpen&&<ParentPanel data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
     {parentGateOpen&&<ParentGate lock={data.parentLock} onCancel={()=>setParentGateOpen(false)} onUnlock={()=>{setParentGateOpen(false);setParentOpen(true);}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGateOpen(false);setParentOpen(true);}}/>}
-    {customEditorOpen&&<CustomStoryEditor onClose={()=>{setCustomEditorOpen(false);setParentOpen(true);}} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary();setTab('library');}}/>}
+    {customEditorOpen&&<CustomStoryEditor onClose={()=>{setCustomEditorOpen(false);setParentOpen(true);}} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
     {wordModal&&<WordSheet word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={saveWord} onClose={()=>setWordModal(null)}/>}
   </>;
 }
