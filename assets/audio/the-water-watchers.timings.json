@@ -1,0 +1,1258 @@
+{
+ "storyId": "the-water-watchers",
+ "duration": 101.3,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 17.4,
+   "words": [
+    {
+     "word": "At",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "word": "their",
+     "start": 0.2,
+     "end": 0.34
+    },
+    {
+     "word": "school",
+     "start": 0.34,
+     "end": 0.66
+    },
+    {
+     "word": "in",
+     "start": 0.66,
+     "end": 0.9
+    },
+    {
+     "word": "Nairobi,",
+     "start": 0.9,
+     "end": 1.4
+    },
+    {
+     "word": "Amina",
+     "start": 1.92,
+     "end": 2.26
+    },
+    {
+     "word": "and",
+     "start": 2.26,
+     "end": 2.62
+    },
+    {
+     "word": "Peter",
+     "start": 2.62,
+     "end": 3.0
+    },
+    {
+     "word": "heard",
+     "start": 3.0,
+     "end": 3.56
+    },
+    {
+     "word": "a",
+     "start": 3.56,
+     "end": 3.7
+    },
+    {
+     "word": "tap",
+     "start": 3.7,
+     "end": 4.06
+    },
+    {
+     "word": "dripping",
+     "start": 4.06,
+     "end": 4.54
+    },
+    {
+     "word": "after",
+     "start": 4.54,
+     "end": 4.94
+    },
+    {
+     "word": "everyone",
+     "start": 4.94,
+     "end": 5.52
+    },
+    {
+     "word": "had",
+     "start": 5.52,
+     "end": 5.76
+    },
+    {
+     "word": "left",
+     "start": 5.76,
+     "end": 5.94
+    },
+    {
+     "word": "the",
+     "start": 5.94,
+     "end": 6.1
+    },
+    {
+     "word": "courtyard.",
+     "start": 6.1,
+     "end": 6.48
+    },
+    {
+     "word": "Peter",
+     "start": 7.22,
+     "end": 7.7
+    },
+    {
+     "word": "guessed",
+     "start": 7.7,
+     "end": 8.22
+    },
+    {
+     "word": "that",
+     "start": 8.22,
+     "end": 8.48
+    },
+    {
+     "word": "the",
+     "start": 8.48,
+     "end": 8.68
+    },
+    {
+     "word": "leak",
+     "start": 8.68,
+     "end": 8.96
+    },
+    {
+     "word": "wasted",
+     "start": 8.96,
+     "end": 9.4
+    },
+    {
+     "word": "a",
+     "start": 9.4,
+     "end": 9.58
+    },
+    {
+     "word": "whole",
+     "start": 9.58,
+     "end": 9.9
+    },
+    {
+     "word": "bucket",
+     "start": 9.9,
+     "end": 10.32
+    },
+    {
+     "word": "each",
+     "start": 10.32,
+     "end": 10.68
+    },
+    {
+     "word": "hour.",
+     "start": 10.68,
+     "end": 11.04
+    },
+    {
+     "word": "Amina",
+     "start": 11.82,
+     "end": 12.32
+    },
+    {
+     "word": "pointed",
+     "start": 12.32,
+     "end": 12.78
+    },
+    {
+     "word": "at",
+     "start": 12.78,
+     "end": 13.04
+    },
+    {
+     "word": "his",
+     "start": 13.04,
+     "end": 13.2
+    },
+    {
+     "word": "empty",
+     "start": 13.2,
+     "end": 13.56
+    },
+    {
+     "word": "notebook.",
+     "start": 13.56,
+     "end": 13.96
+    },
+    {
+     "word": "\u201cThat",
+     "start": 14.72,
+     "end": 15.02
+    },
+    {
+     "word": "is",
+     "start": 15.02,
+     "end": 15.32
+    },
+    {
+     "word": "a",
+     "start": 15.32,
+     "end": 15.44
+    },
+    {
+     "word": "guess.",
+     "start": 15.44,
+     "end": 15.72
+    },
+    {
+     "word": "Let's",
+     "start": 16.3,
+     "end": 16.58
+    },
+    {
+     "word": "collect",
+     "start": 16.58,
+     "end": 16.88
+    },
+    {
+     "word": "evidence.\u201d",
+     "start": 16.88,
+     "end": 17.4
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 18.3,
+   "end": 33.36,
+   "words": [
+    {
+     "word": "Their",
+     "start": 18.3,
+     "end": 18.64
+    },
+    {
+     "word": "teacher",
+     "start": 18.64,
+     "end": 19.02
+    },
+    {
+     "word": "helped",
+     "start": 19.02,
+     "end": 19.58
+    },
+    {
+     "word": "them",
+     "start": 19.58,
+     "end": 19.82
+    },
+    {
+     "word": "place",
+     "start": 19.82,
+     "end": 20.08
+    },
+    {
+     "word": "a",
+     "start": 20.08,
+     "end": 20.32
+    },
+    {
+     "word": "marked",
+     "start": 20.32,
+     "end": 20.7
+    },
+    {
+     "word": "container",
+     "start": 20.7,
+     "end": 21.34
+    },
+    {
+     "word": "under",
+     "start": 21.34,
+     "end": 21.68
+    },
+    {
+     "word": "the",
+     "start": 21.68,
+     "end": 21.84
+    },
+    {
+     "word": "tap.",
+     "start": 21.84,
+     "end": 22.14
+    },
+    {
+     "word": "Amina",
+     "start": 22.74,
+     "end": 23.2
+    },
+    {
+     "word": "watched",
+     "start": 23.2,
+     "end": 23.64
+    },
+    {
+     "word": "a",
+     "start": 23.64,
+     "end": 23.82
+    },
+    {
+     "word": "timer",
+     "start": 23.82,
+     "end": 24.2
+    },
+    {
+     "word": "while",
+     "start": 24.2,
+     "end": 24.72
+    },
+    {
+     "word": "Peter",
+     "start": 24.72,
+     "end": 25.12
+    },
+    {
+     "word": "recorded",
+     "start": 25.12,
+     "end": 25.6
+    },
+    {
+     "word": "the",
+     "start": 25.6,
+     "end": 25.82
+    },
+    {
+     "word": "amount",
+     "start": 25.82,
+     "end": 26.1
+    },
+    {
+     "word": "collected",
+     "start": 26.1,
+     "end": 26.6
+    },
+    {
+     "word": "in",
+     "start": 26.6,
+     "end": 26.9
+    },
+    {
+     "word": "one",
+     "start": 26.9,
+     "end": 27.2
+    },
+    {
+     "word": "minute.",
+     "start": 27.2,
+     "end": 27.58
+    },
+    {
+     "word": "They",
+     "start": 28.2,
+     "end": 28.56
+    },
+    {
+     "word": "repeated",
+     "start": 28.56,
+     "end": 29.02
+    },
+    {
+     "word": "the",
+     "start": 29.02,
+     "end": 29.18
+    },
+    {
+     "word": "measurement",
+     "start": 29.18,
+     "end": 29.5
+    },
+    {
+     "word": "twice,",
+     "start": 29.5,
+     "end": 29.96
+    },
+    {
+     "word": "using",
+     "start": 29.96,
+     "end": 30.64
+    },
+    {
+     "word": "the",
+     "start": 30.64,
+     "end": 30.84
+    },
+    {
+     "word": "same",
+     "start": 30.84,
+     "end": 31.2
+    },
+    {
+     "word": "container",
+     "start": 31.2,
+     "end": 31.66
+    },
+    {
+     "word": "and",
+     "start": 31.66,
+     "end": 32.14
+    },
+    {
+     "word": "the",
+     "start": 32.14,
+     "end": 32.26
+    },
+    {
+     "word": "same",
+     "start": 32.26,
+     "end": 32.66
+    },
+    {
+     "word": "length",
+     "start": 32.66,
+     "end": 32.9
+    },
+    {
+     "word": "of",
+     "start": 32.9,
+     "end": 33.06
+    },
+    {
+     "word": "time.",
+     "start": 33.06,
+     "end": 33.36
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 34.08,
+   "end": 51.08,
+   "words": [
+    {
+     "word": "The",
+     "start": 34.08,
+     "end": 34.5
+    },
+    {
+     "word": "results",
+     "start": 34.5,
+     "end": 34.8
+    },
+    {
+     "word": "were",
+     "start": 34.8,
+     "end": 35.0
+    },
+    {
+     "word": "close,",
+     "start": 35.0,
+     "end": 35.58
+    },
+    {
+     "word": "though",
+     "start": 35.74,
+     "end": 35.94
+    },
+    {
+     "word": "not",
+     "start": 35.94,
+     "end": 36.2
+    },
+    {
+     "word": "exactly",
+     "start": 36.2,
+     "end": 36.8
+    },
+    {
+     "word": "equal.",
+     "start": 36.8,
+     "end": 37.24
+    },
+    {
+     "word": "Instead",
+     "start": 37.88,
+     "end": 38.22
+    },
+    {
+     "word": "of",
+     "start": 38.22,
+     "end": 38.4
+    },
+    {
+     "word": "choosing",
+     "start": 38.4,
+     "end": 38.7
+    },
+    {
+     "word": "the",
+     "start": 38.7,
+     "end": 38.9
+    },
+    {
+     "word": "largest",
+     "start": 38.9,
+     "end": 39.36
+    },
+    {
+     "word": "number,",
+     "start": 39.36,
+     "end": 39.84
+    },
+    {
+     "word": "they",
+     "start": 40.28,
+     "end": 40.44
+    },
+    {
+     "word": "kept",
+     "start": 40.44,
+     "end": 40.68
+    },
+    {
+     "word": "all",
+     "start": 40.68,
+     "end": 41.1
+    },
+    {
+     "word": "three",
+     "start": 41.1,
+     "end": 41.54
+    },
+    {
+     "word": "readings.",
+     "start": 41.54,
+     "end": 41.96
+    },
+    {
+     "word": "They",
+     "start": 42.66,
+     "end": 42.84
+    },
+    {
+     "word": "also",
+     "start": 42.84,
+     "end": 43.1
+    },
+    {
+     "word": "noted",
+     "start": 43.1,
+     "end": 43.44
+    },
+    {
+     "word": "the",
+     "start": 43.44,
+     "end": 43.62
+    },
+    {
+     "word": "date",
+     "start": 43.62,
+     "end": 43.94
+    },
+    {
+     "word": "and",
+     "start": 43.94,
+     "end": 44.4
+    },
+    {
+     "word": "described",
+     "start": 44.4,
+     "end": 44.86
+    },
+    {
+     "word": "the",
+     "start": 44.86,
+     "end": 45.16
+    },
+    {
+     "word": "steady",
+     "start": 45.16,
+     "end": 45.6
+    },
+    {
+     "word": "drip.",
+     "start": 45.6,
+     "end": 45.96
+    },
+    {
+     "word": "Their",
+     "start": 46.7,
+     "end": 46.86
+    },
+    {
+     "word": "notes",
+     "start": 46.86,
+     "end": 47.26
+    },
+    {
+     "word": "would",
+     "start": 47.26,
+     "end": 47.56
+    },
+    {
+     "word": "help",
+     "start": 47.56,
+     "end": 47.78
+    },
+    {
+     "word": "another",
+     "start": 47.78,
+     "end": 48.18
+    },
+    {
+     "word": "person",
+     "start": 48.18,
+     "end": 48.68
+    },
+    {
+     "word": "understand",
+     "start": 48.68,
+     "end": 49.34
+    },
+    {
+     "word": "what",
+     "start": 49.34,
+     "end": 49.72
+    },
+    {
+     "word": "they",
+     "start": 49.72,
+     "end": 49.88
+    },
+    {
+     "word": "had",
+     "start": 49.88,
+     "end": 50.04
+    },
+    {
+     "word": "actually",
+     "start": 50.04,
+     "end": 50.66
+    },
+    {
+     "word": "done.",
+     "start": 50.66,
+     "end": 51.08
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 51.88,
+   "end": 66.58,
+   "words": [
+    {
+     "word": "The",
+     "start": 51.88,
+     "end": 52.24
+    },
+    {
+     "word": "teacher",
+     "start": 52.24,
+     "end": 52.56
+    },
+    {
+     "word": "reported",
+     "start": 52.56,
+     "end": 53.12
+    },
+    {
+     "word": "the",
+     "start": 53.12,
+     "end": 53.36
+    },
+    {
+     "word": "leak",
+     "start": 53.36,
+     "end": 53.56
+    },
+    {
+     "word": "to",
+     "start": 53.56,
+     "end": 53.78
+    },
+    {
+     "word": "the",
+     "start": 53.78,
+     "end": 53.92
+    },
+    {
+     "word": "school",
+     "start": 53.92,
+     "end": 54.14
+    },
+    {
+     "word": "caretaker.",
+     "start": 54.14,
+     "end": 54.74
+    },
+    {
+     "word": "Amina",
+     "start": 55.38,
+     "end": 55.84
+    },
+    {
+     "word": "and",
+     "start": 55.84,
+     "end": 56.16
+    },
+    {
+     "word": "Peter",
+     "start": 56.16,
+     "end": 56.46
+    },
+    {
+     "word": "did",
+     "start": 56.46,
+     "end": 56.94
+    },
+    {
+     "word": "not",
+     "start": 56.94,
+     "end": 57.32
+    },
+    {
+     "word": "pull",
+     "start": 57.32,
+     "end": 57.64
+    },
+    {
+     "word": "apart",
+     "start": 57.64,
+     "end": 57.9
+    },
+    {
+     "word": "the",
+     "start": 57.9,
+     "end": 58.1
+    },
+    {
+     "word": "tap",
+     "start": 58.1,
+     "end": 58.42
+    },
+    {
+     "word": "or",
+     "start": 58.42,
+     "end": 58.7
+    },
+    {
+     "word": "try",
+     "start": 58.7,
+     "end": 59.12
+    },
+    {
+     "word": "to",
+     "start": 59.12,
+     "end": 59.24
+    },
+    {
+     "word": "tighten",
+     "start": 59.24,
+     "end": 59.58
+    },
+    {
+     "word": "its",
+     "start": 59.58,
+     "end": 59.86
+    },
+    {
+     "word": "fittings.",
+     "start": 59.86,
+     "end": 60.32
+    },
+    {
+     "word": "While",
+     "start": 60.82,
+     "end": 61.2
+    },
+    {
+     "word": "the",
+     "start": 61.2,
+     "end": 61.36
+    },
+    {
+     "word": "caretaker",
+     "start": 61.36,
+     "end": 61.84
+    },
+    {
+     "word": "repaired",
+     "start": 61.84,
+     "end": 62.24
+    },
+    {
+     "word": "it,",
+     "start": 62.24,
+     "end": 62.5
+    },
+    {
+     "word": "they",
+     "start": 62.88,
+     "end": 63.04
+    },
+    {
+     "word": "prepared",
+     "start": 63.04,
+     "end": 63.4
+    },
+    {
+     "word": "a",
+     "start": 63.4,
+     "end": 63.64
+    },
+    {
+     "word": "second",
+     "start": 63.64,
+     "end": 64.08
+    },
+    {
+     "word": "page",
+     "start": 64.08,
+     "end": 64.5
+    },
+    {
+     "word": "with",
+     "start": 64.5,
+     "end": 65.0
+    },
+    {
+     "word": "spaces",
+     "start": 65.0,
+     "end": 65.42
+    },
+    {
+     "word": "for",
+     "start": 65.42,
+     "end": 65.7
+    },
+    {
+     "word": "new",
+     "start": 65.7,
+     "end": 66.06
+    },
+    {
+     "word": "measurements.",
+     "start": 66.06,
+     "end": 66.58
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 67.24,
+   "end": 83.26,
+   "words": [
+    {
+     "word": "After",
+     "start": 67.24,
+     "end": 67.78
+    },
+    {
+     "word": "the",
+     "start": 67.78,
+     "end": 67.98
+    },
+    {
+     "word": "repair,",
+     "start": 67.98,
+     "end": 68.3
+    },
+    {
+     "word": "the",
+     "start": 68.7,
+     "end": 68.82
+    },
+    {
+     "word": "teacher",
+     "start": 68.82,
+     "end": 69.1
+    },
+    {
+     "word": "checked",
+     "start": 69.1,
+     "end": 69.5
+    },
+    {
+     "word": "that",
+     "start": 69.5,
+     "end": 69.74
+    },
+    {
+     "word": "the",
+     "start": 69.74,
+     "end": 69.9
+    },
+    {
+     "word": "area",
+     "start": 69.9,
+     "end": 70.16
+    },
+    {
+     "word": "was",
+     "start": 70.16,
+     "end": 70.42
+    },
+    {
+     "word": "safe.",
+     "start": 70.42,
+     "end": 70.8
+    },
+    {
+     "word": "The",
+     "start": 71.42,
+     "end": 71.56
+    },
+    {
+     "word": "children",
+     "start": 71.56,
+     "end": 71.92
+    },
+    {
+     "word": "placed",
+     "start": 71.92,
+     "end": 72.5
+    },
+    {
+     "word": "their",
+     "start": 72.5,
+     "end": 72.72
+    },
+    {
+     "word": "container",
+     "start": 72.72,
+     "end": 73.16
+    },
+    {
+     "word": "in",
+     "start": 73.16,
+     "end": 73.42
+    },
+    {
+     "word": "the",
+     "start": 73.42,
+     "end": 73.52
+    },
+    {
+     "word": "same",
+     "start": 73.52,
+     "end": 73.92
+    },
+    {
+     "word": "position",
+     "start": 73.92,
+     "end": 74.38
+    },
+    {
+     "word": "and",
+     "start": 74.38,
+     "end": 74.92
+    },
+    {
+     "word": "repeated",
+     "start": 74.92,
+     "end": 75.46
+    },
+    {
+     "word": "the",
+     "start": 75.46,
+     "end": 75.74
+    },
+    {
+     "word": "timed",
+     "start": 75.74,
+     "end": 76.16
+    },
+    {
+     "word": "checks.",
+     "start": 76.16,
+     "end": 76.56
+    },
+    {
+     "word": "This",
+     "start": 77.24,
+     "end": 77.52
+    },
+    {
+     "word": "time,",
+     "start": 77.52,
+     "end": 77.86
+    },
+    {
+     "word": "no",
+     "start": 78.06,
+     "end": 78.46
+    },
+    {
+     "word": "drops",
+     "start": 78.46,
+     "end": 78.9
+    },
+    {
+     "word": "fell",
+     "start": 78.9,
+     "end": 79.14
+    },
+    {
+     "word": "into",
+     "start": 79.14,
+     "end": 79.44
+    },
+    {
+     "word": "it.",
+     "start": 79.44,
+     "end": 79.68
+    },
+    {
+     "word": "They",
+     "start": 80.16,
+     "end": 80.46
+    },
+    {
+     "word": "could",
+     "start": 80.46,
+     "end": 80.64
+    },
+    {
+     "word": "compare",
+     "start": 80.64,
+     "end": 81.14
+    },
+    {
+     "word": "the",
+     "start": 81.14,
+     "end": 81.38
+    },
+    {
+     "word": "two",
+     "start": 81.38,
+     "end": 81.66
+    },
+    {
+     "word": "sets",
+     "start": 81.66,
+     "end": 81.94
+    },
+    {
+     "word": "of",
+     "start": 81.94,
+     "end": 82.12
+    },
+    {
+     "word": "observations",
+     "start": 82.12,
+     "end": 82.74
+    },
+    {
+     "word": "fairly.",
+     "start": 82.74,
+     "end": 83.26
+    }
+   ]
+  },
+  {
+   "paragraph": 5,
+   "start": 83.9,
+   "end": 101.3,
+   "words": [
+    {
+     "word": "Their",
+     "start": 83.9,
+     "end": 84.32
+    },
+    {
+     "word": "display",
+     "start": 84.32,
+     "end": 84.78
+    },
+    {
+     "word": "showed",
+     "start": 84.78,
+     "end": 85.2
+    },
+    {
+     "word": "the",
+     "start": 85.2,
+     "end": 85.38
+    },
+    {
+     "word": "method",
+     "start": 85.38,
+     "end": 85.8
+    },
+    {
+     "word": "beside",
+     "start": 85.8,
+     "end": 86.22
+    },
+    {
+     "word": "the",
+     "start": 86.22,
+     "end": 86.54
+    },
+    {
+     "word": "results.",
+     "start": 86.54,
+     "end": 87.0
+    },
+    {
+     "word": "Peter",
+     "start": 87.66,
+     "end": 87.96
+    },
+    {
+     "word": "crossed",
+     "start": 87.96,
+     "end": 88.52
+    },
+    {
+     "word": "out",
+     "start": 88.52,
+     "end": 88.82
+    },
+    {
+     "word": "his",
+     "start": 88.82,
+     "end": 89.04
+    },
+    {
+     "word": "original",
+     "start": 89.04,
+     "end": 89.5
+    },
+    {
+     "word": "bucket",
+     "start": 89.5,
+     "end": 89.9
+    },
+    {
+     "word": "guess,",
+     "start": 89.9,
+     "end": 90.28
+    },
+    {
+     "word": "but",
+     "start": 90.28,
+     "end": 90.6
+    },
+    {
+     "word": "left",
+     "start": 90.6,
+     "end": 91.04
+    },
+    {
+     "word": "it",
+     "start": 91.04,
+     "end": 91.22
+    },
+    {
+     "word": "readable.",
+     "start": 91.22,
+     "end": 91.66
+    },
+    {
+     "word": "Amina",
+     "start": 92.36,
+     "end": 92.8
+    },
+    {
+     "word": "liked",
+     "start": 92.8,
+     "end": 93.2
+    },
+    {
+     "word": "that",
+     "start": 93.2,
+     "end": 93.5
+    },
+    {
+     "word": "detail.",
+     "start": 93.5,
+     "end": 93.94
+    },
+    {
+     "word": "Their",
+     "start": 94.6,
+     "end": 94.76
+    },
+    {
+     "word": "investigation",
+     "start": 94.76,
+     "end": 95.5
+    },
+    {
+     "word": "showed",
+     "start": 95.5,
+     "end": 96.08
+    },
+    {
+     "word": "more",
+     "start": 96.08,
+     "end": 96.54
+    },
+    {
+     "word": "than",
+     "start": 96.54,
+     "end": 96.8
+    },
+    {
+     "word": "a",
+     "start": 96.8,
+     "end": 96.9
+    },
+    {
+     "word": "repaired",
+     "start": 96.9,
+     "end": 97.24
+    },
+    {
+     "word": "tap:",
+     "start": 97.24,
+     "end": 97.68
+    },
+    {
+     "word": "it",
+     "start": 98.2,
+     "end": 98.34
+    },
+    {
+     "word": "showed",
+     "start": 98.34,
+     "end": 98.58
+    },
+    {
+     "word": "how",
+     "start": 98.58,
+     "end": 98.78
+    },
+    {
+     "word": "a",
+     "start": 98.78,
+     "end": 98.94
+    },
+    {
+     "word": "question",
+     "start": 98.94,
+     "end": 99.44
+    },
+    {
+     "word": "could",
+     "start": 99.44,
+     "end": 99.96
+    },
+    {
+     "word": "improve",
+     "start": 99.96,
+     "end": 100.54
+    },
+    {
+     "word": "an",
+     "start": 100.54,
+     "end": 100.82
+    },
+    {
+     "word": "answer.",
+     "start": 100.82,
+     "end": 101.3
+    }
+   ]
+  }
+ ]
+}

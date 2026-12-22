@@ -1,0 +1,479 @@
+{
+ "storyId": "meet-the-penguins",
+ "duration": 30.06,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 5.42,
+   "words": [
+    {
+     "word": "Emperor",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "word": "penguins",
+     "start": 0.28,
+     "end": 0.64
+    },
+    {
+     "word": "live",
+     "start": 0.64,
+     "end": 0.84
+    },
+    {
+     "word": "in",
+     "start": 0.84,
+     "end": 1.0
+    },
+    {
+     "word": "Antarctica.",
+     "start": 1.0,
+     "end": 1.42
+    },
+    {
+     "word": "They",
+     "start": 1.96,
+     "end": 2.06
+    },
+    {
+     "word": "are",
+     "start": 2.06,
+     "end": 2.24
+    },
+    {
+     "word": "birds",
+     "start": 2.24,
+     "end": 2.64
+    },
+    {
+     "word": "with",
+     "start": 2.64,
+     "end": 2.82
+    },
+    {
+     "word": "feathers.",
+     "start": 2.82,
+     "end": 3.08
+    },
+    {
+     "word": "Their",
+     "start": 3.82,
+     "end": 3.94
+    },
+    {
+     "word": "strong",
+     "start": 3.94,
+     "end": 4.3
+    },
+    {
+     "word": "flippers",
+     "start": 4.3,
+     "end": 4.7
+    },
+    {
+     "word": "help",
+     "start": 4.7,
+     "end": 4.94
+    },
+    {
+     "word": "them",
+     "start": 4.94,
+     "end": 5.1
+    },
+    {
+     "word": "swim.",
+     "start": 5.1,
+     "end": 5.42
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 6.26,
+   "end": 13.44,
+   "words": [
+    {
+     "word": "In",
+     "start": 6.26,
+     "end": 6.38
+    },
+    {
+     "word": "the",
+     "start": 6.38,
+     "end": 6.52
+    },
+    {
+     "word": "sea,",
+     "start": 6.52,
+     "end": 6.76
+    },
+    {
+     "word": "a",
+     "start": 7.06,
+     "end": 7.14
+    },
+    {
+     "word": "penguin",
+     "start": 7.14,
+     "end": 7.38
+    },
+    {
+     "word": "uses",
+     "start": 7.38,
+     "end": 7.76
+    },
+    {
+     "word": "its",
+     "start": 7.76,
+     "end": 7.98
+    },
+    {
+     "word": "flippers",
+     "start": 7.98,
+     "end": 8.32
+    },
+    {
+     "word": "to",
+     "start": 8.32,
+     "end": 8.52
+    },
+    {
+     "word": "push",
+     "start": 8.52,
+     "end": 8.9
+    },
+    {
+     "word": "through",
+     "start": 8.9,
+     "end": 9.06
+    },
+    {
+     "word": "the",
+     "start": 9.06,
+     "end": 9.18
+    },
+    {
+     "word": "water.",
+     "start": 9.18,
+     "end": 9.44
+    },
+    {
+     "word": "Its",
+     "start": 9.78,
+     "end": 9.94
+    },
+    {
+     "word": "feet",
+     "start": 9.94,
+     "end": 10.32
+    },
+    {
+     "word": "and",
+     "start": 10.32,
+     "end": 10.56
+    },
+    {
+     "word": "tail",
+     "start": 10.56,
+     "end": 10.88
+    },
+    {
+     "word": "help",
+     "start": 10.88,
+     "end": 11.12
+    },
+    {
+     "word": "it",
+     "start": 11.12,
+     "end": 11.24
+    },
+    {
+     "word": "steer.",
+     "start": 11.24,
+     "end": 11.54
+    },
+    {
+     "word": "It",
+     "start": 12.2,
+     "end": 12.32
+    },
+    {
+     "word": "dives",
+     "start": 12.32,
+     "end": 12.68
+    },
+    {
+     "word": "to",
+     "start": 12.68,
+     "end": 12.88
+    },
+    {
+     "word": "look",
+     "start": 12.88,
+     "end": 12.98
+    },
+    {
+     "word": "for",
+     "start": 12.98,
+     "end": 13.12
+    },
+    {
+     "word": "food.",
+     "start": 13.12,
+     "end": 13.44
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 14.2,
+   "end": 21.02,
+   "words": [
+    {
+     "word": "On",
+     "start": 14.2,
+     "end": 14.34
+    },
+    {
+     "word": "the",
+     "start": 14.34,
+     "end": 14.44
+    },
+    {
+     "word": "ice,",
+     "start": 14.44,
+     "end": 14.7
+    },
+    {
+     "word": "thick",
+     "start": 15.08,
+     "end": 15.38
+    },
+    {
+     "word": "feathers",
+     "start": 15.38,
+     "end": 15.66
+    },
+    {
+     "word": "help",
+     "start": 15.66,
+     "end": 16.0
+    },
+    {
+     "word": "keep",
+     "start": 16.0,
+     "end": 16.24
+    },
+    {
+     "word": "heat",
+     "start": 16.24,
+     "end": 16.52
+    },
+    {
+     "word": "close",
+     "start": 16.52,
+     "end": 16.98
+    },
+    {
+     "word": "to",
+     "start": 16.98,
+     "end": 17.24
+    },
+    {
+     "word": "its",
+     "start": 17.24,
+     "end": 17.36
+    },
+    {
+     "word": "body.",
+     "start": 17.36,
+     "end": 17.66
+    },
+    {
+     "word": "Emperor",
+     "start": 18.32,
+     "end": 18.58
+    },
+    {
+     "word": "penguins",
+     "start": 18.58,
+     "end": 19.02
+    },
+    {
+     "word": "may",
+     "start": 19.02,
+     "end": 19.22
+    },
+    {
+     "word": "also",
+     "start": 19.22,
+     "end": 19.46
+    },
+    {
+     "word": "huddle",
+     "start": 19.46,
+     "end": 19.98
+    },
+    {
+     "word": "together",
+     "start": 19.98,
+     "end": 20.28
+    },
+    {
+     "word": "against",
+     "start": 20.28,
+     "end": 20.64
+    },
+    {
+     "word": "the",
+     "start": 20.64,
+     "end": 20.8
+    },
+    {
+     "word": "cold.",
+     "start": 20.8,
+     "end": 21.02
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 21.74,
+   "end": 30.06,
+   "words": [
+    {
+     "word": "A",
+     "start": 21.74,
+     "end": 21.92
+    },
+    {
+     "word": "huddle",
+     "start": 21.92,
+     "end": 22.26
+    },
+    {
+     "word": "is",
+     "start": 22.26,
+     "end": 22.62
+    },
+    {
+     "word": "a",
+     "start": 22.62,
+     "end": 22.88
+    },
+    {
+     "word": "group",
+     "start": 22.88,
+     "end": 23.06
+    },
+    {
+     "word": "packed",
+     "start": 23.06,
+     "end": 23.44
+    },
+    {
+     "word": "close",
+     "start": 23.44,
+     "end": 23.84
+    },
+    {
+     "word": "together.",
+     "start": 23.84,
+     "end": 24.26
+    },
+    {
+     "word": "The",
+     "start": 24.8,
+     "end": 24.9
+    },
+    {
+     "word": "penguins",
+     "start": 24.9,
+     "end": 25.26
+    },
+    {
+     "word": "share",
+     "start": 25.26,
+     "end": 25.54
+    },
+    {
+     "word": "warmth",
+     "start": 25.54,
+     "end": 26.04
+    },
+    {
+     "word": "and",
+     "start": 26.04,
+     "end": 26.28
+    },
+    {
+     "word": "shelter",
+     "start": 26.28,
+     "end": 26.6
+    },
+    {
+     "word": "one",
+     "start": 26.6,
+     "end": 26.86
+    },
+    {
+     "word": "another",
+     "start": 26.86,
+     "end": 27.08
+    },
+    {
+     "word": "from",
+     "start": 27.08,
+     "end": 27.28
+    },
+    {
+     "word": "the",
+     "start": 27.28,
+     "end": 27.4
+    },
+    {
+     "word": "wind.",
+     "start": 27.4,
+     "end": 27.64
+    },
+    {
+     "word": "Staying",
+     "start": 27.64,
+     "end": 28.54
+    },
+    {
+     "word": "together",
+     "start": 28.54,
+     "end": 28.82
+    },
+    {
+     "word": "can",
+     "start": 28.82,
+     "end": 29.14
+    },
+    {
+     "word": "help",
+     "start": 29.14,
+     "end": 29.42
+    },
+    {
+     "word": "them",
+     "start": 29.42,
+     "end": 29.6
+    },
+    {
+     "word": "keep",
+     "start": 29.6,
+     "end": 29.76
+    },
+    {
+     "word": "warm.",
+     "start": 29.76,
+     "end": 30.06
+    }
+   ]
+  }
+ ]
+}

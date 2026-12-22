@@ -4,22 +4,23 @@
 
 ## Delivery status
 
-The **v0.3 app combines sixty illustrated multicultural stories with four primary destinations**: Today, Library, Practice, and Progress. Saved words sit inside Practice. A December 21, 2026 interface refresh gives every screen a warmer storybook look with rounded type, raised buttons, color-coded cards, and the mascot on key screens. See [the design notes](docs/DESIGN.md) and [the refresh verification record](docs/VERIFICATION-UI-REFRESH.md) for scope and limits. [The v0.3 record](docs/VERIFICATION.md) and the earlier v0.2 browser checks describe previous revisions.
+The **v0.3 app includes 61 illustrated stories with recorded narration**. Start Reading opens the Library. Today, Practice and Progress are available in the main navigation. See [the combined preview checks](docs/VERIFICATION-NARRATION.md). Saved words sit inside Practice. A December 21, 2026 interface refresh gives every screen a warmer storybook look with rounded type, raised buttons, color-coded cards, and the mascot on key screens. See [the design notes](docs/DESIGN.md) and [the refresh verification record](docs/VERIFICATION-UI-REFRESH.md) for scope and limits. [The v0.3 record](docs/VERIFICATION.md) and the earlier v0.2 browser checks describe previous revisions.
 
 The iOS project is linked to Expo and App Store Connect. The first signed iOS archive was built for internal testing. The browser preview shares the same application code. For contributions, start with [the editing guide](docs/EDITING.md).
 
 | Inventory | Status |
 | --- | --- |
-| Text catalog | **Sixty original texts ready**, twenty per practice band: 43 fiction stories and 17 nonfiction explanations |
-| Story questions and vocabulary | 180 comprehension questions and 240 authored vocabulary entries |
+| Text catalog | 21 Starting, 20 Growing and 20 Stretching. 44 fiction stories and 17 nonfiction explanations |
+| Story questions and vocabulary | 183 comprehension questions and 244 authored vocabulary entries |
 | Additional practice | Forty-five original items across Word families, Sentence studio, and Word detective; three bands, five items per activity/band |
-| Artwork | Sixty distinct original animated-storybook covers, plus a dimensional mascot; all covers mapped and visually reviewed |
+| Artwork | 61 story covers and welcome artwork featuring Milo, Luna and Bibi |
 
-See the [complete story catalog](docs/STORY-CATALOG.md) for all sixty titles, settings, genres, word counts, and source notes. Starting, Growing, and Stretching are adult-selected practice bands, not assessed grade levels. Vocabulary headwords may repeat across stories.
+See the [complete story catalog](docs/STORY-CATALOG.md) for all 61 titles, settings, genres, word counts, and source notes. Starting, Growing, and Stretching are adult-selected practice bands, not assessed grade levels. Vocabulary headwords may repeat across stories.
 
 ## Included experience
 
-- Page-by-page reading, bookmarks, word help, optional read-aloud tracking, and read-to-me playback.
+- Page-by-page reading, bookmarks, word help, optional read-aloud tracking, and read-to-me playback. Tap a word during playback to hear the recording from there.
+- [Word lessons](docs/WORD-LESSONS.md), [learning garden](docs/GARDEN.md), and [printable practice](public/Sprout-Reading-at-home.pdf).
 - Three story questions with explanations and supporting text; first-answer results are preserved.
 - Five-card ABC, counting (1–10), sight word and vocabulary games. Missed cards return for review and stars are saved per reader.
 - Short word-family, sentence-building, and contextual-vocabulary activities.
@@ -27,10 +28,10 @@ See the [complete story catalog](docs/STORY-CATALOG.md) for all sixty titles, se
 - Local progress, seven-day summaries, goals, streaks, milestones, and a saved-word collection.
 - Library search, unread and favorite shelves, and adult-authored passages of 40–500 words with three authored questions.
 - Up to eight local nickname profiles, reader-specific comfort preferences, and a device PIN for the parent area.
-- Paper, cream, and night reading themes; font, size, spacing, sentence focus, pause controls, and narration highlighting when the voice engine supplies word-boundary events.
+- Paper, cream, and night reading themes; font, size, spacing, sentence focus, pause controls, and word highlighting synced to the recordings.
 - Browser CSV download or native sharing of a progress summary.
 
-The current voice layer uses OS/browser speech recognition and text-to-speech. It requires no AI-provider API key. Transcript matching supports highlighting; it is **not validated pronunciation assessment or words-correct-per-minute measurement**. There is no semantic spoken-answer grading, conversational LLM backend, authenticated parent account, cross-device sync, notification service, teacher roster, licensed full catalog, or offline web cache.
+The app plays each library story from its bundled narration. Sentence focus, tap-to-seek and quiz clues reuse the same recording. [Audio playback](docs/RECORDED-AUDIO.md) also covers practice, games and word help. Family-written stories remain available to read together without automated narration. Optional listening uses OS/browser speech recognition. It requires no AI-provider API key. Transcript matching supports highlighting; it is **not validated pronunciation assessment or words-correct-per-minute measurement**. There is no semantic spoken-answer grading, conversational LLM backend, authenticated parent account, cross-device sync, notification service, teacher roster, licensed full catalog, or offline web cache.
 
 The [parity and improvements specification](docs/READABILITY-PARITY-AND-IMPROVEMENTS.md) documents Readability's existing strengths, reported frustrations, proposed improvements, and remaining production work. It does not claim that this prototype already has every competitor feature.
 
@@ -80,4 +81,4 @@ Clearing app/browser data removes local records. CSV is a summary, not a restora
 
 Development stays in this Git-backed project. Start with `App.tsx`, `src/ReaderScreen.tsx`, `src/PracticeScreen.tsx`, `src/learning-plan.ts`, and `src/useAppData.ts`; the full file guide is in the handoff.
 
-The library displays twelve covers per page to bound image loading. Search scans all sixty passages and ignores accent marks. All artwork is packaged with the native source; the browser preview still requires a connection.
+The library displays twelve covers per page to bound image loading. Search scans all 61 passages and ignores accent marks. All artwork is packaged with the native source; the browser preview still requires a connection.

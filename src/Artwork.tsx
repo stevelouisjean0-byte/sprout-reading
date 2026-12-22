@@ -25,6 +25,21 @@ export function SproutBuddy({size=160}:SizeProps) {
   return <Image source={require('../assets/illustrations/sprout-buddy-v2.png')} style={{width:size,height:size}} resizeMode="contain" {...decorative}/>;
 }
 
+/** Milo, Luna & Bibi group portrait, for badges and character-guided moments. */
+export function TrioArt({size=96}:{size?:number}) {
+  return <Image source={require('../assets/illustrations/trio-badge.jpg')} style={{width:size,height:size}} resizeMode="cover" {...decorative}/>;
+}
+
+/** Milo, Luna & Bibi at the storybook park gate, full-bleed welcome art. */
+export function TrioWelcomeHero({width,height}:{width:number;height:number}) {
+  return <Image source={require('../assets/illustrations/trio-welcome-hero.jpg')} style={{width,height}} resizeMode="cover" {...decorative}/>;
+}
+
+/** Milo, Luna & Bibi on the path by the reading tree, home banner art. */
+export function TrioHomeBanner() {
+  return <Image source={require('../assets/illustrations/trio-home-banner.jpg')} style={{width:'100%',height:'100%'}} resizeMode="cover" {...decorative}/>;
+}
+
 export function SproutLogo({ size = 36 }: SizeProps) {
   return <Svg width={size} height={size} viewBox="0 0 48 48" {...decorative}>
     <Rect width="48" height="48" rx="15" fill="#1B7850" />

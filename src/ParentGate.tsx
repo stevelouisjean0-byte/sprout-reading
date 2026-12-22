@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Crypto from 'expo-crypto';
 import { Icon } from './Artwork';
 import { Button, C, F, R, IconButton, Text } from './ui';
 
 type Lock = { salt: string; hash: string };
-type Props = { lock?: Lock; onSetup: (lock: Lock) => void; onUnlock: () => void; onCancel: () => void };
+type Props = { explainListening?: boolean; lock?: Lock; onSetup: (lock: Lock) => void; onUnlock: () => void; onCancel: () => void };
 const validPin = (pin: string) => /^\d{4,6}$/.test(pin);
 // In-memory friction survives closing and reopening this modal; it is not account security.
 let attempts = { lockHash: '', failures: 0, until: 0 };
@@ -33,7 +33,10 @@ export async function verifyParentPin(pin: string, lock: Lock): Promise<boolean>
   return different === 0;
 }
 
-export function ParentGate({ lock, onSetup, onUnlock, onCancel }: Props) {
+export function ParentGate({ explainListening, lock, onSetup, onUnlock, onCancel }: Props) {
+  const [introduction, setIntroduction] = useState(!!explainListening);
+  const {width, height, fontScale} = useWindowDimensions();
+  const compact = width < 500 || height / fontScale < 780;
   const setup = !lock;
   const [pin, setPin] = useState('');
   const [confirmation, setConfirmation] = useState('');
@@ -106,10 +109,16 @@ export function ParentGate({ lock, onSetup, onUnlock, onCancel }: Props) {
   return <Modal visible transparent animationType="fade" onRequestClose={cancel}>
     <SafeAreaView edges={['top', 'bottom']} style={g.backdrop}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={g.scroll}>
+        <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
+          contentContainerStyle={[g.scroll, compact && { padding: 12 }]}>
           <View accessibilityViewIsModal style={g.panel}>
             <View style={g.header}><View style={g.headerLabel}><Icon name="lock" size={19} color={C.green}/><Text style={g.overline}>Parent access</Text></View><IconButton name="close" label="Back to reading" onPress={cancel} style={g.close}/></View>
-            <View style={g.content}>
+            {introduction ? <View style={[g.content, compact && g.compact]}>
+              <Text accessibilityRole="header" style={g.title}>Want to read aloud?</Text>
+              <Text style={g.description}>You can keep reading without a microphone. To let Sprout listen while you read, hand this device to a grown-up.</Text>
+              <Button label="Keep reading" icon="book" onPress={cancel}/>
+              <Button label="I’m a grown-up" secondary onPress={() => setIntroduction(false)}/>
+            </View> : <View style={[g.content, compact && g.compact]}>
               <View style={{ gap: 12 }}><Text style={g.title}>{setup ? 'Set your parent PIN' : 'Enter your parent PIN'}</Text><Text style={g.description}>{setup ? 'Choose 4–6 digits to keep reader settings in your hands.' : 'Open your readers’ settings and progress on this device.'}</Text></View>
               <View style={g.field}><Text style={g.label}>{setup ? 'Choose a 4–6 digit PIN' : 'Your parent PIN'}</Text>
                 <TextInput accessibilityLabel={setup ? 'Create grown-up PIN, 4 to 6 digits' : 'Enter grown-up PIN'}
@@ -123,14 +132,13 @@ export function ParentGate({ lock, onSetup, onUnlock, onCancel }: Props) {
                   onChangeText={value => { setConfirmation(value.replace(/\D/g, '').slice(0, 6)); setError(''); }}
                   secureTextEntry keyboardType="number-pad" maxLength={6} editable={!disabled} autoCorrect={false} autoCapitalize="none"
                   autoComplete="off" importantForAutofill="no" returnKeyType="done" style={g.input} onSubmitEditing={() => void submit()}/>
-                <Text style={g.caption}>Keep this PIN somewhere you can find it. You’ll need it to open the parent area on this device.</Text>
+                <Text style={g.caption}>Keep your PIN somewhere safe. It only works on this device.</Text>
               </View>}
               {(error !== '' || remaining > 0) && <View style={g.notice}><Text accessibilityLiveRegion="polite" style={g.noticeText}>{remaining > 0 ? 'Please wait ' + remaining + ' seconds before trying again.' : error}</Text></View>}
               <View style={{ gap: 5 }}><Button label={busy ? (setup ? 'Setting PIN…' : 'Checking PIN…') : setup ? 'Set PIN and continue' : 'Open parent area'} icon="lock"
                 disabled={disabled || !validPin(pin) || (setup && !validPin(confirmation))} onPress={() => void submit()}/>
                 <Button quiet label="Back to reading" onPress={cancel}/></View>
-              <Text style={g.footer}>This device PIN is not a parent account.</Text>
-            </View>
+            </View>}
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -139,20 +147,20 @@ export function ParentGate({ lock, onSetup, onUnlock, onCancel }: Props) {
 }
 const g = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(11,30,24,.42)' },
-  scroll: { flexGrow: 1, justifyContent: 'center', padding: 20 },
-  panel: { width: '100%', maxWidth: 440, alignSelf: 'center', borderRadius: R.xl, backgroundColor: C.white, overflow: 'hidden', borderWidth: 1, borderColor: C.line },
+  scroll: { flexGrow: 1, padding: 20 },
+  panel: { flexShrink: 0, marginVertical: 'auto', width: '100%', maxWidth: 440, alignSelf: 'center', borderRadius: R.xl, backgroundColor: C.white, borderWidth: 1, borderColor: C.line },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 26, paddingRight: 14, paddingVertical: 12, borderBottomWidth: 1, borderColor: C.line },
-  headerLabel: { flexDirection: 'row', alignItems: 'center', gap: 9 },
-  overline: { fontFamily: F.ui, fontSize: 14, lineHeight: 21, color: C.green, fontWeight: '800' },
+  headerLabel: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 9 },
+  overline: { flexShrink: 1, fontFamily: F.ui, fontSize: 14, lineHeight: 21, color: C.green, fontWeight: '800' },
   close: { width: 44, height: 44, borderWidth: 0, borderRadius: 22, backgroundColor: C.sand },
   content: { paddingHorizontal: 26, paddingTop: 29, paddingBottom: 23, gap: 25 },
+  compact: { paddingHorizontal: 17, paddingTop: 16, paddingBottom: 14, gap: 14 },
   title: { fontFamily: F.display, fontSize: 28, lineHeight: 35, fontWeight: '400', color: C.ink },
   description: { fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: C.muted },
   field: { gap: 10 },
   label: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, fontWeight: '800', color: C.ink },
-  input: { minHeight: 64, borderRadius: R.md, borderWidth: 1.5, borderColor: C.line, backgroundColor: C.paper, paddingHorizontal: 18, paddingVertical: 14, fontFamily: F.ui, fontSize: 25, letterSpacing: 12, textAlign: 'center', color: C.ink },
+  input: { minHeight: 52, borderRadius: R.md, borderWidth: 1.5, borderColor: C.line, backgroundColor: C.paper, paddingHorizontal: 18, paddingVertical: 10, fontFamily: F.ui, fontSize: 23, letterSpacing: 7, textAlign: 'center', color: C.ink },
   caption: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted },
   notice: { backgroundColor: C.coralTint, padding: 14, borderRadius: R.md },
   noticeText: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, fontWeight: '700', color: C.coralInk },
-  footer: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted, paddingTop: 17, borderTopWidth: 1, borderColor: C.line },
 });

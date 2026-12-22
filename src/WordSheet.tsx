@@ -5,9 +5,11 @@ import type { Vocabulary, Settings } from './types';
 import { readerPalette, readerFontFamily } from './ReadingComfortSheet';
 import { Icon } from './Artwork';
 import { Button, F, R, IconButton, Text } from './ui';
+import { recordedWord } from './spoken-library';
 import { useReadingVoice } from './useReadingVoice';
 
 type Props = {
+  storyId: string;
   settings: Settings;
   saveError: boolean;
   word: Vocabulary;
@@ -18,13 +20,14 @@ type Props = {
   onClose: () => void;
 };
 
-export function WordSheet({ settings, saveError, word, curated, saved, rate, onSave, onClose }: Props) {
+export function WordSheet({ storyId, settings, saveError, word, curated, saved, rate, onSave, onClose }: Props) {
   const { width } = useWindowDimensions();
   const palette = readerPalette(settings.theme);
   const size = Math.max(20, Math.min(34, settings.textSize));
   const prose = { color: palette.ink, fontFamily: readerFontFamily(settings.font), fontSize: size, lineHeight: size * (settings.lineSpacing ?? 1.55), letterSpacing: settings.letterSpacing ?? .2 };
   const compact = width < 600;
   const voice = useReadingVoice(`word:${word.word}`);
+  const recording = recordedWord(word.word, storyId);
   const close = () => { voice.reset(); onClose(); };
 
   return <Modal visible transparent animationType="fade" onRequestClose={close}>
@@ -37,11 +40,11 @@ export function WordSheet({ settings, saveError, word, curated, saved, rate, onS
         </View>
         <ScrollView contentContainerStyle={{ paddingHorizontal: compact ? 20 : 30, paddingTop: 4, paddingBottom: 28 }}>
           <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: 42, lineHeight: 51, color: palette.ink, marginBottom: 12 }}>{word.word}</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel={voice.speaking ? 'Hear this word again' : 'Hear this word'} onPress={() => void voice.speak(word.word, rate)}
+          {recording ? <Pressable accessibilityRole="button" accessibilityLabel={voice.speaking ? 'Hear this word again' : 'Hear this word'} onPress={() => void voice.playRecording([recording], rate)}
             style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 9, alignSelf: 'flex-start', minHeight: 48, paddingLeft: 14, paddingRight: 18, borderRadius: 24, backgroundColor: palette.soft, opacity: pressed ? .65 : 1 })}>
             <Icon name="volume" size={20} color={palette.accent} weight={2.3}/>
             <Text style={{ fontFamily: F.display, fontSize: 16, lineHeight: 22, fontWeight: '600', color: palette.accent }}>{voice.speaking ? 'Hear it again' : 'Hear this word'}</Text>
-          </Pressable>
+          </Pressable> : <Text style={{ ...prose, color: palette.muted }}>Try reading this word together. It has no recording yet.</Text>}
           <View style={{ marginTop: 14, paddingTop: 16, borderTopWidth: 1, borderColor: palette.line, gap: 10 }}>
             {curated && <Text style={{ fontFamily: F.ui, fontSize: 14, fontWeight: '800', color: palette.muted }}>What it means</Text>}
             <Text style={prose}>{word.definition}</Text>

@@ -1,0 +1,856 @@
+{
+ "storyId": "a-letter-for-grandpa",
+ "duration": 56.9,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 11.38,
+   "words": [
+    {
+     "word": "Ada",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "word": "sat",
+     "start": 0.2,
+     "end": 0.5
+    },
+    {
+     "word": "by",
+     "start": 0.5,
+     "end": 0.72
+    },
+    {
+     "word": "her",
+     "start": 0.72,
+     "end": 0.84
+    },
+    {
+     "word": "bedroom",
+     "start": 0.84,
+     "end": 1.1
+    },
+    {
+     "word": "window",
+     "start": 1.1,
+     "end": 1.44
+    },
+    {
+     "word": "in",
+     "start": 1.44,
+     "end": 1.68
+    },
+    {
+     "word": "London",
+     "start": 1.68,
+     "end": 1.96
+    },
+    {
+     "word": "with",
+     "start": 1.96,
+     "end": 2.32
+    },
+    {
+     "word": "a",
+     "start": 2.32,
+     "end": 2.58
+    },
+    {
+     "word": "blank",
+     "start": 2.58,
+     "end": 2.86
+    },
+    {
+     "word": "sheet",
+     "start": 2.86,
+     "end": 3.2
+    },
+    {
+     "word": "of",
+     "start": 3.2,
+     "end": 3.34
+    },
+    {
+     "word": "paper.",
+     "start": 3.34,
+     "end": 3.6
+    },
+    {
+     "word": "She",
+     "start": 4.2,
+     "end": 4.38
+    },
+    {
+     "word": "wanted",
+     "start": 4.38,
+     "end": 4.58
+    },
+    {
+     "word": "to",
+     "start": 4.58,
+     "end": 4.78
+    },
+    {
+     "word": "tell",
+     "start": 4.78,
+     "end": 4.9
+    },
+    {
+     "word": "her",
+     "start": 4.9,
+     "end": 5.06
+    },
+    {
+     "word": "grandfather",
+     "start": 5.06,
+     "end": 5.52
+    },
+    {
+     "word": "in",
+     "start": 5.52,
+     "end": 5.98
+    },
+    {
+     "word": "Ibadan",
+     "start": 5.98,
+     "end": 6.42
+    },
+    {
+     "word": "about",
+     "start": 6.42,
+     "end": 6.92
+    },
+    {
+     "word": "her",
+     "start": 6.92,
+     "end": 7.16
+    },
+    {
+     "word": "new",
+     "start": 7.16,
+     "end": 7.44
+    },
+    {
+     "word": "school",
+     "start": 7.44,
+     "end": 7.68
+    },
+    {
+     "word": "garden.",
+     "start": 7.68,
+     "end": 8.04
+    },
+    {
+     "word": "Her",
+     "start": 8.78,
+     "end": 8.98
+    },
+    {
+     "word": "first",
+     "start": 8.98,
+     "end": 9.22
+    },
+    {
+     "word": "sentence",
+     "start": 9.22,
+     "end": 9.56
+    },
+    {
+     "word": "was",
+     "start": 9.56,
+     "end": 9.8
+    },
+    {
+     "word": "simply,",
+     "start": 9.8,
+     "end": 10.16
+    },
+    {
+     "word": "\u201cIt",
+     "start": 10.84,
+     "end": 10.9
+    },
+    {
+     "word": "is",
+     "start": 10.9,
+     "end": 11.06
+    },
+    {
+     "word": "nice.\u201d",
+     "start": 11.06,
+     "end": 11.38
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 12.28,
+   "end": 25.52,
+   "words": [
+    {
+     "word": "She",
+     "start": 12.28,
+     "end": 12.5
+    },
+    {
+     "word": "read",
+     "start": 12.5,
+     "end": 12.66
+    },
+    {
+     "word": "it",
+     "start": 12.66,
+     "end": 12.78
+    },
+    {
+     "word": "aloud",
+     "start": 12.78,
+     "end": 13.1
+    },
+    {
+     "word": "and",
+     "start": 13.1,
+     "end": 13.42
+    },
+    {
+     "word": "frowned.",
+     "start": 13.42,
+     "end": 13.98
+    },
+    {
+     "word": "Grandpa",
+     "start": 14.56,
+     "end": 14.72
+    },
+    {
+     "word": "would",
+     "start": 14.72,
+     "end": 15.06
+    },
+    {
+     "word": "not",
+     "start": 15.06,
+     "end": 15.42
+    },
+    {
+     "word": "know",
+     "start": 15.42,
+     "end": 15.78
+    },
+    {
+     "word": "what",
+     "start": 15.78,
+     "end": 16.0
+    },
+    {
+     "word": "\u201cnice\u201d",
+     "start": 16.0,
+     "end": 16.5
+    },
+    {
+     "word": "looked",
+     "start": 16.5,
+     "end": 16.98
+    },
+    {
+     "word": "like.",
+     "start": 16.98,
+     "end": 17.32
+    },
+    {
+     "word": "Ada",
+     "start": 18.06,
+     "end": 18.32
+    },
+    {
+     "word": "closed",
+     "start": 18.32,
+     "end": 18.64
+    },
+    {
+     "word": "her",
+     "start": 18.64,
+     "end": 18.86
+    },
+    {
+     "word": "eyes",
+     "start": 18.86,
+     "end": 19.2
+    },
+    {
+     "word": "and",
+     "start": 19.2,
+     "end": 19.44
+    },
+    {
+     "word": "remembered",
+     "start": 19.44,
+     "end": 19.94
+    },
+    {
+     "word": "the",
+     "start": 19.94,
+     "end": 20.2
+    },
+    {
+     "word": "garden",
+     "start": 20.2,
+     "end": 20.52
+    },
+    {
+     "word": "after",
+     "start": 20.52,
+     "end": 20.84
+    },
+    {
+     "word": "rain:",
+     "start": 20.84,
+     "end": 21.18
+    },
+    {
+     "word": "wet",
+     "start": 21.78,
+     "end": 22.12
+    },
+    {
+     "word": "leaves,",
+     "start": 22.12,
+     "end": 22.64
+    },
+    {
+     "word": "dark",
+     "start": 22.9,
+     "end": 23.12
+    },
+    {
+     "word": "soil,",
+     "start": 23.12,
+     "end": 23.5
+    },
+    {
+     "word": "and",
+     "start": 23.88,
+     "end": 23.98
+    },
+    {
+     "word": "a",
+     "start": 23.98,
+     "end": 24.24
+    },
+    {
+     "word": "robin",
+     "start": 24.24,
+     "end": 24.74
+    },
+    {
+     "word": "beside",
+     "start": 24.74,
+     "end": 25.02
+    },
+    {
+     "word": "the",
+     "start": 25.02,
+     "end": 25.26
+    },
+    {
+     "word": "fence.",
+     "start": 25.26,
+     "end": 25.52
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 26.22,
+   "end": 36.26,
+   "words": [
+    {
+     "word": "She",
+     "start": 26.22,
+     "end": 26.5
+    },
+    {
+     "word": "added",
+     "start": 26.5,
+     "end": 26.7
+    },
+    {
+     "word": "those",
+     "start": 26.7,
+     "end": 26.92
+    },
+    {
+     "word": "details.",
+     "start": 26.92,
+     "end": 27.36
+    },
+    {
+     "word": "Then",
+     "start": 28.0,
+     "end": 28.28
+    },
+    {
+     "word": "she",
+     "start": 28.28,
+     "end": 28.48
+    },
+    {
+     "word": "described",
+     "start": 28.48,
+     "end": 28.88
+    },
+    {
+     "word": "the",
+     "start": 28.88,
+     "end": 29.08
+    },
+    {
+     "word": "curved",
+     "start": 29.08,
+     "end": 29.48
+    },
+    {
+     "word": "path",
+     "start": 29.48,
+     "end": 29.94
+    },
+    {
+     "word": "that",
+     "start": 29.94,
+     "end": 30.3
+    },
+    {
+     "word": "led",
+     "start": 30.3,
+     "end": 30.52
+    },
+    {
+     "word": "to",
+     "start": 30.52,
+     "end": 30.68
+    },
+    {
+     "word": "the",
+     "start": 30.68,
+     "end": 30.78
+    },
+    {
+     "word": "vegetable",
+     "start": 30.78,
+     "end": 31.06
+    },
+    {
+     "word": "beds.",
+     "start": 31.06,
+     "end": 31.44
+    },
+    {
+     "word": "In",
+     "start": 32.0,
+     "end": 32.26
+    },
+    {
+     "word": "one",
+     "start": 32.26,
+     "end": 32.46
+    },
+    {
+     "word": "corner,",
+     "start": 32.46,
+     "end": 32.78
+    },
+    {
+     "word": "her",
+     "start": 33.12,
+     "end": 33.24
+    },
+    {
+     "word": "class",
+     "start": 33.24,
+     "end": 33.58
+    },
+    {
+     "word": "had",
+     "start": 33.58,
+     "end": 33.74
+    },
+    {
+     "word": "placed",
+     "start": 33.74,
+     "end": 34.08
+    },
+    {
+     "word": "a",
+     "start": 34.08,
+     "end": 34.24
+    },
+    {
+     "word": "bench",
+     "start": 34.24,
+     "end": 34.68
+    },
+    {
+     "word": "where",
+     "start": 34.68,
+     "end": 34.96
+    },
+    {
+     "word": "they",
+     "start": 34.96,
+     "end": 35.1
+    },
+    {
+     "word": "could",
+     "start": 35.1,
+     "end": 35.28
+    },
+    {
+     "word": "sit",
+     "start": 35.28,
+     "end": 35.66
+    },
+    {
+     "word": "and",
+     "start": 35.66,
+     "end": 35.92
+    },
+    {
+     "word": "read.",
+     "start": 35.92,
+     "end": 36.26
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 37.1,
+   "end": 45.2,
+   "words": [
+    {
+     "word": "Ada",
+     "start": 37.1,
+     "end": 37.32
+    },
+    {
+     "word": "drew",
+     "start": 37.32,
+     "end": 37.56
+    },
+    {
+     "word": "a",
+     "start": 37.56,
+     "end": 37.68
+    },
+    {
+     "word": "small",
+     "start": 37.68,
+     "end": 37.98
+    },
+    {
+     "word": "plan",
+     "start": 37.98,
+     "end": 38.36
+    },
+    {
+     "word": "beneath",
+     "start": 38.36,
+     "end": 38.68
+    },
+    {
+     "word": "her",
+     "start": 38.68,
+     "end": 38.86
+    },
+    {
+     "word": "letter.",
+     "start": 38.86,
+     "end": 39.08
+    },
+    {
+     "word": "She",
+     "start": 39.64,
+     "end": 39.8
+    },
+    {
+     "word": "marked",
+     "start": 39.8,
+     "end": 40.0
+    },
+    {
+     "word": "the",
+     "start": 40.0,
+     "end": 40.16
+    },
+    {
+     "word": "bench",
+     "start": 40.16,
+     "end": 40.44
+    },
+    {
+     "word": "with",
+     "start": 40.44,
+     "end": 40.58
+    },
+    {
+     "word": "a",
+     "start": 40.58,
+     "end": 40.7
+    },
+    {
+     "word": "star",
+     "start": 40.7,
+     "end": 41.0
+    },
+    {
+     "word": "and",
+     "start": 41.0,
+     "end": 41.46
+    },
+    {
+     "word": "added",
+     "start": 41.46,
+     "end": 41.82
+    },
+    {
+     "word": "a",
+     "start": 41.82,
+     "end": 41.94
+    },
+    {
+     "word": "question:",
+     "start": 41.94,
+     "end": 42.3
+    },
+    {
+     "word": "\u201cWhat",
+     "start": 43.08,
+     "end": 43.2
+    },
+    {
+     "word": "can",
+     "start": 43.2,
+     "end": 43.4
+    },
+    {
+     "word": "you",
+     "start": 43.4,
+     "end": 43.7
+    },
+    {
+     "word": "see",
+     "start": 43.7,
+     "end": 43.96
+    },
+    {
+     "word": "from",
+     "start": 43.96,
+     "end": 44.2
+    },
+    {
+     "word": "your",
+     "start": 44.2,
+     "end": 44.52
+    },
+    {
+     "word": "window",
+     "start": 44.52,
+     "end": 44.86
+    },
+    {
+     "word": "today?\u201d",
+     "start": 44.86,
+     "end": 45.2
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 45.92,
+   "end": 56.9,
+   "words": [
+    {
+     "word": "Before",
+     "start": 45.92,
+     "end": 46.22
+    },
+    {
+     "word": "putting",
+     "start": 46.22,
+     "end": 46.5
+    },
+    {
+     "word": "the",
+     "start": 46.5,
+     "end": 46.68
+    },
+    {
+     "word": "letter",
+     "start": 46.68,
+     "end": 46.86
+    },
+    {
+     "word": "in",
+     "start": 46.86,
+     "end": 47.04
+    },
+    {
+     "word": "an",
+     "start": 47.04,
+     "end": 47.18
+    },
+    {
+     "word": "envelope,",
+     "start": 47.18,
+     "end": 47.56
+    },
+    {
+     "word": "she",
+     "start": 47.68,
+     "end": 47.94
+    },
+    {
+     "word": "read",
+     "start": 47.94,
+     "end": 48.2
+    },
+    {
+     "word": "it",
+     "start": 48.2,
+     "end": 48.34
+    },
+    {
+     "word": "to",
+     "start": 48.34,
+     "end": 48.48
+    },
+    {
+     "word": "Dad.",
+     "start": 48.48,
+     "end": 48.7
+    },
+    {
+     "word": "This",
+     "start": 49.36,
+     "end": 49.6
+    },
+    {
+     "word": "time,",
+     "start": 49.6,
+     "end": 49.94
+    },
+    {
+     "word": "the",
+     "start": 50.14,
+     "end": 50.26
+    },
+    {
+     "word": "garden",
+     "start": 50.26,
+     "end": 50.56
+    },
+    {
+     "word": "seemed",
+     "start": 50.56,
+     "end": 50.88
+    },
+    {
+     "word": "to",
+     "start": 50.88,
+     "end": 51.08
+    },
+    {
+     "word": "fill",
+     "start": 51.08,
+     "end": 51.4
+    },
+    {
+     "word": "the",
+     "start": 51.4,
+     "end": 51.64
+    },
+    {
+     "word": "room.",
+     "start": 51.64,
+     "end": 52.0
+    },
+    {
+     "word": "Ada",
+     "start": 52.54,
+     "end": 52.86
+    },
+    {
+     "word": "hoped",
+     "start": 52.86,
+     "end": 53.2
+    },
+    {
+     "word": "Grandpa\u2019s",
+     "start": 53.2,
+     "end": 53.76
+    },
+    {
+     "word": "reply",
+     "start": 53.76,
+     "end": 54.1
+    },
+    {
+     "word": "would",
+     "start": 54.1,
+     "end": 54.4
+    },
+    {
+     "word": "bring",
+     "start": 54.4,
+     "end": 54.82
+    },
+    {
+     "word": "a",
+     "start": 54.82,
+     "end": 54.94
+    },
+    {
+     "word": "little",
+     "start": 54.94,
+     "end": 55.26
+    },
+    {
+     "word": "of",
+     "start": 55.26,
+     "end": 55.5
+    },
+    {
+     "word": "his",
+     "start": 55.5,
+     "end": 55.66
+    },
+    {
+     "word": "own",
+     "start": 55.66,
+     "end": 55.92
+    },
+    {
+     "word": "day",
+     "start": 55.92,
+     "end": 56.24
+    },
+    {
+     "word": "back",
+     "start": 56.24,
+     "end": 56.5
+    },
+    {
+     "word": "to",
+     "start": 56.5,
+     "end": 56.72
+    },
+    {
+     "word": "her.",
+     "start": 56.72,
+     "end": 56.9
+    }
+   ]
+  }
+ ]
+}

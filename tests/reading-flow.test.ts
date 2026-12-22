@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readingSentences, readingStep, pagePosition, sentenceAt, formatMinutes, readingTime } from '../src/reading-flow.ts';
+import { readingClockRuns, readingSentences, readingStep, pagePosition, sentenceAt, formatMinutes, readingTime } from '../src/reading-flow.ts';
 import { storyMatches } from '../src/reading-engine.ts';
 import { copyAppData, createDefaultData, validateAppData, validCustomStory } from '../src/data-schema.ts';
 import type { Story } from '../src/types.ts';
@@ -86,4 +86,14 @@ test('custom story admission follows local save limits', () => {
   assert.equal(validCustomStory(story), true);
   assert.equal(validCustomStory({...story, paragraphs:[...story.paragraphs, 'Another.']}), false);
   assert.equal(validCustomStory({...story, title:'Bad\ntitle'}), false);
+});
+
+test('reading time excludes overlays, transitions, permissions and playback', () => {
+  const reading = {paused:false, comfortOpen:false, takingBreak:false, active:true, anySpeaking:false, busy:false, requesting:false};
+  assert.ok(readingClockRuns('reading',reading));
+  for (const flag of Object.keys(reading) as (keyof typeof reading)[]) {
+    assert.equal(readingClockRuns('reading',{...reading,[flag]:!reading[flag]}),false,flag);
+  }
+  assert.equal(readingClockRuns('quiz',reading),false);
+  assert.equal(readingClockRuns('result',reading),false);
 });

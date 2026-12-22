@@ -1,0 +1,1323 @@
+{
+ "storyId": "stars-over-the-desert",
+ "duration": 102.52,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 17.24,
+   "words": [
+    {
+     "word": "Picture",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "word": "a",
+     "start": 0.28,
+     "end": 0.54
+    },
+    {
+     "word": "child",
+     "start": 0.54,
+     "end": 0.86
+    },
+    {
+     "word": "and",
+     "start": 0.86,
+     "end": 1.34
+    },
+    {
+     "word": "a",
+     "start": 1.34,
+     "end": 1.54
+    },
+    {
+     "word": "local",
+     "start": 1.54,
+     "end": 1.8
+    },
+    {
+     "word": "astronomy",
+     "start": 1.8,
+     "end": 2.32
+    },
+    {
+     "word": "guide",
+     "start": 2.32,
+     "end": 2.66
+    },
+    {
+     "word": "at",
+     "start": 2.66,
+     "end": 2.96
+    },
+    {
+     "word": "a",
+     "start": 2.96,
+     "end": 3.1
+    },
+    {
+     "word": "safe",
+     "start": 3.1,
+     "end": 3.48
+    },
+    {
+     "word": "viewing",
+     "start": 3.48,
+     "end": 3.76
+    },
+    {
+     "word": "site",
+     "start": 3.76,
+     "end": 4.14
+    },
+    {
+     "word": "in",
+     "start": 4.14,
+     "end": 4.34
+    },
+    {
+     "word": "Namibia.",
+     "start": 4.34,
+     "end": 4.84
+    },
+    {
+     "word": "On",
+     "start": 5.36,
+     "end": 5.46
+    },
+    {
+     "word": "a",
+     "start": 5.46,
+     "end": 5.58
+    },
+    {
+     "word": "clear",
+     "start": 5.58,
+     "end": 5.8
+    },
+    {
+     "word": "night,",
+     "start": 5.8,
+     "end": 6.16
+    },
+    {
+     "word": "far",
+     "start": 6.62,
+     "end": 6.82
+    },
+    {
+     "word": "from",
+     "start": 6.82,
+     "end": 7.18
+    },
+    {
+     "word": "bright",
+     "start": 7.18,
+     "end": 7.58
+    },
+    {
+     "word": "artificial",
+     "start": 7.58,
+     "end": 8.04
+    },
+    {
+     "word": "lights,",
+     "start": 8.04,
+     "end": 8.5
+    },
+    {
+     "word": "faint",
+     "start": 9.08,
+     "end": 9.22
+    },
+    {
+     "word": "stars",
+     "start": 9.22,
+     "end": 9.58
+    },
+    {
+     "word": "become",
+     "start": 9.58,
+     "end": 9.92
+    },
+    {
+     "word": "easier",
+     "start": 9.92,
+     "end": 10.44
+    },
+    {
+     "word": "to",
+     "start": 10.44,
+     "end": 10.64
+    },
+    {
+     "word": "see.",
+     "start": 10.64,
+     "end": 10.88
+    },
+    {
+     "word": "Darkness",
+     "start": 11.48,
+     "end": 11.88
+    },
+    {
+     "word": "does",
+     "start": 11.88,
+     "end": 12.22
+    },
+    {
+     "word": "not",
+     "start": 12.22,
+     "end": 12.58
+    },
+    {
+     "word": "create",
+     "start": 12.58,
+     "end": 12.92
+    },
+    {
+     "word": "more",
+     "start": 12.92,
+     "end": 13.3
+    },
+    {
+     "word": "stars.",
+     "start": 13.3,
+     "end": 13.78
+    },
+    {
+     "word": "It",
+     "start": 14.32,
+     "end": 14.42
+    },
+    {
+     "word": "reveals",
+     "start": 14.42,
+     "end": 14.9
+    },
+    {
+     "word": "light",
+     "start": 14.9,
+     "end": 15.36
+    },
+    {
+     "word": "that",
+     "start": 15.36,
+     "end": 15.72
+    },
+    {
+     "word": "a",
+     "start": 15.72,
+     "end": 15.94
+    },
+    {
+     "word": "bright",
+     "start": 15.94,
+     "end": 16.24
+    },
+    {
+     "word": "sky",
+     "start": 16.24,
+     "end": 16.52
+    },
+    {
+     "word": "can",
+     "start": 16.52,
+     "end": 16.84
+    },
+    {
+     "word": "hide.",
+     "start": 16.84,
+     "end": 17.24
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 17.86,
+   "end": 33.76,
+   "words": [
+    {
+     "word": "Light",
+     "start": 17.86,
+     "end": 18.06
+    },
+    {
+     "word": "from",
+     "start": 18.06,
+     "end": 18.38
+    },
+    {
+     "word": "streets",
+     "start": 18.38,
+     "end": 18.92
+    },
+    {
+     "word": "and",
+     "start": 18.92,
+     "end": 19.16
+    },
+    {
+     "word": "buildings",
+     "start": 19.16,
+     "end": 19.52
+    },
+    {
+     "word": "can",
+     "start": 19.52,
+     "end": 19.94
+    },
+    {
+     "word": "scatter",
+     "start": 19.94,
+     "end": 20.46
+    },
+    {
+     "word": "through",
+     "start": 20.46,
+     "end": 20.7
+    },
+    {
+     "word": "the",
+     "start": 20.7,
+     "end": 20.84
+    },
+    {
+     "word": "atmosphere,",
+     "start": 20.84,
+     "end": 21.34
+    },
+    {
+     "word": "producing",
+     "start": 21.66,
+     "end": 22.12
+    },
+    {
+     "word": "a",
+     "start": 22.12,
+     "end": 22.38
+    },
+    {
+     "word": "glow",
+     "start": 22.38,
+     "end": 22.78
+    },
+    {
+     "word": "called",
+     "start": 22.78,
+     "end": 23.18
+    },
+    {
+     "word": "light",
+     "start": 23.18,
+     "end": 23.48
+    },
+    {
+     "word": "pollution.",
+     "start": 23.48,
+     "end": 23.9
+    },
+    {
+     "word": "That",
+     "start": 24.54,
+     "end": 24.74
+    },
+    {
+     "word": "glow",
+     "start": 24.74,
+     "end": 25.1
+    },
+    {
+     "word": "makes",
+     "start": 25.1,
+     "end": 25.48
+    },
+    {
+     "word": "faint",
+     "start": 25.48,
+     "end": 25.86
+    },
+    {
+     "word": "objects",
+     "start": 25.86,
+     "end": 26.3
+    },
+    {
+     "word": "harder",
+     "start": 26.3,
+     "end": 26.8
+    },
+    {
+     "word": "to",
+     "start": 26.8,
+     "end": 27.02
+    },
+    {
+     "word": "notice.",
+     "start": 27.02,
+     "end": 27.32
+    },
+    {
+     "word": "Even",
+     "start": 27.8,
+     "end": 28.16
+    },
+    {
+     "word": "without",
+     "start": 28.16,
+     "end": 28.48
+    },
+    {
+     "word": "a",
+     "start": 28.48,
+     "end": 28.66
+    },
+    {
+     "word": "telescope,",
+     "start": 28.66,
+     "end": 29.1
+    },
+    {
+     "word": "people",
+     "start": 29.56,
+     "end": 29.8
+    },
+    {
+     "word": "can",
+     "start": 29.8,
+     "end": 30.04
+    },
+    {
+     "word": "begin",
+     "start": 30.04,
+     "end": 30.54
+    },
+    {
+     "word": "exploring",
+     "start": 30.54,
+     "end": 31.04
+    },
+    {
+     "word": "the",
+     "start": 31.04,
+     "end": 31.22
+    },
+    {
+     "word": "sky",
+     "start": 31.22,
+     "end": 31.46
+    },
+    {
+     "word": "by",
+     "start": 31.46,
+     "end": 31.76
+    },
+    {
+     "word": "finding",
+     "start": 31.76,
+     "end": 32.22
+    },
+    {
+     "word": "a",
+     "start": 32.22,
+     "end": 32.44
+    },
+    {
+     "word": "suitable",
+     "start": 32.44,
+     "end": 32.88
+    },
+    {
+     "word": "dark",
+     "start": 32.88,
+     "end": 33.32
+    },
+    {
+     "word": "place.",
+     "start": 33.32,
+     "end": 33.76
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 34.5,
+   "end": 51.94,
+   "words": [
+    {
+     "word": "Not",
+     "start": 34.5,
+     "end": 34.72
+    },
+    {
+     "word": "every",
+     "start": 34.72,
+     "end": 35.16
+    },
+    {
+     "word": "star",
+     "start": 35.16,
+     "end": 35.44
+    },
+    {
+     "word": "looks",
+     "start": 35.44,
+     "end": 35.7
+    },
+    {
+     "word": "the",
+     "start": 35.7,
+     "end": 35.88
+    },
+    {
+     "word": "same.",
+     "start": 35.88,
+     "end": 36.18
+    },
+    {
+     "word": "Some",
+     "start": 36.7,
+     "end": 36.94
+    },
+    {
+     "word": "appear",
+     "start": 36.94,
+     "end": 37.38
+    },
+    {
+     "word": "brighter",
+     "start": 37.38,
+     "end": 37.78
+    },
+    {
+     "word": "than",
+     "start": 37.78,
+     "end": 38.02
+    },
+    {
+     "word": "others",
+     "start": 38.02,
+     "end": 38.38
+    },
+    {
+     "word": "because",
+     "start": 38.38,
+     "end": 38.7
+    },
+    {
+     "word": "of",
+     "start": 38.7,
+     "end": 38.98
+    },
+    {
+     "word": "differences",
+     "start": 38.98,
+     "end": 39.58
+    },
+    {
+     "word": "in",
+     "start": 39.58,
+     "end": 40.08
+    },
+    {
+     "word": "how",
+     "start": 40.08,
+     "end": 40.32
+    },
+    {
+     "word": "much",
+     "start": 40.32,
+     "end": 40.52
+    },
+    {
+     "word": "light",
+     "start": 40.52,
+     "end": 40.82
+    },
+    {
+     "word": "they",
+     "start": 40.82,
+     "end": 41.0
+    },
+    {
+     "word": "produce",
+     "start": 41.0,
+     "end": 41.46
+    },
+    {
+     "word": "and",
+     "start": 41.46,
+     "end": 41.82
+    },
+    {
+     "word": "how",
+     "start": 41.82,
+     "end": 42.12
+    },
+    {
+     "word": "far",
+     "start": 42.12,
+     "end": 42.44
+    },
+    {
+     "word": "away",
+     "start": 42.44,
+     "end": 42.66
+    },
+    {
+     "word": "they",
+     "start": 42.66,
+     "end": 42.94
+    },
+    {
+     "word": "are.",
+     "start": 42.94,
+     "end": 43.18
+    },
+    {
+     "word": "A",
+     "start": 43.76,
+     "end": 43.86
+    },
+    {
+     "word": "bright-looking",
+     "start": 43.86,
+     "end": 44.22
+    },
+    {
+     "word": "star",
+     "start": 44.5,
+     "end": 44.92
+    },
+    {
+     "word": "is",
+     "start": 44.92,
+     "end": 45.24
+    },
+    {
+     "word": "therefore",
+     "start": 45.24,
+     "end": 45.66
+    },
+    {
+     "word": "not",
+     "start": 45.66,
+     "end": 46.08
+    },
+    {
+     "word": "always",
+     "start": 46.08,
+     "end": 46.7
+    },
+    {
+     "word": "the",
+     "start": 46.7,
+     "end": 46.88
+    },
+    {
+     "word": "closest",
+     "start": 46.88,
+     "end": 47.42
+    },
+    {
+     "word": "star.",
+     "start": 47.42,
+     "end": 47.86
+    },
+    {
+     "word": "Appearance",
+     "start": 48.44,
+     "end": 49.0
+    },
+    {
+     "word": "offers",
+     "start": 49.0,
+     "end": 49.34
+    },
+    {
+     "word": "clues,",
+     "start": 49.34,
+     "end": 49.82
+    },
+    {
+     "word": "but",
+     "start": 49.82,
+     "end": 50.2
+    },
+    {
+     "word": "needs",
+     "start": 50.2,
+     "end": 50.62
+    },
+    {
+     "word": "careful",
+     "start": 50.62,
+     "end": 51.2
+    },
+    {
+     "word": "interpretation.",
+     "start": 51.2,
+     "end": 51.94
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 52.66,
+   "end": 68.44,
+   "words": [
+    {
+     "word": "Stars",
+     "start": 52.66,
+     "end": 53.02
+    },
+    {
+     "word": "can",
+     "start": 53.02,
+     "end": 53.38
+    },
+    {
+     "word": "also",
+     "start": 53.38,
+     "end": 53.76
+    },
+    {
+     "word": "have",
+     "start": 53.76,
+     "end": 53.98
+    },
+    {
+     "word": "different",
+     "start": 53.98,
+     "end": 54.26
+    },
+    {
+     "word": "colors.",
+     "start": 54.26,
+     "end": 54.7
+    },
+    {
+     "word": "Hotter",
+     "start": 55.32,
+     "end": 55.76
+    },
+    {
+     "word": "stars",
+     "start": 55.76,
+     "end": 56.0
+    },
+    {
+     "word": "can",
+     "start": 56.0,
+     "end": 56.42
+    },
+    {
+     "word": "look",
+     "start": 56.42,
+     "end": 56.62
+    },
+    {
+     "word": "blue",
+     "start": 56.62,
+     "end": 57.02
+    },
+    {
+     "word": "or",
+     "start": 57.02,
+     "end": 57.3
+    },
+    {
+     "word": "white,",
+     "start": 57.3,
+     "end": 57.7
+    },
+    {
+     "word": "while",
+     "start": 58.02,
+     "end": 58.4
+    },
+    {
+     "word": "cooler",
+     "start": 58.4,
+     "end": 58.78
+    },
+    {
+     "word": "stars",
+     "start": 58.78,
+     "end": 59.22
+    },
+    {
+     "word": "can",
+     "start": 59.22,
+     "end": 59.56
+    },
+    {
+     "word": "appear",
+     "start": 59.56,
+     "end": 59.98
+    },
+    {
+     "word": "orange",
+     "start": 59.98,
+     "end": 60.54
+    },
+    {
+     "word": "or",
+     "start": 60.54,
+     "end": 60.78
+    },
+    {
+     "word": "red.",
+     "start": 60.78,
+     "end": 61.1
+    },
+    {
+     "word": "The",
+     "start": 61.72,
+     "end": 61.88
+    },
+    {
+     "word": "colors",
+     "start": 61.88,
+     "end": 62.14
+    },
+    {
+     "word": "are",
+     "start": 62.14,
+     "end": 62.32
+    },
+    {
+     "word": "not",
+     "start": 62.32,
+     "end": 62.46
+    },
+    {
+     "word": "painted",
+     "start": 62.46,
+     "end": 63.02
+    },
+    {
+     "word": "onto",
+     "start": 63.02,
+     "end": 63.34
+    },
+    {
+     "word": "a",
+     "start": 63.34,
+     "end": 63.56
+    },
+    {
+     "word": "flat",
+     "start": 63.56,
+     "end": 63.86
+    },
+    {
+     "word": "sky;",
+     "start": 63.86,
+     "end": 64.2
+    },
+    {
+     "word": "they",
+     "start": 64.68,
+     "end": 64.9
+    },
+    {
+     "word": "are",
+     "start": 64.9,
+     "end": 65.0
+    },
+    {
+     "word": "connected",
+     "start": 65.0,
+     "end": 65.5
+    },
+    {
+     "word": "to",
+     "start": 65.5,
+     "end": 65.86
+    },
+    {
+     "word": "the",
+     "start": 65.86,
+     "end": 65.98
+    },
+    {
+     "word": "physical",
+     "start": 65.98,
+     "end": 66.48
+    },
+    {
+     "word": "properties",
+     "start": 66.48,
+     "end": 67.06
+    },
+    {
+     "word": "of",
+     "start": 67.06,
+     "end": 67.4
+    },
+    {
+     "word": "distant",
+     "start": 67.4,
+     "end": 67.82
+    },
+    {
+     "word": "suns.",
+     "start": 67.82,
+     "end": 68.44
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 69.12,
+   "end": 85.96,
+   "words": [
+    {
+     "word": "If",
+     "start": 69.12,
+     "end": 69.5
+    },
+    {
+     "word": "the",
+     "start": 69.5,
+     "end": 69.74
+    },
+    {
+     "word": "child",
+     "start": 69.74,
+     "end": 70.0
+    },
+    {
+     "word": "sketches",
+     "start": 70.0,
+     "end": 70.54
+    },
+    {
+     "word": "a",
+     "start": 70.54,
+     "end": 70.82
+    },
+    {
+     "word": "star's",
+     "start": 70.82,
+     "end": 71.28
+    },
+    {
+     "word": "position",
+     "start": 71.28,
+     "end": 71.72
+    },
+    {
+     "word": "above",
+     "start": 71.72,
+     "end": 71.96
+    },
+    {
+     "word": "the",
+     "start": 71.96,
+     "end": 72.16
+    },
+    {
+     "word": "horizon",
+     "start": 72.16,
+     "end": 72.68
+    },
+    {
+     "word": "and",
+     "start": 72.68,
+     "end": 72.98
+    },
+    {
+     "word": "checks",
+     "start": 72.98,
+     "end": 73.22
+    },
+    {
+     "word": "later,",
+     "start": 73.22,
+     "end": 73.64
+    },
+    {
+     "word": "it",
+     "start": 74.16,
+     "end": 74.32
+    },
+    {
+     "word": "may",
+     "start": 74.32,
+     "end": 74.62
+    },
+    {
+     "word": "appear",
+     "start": 74.62,
+     "end": 75.02
+    },
+    {
+     "word": "to",
+     "start": 75.02,
+     "end": 75.2
+    },
+    {
+     "word": "have",
+     "start": 75.2,
+     "end": 75.32
+    },
+    {
+     "word": "shifted.",
+     "start": 75.32,
+     "end": 75.74
+    },
+    {
+     "word": "Earth's",
+     "start": 76.48,
+     "end": 76.9
+    },
+    {
+     "word": "rotation",
+     "start": 76.9,
+     "end": 77.38
+    },
+    {
+     "word": "changes",
+     "start": 77.38,
+     "end": 78.14
+    },
+    {
+     "word": "the",
+     "start": 78.14,
+     "end": 78.4
+    },
+    {
+     "word": "direction",
+     "start": 78.4,
+     "end": 78.76
+    },
+    {
+     "word": "we",
+     "start": 78.76,
+     "end": 79.02
+    },
+    {
+     "word": "face",
+     "start": 79.02,
+     "end": 79.28
+    },
+    {
+     "word": "into",
+     "start": 79.28,
+     "end": 79.54
+    },
+    {
+     "word": "space.",
+     "start": 79.54,
+     "end": 79.9
+    },
+    {
+     "word": "That",
+     "start": 80.44,
+     "end": 80.78
+    },
+    {
+     "word": "turning",
+     "start": 80.78,
+     "end": 81.32
+    },
+    {
+     "word": "is",
+     "start": 81.32,
+     "end": 81.82
+    },
+    {
+     "word": "the",
+     "start": 81.82,
+     "end": 81.98
+    },
+    {
+     "word": "main",
+     "start": 81.98,
+     "end": 82.4
+    },
+    {
+     "word": "reason",
+     "start": 82.4,
+     "end": 82.9
+    },
+    {
+     "word": "the",
+     "start": 82.9,
+     "end": 83.1
+    },
+    {
+     "word": "stars",
+     "start": 83.1,
+     "end": 83.4
+    },
+    {
+     "word": "seem",
+     "start": 83.4,
+     "end": 83.68
+    },
+    {
+     "word": "to",
+     "start": 83.68,
+     "end": 83.92
+    },
+    {
+     "word": "move",
+     "start": 83.92,
+     "end": 84.4
+    },
+    {
+     "word": "across",
+     "start": 84.4,
+     "end": 84.74
+    },
+    {
+     "word": "the",
+     "start": 84.74,
+     "end": 84.96
+    },
+    {
+     "word": "sky",
+     "start": 84.96,
+     "end": 85.24
+    },
+    {
+     "word": "during",
+     "start": 85.24,
+     "end": 85.56
+    },
+    {
+     "word": "a",
+     "start": 85.56,
+     "end": 85.74
+    },
+    {
+     "word": "night.",
+     "start": 85.74,
+     "end": 85.96
+    }
+   ]
+  },
+  {
+   "paragraph": 5,
+   "start": 86.7,
+   "end": 102.52,
+   "words": [
+    {
+     "word": "The",
+     "start": 86.7,
+     "end": 86.82
+    },
+    {
+     "word": "guide",
+     "start": 86.82,
+     "end": 87.08
+    },
+    {
+     "word": "can",
+     "start": 87.08,
+     "end": 87.42
+    },
+    {
+     "word": "help",
+     "start": 87.42,
+     "end": 87.78
+    },
+    {
+     "word": "compare",
+     "start": 87.78,
+     "end": 88.28
+    },
+    {
+     "word": "the",
+     "start": 88.28,
+     "end": 88.48
+    },
+    {
+     "word": "sketches",
+     "start": 88.48,
+     "end": 88.84
+    },
+    {
+     "word": "without",
+     "start": 88.84,
+     "end": 89.66
+    },
+    {
+     "word": "inventing",
+     "start": 89.66,
+     "end": 90.56
+    },
+    {
+     "word": "a",
+     "start": 90.56,
+     "end": 90.64
+    },
+    {
+     "word": "story",
+     "start": 90.64,
+     "end": 91.04
+    },
+    {
+     "word": "about",
+     "start": 91.04,
+     "end": 91.32
+    },
+    {
+     "word": "every",
+     "start": 91.32,
+     "end": 91.82
+    },
+    {
+     "word": "dot.",
+     "start": 91.82,
+     "end": 92.14
+    },
+    {
+     "word": "There",
+     "start": 92.64,
+     "end": 92.76
+    },
+    {
+     "word": "is",
+     "start": 92.76,
+     "end": 92.92
+    },
+    {
+     "word": "already",
+     "start": 92.92,
+     "end": 93.52
+    },
+    {
+     "word": "plenty",
+     "start": 93.52,
+     "end": 94.1
+    },
+    {
+     "word": "to",
+     "start": 94.1,
+     "end": 94.52
+    },
+    {
+     "word": "wonder",
+     "start": 94.52,
+     "end": 94.78
+    },
+    {
+     "word": "about.",
+     "start": 94.78,
+     "end": 95.18
+    },
+    {
+     "word": "A",
+     "start": 95.46,
+     "end": 95.54
+    },
+    {
+     "word": "simple",
+     "start": 95.54,
+     "end": 95.82
+    },
+    {
+     "word": "drawing,",
+     "start": 95.82,
+     "end": 96.28
+    },
+    {
+     "word": "an",
+     "start": 96.68,
+     "end": 96.74
+    },
+    {
+     "word": "observation",
+     "start": 96.74,
+     "end": 97.12
+    },
+    {
+     "word": "time,",
+     "start": 97.12,
+     "end": 97.66
+    },
+    {
+     "word": "and",
+     "start": 98.14,
+     "end": 98.3
+    },
+    {
+     "word": "a",
+     "start": 98.3,
+     "end": 98.4
+    },
+    {
+     "word": "patient",
+     "start": 98.4,
+     "end": 98.82
+    },
+    {
+     "word": "second",
+     "start": 98.82,
+     "end": 99.14
+    },
+    {
+     "word": "look",
+     "start": 99.14,
+     "end": 99.52
+    },
+    {
+     "word": "can",
+     "start": 99.52,
+     "end": 99.92
+    },
+    {
+     "word": "turn",
+     "start": 99.92,
+     "end": 100.22
+    },
+    {
+     "word": "an",
+     "start": 100.22,
+     "end": 100.38
+    },
+    {
+     "word": "evening",
+     "start": 100.38,
+     "end": 100.62
+    },
+    {
+     "word": "of",
+     "start": 100.62,
+     "end": 100.84
+    },
+    {
+     "word": "looking",
+     "start": 100.84,
+     "end": 101.06
+    },
+    {
+     "word": "upward",
+     "start": 101.06,
+     "end": 101.42
+    },
+    {
+     "word": "into",
+     "start": 101.42,
+     "end": 101.96
+    },
+    {
+     "word": "an",
+     "start": 101.96,
+     "end": 102.1
+    },
+    {
+     "word": "investigation.",
+     "start": 102.1,
+     "end": 102.52
+    }
+   ]
+  }
+ ]
+}

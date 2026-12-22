@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { letterArt } from '../src/letter-art.ts';
+import { vocabularyChoices } from '../src/vocabulary-choices.ts';
 import { games, lessons, nextRound, progress, gap, type Game } from '../src/games.ts';
 import { createDefaultData, validateAppData, copyAppData } from '../src/data-schema.ts';
 import type { Story, PracticeResult } from '../src/types.ts';
@@ -21,7 +23,15 @@ const result = (activity: Game, attempts: NonNullable<PracticeResult['attempts']
 test('all 26 letters have a matching picture word and number lessons cover 1 to 10', () => {
   const cards = lessons('alphabet', catalog, 'Starting');
   assert.equal(cards.map((x) => x.word).join(''), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
-  assert(cards.every((x) => x.symbol && x.word === x.example[0].toUpperCase()));
+  assert.deepEqual(cards.map(x => x.example), Object.keys(letterArt));
+  assert.equal(new Set(Object.values(letterArt).map(v => JSON.stringify(v))).size, 26);
+  for (const card of cards) {
+    assert.equal(card.word, card.example[0].toUpperCase());
+    assert.ok(letterArt[card.example].length >= 3);
+    for (const part of letterArt[card.example]) {
+      assert.ok(part.d.startsWith('M') && !/NaN|undefined/.test(part.d),card.example);
+    }
+  }
   assert.deepEqual(
     lessons('counting', catalog, 'Starting').map((x) => x.number),
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
@@ -35,11 +45,12 @@ test('sight words fill exactly one gap and preserve the original sentence', () =
     assert.equal(gap(item).replace('____', item.word).toLowerCase(), item.example.toLowerCase());
   }
 });
-test('vocabulary lessons include all 240 entries in their reading groups', () => {
+test('vocabulary lessons include all 244 entries in their reading groups', () => {
   for (const level of ['Starting', 'Growing', 'Stretching'] as const) {
     const pool = lessons('builder', catalog, level);
-    assert.equal(pool.length, 80);
-    assert.equal(new Set(pool.map((x) => x.key)).size, 80);
+    const expected = level === 'Starting' ? 84 : 80;
+    assert.equal(pool.length, expected);
+    assert.equal(new Set(pool.map((x) => x.key)).size, expected);
     for (const x of pool) assert(x.source && x.hint && x.example && x.word);
   }
 });
@@ -99,4 +110,40 @@ test('new game records survive a save and reject malformed or inconsistent first
       validateAppData({ ...data, practices: [{ ...data.practices[0], attempts: [wrong] }] }),
       false,
     );
+});
+
+test('every vocabulary question uses reviewed contrasts without answering itself', () => {
+  for (const level of ['Starting', 'Growing', 'Stretching'] as const) {
+    const pool = lessons('builder', catalog, level);
+    assert.deepEqual(new Set(vocabularyChoices[level].keys()), new Set(pool.map(x => x.word)));
+    for (const item of pool) {
+      const allowed = item.contrasts!;
+      assert.ok(allowed.length >= 2, item.word);
+      assert.ok(!allowed.includes(item.word));
+      for (const other of allowed) {
+        assert.ok(vocabularyChoices[level].get(other)?.includes(item.word), other);
+        assert.doesNotMatch(item.hint, new RegExp('\\b' + other + '\\b', 'i'));
+      }
+      const first = [item, ...pool.filter(x => x.key !== item.key)];
+      for (const harder of [false, true]) {
+        const attempts = harder ? first.map(x => ({key:x.key, right:true})) : [];
+        const round = nextRound(first, [result('builder', attempts)], 'builder', () => .5);
+        const q = round.find(x => x.item.key === item.key)!;
+        assert.equal(q.harder, harder);
+        assert.equal(new Set(q.choices).size,3);
+        for (const option of q.choices.filter(c => c !== q.answer)) {
+          assert.ok(pool.some(x => allowed.includes(x.word) && option === (harder ? x.word : x.hint)), option);
+        }
+      }
+    }
+  }
+});
+
+test('ambiguous pairs stay apart in both directions', () => {
+  for (const [a,b] of [['path','bend'],['break','pause'],['tug','force'],['mend','repair'],
+    ['shadow','shade'],['observation','observations'],['draft','prototype'],['route','access']]) {
+    for (const groups of Object.values(vocabularyChoices)) {
+      assert.ok(!groups.get(a)?.includes(b) && !groups.get(b)?.includes(a));
+    }
+  }
 });

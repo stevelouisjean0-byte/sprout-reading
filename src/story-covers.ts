@@ -62,4 +62,5 @@ export const illustrations: Record<string, ImageSourcePropType> = {
   'the-sound-of-a-team': require('../assets/illustrations/the-sound-of-a-team.jpg'),
   'the-book-bicycle': require('../assets/illustrations/the-book-bicycle.jpg'),
   'a-fair-test': require('../assets/illustrations/a-fair-test.jpg'),
+  'water-for-the-little-plant': require('../assets/illustrations/water-for-the-little-plant.jpg'),
 };

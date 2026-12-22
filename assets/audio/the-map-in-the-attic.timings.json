@@ -1,0 +1,771 @@
+{
+ "storyId": "the-map-in-the-attic",
+ "duration": 51.16,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 9.68,
+   "words": [
+    {
+     "word": "In\u00e9s",
+     "start": 0.0,
+     "end": 0.38
+    },
+    {
+     "word": "and",
+     "start": 0.38,
+     "end": 0.64
+    },
+    {
+     "word": "her",
+     "start": 0.64,
+     "end": 0.76
+    },
+    {
+     "word": "cousin",
+     "start": 0.76,
+     "end": 1.06
+    },
+    {
+     "word": "Tom\u00e1s",
+     "start": 1.06,
+     "end": 1.54
+    },
+    {
+     "word": "helped",
+     "start": 1.54,
+     "end": 1.92
+    },
+    {
+     "word": "her",
+     "start": 1.92,
+     "end": 2.18
+    },
+    {
+     "word": "grandmother",
+     "start": 2.18,
+     "end": 2.64
+    },
+    {
+     "word": "sort",
+     "start": 2.64,
+     "end": 2.98
+    },
+    {
+     "word": "boxes",
+     "start": 2.98,
+     "end": 3.42
+    },
+    {
+     "word": "in",
+     "start": 3.42,
+     "end": 3.72
+    },
+    {
+     "word": "their",
+     "start": 3.72,
+     "end": 3.88
+    },
+    {
+     "word": "San",
+     "start": 3.88,
+     "end": 4.18
+    },
+    {
+     "word": "Juan",
+     "start": 4.18,
+     "end": 4.36
+    },
+    {
+     "word": "home.",
+     "start": 4.36,
+     "end": 4.7
+    },
+    {
+     "word": "In",
+     "start": 5.38,
+     "end": 5.46
+    },
+    {
+     "word": "the",
+     "start": 5.46,
+     "end": 5.56
+    },
+    {
+     "word": "attic,",
+     "start": 5.56,
+     "end": 5.84
+    },
+    {
+     "word": "In\u00e9s",
+     "start": 6.2,
+     "end": 6.42
+    },
+    {
+     "word": "found",
+     "start": 6.42,
+     "end": 6.74
+    },
+    {
+     "word": "a",
+     "start": 6.74,
+     "end": 6.96
+    },
+    {
+     "word": "folded",
+     "start": 6.96,
+     "end": 7.34
+    },
+    {
+     "word": "paper",
+     "start": 7.34,
+     "end": 7.78
+    },
+    {
+     "word": "tucked",
+     "start": 7.78,
+     "end": 8.14
+    },
+    {
+     "word": "inside",
+     "start": 8.14,
+     "end": 8.54
+    },
+    {
+     "word": "an",
+     "start": 8.54,
+     "end": 8.74
+    },
+    {
+     "word": "empty",
+     "start": 8.74,
+     "end": 9.02
+    },
+    {
+     "word": "picture",
+     "start": 9.02,
+     "end": 9.38
+    },
+    {
+     "word": "frame.",
+     "start": 9.38,
+     "end": 9.68
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 10.3,
+   "end": 18.8,
+   "words": [
+    {
+     "word": "It",
+     "start": 10.3,
+     "end": 10.44
+    },
+    {
+     "word": "was",
+     "start": 10.44,
+     "end": 10.56
+    },
+    {
+     "word": "a",
+     "start": 10.56,
+     "end": 10.68
+    },
+    {
+     "word": "map",
+     "start": 10.68,
+     "end": 10.98
+    },
+    {
+     "word": "of",
+     "start": 10.98,
+     "end": 11.18
+    },
+    {
+     "word": "the",
+     "start": 11.18,
+     "end": 11.32
+    },
+    {
+     "word": "courtyard.",
+     "start": 11.32,
+     "end": 11.66
+    },
+    {
+     "word": "Small",
+     "start": 12.22,
+     "end": 12.5
+    },
+    {
+     "word": "symbols",
+     "start": 12.5,
+     "end": 12.92
+    },
+    {
+     "word": "marked",
+     "start": 12.92,
+     "end": 13.36
+    },
+    {
+     "word": "a",
+     "start": 13.36,
+     "end": 13.52
+    },
+    {
+     "word": "bench,",
+     "start": 13.52,
+     "end": 13.98
+    },
+    {
+     "word": "a",
+     "start": 14.18,
+     "end": 14.32
+    },
+    {
+     "word": "tap,",
+     "start": 14.32,
+     "end": 14.79
+    },
+    {
+     "word": "and",
+     "start": 14.88,
+     "end": 14.96
+    },
+    {
+     "word": "a",
+     "start": 14.96,
+     "end": 15.06
+    },
+    {
+     "word": "tree.",
+     "start": 15.06,
+     "end": 15.36
+    },
+    {
+     "word": "A",
+     "start": 16.06,
+     "end": 16.14
+    },
+    {
+     "word": "red",
+     "start": 16.14,
+     "end": 16.4
+    },
+    {
+     "word": "star",
+     "start": 16.4,
+     "end": 16.78
+    },
+    {
+     "word": "sat",
+     "start": 16.78,
+     "end": 17.06
+    },
+    {
+     "word": "beside",
+     "start": 17.06,
+     "end": 17.32
+    },
+    {
+     "word": "something",
+     "start": 17.32,
+     "end": 17.76
+    },
+    {
+     "word": "shaped",
+     "start": 17.76,
+     "end": 18.2
+    },
+    {
+     "word": "like",
+     "start": 18.2,
+     "end": 18.36
+    },
+    {
+     "word": "a",
+     "start": 18.36,
+     "end": 18.48
+    },
+    {
+     "word": "turtle.",
+     "start": 18.48,
+     "end": 18.8
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 19.64,
+   "end": 29.72,
+   "words": [
+    {
+     "word": "The",
+     "start": 19.64,
+     "end": 19.72
+    },
+    {
+     "word": "cousins",
+     "start": 19.72,
+     "end": 19.96
+    },
+    {
+     "word": "hurried",
+     "start": 19.96,
+     "end": 20.44
+    },
+    {
+     "word": "downstairs,",
+     "start": 20.44,
+     "end": 20.9
+    },
+    {
+     "word": "but",
+     "start": 21.28,
+     "end": 21.4
+    },
+    {
+     "word": "the",
+     "start": 21.4,
+     "end": 21.82
+    },
+    {
+     "word": "courtyard",
+     "start": 21.82,
+     "end": 22.12
+    },
+    {
+     "word": "looked",
+     "start": 22.12,
+     "end": 22.42
+    },
+    {
+     "word": "different.",
+     "start": 22.42,
+     "end": 22.96
+    },
+    {
+     "word": "The",
+     "start": 23.38,
+     "end": 23.48
+    },
+    {
+     "word": "bench",
+     "start": 23.48,
+     "end": 23.76
+    },
+    {
+     "word": "had",
+     "start": 23.76,
+     "end": 23.94
+    },
+    {
+     "word": "moved.",
+     "start": 23.94,
+     "end": 24.26
+    },
+    {
+     "word": "Then",
+     "start": 24.9,
+     "end": 25.18
+    },
+    {
+     "word": "Tom\u00e1s",
+     "start": 25.18,
+     "end": 25.72
+    },
+    {
+     "word": "spotted",
+     "start": 25.72,
+     "end": 26.04
+    },
+    {
+     "word": "the",
+     "start": 26.04,
+     "end": 26.26
+    },
+    {
+     "word": "old",
+     "start": 26.26,
+     "end": 26.66
+    },
+    {
+     "word": "water",
+     "start": 26.66,
+     "end": 26.96
+    },
+    {
+     "word": "tap.",
+     "start": 26.96,
+     "end": 27.28
+    },
+    {
+     "word": "That",
+     "start": 27.28,
+     "end": 27.8
+    },
+    {
+     "word": "landmark",
+     "start": 27.8,
+     "end": 28.18
+    },
+    {
+     "word": "was",
+     "start": 28.18,
+     "end": 28.5
+    },
+    {
+     "word": "still",
+     "start": 28.5,
+     "end": 28.92
+    },
+    {
+     "word": "in",
+     "start": 28.92,
+     "end": 29.1
+    },
+    {
+     "word": "the",
+     "start": 29.1,
+     "end": 29.2
+    },
+    {
+     "word": "same",
+     "start": 29.2,
+     "end": 29.4
+    },
+    {
+     "word": "place.",
+     "start": 29.4,
+     "end": 29.72
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 30.46,
+   "end": 40.76,
+   "words": [
+    {
+     "word": "They",
+     "start": 30.46,
+     "end": 30.62
+    },
+    {
+     "word": "turned",
+     "start": 30.62,
+     "end": 30.92
+    },
+    {
+     "word": "the",
+     "start": 30.92,
+     "end": 31.1
+    },
+    {
+     "word": "map",
+     "start": 31.1,
+     "end": 31.34
+    },
+    {
+     "word": "until",
+     "start": 31.34,
+     "end": 31.66
+    },
+    {
+     "word": "the",
+     "start": 31.66,
+     "end": 31.84
+    },
+    {
+     "word": "tap",
+     "start": 31.84,
+     "end": 32.2
+    },
+    {
+     "word": "and",
+     "start": 32.2,
+     "end": 32.42
+    },
+    {
+     "word": "tree",
+     "start": 32.42,
+     "end": 32.72
+    },
+    {
+     "word": "lined",
+     "start": 32.72,
+     "end": 33.08
+    },
+    {
+     "word": "up.",
+     "start": 33.08,
+     "end": 33.32
+    },
+    {
+     "word": "Under",
+     "start": 33.94,
+     "end": 34.12
+    },
+    {
+     "word": "a",
+     "start": 34.12,
+     "end": 34.28
+    },
+    {
+     "word": "broad",
+     "start": 34.28,
+     "end": 34.64
+    },
+    {
+     "word": "leaf,",
+     "start": 34.64,
+     "end": 35.02
+    },
+    {
+     "word": "In\u00e9s",
+     "start": 35.42,
+     "end": 35.62
+    },
+    {
+     "word": "found",
+     "start": 35.62,
+     "end": 35.92
+    },
+    {
+     "word": "a",
+     "start": 35.92,
+     "end": 36.1
+    },
+    {
+     "word": "stone",
+     "start": 36.1,
+     "end": 36.58
+    },
+    {
+     "word": "turtle",
+     "start": 36.58,
+     "end": 37.06
+    },
+    {
+     "word": "with",
+     "start": 37.06,
+     "end": 37.38
+    },
+    {
+     "word": "faded",
+     "start": 37.38,
+     "end": 37.9
+    },
+    {
+     "word": "blue",
+     "start": 37.9,
+     "end": 38.22
+    },
+    {
+     "word": "paint.",
+     "start": 38.22,
+     "end": 38.58
+    },
+    {
+     "word": "She",
+     "start": 39.26,
+     "end": 39.38
+    },
+    {
+     "word": "brushed",
+     "start": 39.38,
+     "end": 39.68
+    },
+    {
+     "word": "away",
+     "start": 39.68,
+     "end": 39.94
+    },
+    {
+     "word": "the",
+     "start": 39.94,
+     "end": 40.14
+    },
+    {
+     "word": "loose",
+     "start": 40.14,
+     "end": 40.36
+    },
+    {
+     "word": "leaves.",
+     "start": 40.36,
+     "end": 40.76
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 41.36,
+   "end": 51.16,
+   "words": [
+    {
+     "word": "Grandmother",
+     "start": 41.36,
+     "end": 41.82
+    },
+    {
+     "word": "smiled",
+     "start": 41.82,
+     "end": 42.3
+    },
+    {
+     "word": "when",
+     "start": 42.3,
+     "end": 42.64
+    },
+    {
+     "word": "she",
+     "start": 42.64,
+     "end": 42.78
+    },
+    {
+     "word": "saw",
+     "start": 42.78,
+     "end": 43.04
+    },
+    {
+     "word": "it.",
+     "start": 43.04,
+     "end": 43.2
+    },
+    {
+     "word": "She",
+     "start": 43.64,
+     "end": 43.78
+    },
+    {
+     "word": "had",
+     "start": 43.78,
+     "end": 43.9
+    },
+    {
+     "word": "painted",
+     "start": 43.9,
+     "end": 44.28
+    },
+    {
+     "word": "the",
+     "start": 44.28,
+     "end": 44.5
+    },
+    {
+     "word": "turtle",
+     "start": 44.5,
+     "end": 44.8
+    },
+    {
+     "word": "with",
+     "start": 44.8,
+     "end": 45.02
+    },
+    {
+     "word": "her",
+     "start": 45.02,
+     "end": 45.14
+    },
+    {
+     "word": "brother",
+     "start": 45.14,
+     "end": 45.44
+    },
+    {
+     "word": "many",
+     "start": 45.44,
+     "end": 45.98
+    },
+    {
+     "word": "years",
+     "start": 45.98,
+     "end": 46.3
+    },
+    {
+     "word": "before.",
+     "start": 46.3,
+     "end": 46.66
+    },
+    {
+     "word": "The",
+     "start": 47.38,
+     "end": 47.48
+    },
+    {
+     "word": "cousins",
+     "start": 47.48,
+     "end": 47.74
+    },
+    {
+     "word": "left",
+     "start": 47.74,
+     "end": 48.12
+    },
+    {
+     "word": "it",
+     "start": 48.12,
+     "end": 48.26
+    },
+    {
+     "word": "by",
+     "start": 48.26,
+     "end": 48.4
+    },
+    {
+     "word": "the",
+     "start": 48.4,
+     "end": 48.52
+    },
+    {
+     "word": "tree",
+     "start": 48.52,
+     "end": 48.8
+    },
+    {
+     "word": "and",
+     "start": 48.8,
+     "end": 49.34
+    },
+    {
+     "word": "drew",
+     "start": 49.34,
+     "end": 49.68
+    },
+    {
+     "word": "its",
+     "start": 49.68,
+     "end": 49.82
+    },
+    {
+     "word": "spot",
+     "start": 49.82,
+     "end": 50.2
+    },
+    {
+     "word": "on",
+     "start": 50.2,
+     "end": 50.44
+    },
+    {
+     "word": "a",
+     "start": 50.44,
+     "end": 50.58
+    },
+    {
+     "word": "new",
+     "start": 50.58,
+     "end": 50.86
+    },
+    {
+     "word": "map.",
+     "start": 50.86,
+     "end": 51.16
+    }
+   ]
+  }
+ ]
+}

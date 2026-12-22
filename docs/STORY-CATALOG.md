@@ -1,8 +1,8 @@
 # Sprout Reading — story catalog
 
-Inventory checked December 13, 2026.
+Inventory checked December 13, 2026; updated December 22, 2026 (one pilot story added).
 
-**Sixty original texts are ready**, with twenty in each adult-selected practice band. Together they contain **180 story comprehension questions and 240 vocabulary entries**. Headwords may repeat across stories; 240 is a count of authored entries, not a promise of 240 different words. The separate forty-five practice items are not included in these totals.
+**Sixty-one original texts are ready** — twenty-one in Starting and twenty in each of the other practice bands. Together they contain **183 story comprehension questions and 244 vocabulary entries**. Headwords may repeat across stories; 244 is a count of authored entries, not a promise of 240 different words. The separate forty-five practice items are not included in these totals.
 
 The source inventory reconciles `src/stories.json` with `src/stories-starting.json`, `src/stories-growing.json`, and `src/stories-stretching.json`. The fifty-four new entries match the IDs, titles, bands, categories, and setting briefs in `src/catalog-expansion.json`. Word counts below are actual passage counts from those files, checked against the app's whitespace tokenization; headings, questions, and definitions are excluded.
 
@@ -14,10 +14,10 @@ Starting, Growing, and Stretching are practice group names chosen by an adult. T
 
 | Practice band | Texts | Fiction | Nonfiction | Passage-word range | Passage words |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Starting | 20 | 13 | 7 | 72–89 | 1,669 |
+| Starting | 21 | 14 | 7 | 72–113 | 1,782 |
 | Growing | 20 | 15 | 5 | 117–174 | 3,128 |
 | Stretching | 20 | 15 | 5 | 174–255 | 4,741 |
-| **Total** | **60** | **43** | **17** | **72–255** | **9,538** |
+| **Total** | **61** | **44** | **17** | **72–255** | **9,651** |
 
 “Nonfiction” identifies a passage whose primary purpose is to explain a factual subject. Some use an imagined child, family, or guide to frame that explanation. Fiction can also contain checked science: **Milo and the Museum**, for example, is a fictional discovery story with verified fossil information. Fictional experiments are not reports of real measured results.
 
@@ -27,7 +27,7 @@ The catalog places individual children and families in contemporary homes, class
 
 Characters make choices, solve problems, contribute ideas, and collaborate. A wheelchair user can be a co-designer or a sibling enjoying a neighborhood outing. A family memory belongs to its teller. No story presents an invented sacred practice or one family's habits as a rule for an entire culture. Illustrations should preserve the stated modern settings and avoid adding stereotyped costumes or ceremonial motifs. Literacy and representation review remain part of release preparation.
 
-## Starting — twenty texts
+## Starting — twenty-one texts
 
 | Title | Setting and character context | Type | Words |
 | --- | --- | --- | ---: |
@@ -51,6 +51,7 @@ Characters make choices, solve problems, contribute ideas, and collaborate. A wh
 | The Lost Button | Oklahoma, United States — contemporary Cherokee family home | Fiction | 83 |
 | A Kind Hello | Ottawa, Canada — Syrian Canadian child in a new classroom | Fiction | 86 |
 | Wheels That Help | Cape Town, South Africa — everyday mobility on an accessible path | Nonfiction | 87 |
+| Water for the Little Plant | Neighborhood park, United States — Milo, Luna & Bibi | Fiction | 113 |
 
 ## Growing — twenty texts
 

@@ -70,7 +70,8 @@
         "explanation": "The repaired kite rises into the sky with help from the wind."
       }
     ],
-    "wordCount": 81
+    "wordCount": 81,
+    "narrator": "Storyteller"
   },
   {
     "id": "a-home-for-pip",
@@ -143,7 +144,8 @@
         "explanation": "Dad suggests being patient, which means waiting calmly."
       }
     ],
-    "wordCount": 83
+    "wordCount": 83,
+    "narrator": "Soothing & Calm"
   },
   {
     "id": "the-missing-mitten",
@@ -216,7 +218,8 @@
         "explanation": "Min looks under the desk before he looks in his bag."
       }
     ],
-    "wordCount": 81
+    "wordCount": 81,
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "tiny-seeds-big-change",
@@ -289,7 +292,8 @@
         "explanation": "She watches over time so she can notice the plant growing."
       }
     ],
-    "wordCount": 82
+    "wordCount": 82,
+    "narrator": "Kindly Grandmother"
   },
   {
     "id": "a-moonlit-look",
@@ -362,7 +366,8 @@
         "explanation": "The visible amount of the sunlit half changes as the Moon moves around Earth."
       }
     ],
-    "wordCount": 84
+    "wordCount": 84,
+    "narrator": "Storyteller"
   },
   {
     "id": "the-busy-bee",
@@ -435,7 +440,8 @@
         "explanation": "Alma stays on the path and gives the bee room."
       }
     ],
-    "wordCount": 82
+    "wordCount": 82,
+    "narrator": "Soothing & Calm"
   },
   {
     "id": "the-library-cat",
@@ -508,7 +514,8 @@
         "explanation": "Ana uses a soft voice while Mango rests nearby."
       }
     ],
-    "wordCount": 82
+    "wordCount": 82,
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "maxs-first-swim",
@@ -581,7 +588,8 @@
         "explanation": "Max chooses to finish after trying a small new skill."
       }
     ],
-    "wordCount": 86
+    "wordCount": 86,
+    "narrator": "Kindly Grandmother"
   },
   {
     "id": "a-snack-to-share",
@@ -654,7 +662,8 @@
         "explanation": "After sharing apples, Rae shares something about her dog through a drawing."
       }
     ],
-    "wordCount": 83
+    "wordCount": 83,
+    "narrator": "Storyteller"
   },
   {
     "id": "the-color-hunt",
@@ -727,7 +736,8 @@
         "explanation": "Mom’s brown boots provide the last color."
       }
     ],
-    "wordCount": 82
+    "wordCount": 82,
+    "narrator": "Soothing & Calm"
   },
   {
     "id": "what-makes-a-shadow",
@@ -800,7 +810,8 @@
         "explanation": "The place where his body blocks sunlight changes when he moves."
       }
     ],
-    "wordCount": 89
+    "wordCount": 89,
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "the-rainy-day-band",
@@ -873,7 +884,8 @@
         "explanation": "Luz changes the rhythm by leaving a short quiet space."
       }
     ],
-    "wordCount": 87
+    "wordCount": 87,
+    "narrator": "Kindly Grandmother"
   },
   {
     "id": "a-nest-in-the-tree",
@@ -946,7 +958,8 @@
         "explanation": "Watching from a distance gives the bird room to continue building."
       }
     ],
-    "wordCount": 89
+    "wordCount": 89,
+    "narrator": "Storyteller"
   },
   {
     "id": "the-little-boat",
@@ -1019,7 +1032,8 @@
         "explanation": "A gentle wind moves their leaf boat."
       }
     ],
-    "wordCount": 87
+    "wordCount": 87,
+    "narrator": "Soothing & Calm"
   },
   {
     "id": "meet-the-penguins",
@@ -1092,7 +1106,8 @@
         "explanation": "Staying close helps the penguins conserve warmth in the cold."
       }
     ],
-    "wordCount": 89
+    "wordCount": 89,
+    "narrator": "Warm & Friendly"
   },
   {
     "id": "the-lost-button",
@@ -1165,7 +1180,8 @@
         "explanation": "Grandpa does the sewing while Rosie watches the repair."
       }
     ],
-    "wordCount": 83
+    "wordCount": 83,
+    "narrator": "Kindly Grandmother"
   },
   {
     "id": "a-kind-hello",
@@ -1238,7 +1254,8 @@
         "explanation": "Both names appear because the children created the picture together."
       }
     ],
-    "wordCount": 86
+    "wordCount": 86,
+    "narrator": "Storyteller"
   },
   {
     "id": "wheels-that-help",
@@ -1311,6 +1328,96 @@
         "explanation": "Sipho uses his hands on the wheel rims to move along the path."
       }
     ],
-    "wordCount": 87
+    "wordCount": 87,
+    "narrator": "Soothing & Calm"
+  },
+  {
+    "id": "water-for-the-little-plant",
+    "title": "Water for the Little Plant",
+    "subtitle": "A small plant needs water, and three friends help.",
+    "level": "Starting",
+    "category": "Nature",
+    "readingMinutes": 2,
+    "themeColor": "#DCEEE6",
+    "paragraphs": [
+      "Milo and Luna walk to the park. Bibi flies over their heads. The sun is warm and bright.",
+      "Luna sees a small plant by the path. Its leaves droop down. The dirt is dry.",
+      "“It needs water,” Luna says. Milo looks for a cup. Bibi sees a blue cup by the bench.",
+      "Milo fills the cup at the tap. He walks slowly so he does not spill. Luna holds the leaves up with care.",
+      "Milo pours the water on the dirt. The dirt turns dark. Luna smiles. “Now it can grow,” she says.",
+      "Bibi chirps a happy song. The three friends sit by the plant. They will come back to check on it."
+    ],
+    "vocabulary": [
+      {
+        "word": "droop",
+        "definition": "To hang down low.",
+        "hint": "Look at the leaves in the picture."
+      },
+      {
+        "word": "spill",
+        "definition": "To let water fall out by mistake.",
+        "hint": "Milo walks slowly so this does not happen."
+      },
+      {
+        "word": "pours",
+        "definition": "Makes water flow out of a cup.",
+        "hint": "Milo does this over the dirt."
+      },
+      {
+        "word": "care",
+        "definition": "Gentle, kind help.",
+        "hint": "Luna holds the leaves up this way."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where does this story happen?",
+        "options": [
+          "At school",
+          "At the park",
+          "At the beach",
+          "In a store"
+        ],
+        "correctIndex": 1,
+        "evidence": "Milo and Luna walk to the park.",
+        "explanation": "Milo and Luna walk to the park, and everything in the story happens there."
+      },
+      {
+        "question": "What is this story mostly about?",
+        "options": [
+          "Flying over the park",
+          "Singing a happy song",
+          "Giving water to a dry plant",
+          "Sitting on a bench"
+        ],
+        "correctIndex": 2,
+        "evidence": "Milo pours the water on the dirt.",
+        "explanation": "The friends find a dry plant, carry water to it, and pour the water on the dirt so it can grow."
+      },
+      {
+        "question": "In the story, what does “droop” mean?",
+        "options": [
+          "To hang down low",
+          "To grow very tall",
+          "To turn dark",
+          "To fly away"
+        ],
+        "correctIndex": 0,
+        "evidence": "Its leaves droop down. The dirt is dry.",
+        "explanation": "The leaves hang down low because the plant is dry and needs water."
+      }
+    ],
+    "wordCount": 113,
+    "gradeLevel": "Florida Grade 1",
+    "benchmarks": [
+      "ELA.1.R.1.1",
+      "ELA.1.R.2.2",
+      "ELA.1.V.1.3"
+    ],
+    "narrator": "Warm & Friendly",
+    "fleschKincaid": 0.6,
+    "region": "North America",
+    "setting": "Neighborhood park, United States",
+    "genre": "Fiction"
   }
 ]

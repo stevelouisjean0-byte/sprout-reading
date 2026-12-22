@@ -67,3 +67,24 @@ export function readingTime(seconds: number) {
   const rest = Math.floor(seconds % 60);
   return [minutes && minutes + ' min', (rest || !minutes) && rest + ' sec'].filter(Boolean).join(' ');
 }
+
+type ClockState = {
+  paused: boolean;
+  comfortOpen: boolean;
+  takingBreak: boolean;
+  active: boolean;
+  anySpeaking: boolean;
+  busy: boolean;
+  requesting: boolean;
+};
+
+export function readingClockRuns(mode: 'reading' | 'quiz' | 'result', state: ClockState) {
+  return mode === 'reading' && state.active && !state.paused && !state.comfortOpen &&
+    !state.takingBreak && !state.anySpeaking && !state.busy && !state.requesting;
+}
+
+/** A spoken character can light one word. Spaces never inherit its background. */
+export function currentWordIndex(words: {start: number; end: number}[], char: number | null) {
+  if (char === null) return -1;
+  return words.findIndex(w => w.start <= char && char < w.end);
+}

@@ -1,0 +1,449 @@
+{
+ "storyId": "the-lost-button",
+ "duration": 37.18,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 9.34,
+   "words": [
+    {
+     "word": "Rosie\u2019s",
+     "start": 0.0,
+     "end": 0.58
+    },
+    {
+     "word": "Cherokee",
+     "start": 0.58,
+     "end": 1.04
+    },
+    {
+     "word": "family",
+     "start": 1.04,
+     "end": 1.5
+    },
+    {
+     "word": "is",
+     "start": 1.5,
+     "end": 1.82
+    },
+    {
+     "word": "getting",
+     "start": 1.82,
+     "end": 2.08
+    },
+    {
+     "word": "ready",
+     "start": 2.08,
+     "end": 2.4
+    },
+    {
+     "word": "for",
+     "start": 2.4,
+     "end": 2.68
+    },
+    {
+     "word": "a",
+     "start": 2.68,
+     "end": 2.86
+    },
+    {
+     "word": "photo",
+     "start": 2.86,
+     "end": 3.12
+    },
+    {
+     "word": "at",
+     "start": 3.12,
+     "end": 3.44
+    },
+    {
+     "word": "home",
+     "start": 3.44,
+     "end": 3.7
+    },
+    {
+     "word": "in",
+     "start": 3.7,
+     "end": 3.84
+    },
+    {
+     "word": "Oklahoma.",
+     "start": 3.84,
+     "end": 4.24
+    },
+    {
+     "word": "Grandpa\u2019s",
+     "start": 5.26,
+     "end": 5.92
+    },
+    {
+     "word": "blue",
+     "start": 5.92,
+     "end": 6.18
+    },
+    {
+     "word": "shirt",
+     "start": 6.18,
+     "end": 6.6
+    },
+    {
+     "word": "has",
+     "start": 6.6,
+     "end": 6.94
+    },
+    {
+     "word": "a",
+     "start": 6.94,
+     "end": 7.1
+    },
+    {
+     "word": "gap.",
+     "start": 7.1,
+     "end": 7.4
+    },
+    {
+     "word": "One",
+     "start": 8.06,
+     "end": 8.32
+    },
+    {
+     "word": "button",
+     "start": 8.32,
+     "end": 8.64
+    },
+    {
+     "word": "is",
+     "start": 8.64,
+     "end": 8.94
+    },
+    {
+     "word": "missing.",
+     "start": 8.94,
+     "end": 9.34
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 10.08,
+   "end": 16.86,
+   "words": [
+    {
+     "word": "Rosie",
+     "start": 10.08,
+     "end": 10.66
+    },
+    {
+     "word": "looks",
+     "start": 10.66,
+     "end": 10.92
+    },
+    {
+     "word": "beside",
+     "start": 10.92,
+     "end": 11.44
+    },
+    {
+     "word": "his",
+     "start": 11.44,
+     "end": 11.72
+    },
+    {
+     "word": "chair.",
+     "start": 11.72,
+     "end": 12.06
+    },
+    {
+     "word": "She",
+     "start": 12.7,
+     "end": 12.8
+    },
+    {
+     "word": "spots",
+     "start": 12.8,
+     "end": 13.16
+    },
+    {
+     "word": "the",
+     "start": 13.16,
+     "end": 13.46
+    },
+    {
+     "word": "blue",
+     "start": 13.46,
+     "end": 13.72
+    },
+    {
+     "word": "button",
+     "start": 13.72,
+     "end": 14.18
+    },
+    {
+     "word": "under",
+     "start": 14.18,
+     "end": 14.54
+    },
+    {
+     "word": "a",
+     "start": 14.54,
+     "end": 14.74
+    },
+    {
+     "word": "book.",
+     "start": 14.74,
+     "end": 15.02
+    },
+    {
+     "word": "\u201cFound",
+     "start": 15.5,
+     "end": 15.88
+    },
+    {
+     "word": "it!\u201d",
+     "start": 15.88,
+     "end": 16.24
+    },
+    {
+     "word": "she",
+     "start": 16.3,
+     "end": 16.52
+    },
+    {
+     "word": "calls.",
+     "start": 16.52,
+     "end": 16.86
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 17.78,
+   "end": 25.62,
+   "words": [
+    {
+     "word": "Grandpa",
+     "start": 17.78,
+     "end": 18.14
+    },
+    {
+     "word": "brings",
+     "start": 18.14,
+     "end": 18.58
+    },
+    {
+     "word": "his",
+     "start": 18.58,
+     "end": 18.84
+    },
+    {
+     "word": "sewing",
+     "start": 18.84,
+     "end": 19.16
+    },
+    {
+     "word": "basket.",
+     "start": 19.16,
+     "end": 19.66
+    },
+    {
+     "word": "\u201cWhite",
+     "start": 20.3,
+     "end": 20.68
+    },
+    {
+     "word": "thread",
+     "start": 20.68,
+     "end": 20.98
+    },
+    {
+     "word": "or",
+     "start": 20.98,
+     "end": 21.36
+    },
+    {
+     "word": "blue?\u201d",
+     "start": 21.36,
+     "end": 21.7
+    },
+    {
+     "word": "he",
+     "start": 21.98,
+     "end": 22.14
+    },
+    {
+     "word": "asks.",
+     "start": 22.14,
+     "end": 22.54
+    },
+    {
+     "word": "Rosie",
+     "start": 23.34,
+     "end": 23.7
+    },
+    {
+     "word": "picks",
+     "start": 23.7,
+     "end": 24.02
+    },
+    {
+     "word": "blue",
+     "start": 24.02,
+     "end": 24.46
+    },
+    {
+     "word": "to",
+     "start": 24.46,
+     "end": 24.78
+    },
+    {
+     "word": "match",
+     "start": 24.78,
+     "end": 25.06
+    },
+    {
+     "word": "the",
+     "start": 25.06,
+     "end": 25.3
+    },
+    {
+     "word": "shirt.",
+     "start": 25.3,
+     "end": 25.62
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 26.4,
+   "end": 37.18,
+   "words": [
+    {
+     "word": "Grandpa",
+     "start": 26.4,
+     "end": 26.82
+    },
+    {
+     "word": "handles",
+     "start": 26.82,
+     "end": 27.4
+    },
+    {
+     "word": "the",
+     "start": 27.4,
+     "end": 27.7
+    },
+    {
+     "word": "needle",
+     "start": 27.7,
+     "end": 28.0
+    },
+    {
+     "word": "and",
+     "start": 28.0,
+     "end": 28.42
+    },
+    {
+     "word": "sews",
+     "start": 28.42,
+     "end": 28.76
+    },
+    {
+     "word": "the",
+     "start": 28.76,
+     "end": 28.96
+    },
+    {
+     "word": "button",
+     "start": 28.96,
+     "end": 29.26
+    },
+    {
+     "word": "back",
+     "start": 29.26,
+     "end": 29.56
+    },
+    {
+     "word": "on.",
+     "start": 29.56,
+     "end": 29.92
+    },
+    {
+     "word": "Rosie",
+     "start": 30.52,
+     "end": 30.96
+    },
+    {
+     "word": "watches",
+     "start": 30.96,
+     "end": 31.4
+    },
+    {
+     "word": "the",
+     "start": 31.4,
+     "end": 31.76
+    },
+    {
+     "word": "small",
+     "start": 31.76,
+     "end": 32.14
+    },
+    {
+     "word": "repair.",
+     "start": 32.14,
+     "end": 32.66
+    },
+    {
+     "word": "Soon",
+     "start": 33.6,
+     "end": 33.92
+    },
+    {
+     "word": "the",
+     "start": 33.92,
+     "end": 34.28
+    },
+    {
+     "word": "shirt",
+     "start": 34.28,
+     "end": 34.52
+    },
+    {
+     "word": "is",
+     "start": 34.52,
+     "end": 34.8
+    },
+    {
+     "word": "ready,",
+     "start": 34.8,
+     "end": 35.1
+    },
+    {
+     "word": "and",
+     "start": 35.1,
+     "end": 35.84
+    },
+    {
+     "word": "so",
+     "start": 35.84,
+     "end": 36.24
+    },
+    {
+     "word": "are",
+     "start": 36.24,
+     "end": 36.44
+    },
+    {
+     "word": "their",
+     "start": 36.44,
+     "end": 36.64
+    },
+    {
+     "word": "smiles.",
+     "start": 36.64,
+     "end": 37.18
+    }
+   ]
+  }
+ ]
+}

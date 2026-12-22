@@ -1,9 +1,9 @@
 import React,{useState} from 'react';
 import {Pressable,View,StyleSheet} from 'react-native';
 import Svg,{Circle,Defs,LinearGradient,Rect,Stop} from 'react-native-svg';
-import {Icon,StoryArt} from './Artwork';
+import {Icon,StoryArt,TrioHomeBanner} from './Artwork';
 import {C,F,R,LEVEL,Heading,Text,shadow,styles} from './ui';
-import type {Story,Session} from './types';
+import type {Level,Story,Session} from './types';
 import {localDateKey} from './reading-engine';
 
 export function TextLink({label,onPress,light=false,arrow=false}:{label:string;onPress:()=>void;light?:boolean;arrow?:boolean}) {
@@ -24,7 +24,7 @@ export function SectionHeading({title,detail,action,onAction}:{title:string;deta
 export function LevelMeta({story,light=false}:{story:Story;light?:boolean}) {
   return <View style={[styles.row,{gap:7}]}>
     <View style={{width:9,height:9,borderRadius:5,backgroundColor:LEVEL[story.level].dot,borderWidth:light?1:0,borderColor:'#FFFFFFAA'}}/>
-    <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:19,color:light?'#EEF3EE':C.muted,flexShrink:1}}>{story.level} · {story.wordCount} words</Text>
+    <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:19,color:light?'#EEF3EE':C.muted,flexShrink:1}}>{story.level} · {story.wordCount} words{story.gradeLevel ? ` · ${story.gradeLevel}` : ''}</Text>
   </View>;
 }
 
@@ -123,6 +123,51 @@ export function ReadingWeek({days,sessions}:{days:Date[];sessions:Session[]}) {
     })}
   </View>;
 }
+/** Home hero: Milo, Luna & Bibi on the path by the reading tree, with the day's greeting over a soft shade. */
+export function HomeHero({name,line,dateLabel,width,compact}:{name:string;line:string;dateLabel:string;width:number;compact:boolean}) {
+  const height=compact?216:288;
+  return <View style={{width,minHeight:height,borderRadius:R.xl,overflow:'hidden',backgroundColor:C.forest,boxShadow:shadow.lift}}>
+    <View style={StyleSheet.absoluteFill}><TrioHomeBanner/></View>
+    <Svg pointerEvents="none" width={width} height="100%" style={StyleSheet.absoluteFill} accessible={false}>
+      <Defs><LinearGradient id="homeShade" x1="0" y1="0" x2="0" y2="1">
+        <Stop offset="0" stopColor="#0C2A1E" stopOpacity="0"/><Stop offset=".46" stopColor="#0C2A1E" stopOpacity=".57"/>
+        <Stop offset="1" stopColor="#08231A" stopOpacity=".84"/>
+      </LinearGradient></Defs><Rect width={width} height="100%" fill="url(#homeShade)"/>
+    </Svg>
+    <View style={{flexGrow:1,justifyContent:'flex-end',padding:compact?16:22,paddingTop:compact?78:116,gap:3}}>
+      <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',letterSpacing:1.1,color:'#FFE9B0'}}>{dateLabel.toUpperCase()}</Text>
+      <Heading style={{fontSize:compact?30:38,lineHeight:compact?37:45,fontWeight:'600',color:C.white}}>Hello, {name}!</Heading>
+      <Text style={{fontFamily:F.ui,fontSize:15,lineHeight:22,color:'#EEF3EE',maxWidth:520}}>{line}</Text>
+    </View>
+  </View>;
+}
+
+const LANDS: Record<Level,{name:string;invite:string;bg:string;ink:string}> = {
+  Starting:{name:'Storybook Meadow',invite:'First stories and big smiles.',bg:'#E3F4E8',ink:C.greenDark},
+  Growing:{name:'Sunshine Hill',invite:'Longer tales and new words to find.',bg:C.sunTint,ink:C.sunInk},
+  Stretching:{name:'Sunset Ridge',invite:'Brave chapters for growing readers.',bg:C.coralTint,ink:C.coralInk},
+};
+/** A reading level presented as a storybook land to explore, with one of its own story covers as the postcard. */
+export function LevelLandCard({level,count,coverId,onPress}:{level:Level;count:number;coverId?:string;onPress:()=>void}) {
+  const land=LANDS[level];
+  return <Pressable accessibilityRole="button" accessibilityLabel={'Explore '+land.name+', '+level+', '+count+(count===1?' story':' stories')} onPress={onPress}
+    style={({pressed})=>({minHeight:118,borderRadius:R.lg,backgroundColor:land.bg,padding:12,flexDirection:'row',gap:13,alignItems:'center',boxShadow:shadow.card,opacity:pressed?.86:1,transform:[{scale:pressed?.99:1}]})}>
+    {coverId&&<View style={{width:74,height:94,borderRadius:R.md,overflow:'hidden',backgroundColor:C.white}}><StoryArt id={coverId} width={74} height={94}/></View>}
+    <View style={{flex:1,gap:4}}>
+      <View style={[styles.row,{gap:6,flexWrap:'wrap'}]}>
+        <View style={{width:9,height:9,borderRadius:5,backgroundColor:LEVEL[level].dot}}/>
+        <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',letterSpacing:1,color:land.ink}}>{level.toUpperCase()}</Text>
+      </View>
+      <Text style={{fontFamily:F.display,fontSize:20,lineHeight:25,fontWeight:'600',color:C.ink}}>{land.name}</Text>
+      <Text style={{fontFamily:F.ui,fontSize:14,lineHeight:20,color:land.ink}}>{land.invite}</Text>
+      <View style={[styles.row,{gap:4,marginTop:2}]}>
+        <Text style={{fontFamily:F.ui,fontSize:14,lineHeight:20,fontWeight:'800',color:land.ink}}>{count} {count===1?'story':'stories'}</Text>
+        <Icon name="chevron-right" size={14} color={land.ink} weight={2.8}/>
+      </View>
+    </View>
+  </Pressable>;
+}
+
 /** Segmented control: one choice at a time, shown as a raised white pill. */
 export function ShelfTabs<T extends string>({items,value,onChange}:{items:{id:T;label:string}[];value:T;onChange:(id:T)=>void}) {
   return <View style={{flexDirection:'row',padding:4,gap:4,borderRadius:R.md+2,backgroundColor:C.sand,alignSelf:'stretch',maxWidth:520}}>
