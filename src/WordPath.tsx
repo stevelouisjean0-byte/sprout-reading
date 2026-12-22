@@ -1,0 +1,815 @@
+import React, { useMemo, useRef, useState } from 'react';
+import { View, ScrollView, Pressable, Platform } from 'react-native';
+import { Body, Button, C, F, Heading, IconButton, Label, Text, R } from './ui';
+import { useReadingVoice } from './useReadingVoice';
+import type { PracticeResult, Reader } from './types';
+import {
+  setNote,
+  type PaperNote,
+  beginLesson,
+  checkTiles,
+  lessons,
+  pathPlan,
+  score,
+  shuffle,
+  spelling,
+  trayFor,
+  type Draft,
+} from './word-path';
+
+type Inputs = { reader: Reader; history: PracticeResult[] };
+type Result = Omit<PracticeResult, 'id' | 'readerId'>;
+const row = { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 } as const;
+const panel = { borderRadius: R.lg, padding: 18, gap: 14, backgroundColor: C.white } as const;
+const title = { fontSize: 24, lineHeight: 31 } as const;
+
+function Boxes({
+  word,
+  filled,
+  editing,
+  mark,
+  large = false,
+  tap,
+}: {
+  word: string;
+  filled?: string[];
+  editing?: number | null;
+  mark?: string;
+  large?: boolean;
+  tap?: (index: number) => void;
+}) {
+  const parts = word.split('.');
+  const [beat, setBeat] = useState(-1);
+  const focus = mark ? word.indexOf(mark) : -1;
+  return (
+    <View
+      style={{ ...row, gap: 6, justifyContent: 'center' }}
+      accessible={!tap}
+      accessibilityLabel={
+        tap
+          ? undefined
+          : parts.map((v, i) => 'Box ' + (i + 1) + ' ' + (filled ? (filled[i] ?? 'empty') : v)).join(', ')
+      }
+    >
+      {parts.map((v, i) => {
+        const index = parts.slice(0, i).join('.').length + (i ? 1 : 0),
+          highlight = focus >= 0 && index >= focus && index < focus + mark!.length;
+        const tile = (
+          <View
+            style={{
+              width: tap ? '100%' : large ? '21%' : '20%',
+              minWidth: 43,
+              maxWidth: large ? 76 : 58,
+              alignItems: 'center',
+              paddingVertical: large ? 14 : 8,
+              borderRadius: 14,
+              backgroundColor: highlight ? C.sun : C.white,
+              borderWidth: 1.5,
+              borderBottomWidth: 4,
+              borderColor: (filled ? editing : beat) === i ? C.coral : highlight ? C.sunDark : C.mintDeep,
+            }}
+          >
+            <Text
+              adjustsFontSizeToFit
+              numberOfLines={1}
+              style={{
+                fontFamily: F.display,
+                fontSize: large ? 29 : 23,
+                lineHeight: large ? 36 : 31,
+                color: highlight ? C.sunInk : C.forest,
+              }}
+            >
+              {filled ? (filled[i] ?? '·') : v}
+            </Text>
+          </View>
+        );
+        return tap ? (
+          <Pressable
+            key={i}
+            accessibilityLabel={
+              filled
+                ? 'Edit box ' + (i + 1) + ', ' + (filled[i] ?? 'empty')
+                : 'Tap sound box ' + (i + 1) + ', ' + v
+            }
+            accessibilityRole="button"
+            accessibilityState={{ selected: (filled ? editing : beat) === i }}
+            onPress={() => {
+              if (!filled) setBeat(i);
+              tap(i);
+            }}
+            style={{ width: '21%', minWidth: 43, maxWidth: 76 }}
+          >
+            {tile}
+          </Pressable>
+        ) : (
+          <React.Fragment key={i}>{tile}</React.Fragment>
+        );
+      })}
+    </View>
+  );
+}
+export function PathCard({ reader, history, open }: { open: () => void } & Inputs) {
+  const { next, waiting } = pathPlan(history, reader.level);
+  const lesson = lessons.find((l) => l.id === reader.path?.unit) ?? next.lesson;
+  const resume = !!reader.path;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={resume ? 'Resume word lesson' : 'Open word lesson'}
+      onPress={open}
+      style={({ pressed }) => ({ ...panel, backgroundColor: C.forest, opacity: pressed ? 0.86 : 1, gap: 12 })}
+    >
+      <Label style={{ color: C.mintDeep }}>
+        {resume
+          ? 'PICK UP WHERE YOU LEFT OFF'
+          : waiting
+            ? 'EXTRA PRACTICE'
+            : next.ready
+              ? 'READY TO REVISIT'
+              : 'TODAY’S WORD LESSON'}
+      </Label>
+      <View style={{ ...row, justifyContent: 'space-between', gap: 14 }}>
+        <View style={{ flex: 1, minWidth: 148, gap: 5 }}>
+          <Heading style={{ ...title, color: C.white }}>{lesson.title}</Heading>
+          <Text style={{ color: C.mint, fontSize: 16, lineHeight: 22 }}>Build a word. Read a story.</Text>
+        </View>
+        <View style={{ ...row, gap: 4 }}>
+          {lesson.model.split('.').map((v, i) => (
+            <View
+              key={i}
+              style={{
+                backgroundColor: lesson.focus.split('.').includes(v) ? C.sun : C.white,
+                borderRadius: 9,
+                minWidth: 32,
+                padding: 6,
+                alignItems: 'center',
+              }}
+            >
+              <Text style={{ fontFamily: F.display, color: C.forest, fontSize: 20 }}>{v}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+      <Text style={{ fontFamily: F.display, fontSize: 18, lineHeight: 24, color: C.sun }}>
+        {resume ? 'Continue lesson' : waiting ? 'Choose a lesson' : 'Start lesson'} →
+      </Text>
+    </Pressable>
+  );
+}
+
+const instructions = {
+  model: 'Listen to the word. Tap once for each sound, then say it smoothly.',
+  build: 'Copy the word. Tap a tile for each sound, from left to right.',
+  spell: 'Listen and build a different word. One tile goes in each box.',
+  read: 'Read the story. Find a clue before you choose.',
+};
+const esp = {
+  model: 'Escucha la palabra. Da un toque por cada sonido y luego dilo todo seguido.',
+  build: 'Copia la palabra. Toca una ficha por cada sonido de izquierda a derecha.',
+  spell: 'Escucha y forma otra palabra. Pon una ficha en cada casilla.',
+  read: 'Lee la historia. Busca una pista antes de elegir.',
+};
+
+export function WordPath({
+  reader,
+  history,
+  rate,
+  change,
+  close,
+  saveError,
+}: Inputs & {
+  rate: number;
+  change: (d?: Draft, result?: Result) => void;
+  close: () => void;
+  saveError: boolean;
+}) {
+  const plan = pathPlan(history, reader.level);
+  const [finished, finish] = useState<{ draft: Draft; choice: number } | null>(null);
+  const [browse, setBrowse] = useState(!reader.path && plan.waiting);
+  const [replacement, replace] = useState<Draft>();
+  const [beat, setBeat] = useState(-1);
+  const [hint, setHint] = useState('');
+  const [edit, setEdit] = useState<number | null>(null);
+  const [built, build] = useState(false);
+  const [show, showWord] = useState(false);
+  const [es, spanish] = useState(!!reader.spanish);
+  const answered = useRef(false);
+  const d = finished?.draft ?? reader.path ?? beginLesson(plan.next.lesson.id, plan.next.form);
+  const l = lessons.find((x) => x.id === d.unit)!;
+  const scene = l.forms[d.form],
+    step = d.step;
+  const key = l.id + '-' + d.form + '-' + step + '-' + !!finished + '-' + browse;
+  const voice = useReadingVoice(key);
+  const say = (text: string, speed = rate) => void voice.speak(text, speed);
+  const target = step === 'model' ? l.model : step === 'build' ? l.guide : scene.target;
+  const word = spelling(target);
+  const bank = useMemo(() => trayFor(target), [target]);
+  const order = useMemo(() => shuffle([0, 1, 2]), [scene]);
+  function restart() {
+    voice.reset();
+    setBeat(-1);
+    setEdit(null);
+    setHint('');
+    showWord(false);
+    build(false);
+  }
+  function advance(newDraft: Draft) {
+    restart();
+    finish(null);
+    setBrowse(false);
+    replace(undefined);
+    answered.current = false;
+    change(newDraft);
+  }
+  function choose(draft: Draft) {
+    if (!finished && reader.path && reader.path.unit !== draft.unit) replace(draft);
+    else advance(reader.path?.unit === draft.unit ? reader.path : draft);
+  }
+  function check() {
+    if (built || d.tiles.length !== target.split('.').length) return;
+    setEdit(null);
+    const result = checkTiles(target, d.tiles);
+    setHint(result.tip);
+    if (result.ok) {
+      build(true);
+      say(word);
+    } else {
+      change({ ...d, help: true });
+      showWord(true);
+    }
+  }
+  function complete(choice: number) {
+    if (answered.current) return;
+    answered.current = true;
+    restart();
+    finish({ draft: d, choice });
+    change(undefined, score(d, choice));
+  }
+  function back() {
+    if (replacement) {
+      replace(undefined);
+      return;
+    }
+    if (browse) {
+      setBrowse(false);
+      return;
+    }
+    void voice.stop();
+    close();
+  }
+  const index = ['model', 'build', 'spell', 'read'].indexOf(step);
+  const directions = es ? esp[step] : instructions[step];
+  const hearInstructions = () => void voice.speak(directions, rate, es ? 'es-US' : 'en-US');
+  return (
+    <View style={{ flex: 1, backgroundColor: C.paper }}>
+      <View
+        style={{
+          ...row,
+          alignSelf: 'center',
+          width: '100%',
+          maxWidth: 700,
+          paddingHorizontal: 16,
+          paddingVertical: 10,
+        }}
+      >
+        <IconButton name="chevron-left" label={browse ? 'Back to lesson' : 'Close word lesson'} onPress={back} />
+        <View style={{ flex: 1, gap: 3 }}>
+          <Label>{browse ? 'WORD LESSONS' : finished ? 'READ TOGETHER' : 'STEP ' + (index + 1) + ' OF 4'}</Label>
+          <Text style={{ fontSize: 19, color: C.ink, fontFamily: F.display }}>
+            {browse ? 'Choose a sound' : l.title}
+          </Text>
+        </View>
+        {!browse && (
+          <Button
+            small
+            secondary
+            label="All lessons"
+            onPress={() => {
+              void voice.stop();
+              setBrowse(true);
+            }}
+          />
+        )}
+      </View>
+      <ScrollView
+        key={key + !!replacement}
+        contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: 45, paddingTop: 6 }}
+      >
+        <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: 16 }}>
+          {saveError && <Body>Progress is temporary. Ask a grown-up to check storage.</Body>}
+          {browse ? (
+            replacement ? (
+              <View style={panel}>
+                <Heading style={title}>Switch lessons?</Heading>
+                <Body>This will replace your unfinished word lesson. Your finished work stays safe.</Body>
+                <Button label="Switch lesson" onPress={() => advance(replacement)} />
+                <Button
+                  secondary
+                  label="Keep my place"
+                  onPress={() => {
+                    replace(undefined);
+                    setBrowse(false);
+                  }}
+                />
+              </View>
+            ) : (
+              <>
+                <Body>Choose any sound. You can come back to the others.</Body>
+                {plan.items.map(({ lesson, index, ready, form, last, repeated }) => (
+                  <Pressable
+                    key={lesson.id}
+                    accessibilityRole="button"
+                    accessibilityLabel={lesson.title}
+                    onPress={() => choose(beginLesson(lesson.id, form))}
+                    style={({ pressed }) => ({
+                      ...panel,
+                      ...row,
+                      padding: 15,
+                      backgroundColor: pressed ? C.mint : C.white,
+                    })}
+                  >
+                    <View
+                      style={{
+                        width: 54,
+                        borderRadius: 14,
+                        backgroundColor: C.sunTint,
+                        paddingVertical: 12,
+                        alignItems: 'center',
+                      }}
+                    >
+                      <Heading style={{ ...title, color: C.sunInk }}>{spelling(lesson.focus)}</Heading>
+                    </View>
+                    <View style={{ flex: 1, gap: 3 }}>
+                      <Text style={{ fontFamily: F.display, fontSize: 19, color: C.ink }}>
+                        {index + 1}. {lesson.title}
+                      </Text>
+                      <Text style={{ fontSize: 16, color: C.greenDark }}>
+                        {spelling(lesson.model)} ·{' '}
+                        {reader.path?.unit === lesson.id
+                          ? 'Resume'
+                          : ready
+                            ? 'Revisit'
+                            : repeated
+                              ? 'Checked twice'
+                              : last
+                                ? 'Practiced'
+                                : 'Try it'}
+                      </Text>
+                    </View>
+                  </Pressable>
+                ))}
+              </>
+            )
+          ) : finished ? (
+            <View style={panel}>
+              <Label>{finished.choice === 0 ? 'YOU FOUND THE CLUE' : 'LET’S READ THAT AGAIN'}</Label>
+              <Heading style={title}>{scene.choices[0]}</Heading>
+              <Body>{scene.why}</Body>
+              <View style={{ ...panel, backgroundColor: C.mint }}>
+                <Label>READ IT SMOOTHLY</Label>
+                <Text style={{ fontSize: 22, lineHeight: 33, color: C.ink }}>{scene.passage}</Text>
+                <Button
+                  small
+                  secondary
+                  icon="volume"
+                  label="Hear the story again"
+                  onPress={() => say(scene.passage)}
+                />
+              </View>
+              <Body>Tell someone what happened in your own words. Which part helped you figure it out?</Body>
+              <Button sunny label="Finish lesson" onPress={close} />
+              <Button
+                quiet
+                label="Try a different word"
+                onPress={() => advance(beginLesson(l.id, d.form === 0 ? 1 : 0))}
+              />
+            </View>
+          ) : (
+            <>
+              <View style={{ ...row, gap: 5 }}>
+                {['Listen', 'Build', 'Try', 'Read'].map((v, i) => (
+                  <View key={v} style={{ flex: 1, gap: 6 }}>
+                    <View
+                      style={{
+                        borderRadius: 6,
+                        height: 6,
+                        backgroundColor: i < index ? C.green : i === index ? C.sunDark : C.lineDark,
+                      }}
+                    />
+                    <Text
+                      style={{
+                        fontFamily: F.ui,
+                        fontSize: 14,
+                        fontWeight: i === index ? '800' : '500',
+                        color: i === index ? C.forest : C.muted,
+                      }}
+                    >
+                      {v}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+              <View style={panel}>
+                <View style={{ ...row, justifyContent: 'space-between' }}>
+                  <Heading style={{ ...title, flex: 1 }}>
+                    {step === 'model'
+                      ? 'One box, one sound'
+                      : step === 'build'
+                        ? 'Build “' + word + '”'
+                        : step === 'spell'
+                          ? 'Now try a new word'
+                          : 'Find the clue'}
+                  </Heading>
+                  <IconButton name="volume" label="Hear directions" onPress={hearInstructions} />
+                </View>
+                <Body>{directions}</Body>
+                {step === 'model' ? (
+                  <>
+                    <View style={{ ...panel, backgroundColor: C.forest, padding: 12 }}>
+                      <Boxes word={target} mark={l.focus} large tap={setBeat} />
+                      <Text
+                        accessibilityLiveRegion="polite"
+                        style={{ color: C.mint, textAlign: 'center', fontSize: 16, lineHeight: 23 }}
+                      >
+                        {beat < 0
+                          ? target.split('.').length + ' sounds'
+                          : beat +
+                            1 +
+                            ' of ' +
+                            target.split('.').length +
+                            '   ·   ' +
+                            (target.split('.')[beat].length === 2
+                              ? 'Two letters, one sound'
+                              : 'One letter, one sound')}
+                      </Text>
+                      <Text style={{ fontFamily: F.display, textAlign: 'center', color: C.white, fontSize: 38 }}>
+                        {word}
+                      </Text>
+                      <Button sunny icon="volume" label="Hear the word" onPress={() => say(word)} />
+                    </View>
+                    <Body style={{ color: C.forest }}>{l.tip}</Body>
+                    <Button small secondary icon="volume" label="Hear the tip" onPress={() => say(l.tip)} />
+                    <Button label="Build with me" onPress={() => advance({ ...d, step: 'build' })} />
+                  </>
+                ) : step === 'read' ? (
+                  <>
+                    <View style={{ ...panel, backgroundColor: C.mint }}>
+                      <Text
+                        style={{
+                          fontSize: Math.max(reader.comfort?.textSize ?? 23, 22),
+                          lineHeight: Math.ceil(Math.max(reader.comfort?.textSize ?? 23, 22) * 1.5),
+                          color: C.ink,
+                        }}
+                      >
+                        {scene.passage}
+                      </Text>
+                      <Button
+                        small
+                        secondary
+                        icon="volume"
+                        label="Read it with me"
+                        onPress={() => {
+                          change({ ...d, help: true });
+                          say(scene.passage);
+                        }}
+                      />
+                    </View>
+                    <Heading style={{ fontSize: 20, lineHeight: 28 }}>{scene.question}</Heading>
+                    <Button
+                      small
+                      quiet
+                      icon="volume"
+                      label="Hear the question"
+                      onPress={() => say([scene.question, ...order.map((i) => scene.choices[i])].join('. '))}
+                    />
+                    {order.map((i) => (
+                      <Button key={i} secondary label={scene.choices[i]} onPress={() => complete(i)} />
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    {step === 'spell' && (
+                      <Text style={{ color: C.greenDark, fontSize: 18, lineHeight: 26, fontWeight: '600' }}>
+                        {scene.clue}
+                      </Text>
+                    )}
+                    <View style={row}>
+                      <Button
+                        label="Hear word"
+                        small
+                        icon="volume"
+                        style={{ flexGrow: 1 }}
+                        onPress={() => say(word)}
+                      />
+                      <Button
+                        label="Slower"
+                        small
+                        secondary
+                        style={{ flexGrow: 1 }}
+                        onPress={() => say(word, Math.max(0.4, rate * 0.7))}
+                      />
+                    </View>
+                    <View style={{ ...panel, backgroundColor: C.mint, paddingHorizontal: 6 }}>
+                      <Boxes
+                        editing={edit}
+                        word={target}
+                        filled={d.tiles}
+                        large
+                        tap={built ? undefined : (i) => setEdit(i < d.tiles.length && edit !== i ? i : null)}
+                      />
+                      {edit !== null && (
+                        <Text
+                          accessibilityLiveRegion="polite"
+                          style={{ textAlign: 'center', fontSize: 16, color: C.forest }}
+                        >
+                          Pick a tile to replace box {edit + 1}.
+                        </Text>
+                      )}
+                      {(show || d.help) && !built && (
+                        <Text
+                          accessibilityLiveRegion="polite"
+                          style={{ textAlign: 'center', fontSize: 21, color: C.forest, fontFamily: F.display }}
+                        >
+                          {target.split('.').join('  ·  ')} → {word}
+                        </Text>
+                      )}
+                    </View>
+                    {hint !== '' && (
+                      <Text
+                        accessibilityLiveRegion="polite"
+                        style={{
+                          fontSize: 17,
+                          lineHeight: 24,
+                          color: built ? C.greenDark : C.coralInk,
+                          fontWeight: '700',
+                        }}
+                      >
+                        {hint}
+                      </Text>
+                    )}
+                    {!built ? (
+                      <>
+                        <View style={{ ...row, justifyContent: 'center', gap: 7 }}>
+                          {bank.map((tile, i) => (
+                            <Pressable
+                              key={i}
+                              accessibilityRole="button"
+                              accessibilityLabel={'Add ' + tile}
+                              disabled={edit === null && d.tiles.length === target.split('.').length}
+                              onPress={() => {
+                                setHint('');
+                                const tiles = [...d.tiles];
+                                tiles[edit ?? tiles.length] = tile;
+                                setEdit(null);
+                                change({ ...d, tiles });
+                              }}
+                              style={({ pressed }) => ({
+                                minWidth: 52,
+                                width: bank.length === 6 ? '29%' : '21%',
+                                minHeight: 52,
+                                borderRadius: 14,
+                                backgroundColor: pressed ? C.sun : C.sunTint,
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                borderBottomColor: C.sunDark,
+                                borderBottomWidth: 3,
+                              })}
+                            >
+                              <Text style={{ fontFamily: F.display, color: C.sunInk, fontSize: 24 }}>{tile}</Text>
+                            </Pressable>
+                          ))}
+                        </View>
+                        <View style={{ ...row, justifyContent: 'center' }}>
+                          <Button
+                            small
+                            secondary
+                            label="Undo"
+                            disabled={!d.tiles.length}
+                            onPress={() => {
+                              setHint('');
+                              setEdit(null);
+                              change({ ...d, tiles: d.tiles.slice(0, -1) });
+                            }}
+                          />
+                          <Button
+                            small
+                            quiet
+                            label="Clear"
+                            disabled={!d.tiles.length}
+                            onPress={() => {
+                              setHint('');
+                              setEdit(null);
+                              change({ ...d, tiles: [] });
+                            }}
+                          />
+                          {!show && !d.help && (
+                            <Button
+                              small
+                              quiet
+                              label="Show me"
+                              onPress={() => {
+                                change({ ...d, help: true });
+                                showWord(true);
+                              }}
+                            />
+                          )}
+                        </View>
+                      </>
+                    ) : (
+                      <Button
+                        sunny
+                        label={step === 'build' ? 'Try on my own' : 'Read a tiny story'}
+                        onPress={() =>
+                          advance(
+                            step === 'build'
+                              ? { ...d, step: 'spell', tiles: [], help: false }
+                              : { ...d, step: 'read', tiles: [], help: false, first: !d.help },
+                          )
+                        }
+                      />
+                    )}
+                  </>
+                )}
+                {voice.error !== '' && (
+                  <Body>
+                    {voice.error} {step === 'spell' ? 'Use Show me to practice without sound.' : ''}
+                  </Body>
+                )}
+              </View>
+              <Button quiet small label={es ? 'English directions' : 'Español'} onPress={() => spanish(!es)} />
+            </>
+          )}
+          {voice.speaking && <Button small secondary label="Stop audio" onPress={() => void voice.stop()} />}
+        </View>
+      </ScrollView>
+      {!finished && !browse && !built && (step === 'build' || step === 'spell') && (
+        <View
+          style={{
+            width: '100%',
+            maxWidth: 640,
+            alignSelf: 'center',
+            paddingHorizontal: 14,
+            paddingVertical: 10,
+            backgroundColor: C.paper,
+          }}
+        >
+          <Button label="Check my word" disabled={d.tiles.length !== target.split('.').length} onPress={check} />
+        </View>
+      )}
+    </View>
+  );
+}
+
+export function FamilyPath({ reader, history, save }: Inputs & { save: (notes: PaperNote[]) => void }) {
+  const [page, setPage] = useState<number>();
+  const { items, next, waiting } = pathPlan(history, reader.level);
+  const [expand, setExpand] = useState(false);
+  const active = items
+    .filter((i) => i.last)
+    .sort((a, b) => Date.parse(b.last!.completedAt) - Date.parse(a.last!.completedAt));
+  const latest = active[0];
+  const selected =
+    (page !== undefined ? items[page] : undefined) ??
+    items.find((i) => i.lesson.id === reader.path?.unit) ??
+    latest ??
+    next;
+  const l = selected.lesson;
+  const note = reader.paper?.find((n) => n.unit === l.id);
+  const noteFor = (value?: boolean) => save(setNote(reader.paper, l.id, value));
+  const count = active.filter((i) => i.repeated).length;
+  return (
+    <View style={{ gap: 14 }}>
+      <Heading style={title}>Reading beyond the screen</Heading>
+      <Body>
+        {active.length
+          ? active.length +
+            ' of ' +
+            items.length +
+            ' sound patterns tried. ' +
+            count +
+            ' checked without in-app help on two different days with both word sets.'
+          : 'Try a short word lesson together. Then use paper to see how the sound carries over.'}
+      </Body>
+      <View style={{ ...panel, backgroundColor: C.mint }}>
+        <View style={{ ...row, justifyContent: 'space-between' }}>
+          <IconButton
+            label="Previous worksheet"
+            name="chevron-left"
+            onPress={() => setPage((selected.index + items.length - 1) % items.length)}
+          />
+          <Label>
+            PAGE {selected.index + 1} OF {items.length}
+          </Label>
+          <IconButton
+            label="Next worksheet"
+            name="chevron-right"
+            onPress={() => setPage((selected.index + 1) % items.length)}
+          />
+        </View>
+        <Heading style={title}>{l.title}</Heading>
+        <Body>
+          Cover the screen. Say “{spelling(l.extra)}” without spelling it. Ask your reader to tap each sound and
+          write it in a box.
+        </Body>
+        <Boxes word={l.extra} mark={l.focus} />
+        <Body>{l.tip} If it’s hard, model the word together and try again another day.</Body>
+        <Text style={{ color: C.forest, fontFamily: F.display, fontSize: 18 }}>How did it go on paper?</Text>
+        <Body>Keep one note per sound on this device. It won’t affect scores.</Body>
+        {note ? (
+          <View style={{ gap: 6 }}>
+            <Text accessibilityLiveRegion="polite" style={{ color: C.ink, fontSize: 17, fontWeight: '700' }}>
+              {note.independent ? 'Wrote it independently' : 'Needed help'} · {note.date}
+            </Text>
+            <Body>
+              {note.independent
+                ? 'Have your reader make up a sentence using this word.'
+                : 'Try the same pattern another day. Cover the letters and give one sound at a time.'}
+            </Body>
+            <Button small secondary label="Clear this note" onPress={() => noteFor()} />
+          </View>
+        ) : (
+          <View style={row}>
+            <Button small label="Wrote it independently" onPress={() => noteFor(true)} />
+            <Button small secondary label="Needed help" onPress={() => noteFor(false)} />
+          </View>
+        )}
+        {Platform.OS === 'web' && (
+          <Button
+            secondary
+            label="Open printable lessons"
+            icon="download"
+            onPress={() =>
+              window.open(
+                '/Sprout-Reading-at-home.pdf#page=' + (selected.index + 1),
+                '_blank',
+                'noopener,noreferrer',
+              )
+            }
+          />
+        )}
+      </View>
+      {active.length > 0 && (
+        <>
+          <Heading style={{ fontSize: 20, lineHeight: 27 }}>What to work on next</Heading>
+          <Body>
+            Each day’s first check counts for review. Later tries still count as practice. Hearing a spelling
+            prompt is fine. Revealing the word or listening to the passage counts as support.
+          </Body>
+          {active.slice(0, expand ? active.length : 2).map(({ lesson, last, due, ready, repeated, days }) => {
+            const [spell, meaning] = last!.attempts!;
+            const part = lesson.forms[Number(spell.key.split('.')[1])];
+            return (
+              <View key={lesson.id} style={{ ...panel, backgroundColor: C.paper, gap: 8 }}>
+                <Label>
+                  {lesson.title} · {days} {days === 1 ? 'day' : 'days'}
+                </Label>
+                <Body>
+                  Spelling “{spelling(part.target)}” · {spell.right ? 'First try' : 'Used spelling help'}
+                  {String.fromCharCode(10)}Story meaning ·{' '}
+                  {meaning.right
+                    ? 'First try'
+                    : meaning.key.endsWith('.heard')
+                      ? 'Read together'
+                      : 'Revisit the clue'}
+                </Body>
+                {!spell.right && <Body>Say “{spelling(part.target)}” slowly. Map the sounds together.</Body>}
+                {!spell.right && <Boxes word={part.target} mark={lesson.focus} />}
+                {!meaning.right && (
+                  <>
+                    <Text style={{ color: C.ink, fontSize: 17, lineHeight: 24 }}>{part.passage}</Text>
+                    <Body>
+                      Ask “{part.question}” Have your reader point to a clue. {part.why}
+                    </Body>
+                  </>
+                )}
+                {spell.right && meaning.right && (
+                  <Body>
+                    {repeated
+                      ? 'Try spotting the pattern in another book.'
+                      : 'Try a different word on another day to see what sticks.'}
+                  </Body>
+                )}
+                <Text style={{ fontWeight: '700', fontSize: 15, color: C.greenDark }}>
+                  {ready ? 'Ready to revisit' : 'Next review · ' + due}
+                </Text>
+              </View>
+            );
+          })}
+          {active.length > 2 && (
+            <Button
+              secondary
+              label={expand ? 'Show fewer patterns' : 'See all practiced patterns'}
+              onPress={() => setExpand(!expand)}
+            />
+          )}
+          <Body>
+            {waiting
+              ? 'No reviews due. Pick a favorite or take a break.'
+              : 'The next suggested lesson is ' + next.lesson.title + '.'}{' '}
+            These checks describe practice. They cannot establish a reading level or a diagnosis.
+          </Body>
+        </>
+      )}
+    </View>
+  );
+}

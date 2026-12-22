@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { Level, PracticeResult as SavedResult } from './types';
+import { Workshop,WorkshopShelf } from './Workshop';
+import type {Topic} from './growth';
+import type {SavedWord} from './types';
 import { GameShelf, LearningGame } from './LearningGames';
 import type { Game } from './games';
 import { Icon } from './Artwork';
@@ -12,6 +15,7 @@ import {
 } from './phonics-content';
 
 export type PracticeScreenProps = {
+  pathCard?: React.ReactNode; words?:SavedWord[];quiet?:boolean;spanish?:boolean;initialWorkshop?:Topic;
   level: Level;
   history?: SavedResult[];
   onClose: () => void;
@@ -64,8 +68,9 @@ function spokenQuestion(question: PracticeQuestion): string {
   return question.prompt;
 }
 
-export function PracticeScreen({ history = [], level, onClose, onComplete, speechRate, initialActivity, embedded = false, onWords, savedWordCount = 0, onActivityChange }: PracticeScreenProps) {
+export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop,history = [], level, onClose, onComplete, speechRate, initialActivity, embedded = false, onWords, savedWordCount = 0, onActivityChange }: PracticeScreenProps) {
   const { width } = useWindowDimensions();
+  const [topic,setTopic]=useState<Topic|undefined>(initialWorkshop);
   const [game,setGame] = useState<Game | null>(null);
   const [layoutWidth, setLayoutWidth] = useState(0);
   const availableWidth = layoutWidth || width;
@@ -102,8 +107,8 @@ export function PracticeScreen({ history = [], level, onClose, onComplete, speec
   }, []);
   useEffect(() => {
     activityChanged.current = onActivityChange;
-    onActivityChange?.(!!game || phase !== 'picker');
-  }, [game, phase, onActivityChange]);
+    onActivityChange?.(!!topic || !!game || phase !== 'picker');
+  }, [topic,game, phase, onActivityChange]);
   useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [phase, questionIndex, activity]);
   useEffect(() => {
     operation.current += 1;
@@ -181,7 +186,8 @@ export function PracticeScreen({ history = [], level, onClose, onComplete, speec
     <Button label="Open saved words" sunny trailingIcon="chevron-right" onPress={onWords} style={{ marginTop: 8 }}/>
   </View> : null;
 
-  if (game) return <LearningGame game={game} history={history} speechRate={speechRate} level={level} close={() => setGame(null)} onComplete={onComplete}/>;
+  if(topic)return <Workshop topic={topic} words={words} history={history} quiet={quiet} spanish={spanish} rate={speechRate} close={()=>setTopic(undefined)} onComplete={onComplete}/>;
+  if (game) return <LearningGame quiet={quiet} spanish={spanish} game={game} history={history} speechRate={speechRate} level={level} close={() => setGame(null)} onComplete={onComplete}/>;
   return <View onLayout={(event) => setLayoutWidth(event.nativeEvent.layout.width)} style={{ flex: 1, backgroundColor: P.paper }}>
     {(!embedded || phase !== 'picker') && <View style={s.header}>
       <View style={[styles.between, { width: '100%', maxWidth: 1100, alignSelf: 'center', gap: 14 }]}>
@@ -198,11 +204,13 @@ export function PracticeScreen({ history = [], level, onClose, onComplete, speec
             <View style={{ flex: 1, gap: 5 }}>
               <Label>THE PRACTICE ROOM</Label>
               <Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 32 : 44, lineHeight: narrow ? 39 : 52 }]}>Choose an activity</Text>
-              <Body style={{ maxWidth: 560 }}>Learn a little, then play for stars.</Body>
+              <Body style={{ maxWidth: 560 }}>Choose a sound lesson or a favorite activity.</Body>
             </View>
             {availableWidth >= 760 && <BuddyBadge size={96} tint={C.mint}/>}
           </View>
+          {pathCard}
           <GameShelf history={history} open={id=>{voice.reset();setGame(id)}}/>
+          <WorkshopShelf history={history} open={setTopic}/>
           <View style={{ flexDirection: wide ? 'row' : 'column', alignItems: 'flex-start', gap: wide ? 38 : 30 }}>
             <View style={{ flex: wide ? 1 : undefined, width: wide ? undefined : '100%' }}>
               <View style={[styles.between, { gap: 12, paddingBottom: 14, flexWrap: 'wrap' }]}><Text accessibilityRole="header" style={[s.display, { fontSize: 24, lineHeight: 31 }]}>Reading skills</Text><Text style={{ color: P.muted, fontSize: 14, fontWeight: '700' }}>{level} group</Text></View>
