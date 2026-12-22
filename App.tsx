@@ -45,7 +45,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const [tab,setTab]=useState<Tab>('home');
   const [pathReader,setPathReader]=useState<string|null>(null);
   const [parentOpen,setParentOpen]=useState(false);
-  const [parentGateOpen,setParentGateOpen]=useState(false);
+  const [parentGate,setParentGate]=useState<'settings'|'listening'|null>(null);
   const [customEditorOpen,setCustomEditorOpen]=useState(false);
   const [initialActivity,setInitialActivity]=useState<PracticeActivity|undefined>();
   const [workshop,setWorkshop]=useState<Topic|undefined>();
@@ -122,7 +122,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const pageStories=visibleStories.slice(safePage*12,safePage*12+12);
   useEffect(()=>setLibraryPage(0),[filter,search,genre,region,shelf,shortOnly,reader.id]);
   const navigate=(id:Tab)=>{if(id==='library'&&tab!=='library'&&reader.groupShelf)setFilter(reader.level);setWorkshop(undefined);setInitialActivity(undefined);setPracticeActive(false);setTab(id);};
-  const openParent=()=>setParentGateOpen(true);
+  const openParent=()=>setParentGate('settings');
   const openWorkshop=(topic:Topic)=>{setInitialActivity(undefined);setWorkshop(topic);setPracticeActive(true);setTab('practice')};
   const openPractice=(activity?:PracticeActivity)=>{setWorkshop(undefined);setInitialActivity(activity);setPracticeActive(!!activity);setTab('practice');};
   const updateComfort=(patch:ReadingComfort)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,comfort:{...r.comfort,...patch}}:r)}));
@@ -198,9 +198,9 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       initialPage={bookmark?.storyId===story.id?bookmark.page:0}
       initialSentence={bookmark?.storyId===story.id?bookmark.sentence:0}
       initialSeconds={bookmark?.storyId===story.id?bookmark.seconds??0:0}
-      paused={parentOpen||parentGateOpen||customEditorOpen||wordModal!==null}
+      paused={parentOpen||parentGate!==null||customEditorOpen||wordModal!==null}
       onExit={()=>{setStoryId(null);setTab(readerReturnTab);}}
-      onBookmark={saveBookmark} onFinish={onFinish} onWord={(word,s,curated)=>setWordModal({word,story:s,curated})} onParent={openParent}/>
+      onBookmark={saveBookmark} onFinish={onFinish} onWord={(word,s,curated)=>setWordModal({word,story:s,curated})} onParent={openParent} onAskToListen={()=>setParentGate('listening')}/>
     :!welcomed?<WelcomeScreen quiet={reader.quiet} onStart={()=>{navigate('library');setWelcomed(true)}} onParent={openParent}/>
     :<View style={{flex:1,flexDirection:'row',backgroundColor:C.paper}}>
       {desktop&&!immersive&&<View style={{width:224,backgroundColor:C.white,borderRightWidth:1,borderColor:C.line}}><ScrollView contentContainerStyle={{flexGrow:1,paddingTop:30}} showsVerticalScrollIndicator={false}>
@@ -396,7 +396,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       </View>
     </View>}
     {parentOpen&&<ParentPanel data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
-    {parentGateOpen&&<ParentGate lock={data.parentLock} onCancel={()=>setParentGateOpen(false)} onUnlock={()=>{setParentGateOpen(false);setParentOpen(true);}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGateOpen(false);setParentOpen(true);}}/>}
+    {parentGate&&<ParentGate explainListening={parentGate==='listening'} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>{setParentGate(null);setParentOpen(true);}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);setParentOpen(true);}}/>}
     {customEditorOpen&&<CustomStoryEditor onClose={()=>{setCustomEditorOpen(false);setParentOpen(true);}} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
     {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={saveWord} onClose={()=>setWordModal(null)}/>}
   </>;

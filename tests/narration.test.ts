@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync, statSync} from 'node:fs';
 import type {Story} from '../src/types.ts';
 import type {StoryNarrationAsset} from '../src/story-audio.ts';
+import {currentWordIndex} from '../src/reading-flow.ts';
+import {cursor, storyRange} from '../src/audio-plan.ts';
 import {normalize} from '../src/reading-engine.ts';
 import {narrationOffsets, narrationStop, wordAtTime} from '../src/narration-timing.ts';
 
@@ -72,4 +74,18 @@ test('the pilot keeps the grade, benchmarks and named recording', () => {
   assert.equal(pilot.gradeLevel, 'Florida Grade 1');
   assert.deepEqual(pilot.benchmarks, ['ELA.1.R.1.1','ELA.1.R.2.2','ELA.1.V.1.3']);
   assert.equal(pilot.narrator, 'Warm & Friendly');
+});
+
+test('Adjoa’s and yard highlight separately, with no color on intervening spaces', () => {
+  const story = stories.find(s=>s.id==='a-home-for-pip')!;
+  const page = story.paragraphs[0];
+  const tokens = [...page.matchAll(/\S+/gu)].map(m=>({text:m[0], start:m.index, end:m.index+m[0].length}));
+  const clip = storyRange(timings(story.id),0,page)!;
+  const at = (time:number) => tokens[currentWordIndex(tokens,cursor(clip,time)??null)]?.text;
+  assert.equal(at(2.38),'Adjoa’s');
+  assert.equal(at(2.979),'Adjoa’s');
+  assert.equal(at(2.98),'yard');
+  assert.equal(at(3.3),'in');
+  assert.equal(currentWordIndex(tokens,page.indexOf(' yard')),-1);
+  assert.equal(currentWordIndex(tokens,null),-1);
 });

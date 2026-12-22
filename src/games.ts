@@ -1,3 +1,4 @@
+import { vocabularyChoices } from './vocabulary-choices.ts';
 import type { Level, PracticeResult, Story } from './types';
 
 export const games = {
@@ -38,35 +39,12 @@ export type Lesson = {
   hint: string;
   source?: string;
   number?: number;
-  symbol?: string;
+  contrasts?: readonly string[];
 };
 const pictures = [
-  'apple 🍎',
-  'ball ⚽',
-  'cat 🐈',
-  'dog 🐕',
-  'elephant 🐘',
-  'fish 🐟',
-  'grapes 🍇',
-  'house 🏠',
-  'insect 🐞',
-  'jellyfish 🪼',
-  'kite 🪁',
-  'lion 🦁',
-  'moon 🌙',
-  'nest 🪺',
-  'octopus 🐙',
-  'pear 🍐',
-  'queen 👑',
-  'rabbit 🐇',
-  'sun ☀️',
-  'turtle 🐢',
-  'umbrella ☂️',
-  'violin 🎻',
-  'water 💧',
-  'xylophone 🎶',
-  'yarn 🧶',
-  'zebra 🦓',
+  'apple', 'ball', 'cat', 'dog', 'elephant', 'fish', 'grapes', 'house', 'insect',
+  'jellyfish', 'kite', 'lion', 'moon', 'nest', 'octopus', 'pear', 'queen', 'rabbit',
+  'sun', 'turtle', 'umbrella', 'violin', 'water', 'xylophone', 'yarn', 'zebra',
 ];
 const soundPairs = [
   'apple, ant','ball, bed','cat, cup','dog, door','elephant, egg','fish, fan','grapes, goat',
@@ -115,10 +93,9 @@ const sightTargets =
 
 export function lessons(game: Game, stories: Story[], level: Level): Lesson[] {
   if (game === 'alphabet')
-    return pictures.map((pair, i) => {
-      const [example, symbol] = pair.split(' ');
+    return pictures.map((example, i) => {
       const word = String.fromCharCode(65 + i);
-      return { key: word, word, symbol, example, hint: word + ' is for ' + example + '.' };
+      return { key: word, word, example, hint: word + ' is for ' + example + '.' };
     });
   if (game === 'counting')
     return numbers.map((example, i) => ({
@@ -152,6 +129,7 @@ export function lessons(game: Game, stories: Story[], level: Level): Lesson[] {
           example: sentence?.trim() ?? v.hint,
           hint: v.definition,
           source: story.title,
+          contrasts: vocabularyChoices[level].get(v.word),
         };
       }),
     );
@@ -209,7 +187,9 @@ export function nextRound(pool: Lesson[], history: PracticeResult[], game: Game,
           : x.word;
     const answer = display(item);
     const alternatives = pool
-      .filter((x) => x.word !== item.word && x.hint !== item.hint)
+      .filter((x) => x.word !== item.word && x.hint !== item.hint &&
+        (game !== 'builder' || item.contrasts?.includes(x.word)))
+      .filter((x, i, list) => list.findIndex(a => a.word === x.word) === i)
       .map((x) => ({ value: display(x), tie: random() }))
       .sort((a, b) => a.tie - b.tie);
     const choices = [...new Set(alternatives.map((x) => x.value))].filter((x) => x !== answer).slice(0, 2);

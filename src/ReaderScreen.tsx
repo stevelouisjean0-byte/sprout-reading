@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Platform, Pressable, ScrollView, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 import type { Story, Settings, Session, Vocabulary, ReadingComfort } from './types';
 import { alignReading, normalize } from './reading-engine';
@@ -8,7 +8,7 @@ import { findRange, storyRange, type Clip } from './audio-plan';
 import { recordedWord } from './spoken-library';
 import { HappyBuddy } from './Garden';
 import { Icon, StoryArt } from './Artwork';
-import { readingSentences, readingStep, pagePosition, sentenceAt } from './reading-flow';
+import { readingSentences, readingStep, pagePosition, sentenceAt, readingClockRuns, currentWordIndex } from './reading-flow';
 import { C, F, R, BuddyBadge, Text } from './ui';
 import { ReadingComfortSheet, readerFontFamily, readerPalette } from './ReadingComfortSheet';
 
@@ -16,7 +16,7 @@ type Props = {
   quiet?:boolean;
   story: Story; readerId: string; settings: Settings; saveError: boolean; initialPage: number; initialSentence?: number; initialSeconds: number; paused: boolean;
   onExit: () => void; onBookmark: (page: number, seconds: number, sentence: number) => void; onFinish: (session: Session) => void;
-  onWord: (word: Vocabulary, story: Story, curated: boolean) => void; onParent: () => void;
+  onWord: (word: Vocabulary, story: Story, curated: boolean) => void; onParent: () => void; onAskToListen: () => void;
   onComfortChange: (patch: ReadingComfort) => void;
 };
 
@@ -42,7 +42,7 @@ function ReaderControl({ label, accessibilityLabel, icon, trailingIcon, onPress,
   </Pressable>;
 }
 
-export function ReaderScreen({ quiet,story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onParent, onComfortChange }: Props) {
+export function ReaderScreen({ quiet,story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onParent, onAskToListen, onComfortChange }: Props) {
   const { width, height, fontScale } = useWindowDimensions();
   const palette = readerPalette(settings.theme);
   const fontFamily = readerFontFamily(settings.font);
@@ -53,7 +53,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [seconds, setSeconds] = useState(Math.max(0, Math.min(86400, initialSeconds)));
-  const [active, setActive] = useState(() => Platform.OS === 'web' && typeof document !== 'undefined' ? !document.hidden : AppState.currentState !== 'background');
+  const [active, setActive] = useState(() => Platform.OS === 'web' && typeof document !== 'undefined' ? !document.hidden : AppState.currentState !== 'background' && AppState.currentState !== 'inactive');
   const [busy, setBusy] = useState(false);
   const [takingBreak, setTakingBreak] = useState(false);
   const [comfortOpen, setComfortOpen] = useState(false);
@@ -89,9 +89,10 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   const following = finger !== null && !!words[finger] && voice.status !== 'listening';
   const cue = anySpeaking ? -1 : following ? finger : settings.voiceEnabled && !voice.speaking && (voice.status==='listening'||alignment.heardWords>0) ? cueIndex : -1;
   const matched = new Set(alignment.matchedIndices);
-  const spokenCharIndex = voice.spokenCharIndex;
+  const narratedWord = currentWordIndex(words, anySpeaking ? voice.spokenCharIndex : null);
   const correct = answers.reduce((sum, a, i) => sum + (a === story.questions[i].correctIndex ? 1 : 0), 0);
   const suspended = paused || comfortOpen || takingBreak || !active;
+  const clockRunning = readingClockRuns(mode, { paused, comfortOpen, takingBreak, active, anySpeaking, busy, requesting: voice.status === 'requesting' });
   const showError = !playbackError && voice.error !== '' && voice.error !== dismissedError && (settings.voiceEnabled || audioAttempted);
   const progress = mode === 'reading' ? pagePosition(page, story.paragraphs.length, focusedIndex, sentences.length, focus) : 1;
   const compact = width < 600;
@@ -119,11 +120,16 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
     if (Platform.OS === 'web' && typeof document !== 'undefined') document.addEventListener('visibilitychange', visibility);
     return () => { sub.remove(); if (Platform.OS === 'web' && typeof document !== 'undefined') document.removeEventListener('visibilitychange', visibility); };
   }, []);
-  useEffect(() => {
-    if (mode !== 'reading' || suspended || anySpeaking || busy) return;
-    const timer = setInterval(() => setSeconds(value => Math.min(86400, value + 1)), 1000);
-    return () => clearInterval(timer);
-  }, [mode, suspended, anySpeaking, busy]);
+  // Cancel synchronously when a sheet opens. A queued tick must not count
+  // while the page is covered, including during the microphone permission UI.
+  useLayoutEffect(() => {
+    if (!clockRunning) return;
+    let running = true;
+    const timer = setInterval(() => {
+      if (running) setSeconds(value => Math.min(86400, value + 1));
+    }, 1000);
+    return () => { running = false; clearInterval(timer); };
+  }, [clockRunning]);
   useEffect(() => { if (suspended) void voice.stop(); }, [suspended, voice.stop]);
   useEffect(() => { if (voice.status === 'listening') usedListening.current = true; }, [voice.status]);
 
@@ -184,7 +190,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   };
   const listen = () => {
     setAudioAttempted(true); setDismissedError('');
-    if (!settings.voiceEnabled) onParent();
+    if (!settings.voiceEnabled) onAskToListen();
     else if (voice.status === 'listening') void voice.stop();
     else void voice.start();
   };
@@ -243,10 +249,10 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
                 <Text style={{ fontSize: settings.textSize, lineHeight: settings.textSize * (settings.lineSpacing ?? 1.7), color: palette.ink, fontFamily, letterSpacing: settings.letterSpacing ?? .2 }}>
                   {words.map((word, i) => {
                     if (!normalize(word.text)) return <Text key={i}>{word.text}{i === words.length - 1 ? '' : ' '}</Text>;
-                    const narrated = anySpeaking && spokenCharIndex !== null && spokenCharIndex >= word.start && spokenCharIndex < word.end;
+                    const narrated = i === narratedWord;
                     const recognized = !anySpeaking && matched.has(i);
-                    return <Text key={`${page}:${focusedIndex}:${i}`} accessibilityRole="button" accessibilityLabel={(readingAloud ? 'Read from ' : 'Word help for ') + word.text} onPress={() => { if (busy) return; if (readingAloud) readFrom(word.start); else void wordHelp(word.text, word.start); }}
-                      style={{ textDecorationLine:cue===i?'underline':'none', textDecorationColor:palette.accent, backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink }}>{word.text}{i === words.length - 1 ? '' : ' '}</Text>;
+                    return <React.Fragment key={`${page}:${focusedIndex}:${i}`}><Text accessibilityRole="button" accessibilityLabel={(readingAloud ? 'Read from ' : 'Word help for ') + word.text} onPress={() => { if (busy) return; if (readingAloud) readFrom(word.start); else void wordHelp(word.text, word.start); }}
+                      style={{ textDecorationLine:cue===i?'underline':'none', textDecorationColor:palette.accent, backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink }}>{word.text}</Text>{i === words.length - 1 ? '' : ' '}</React.Fragment>;
                   })}
                 </Text>
                 <View style={{ marginTop: 22, gap: 12 }}>

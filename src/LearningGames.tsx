@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, View, Pressable, useWindowDimensions } from 'react-native';
 import { soundTip, games, lessons, nextRound, progress, gap, type Game, type Attempt } from './games';
 import { HappyBuddy } from './Garden';
+import { LetterPicture } from './LetterPicture';
 import { Icon } from './Artwork';
 import { C, F, R, Heading, Body, BuddyBadge, Button, IconButton, Label, styles, Text } from './ui';
 import { storyCatalog } from './catalog';
@@ -20,7 +21,38 @@ type Props = {
 
 export function GameShelf({ history, open }: { history: PracticeResult[]; open: (game: Game) => void }) {
   const { width, fontScale } = useWindowDimensions();
-  const slim = width / fontScale < 365;
+  // Compact rows keep the four games together, ahead of the learning path.
+  if (width < 600 || width / fontScale < 440) {
+    const large = width / fontScale < 300;
+    return <View style={{gap: 9}}>
+      {(Object.keys(games) as Game[]).map(key => {
+        const g = games[key], {stars} = progress(history, key);
+        return <Pressable key={key} accessibilityRole="button"
+          accessibilityLabel={g.title + '. ' + g.hint + ' ' + stars + ' stars. Play.'}
+          onPress={() => open(key)}
+          style={({pressed}) => ({flexDirection:'row', alignItems:'center', gap:10, backgroundColor:g.color,
+            borderRadius:R.lg, paddingVertical:12, paddingHorizontal:12, minHeight:74, opacity:pressed ? .78 : 1})}>
+          {!large && <View style={{width:48, minHeight:48, paddingVertical:6, borderRadius:16,
+            alignItems:'center', justifyContent:'center', backgroundColor:C.white}}>
+            <Text style={{fontFamily:F.display, fontSize:20, fontWeight:'600', color:g.ink}}>{g.mark}</Text>
+          </View>}
+          <View style={{flex:1, gap:2}}>
+            <View style={{flexDirection:'row', alignItems:'center', flexWrap:'wrap', gap:6}}>
+              <Text style={{fontFamily:F.display, fontWeight:'600', fontSize:19, lineHeight:24, color:g.ink}}>{g.title}</Text>
+              {stars > 0 && <View style={[styles.row, {gap:3}]}>
+                <Icon name="star" size={14} color={g.ink} fill={g.ink}/>
+                <Text style={{fontSize:14, fontWeight:'800', color:g.ink}}>{stars}</Text>
+              </View>}
+            </View>
+            <Text style={{fontSize:15, lineHeight:20, color:g.ink}}>{g.hint}</Text>
+          </View>
+          <View style={{width:34, height:34, borderRadius:17, backgroundColor:g.ink, alignItems:'center', justifyContent:'center'}}>
+            <Icon name="play" size={15} color={C.white} fill={C.white}/>
+          </View>
+        </Pressable>;
+      })}
+    </View>;
+  }
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
       {(Object.keys(games) as Game[]).map((key) => {
@@ -33,7 +65,7 @@ export function GameShelf({ history, open }: { history: PracticeResult[]; open: 
             accessibilityLabel={g.title + '. ' + g.hint + ' ' + stars + ' stars. Play.'}
             onPress={() => open(key)}
             style={({ pressed }) => ({
-              flexBasis: slim ? '100%' : width >= 1000 ? '22%' : '46%',
+              flexBasis: width >= 1000 ? '22%' : '46%',
               flexGrow: 1,
               minWidth: 0,
               padding: 16,
@@ -293,9 +325,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                     }}
                   >
                     {alphabet && !challenge && (
-                      <Text accessible={false} style={{ fontSize: 58 }}>
-                        {item.symbol}
-                      </Text>
+                      <LetterPicture word={item.example} size={compact ? 106 : 134}/>
                     )}
                     {(!challenge || !counting) && (
                       <Text

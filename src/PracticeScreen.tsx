@@ -204,12 +204,13 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
             <View style={{ flex: 1, gap: 5 }}>
               <Label>THE PRACTICE ROOM</Label>
               <Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 32 : 44, lineHeight: narrow ? 39 : 52 }]}>Choose an activity</Text>
-              <Body style={{ maxWidth: 560 }}>Choose a sound lesson or a favorite activity.</Body>
+              {!narrow && <Body style={{ maxWidth: 560 }}>Choose a sound lesson or a favorite activity.</Body>}
             </View>
             {availableWidth >= 760 && <BuddyBadge size={96} tint={C.mint}/>}
           </View>
-          {pathCard}
+          {!narrow && pathCard}
           <GameShelf history={history} open={id=>{voice.reset();setGame(id)}}/>
+          {narrow && pathCard}
           <WorkshopShelf history={history} open={setTopic}/>
           <View style={{ flexDirection: wide ? 'row' : 'column', alignItems: 'flex-start', gap: wide ? 38 : 30 }}>
             <View style={{ flex: wide ? 1 : undefined, width: wide ? undefined : '100%' }}>
