@@ -17,6 +17,28 @@ const promptRows = JSON.parse(read('src/practice-timings.json')) as [string,numb
 const prompts = new Set(promptRows.map(([key])=>key));
 const check = (text: string) => assert.ok(prompts.has(text.trim().replace(/\s+/gu,' ')),text);
 
+test('each reader entry pairs the original story file with that story’s own timing data', () => {
+  const source = read('src/story-audio.ts');
+  const timings = new Map([...source.matchAll(/const (\w+) = require\('\.\.\/assets\/audio\/([^']+)\.timings\.json'\)/g)]
+    .map(([, variable, id]) => [variable, id]));
+  const entries = [...source.matchAll(/'([^']+)':\s*\{\s*audio: require\('\.\.\/assets\/audio\/([^']+)\.mp3'\),\s*duration: (\w+)\.duration,\s*paragraphs: (\w+)\.paragraphs/g)];
+  assert.deepEqual(entries.map(m => m[1]).sort(), catalog.map(story => story.id).sort());
+  for (const [, id, audio, duration, paragraphs] of entries) {
+    assert.equal(audio, id);
+    assert.equal(timings.get(duration), id);
+    assert.equal(timings.get(paragraphs), id);
+  }
+});
+
+test('offline audio has direct native dependencies and no synthesized speech path', () => {
+  const deps = JSON.parse(read('package.json')).dependencies;
+  assert.ok(deps['expo-audio'] && deps['expo-asset']);
+  for (const file of ['useReadingVoice.ts', 'play-clip.ts', 'play-clip.web.ts', 'spoken-library.ts', 'ReaderScreen.tsx', 'WelcomeScreen.tsx']) {
+    assert.doesNotMatch(read('src/' + file), /\bSpeech\.speak|speechSynthesis|SpeechSynthesisUtterance|['"]expo-speech['"]/u, file);
+  }
+  assert.match(read('src/play-clip.ts'), /playsInSilentMode:\s*true/);
+});
+
 test('every page, sentence, repeated token and clue selects its own recorded passage',()=>{
   for (const story of catalog) {
     const audio = asset(story.id);

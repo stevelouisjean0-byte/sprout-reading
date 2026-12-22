@@ -28,7 +28,10 @@
       "extends": "production",
       "distribution": "store",
       "ios": {
-        "credentialsSource": "remote"
+        "credentialsSource": "remote",
+        "env": {
+          "RCT_REACT_NATIVE_MAVEN_MIRROR_ENABLED": "0"
+        }
       }
     }
   },
