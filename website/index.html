@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprout Reading | A world in every story</title>
+<meta name="description" content="Sprout Reading is a storybook land for young readers: 61 illustrated stories from around the world, read aloud word by word, with playful practice and a garden that grows as your child reads. No ads and no accounts.">
+<meta name="theme-color" content="#0F3D2C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sprout Reading">
+<meta property="og:title" content="Sprout Reading | A world in every story">
+<meta property="og:description" content="61 illustrated stories from around the world, read aloud word by word, with playful practice for young readers. No ads and no accounts.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Milo, Luna and Bibi the bluebird carrying books beside a storybook tree house.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/Fredoka_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sprout Reading","applicationCategory":"EducationalApplication","operatingSystem":"iOS, Android","description":"A reading-practice app for young readers with 61 illustrated, narrated stories, word-by-word highlighting, skill games and a learning garden."}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-.5 9 1.500C15 4.500 18 4 21 5v14c-3-1-6-.5-9 1.500C9 18.500 6 18 3 19zM12 6.500v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19c2-5 5-8 9-10"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.500-5.600-6.500-11a6.500 6.500 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10.500h12v9.500H6zM8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7.500" r="3.500"/><path d="M2.500 20c0-3.500 2.900-6 6.500-6s6.500 2.500 6.500 6M16 4.300a3.500 3.500 0 0 1 0 6.400M18.500 14.500c1.800.8 3 2.700 3 5.500"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h17M7.500 16v-5M12.500 16V5M17.500 16V9"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8 18.500zM14.500 6l3 3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.500 3v5.500c0 4.500-3 8-7.500 9.500-4.500-1.500-7.500-5-7.500-9.500V6z"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.700 5.700l12.600 12.600"/></symbol>
+  <symbol id="i-nouser" viewBox="0 0 24 24"><circle cx="10" cy="7.500" r="3.500"/><path d="M3.500 20c0-3.500 2.900-6 6.500-6 1.200 0 2.300.3 3.300.7M16.500 15.500l4.500 4.500M21 15.500L16.500 20"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.600 6.200c.5-.1.900-.2 1.400-.2 5.500 0 9 6 9 6a15.600 15.600 0 0 1-3 3.500M6.300 7.800A15.300 15.300 0 0 0 3 12s3.500 6 9 6c1.200 0 2.300-.3 3.300-.7M9.900 9.900a3 3 0 0 0 4.200 4.200"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.500"/><path d="M11 17.500h2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.700 3.800 5.700 3.800 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3z"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="9" r="2.200"/><path d="M12 6.800V4M14 8l2.300-1.500M14 10l2.300 1.500M10 8L7.700 6.500M10 10l-2.300 1.500M12 11.200V21M12 17c-2.500 0-4-1.200-4.500-3M12 15c2.500 0 4-1.200 4.500-3"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.800 2.100c-.8.5-1.300 1.100-1.300 2.100M12 17.200v.1"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="15" fill="#1B7850"/><path d="M9 23C15 21 20 22 24 25C28 22 33 21 39 23V37C33 35 28 36 24 39C20 36 15 35 9 37Z" fill="#F5F7DD"/><path d="M24 26V37" stroke="#BAD5B3" stroke-width="1.600" stroke-linecap="round" fill="none"/><path d="M24 25V16" stroke="#B8DCA6" stroke-width="2.300" stroke-linecap="round" fill="none"/><path d="M24 20C15 21 12 14 14 10C21 9 26 14 24 20Z" fill="#98D1A0"/><path d="M25 17C25 9 31 6 36 8C37 15 32 20 25 17Z" fill="#C7E5A0"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Sprout Reading, back to top"><svg aria-hidden="true"><use href="#i-logo"/></svg>sprout</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#stories">Stories</a>
+      <a href="#read-along">Read along</a>
+      <a href="#practice">Practice</a>
+      <a href="#grown-ups">Grown-ups</a>
+      <a href="#faq">Questions</a>
+      <a class="btn btn--sun btn--small" href="#get" data-store-link data-live-label="Get the app"><span data-label>Coming soon</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ============ Hero ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <picture class="hero__art">
+    <source media="(min-width: 1200px)" srcset="assets/img/hero-1920.webp 1920w, assets/img/hero-1280.webp 1280w" sizes="100vw" type="image/webp">
+    <source media="(min-width: 700px)" srcset="assets/img/hero-1280.webp" type="image/webp">
+    <img src="assets/img/hero-mobile.webp" width="900" height="597" alt="Milo and Luna carry storybooks along a sunny path beside a tree house while Bibi the bluebird flies beside them." fetchpriority="high">
+  </picture>
+  <div class="fireflies" aria-hidden="true">
+    <i style="left:8%;top:38%;animation-delay:0s"></i><i style="left:17%;top:62%;animation-delay:1.8s"></i><i style="left:27%;top:30%;animation-delay:3.1s"></i><i style="left:36%;top:54%;animation-delay:.9s"></i><i style="left:44%;top:22%;animation-delay:4.4s"></i><i style="left:58%;top:16%;animation-delay:2.4s"></i><i style="left:71%;top:26%;animation-delay:5.2s"></i><i style="left:86%;top:44%;animation-delay:1.2s"></i><i style="left:93%;top:20%;animation-delay:3.7s"></i><i style="left:12%;top:18%;animation-delay:5.9s"></i>
+  </div>
+  <div class="container hero__content">
+    <p class="pill pill--sun" data-when="soon"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>Coming soon to iPhone and iPad</p>
+    <p class="pill pill--sun" data-when="live" hidden><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>Now on iPhone and iPad</p>
+    <h1 id="hero-title">A world in every story.</h1>
+    <p class="lede">Step through the storybook gate with Milo, Luna and Bibi. 61 illustrated stories, read aloud word by word, with playful practice and a garden that grows as your child reads.</p>
+    <div class="hero__cta">
+      <a class="btn btn--sun" href="#get" data-store-link data-when="live" hidden data-live-label="Get the app"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-label>Get the app</span></a>
+      <a class="btn btn--sun" href="#read-along" data-when="soon"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Hear a story</a>
+      <a class="btn btn--glass" href="#read-along" data-when="live" hidden><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Hear a story</a>
+      <a class="btn btn--glass" href="#stories" data-when="soon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>See the stories</a>
+    </div>
+    <ul class="hero__trust" aria-label="Promises">
+      <li class="pill pill--glass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No ads</li>
+      <li class="pill pill--glass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No accounts</li>
+      <li class="pill pill--glass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Private by design</li>
+    </ul>
+  </div>
+  <svg class="hero__hill" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V94C240 72 520 98 760 62c220-33 420-30 680 8v50z"/></svg>
+</section>
+
+<!-- ============ Meet the trio ============ -->
+<section class="section" id="meet" aria-labelledby="meet-title">
+  <div class="container meet">
+    <div class="film float reveal">
+      <video muted loop playsinline preload="none" poster="assets/img/welcome-poster.webp" width="576" height="800" aria-label="Milo, Luna and Bibi wave from the storybook gate.">
+        <source src="assets/video/welcome.mp4" type="video/mp4">
+      </video>
+      <button class="film__toggle" type="button" aria-label="Play the welcome film"><svg class="icon icon--fill icon-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <p class="film__caption">Milo, Luna &amp; Bibi can’t wait to read with you!</p>
+    </div>
+    <div class="meet__copy">
+      <p class="eyebrow reveal">Welcome to the storybook land</p>
+      <h2 id="meet-title" class="reveal">Meet Milo, Luna and Bibi.</h2>
+      <p class="lede reveal">Two curious friends and one cheerful bluebird greet every reader at the gate. They pick out stories, cheer on each new word, and turn reading practice into a place children want to visit.</p>
+      <ul class="highlights">
+        <li class="reveal"><a class="highlight" href="#stories"><span class="highlight__icon tone-mint"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><span><strong>61 illustrated stories</strong><span>Set in 27 countries and on all seven continents.</span></span></a></li>
+        <li class="reveal"><a class="highlight" href="#read-along"><span class="highlight__icon tone-sun"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg></span><span><strong>Read to me, word by word</strong><span>Every story is narrated, with each word lighting up as it is read.</span></span></a></li>
+        <li class="reveal"><a class="highlight" href="#practice"><span class="highlight__icon tone-sky"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg></span><span><strong>Practice that feels like play</strong><span>Letter, counting and word games in short, friendly rounds.</span></span></a></li>
+        <li class="reveal"><a class="highlight" href="#garden"><span class="highlight__icon tone-coral"><svg class="icon" aria-hidden="true"><use href="#i-flower"/></svg></span><span><strong>A garden that grows</strong><span>Three steps grow a flower. There is no daily deadline.</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Look inside ============ -->
+<section class="section section--tight band-sand" aria-labelledby="inside-title">
+  <svg class="curve curve--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EB" d="M0 0h1440v30C1200 70 960 78 720 56 480 34 240 22 0 52z"/></svg>
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow reveal">Take a look inside</p>
+      <h2 id="inside-title" class="reveal">Made for small hands and big imaginations.</h2>
+      <p class="lede reveal">Big buttons, friendly colors and one clear next step on every screen. These are real screens from the app.</p>
+    </div>
+    <div class="screens-wrap">
+      <div class="screens" tabindex="0" role="group" aria-label="App screens. Scroll sideways to see more.">
+        <figure class="screen reveal"><div class="phone"><img src="assets/img/app/welcome.webp" width="585" height="1266" loading="lazy" alt="Welcome screen with Milo, Luna and Bibi at a flower-covered gate and a large Start Reading button."></div><figcaption><strong>A storybook welcome</strong>One big button to start reading.</figcaption></figure>
+        <figure class="screen reveal"><div class="phone"><img src="assets/img/app/today.webp" width="585" height="1266" loading="lazy" alt="Today screen greeting the reader by name with a word lesson and today’s story."></div><figcaption><strong>Today</strong>A story and a word lesson, picked for them.</figcaption></figure>
+        <figure class="screen reveal"><div class="phone"><img src="assets/img/app/reader.webp" width="585" height="1266" loading="lazy" alt="Story page from Water for the Little Plant with large text and Read to me and Next page buttons."></div><figcaption><strong>The reading page</strong>Large words, calm pages, help on every word.</figcaption></figure>
+        <figure class="screen reveal"><div class="phone"><img src="assets/img/app/today-3.webp" width="585" height="1266" loading="lazy" alt="Explore the reading lands: Storybook Meadow, Sunshine Hill and Sunset Ridge."></div><figcaption><strong>Three reading lands</strong>A place for every reader to feel just right.</figcaption></figure>
+        <figure class="screen reveal"><div class="phone"><img src="assets/img/app/garden.webp" width="585" height="1266" loading="lazy" alt="My reading garden showing three flowers and one more step to the next flower."></div><figcaption><strong>My reading garden</strong>Flowers bloom as practice adds up.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Stories ============ -->
+<section class="section band-sand" id="stories" aria-labelledby="stories-title" style="padding-top:clamp(24px,4vw,56px)">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">The library</p>
+      <h2 id="stories-title" class="reveal">Sixty-one stories. One big world.</h2>
+      <p class="lede reveal">Every story happens somewhere real, from a rooftop garden in Dhaka to the ice of Antarctica. Children meet families, friends and ideas from many places, and find themselves in the pages too.</p>
+    </div>
+  </div>
+  <div class="marquee" role="group" aria-label="A few of the stories in the library">
+    <div class="marquee__track">
+      <figure class="cover"><img src="assets/img/covers/a-home-for-pip.webp" width="480" height="320" loading="lazy" alt="Cover illustration for A Home for Pip."><figcaption><span class="cover__title">A Home for Pip</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Accra, Ghana</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/a-moonlit-look.webp" width="480" height="320" loading="lazy" alt="Cover illustration for A Moonlit Look."><figcaption><span class="cover__title">A Moonlit Look</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cairo, Egypt</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/the-busy-bee.webp" width="480" height="320" loading="lazy" alt="Cover illustration for The Busy Bee."><figcaption><span class="cover__title">The Busy Bee</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Oaxaca, Mexico</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/maxs-first-swim.webp" width="480" height="320" loading="lazy" alt="Cover illustration for Max’s First Swim."><figcaption><span class="cover__title">Max’s First Swim</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Sydney, Australia</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/a-nest-in-the-tree.webp" width="480" height="320" loading="lazy" alt="Cover illustration for A Nest in the Tree."><figcaption><span class="cover__title">A Nest in the Tree</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Kyoto, Japan</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/meet-the-penguins.webp" width="480" height="320" loading="lazy" alt="Cover illustration for Meet the Penguins."><figcaption><span class="cover__title">Meet the Penguins</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Antarctica</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/the-soup-day-surprise.webp" width="480" height="320" loading="lazy" alt="Cover illustration for The Soup-Day Surprise."><figcaption><span class="cover__title">The Soup-Day Surprise</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Paris, France</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/the-rooftop-garden.webp" width="480" height="320" loading="lazy" alt="Cover illustration for The Rooftop Garden."><figcaption><span class="cover__title">The Rooftop Garden</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Dhaka, Bangladesh</span></figcaption></figure>
+    </div>
+    <div class="marquee__track marquee__track--reverse">
+      <figure class="cover"><img src="assets/img/covers/the-garden-sign.webp" width="480" height="320" loading="lazy" alt="Cover illustration for The Garden Sign."><figcaption><span class="cover__title">The Garden Sign</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Curitiba, Brazil</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/the-tree-that-shares.webp" width="480" height="320" loading="lazy" alt="Cover illustration for The Tree That Shares."><figcaption><span class="cover__title">The Tree That Shares</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Nairobi, Kenya</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/a-market-full-of-math.webp" width="480" height="320" loading="lazy" alt="Cover illustration for A Market Full of Math."><figcaption><span class="cover__title">A Market Full of Math</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Rabat, Morocco</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/the-invention-club.webp" width="480" height="320" loading="lazy" alt="Cover illustration for The Invention Club."><figcaption><span class="cover__title">The Invention Club</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Chennai, India</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/the-day-the-river-changed.webp" width="480" height="320" loading="lazy" alt="Cover illustration for The Day the River Changed."><figcaption><span class="cover__title">The Day the River Changed</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cần Thơ, Vietnam</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/stars-over-the-desert.webp" width="480" height="320" loading="lazy" alt="Cover illustration for Stars over the Desert."><figcaption><span class="cover__title">Stars over the Desert</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Namibia</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/a-fair-test.webp" width="480" height="320" loading="lazy" alt="Cover illustration for A Fair Test."><figcaption><span class="cover__title">A Fair Test</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Wellington, New Zealand</span></figcaption></figure>
+      <figure class="cover"><img src="assets/img/covers/the-neighborhood-radio.webp" width="480" height="320" loading="lazy" alt="Cover illustration for The Neighborhood Radio."><figcaption><span class="cover__title">The Neighborhood Radio</span><span class="cover__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cap-Haïtien, Haiti</span></figcaption></figure>
+    </div>
+  </div>
+  <div class="marquee-control"><button class="btn btn--white btn--small" type="button" data-marquee-toggle aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span data-label>Pause the story shelf</span></button></div>
+  <div class="container">
+    <ul class="stats">
+      <li class="stat tone-mint reveal"><b>61</b><span>illustrated stories, each one narrated</span></li>
+      <li class="stat tone-sun reveal"><b>27</b><span>countries, and all seven continents</span></li>
+      <li class="stat tone-sky reveal"><b>183</b><span>story questions with kind explanations</span></li>
+      <li class="stat tone-coral reveal"><b>244</b><span>word explanations in plain language</span></li>
+    </ul>
+    <div class="section-head" style="margin-bottom:28px">
+      <h3 class="reveal" style="font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:600">Explore the reading lands</h3>
+      <p class="lede reveal">Three lands, one just right for each reader. The library mixes 44 stories with 17 true-to-life explanations about animals, weather, space and more.</p>
+    </div>
+    <ul class="lands">
+      <li class="land tone-mint reveal"><img src="assets/img/covers/water-for-the-little-plant.webp" width="480" height="320" loading="lazy" alt=""><div><span class="land__level" style="color:#1B7850"><i></i>Starting</span><h3>Storybook Meadow</h3><p>First stories and big smiles.</p><small>21 stories · 72 to 113 words</small></div></li>
+      <li class="land tone-sun reveal"><img src="assets/img/covers/milo-and-the-museum.webp" width="480" height="320" loading="lazy" alt=""><div><span class="land__level" style="color:#8A5A00"><i></i>Growing</span><h3>Sunshine Hill</h3><p>Longer tales and new words to find.</p><small>20 stories · 117 to 174 words</small></div></li>
+      <li class="land tone-coral reveal"><img src="assets/img/covers/the-book-bicycle.webp" width="480" height="320" loading="lazy" alt=""><div><span class="land__level" style="color:#96391B"><i></i>Stretching</span><h3>Sunset Ridge</h3><p>Brave chapters for growing readers.</p><small>20 stories · 174 to 255 words</small></div></li>
+    </ul>
+    <p class="lands-note reveal">A grown-up chooses the land, and a reader can move to another whenever it feels right. The lands are practice groups, not grade levels or test results.</p>
+  </div>
+</section>
+
+<!-- ============ Read along ============ -->
+<section class="section band-forest" id="read-along" aria-labelledby="read-title">
+  <svg class="curve curve--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#F4ECDB" d="M0 0h1440v26c-220 44-470 54-720 30S230 18 0 50z"/></svg>
+  <div class="container readalong">
+    <div class="readalong__copy">
+      <p class="eyebrow reveal">Try it now</p>
+      <h2 id="read-title" class="reveal">Read to me, word by word.</h2>
+      <p class="lede reveal">Every story in the library comes with warm narration. Each word lights up as it is spoken, so listening and reading happen together. This is a real story from the app. Press Read to me.</p>
+      <ul class="ticks">
+        <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tap any word in the app for a little help, and save tricky words to practice later.</span></li>
+        <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Three reading speeds: slow, gentle and normal.</span></li>
+        <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Paper, cream and night pages, with book or simple letters.</span></li>
+        <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>No microphone needed. Listening practice is optional and stays off until a grown-up turns it on.</span></li>
+      </ul>
+    </div>
+    <div class="reader reveal" data-reader data-theme="paper" data-letters="book" data-audio="assets/audio/water-for-the-little-plant.mp3" role="group" aria-label="Read-along demo: Water for the Little Plant">
+      <div class="reader__bar">
+        <img src="assets/img/covers/water-for-the-little-plant.webp" width="480" height="320" alt="">
+        <div class="reader__title"><strong>Water for the Little Plant</strong><span data-page>Page 1 of 6</span></div>
+        <span class="pill" style="background:var(--soft);color:var(--accent)">Storybook Meadow</span>
+      </div>
+      <div class="reader__progress" aria-hidden="true"><i></i></div>
+      <div class="reader__page">
+        <img class="reader__art" src="assets/img/water-for-the-little-plant.webp" width="960" height="960" loading="lazy" alt="Milo pours water from a blue cup onto a small plant while Luna holds its leaves and Bibi flies above.">
+        <p class="reader__text" tabindex="-1">Milo and Luna walk to the park. Bibi flies over their heads. The sun is warm and bright.</p>
+        <p class="reader__hint"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-status>Press Read to me. No microphone needed.</span><time aria-hidden="true">0:00</time></p>
+      </div>
+      <div class="reader__controls">
+        <button class="reader__nav" type="button" data-prev aria-label="Previous page" disabled><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button class="reader__play" type="button" aria-label="Read this story to me"><svg class="icon icon-play" aria-hidden="true"><use href="#i-volume"/></svg><svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg><span data-label>Read to me</span></button>
+        <button class="reader__nav" type="button" data-next aria-label="Next page"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="reader__settings">
+        <div class="seg"><span class="seg__label" id="seg-speed">Speed</span><div class="seg__options" role="group" aria-labelledby="seg-speed"><button type="button" data-set="speed" data-value="0.898" aria-pressed="false">Slow</button><button type="button" data-set="speed" data-value="1" aria-pressed="true">Gentle</button><button type="button" data-set="speed" data-value="1.108" aria-pressed="false">Normal</button></div></div>
+        <div class="seg"><span class="seg__label" id="seg-page">Page</span><div class="seg__options" role="group" aria-labelledby="seg-page"><button type="button" data-set="theme" data-value="paper" aria-pressed="true">Paper</button><button type="button" data-set="theme" data-value="cream" aria-pressed="false">Cream</button><button type="button" data-set="theme" data-value="night" aria-pressed="false">Night</button></div></div>
+        <div class="seg"><span class="seg__label" id="seg-letters">Letters</span><div class="seg__options" role="group" aria-labelledby="seg-letters"><button type="button" data-set="letters" data-value="book" aria-pressed="true">Book</button><button type="button" data-set="letters" data-value="simple" aria-pressed="false">Simple</button></div></div>
+        <div class="seg"><span class="seg__label" id="seg-size">Size</span><div class="seg__options" role="group" aria-labelledby="seg-size"><button type="button" data-set="size" data-value="1.35rem" aria-pressed="false" aria-label="Regular word size">A</button><button type="button" data-set="size" data-value="1.6rem" aria-pressed="true" aria-label="Large word size" style="font-size:1.05rem">A</button><button type="button" data-set="size" data-value="1.9rem" aria-pressed="false" aria-label="Extra large word size" style="font-size:1.25rem">A</button></div></div>
+      </div>
+      <noscript><p class="reader__noscript">The read-along player needs JavaScript. The story text is shown above.</p></noscript>
+    </div>
+  </div>
+  <svg class="curve curve--bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EB" d="M0 80h1440V40c-240-36-480-40-720-14S240 66 0 30z"/></svg>
+</section>
+
+<!-- ============ Practice ============ -->
+<section class="section" id="practice" aria-labelledby="practice-title">
+  <div class="container practice">
+    <div class="practice__phones">
+      <div class="phone reveal"><img src="assets/img/app/lesson.webp" width="585" height="1266" loading="lazy" alt="Word lesson for short a with sound boxes m, a, t and the word mat."></div>
+      <div class="phone reveal"><img src="assets/img/app/game.webp" width="585" height="1266" loading="lazy" alt="ABCs game card showing the letter A with an apple and a Listen and learn button."></div>
+    </div>
+    <div>
+      <div class="section-head" style="margin-bottom:22px">
+        <p class="eyebrow reveal">The practice room</p>
+        <h2 id="practice-title" class="reveal">Practice that feels like play.</h2>
+        <p class="lede reveal">Short rounds and clear voices. A miss gets a kind “Let’s try that together” with the answer explained, and stars are saved for each reader.</p>
+      </div>
+      <ul class="tiles">
+        <li class="tile tone-mint reveal"><span class="tile__mark">Aa</span><strong>ABCs</strong><span>Match big and little letters.</span></li>
+        <li class="tile tone-sun reveal"><span class="tile__mark">123</span><strong>Counting</strong><span>Tap and count the stars.</span></li>
+        <li class="tile tone-sky reveal"><span class="tile__mark">the</span><strong>Sight words</strong><span>Find a word in a sentence.</span></li>
+        <li class="tile tone-coral reveal"><span class="tile__mark">ABC</span><strong>Vocabulary builder</strong><span>Learn words from the stories.</span></li>
+      </ul>
+      <ul class="skills">
+        <li class="skill reveal"><span class="sound-boxes" aria-hidden="true"><i>m</i><i class="is-target">a</i><i>t</i></span><span><b>15 word lessons</b><span>One box, one sound. Build a word, then read it in a tiny story.</span></span></li>
+        <li class="skill reveal"><span class="highlight__icon tone-mint"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>20 little books</b><span>Very short read-together stories for first sounds.</span></span></li>
+        <li class="skill reveal"><span class="highlight__icon tone-sky"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></span><span><b>Word families, Sentence studio and Word detective</b><span>Five friendly questions at a time, matched to each reading land.</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Garden ============ -->
+<section class="section band-mint" id="garden" aria-labelledby="garden-title">
+  <svg class="curve curve--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EB" d="M0 0h1440v34c-200 38-420 46-700 22S220 20 0 46z"/></svg>
+  <div class="container garden">
+    <div>
+      <div class="section-head" style="margin-bottom:22px">
+        <p class="eyebrow reveal">My reading garden</p>
+        <h2 id="garden-title" class="reveal">A garden that grows with them.</h2>
+        <p class="lede reveal">Every finished story, every practice round and every word a child comes to know is one step. Three steps grow a flower. Try it.</p>
+      </div>
+      <ul class="ticks ticks--green">
+        <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>No daily deadline, and nothing wilts when a day is missed.</span></li>
+        <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Rewards come from practice, never from speed.</span></li>
+        <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A calmer setting hides the garden and mascot motion for readers who focus better without them.</span></li>
+      </ul>
+    </div>
+    <div class="plot reveal" data-garden data-start="4">
+      <div class="plot__head"><div><p>My reading garden</p><strong data-title>Two more steps to a flower.</strong></div><span class="pill pill--sun"><svg class="icon" aria-hidden="true"><use href="#i-flower"/></svg>Try it</span></div>
+      <svg viewBox="0 0 520 250" role="img" aria-label="A garden on rolling green hills under a sunny sky. Flowers appear as steps are taken.">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6F2"/><stop offset="1" stop-color="#E6F6EC"/></linearGradient></defs>
+        <rect width="520" height="250" fill="url(#sky)"/>
+        <circle cx="436" cy="58" r="30" fill="#FFD466"/><circle cx="436" cy="58" r="42" fill="#FFD466" opacity=".25"/>
+        <g fill="#fff" opacity=".9"><ellipse cx="96" cy="52" rx="34" ry="12"/><ellipse cx="120" cy="44" rx="22" ry="11"/><ellipse cx="292" cy="38" rx="28" ry="10"/><ellipse cx="312" cy="31" rx="17" ry="9"/></g>
+        <path d="M0 150c80-40 170-44 260-12s180 26 260-18v130H0z" fill="#9BD3A4"/>
+        <path d="M0 190c100-44 200-30 290-6s160 8 230-26v92H0z" fill="#4FA86F"/>
+        <path d="M0 226c120-22 260-20 520-8v32H0z" fill="#2F8A57"/>
+        <g transform="translate(46 214)"><g class="flower"><path d="M0 0V-36" stroke="#1E7A4C" stroke-width="3.200" stroke-linecap="round" fill="none"/><path d="M0-12c-9-1-13-7-12-12 7 0 12 5 12 12zM0-18c9-1 13-7 12-12-7 0-12 5-12 12z" fill="#2F9A5F"/><g fill="#FFC94A" stroke="rgba(92,61,0,.18)" stroke-width="1"><circle cx="0.0" cy="-50.5" r="7"/><circle cx="8.1" cy="-44.6" r="7"/><circle cx="5.0" cy="-35.1" r="7"/><circle cx="-5.0" cy="-35.1" r="7"/><circle cx="-8.1" cy="-44.6" r="7"/></g><circle cx="0" cy="-42" r="5.400" fill="#E8623D"/></g></g>
+        <g transform="translate(104 205)"><g class="flower"><path d="M0 0V-36" stroke="#1E7A4C" stroke-width="3.200" stroke-linecap="round" fill="none"/><path d="M0-12c-9-1-13-7-12-12 7 0 12 5 12 12zM0-18c9-1 13-7 12-12-7 0-12 5-12 12z" fill="#2F9A5F"/><g fill="#E8623D" stroke="rgba(92,61,0,.18)" stroke-width="1"><circle cx="0.0" cy="-50.5" r="7"/><circle cx="8.1" cy="-44.6" r="7"/><circle cx="5.0" cy="-35.1" r="7"/><circle cx="-5.0" cy="-35.1" r="7"/><circle cx="-8.1" cy="-44.6" r="7"/></g><circle cx="0" cy="-42" r="5.400" fill="#FFC94A"/></g></g>
+        <g transform="translate(166 209)"><g class="flower"><path d="M0 0V-36" stroke="#1E7A4C" stroke-width="3.200" stroke-linecap="round" fill="none"/><path d="M0-12c-9-1-13-7-12-12 7 0 12 5 12 12zM0-18c9-1 13-7 12-12-7 0-12 5-12 12z" fill="#2F9A5F"/><g fill="#FFFFFF" stroke="rgba(92,61,0,.18)" stroke-width="1"><circle cx="0.0" cy="-50.5" r="7"/><circle cx="8.1" cy="-44.6" r="7"/><circle cx="5.0" cy="-35.1" r="7"/><circle cx="-5.0" cy="-35.1" r="7"/><circle cx="-8.1" cy="-44.6" r="7"/></g><circle cx="0" cy="-42" r="5.400" fill="#FFC94A"/></g></g>
+        <g transform="translate(228 216)"><g class="flower"><path d="M0 0V-36" stroke="#1E7A4C" stroke-width="3.200" stroke-linecap="round" fill="none"/><path d="M0-12c-9-1-13-7-12-12 7 0 12 5 12 12zM0-18c9-1 13-7 12-12-7 0-12 5-12 12z" fill="#2F9A5F"/><g fill="#F58FB0" stroke="rgba(92,61,0,.18)" stroke-width="1"><circle cx="0.0" cy="-50.5" r="7"/><circle cx="8.1" cy="-44.6" r="7"/><circle cx="5.0" cy="-35.1" r="7"/><circle cx="-5.0" cy="-35.1" r="7"/><circle cx="-8.1" cy="-44.6" r="7"/></g><circle cx="0" cy="-42" r="5.400" fill="#FFE08A"/></g></g>
+        <g transform="translate(292 213)"><g class="flower"><path d="M0 0V-36" stroke="#1E7A4C" stroke-width="3.200" stroke-linecap="round" fill="none"/><path d="M0-12c-9-1-13-7-12-12 7 0 12 5 12 12zM0-18c9-1 13-7 12-12-7 0-12 5-12 12z" fill="#2F9A5F"/><g fill="#FFC94A" stroke="rgba(92,61,0,.18)" stroke-width="1"><circle cx="0.0" cy="-50.5" r="7"/><circle cx="8.1" cy="-44.6" r="7"/><circle cx="5.0" cy="-35.1" r="7"/><circle cx="-5.0" cy="-35.1" r="7"/><circle cx="-8.1" cy="-44.6" r="7"/></g><circle cx="0" cy="-42" r="5.400" fill="#E8623D"/></g></g>
+        <g transform="translate(352 207)"><g class="flower"><path d="M0 0V-36" stroke="#1E7A4C" stroke-width="3.200" stroke-linecap="round" fill="none"/><path d="M0-12c-9-1-13-7-12-12 7 0 12 5 12 12zM0-18c9-1 13-7 12-12-7 0-12 5-12 12z" fill="#2F9A5F"/><g fill="#8CCBF5" stroke="rgba(92,61,0,.18)" stroke-width="1"><circle cx="0.0" cy="-50.5" r="7"/><circle cx="8.1" cy="-44.6" r="7"/><circle cx="5.0" cy="-35.1" r="7"/><circle cx="-5.0" cy="-35.1" r="7"/><circle cx="-8.1" cy="-44.6" r="7"/></g><circle cx="0" cy="-42" r="5.400" fill="#FFC94A"/></g></g>
+        <g transform="translate(414 205)"><g class="flower"><path d="M0 0V-36" stroke="#1E7A4C" stroke-width="3.200" stroke-linecap="round" fill="none"/><path d="M0-12c-9-1-13-7-12-12 7 0 12 5 12 12zM0-18c9-1 13-7 12-12-7 0-12 5-12 12z" fill="#2F9A5F"/><g fill="#E8623D" stroke="rgba(92,61,0,.18)" stroke-width="1"><circle cx="0.0" cy="-50.5" r="7"/><circle cx="8.1" cy="-44.6" r="7"/><circle cx="5.0" cy="-35.1" r="7"/><circle cx="-5.0" cy="-35.1" r="7"/><circle cx="-8.1" cy="-44.6" r="7"/></g><circle cx="0" cy="-42" r="5.400" fill="#FFC94A"/></g></g>
+        <g transform="translate(474 199)"><g class="flower"><path d="M0 0V-36" stroke="#1E7A4C" stroke-width="3.200" stroke-linecap="round" fill="none"/><path d="M0-12c-9-1-13-7-12-12 7 0 12 5 12 12zM0-18c9-1 13-7 12-12-7 0-12 5-12 12z" fill="#2F9A5F"/><g fill="#FFFFFF" stroke="rgba(92,61,0,.18)" stroke-width="1"><circle cx="0.0" cy="-50.5" r="7"/><circle cx="8.1" cy="-44.6" r="7"/><circle cx="5.0" cy="-35.1" r="7"/><circle cx="-5.0" cy="-35.1" r="7"/><circle cx="-8.1" cy="-44.6" r="7"/></g><circle cx="0" cy="-42" r="5.400" fill="#FFC94A"/></g></g>
+      </svg>
+      <div class="pips" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="plot__count" data-count>1 flower · 4 steps</p>
+      <div class="plot__actions">
+        <button class="btn btn--sun btn--small" type="button" data-step><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-label>Take a step</span></button>
+        <button class="plot__reset" type="button" data-reset hidden>Start over</button>
+      </div>
+    </div>
+  </div>
+  <svg class="curve curve--bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EB" d="M0 80h1440V44c-260-30-500-34-740-12S230 70 0 36z"/></svg>
+</section>
+
+<!-- ============ Grown-ups ============ -->
+<section class="section" id="grown-ups" aria-labelledby="grown-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">For grown-ups</p>
+      <h2 id="grown-title" class="reveal">You stay in charge. They stay curious.</h2>
+      <p class="lede reveal">A grown-up area behind a PIN keeps settings and reports out of the way, so the reading space stays simple for children.</p>
+    </div>
+    <ul class="cards">
+      <li class="card reveal"><span class="card__icon tone-mint"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span><h3>You choose the level</h3><p>Pick a reading land for each child. An optional reading check-in can suggest one, and the decision is always yours.</p></li>
+      <li class="card reveal"><span class="card__icon tone-sun"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Up to eight readers</h3><p>Each child gets a nickname profile with their own progress, saved words, stars and comfort settings.</p></li>
+      <li class="card reveal"><span class="card__icon tone-sky"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Progress you can read</h3><p>See reading time, finished stories, question results and recent practice by skill. Share or download a summary when you want one.</p></li>
+      <li class="card reveal"><span class="card__icon tone-coral"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></span><h3>Add your own stories</h3><p>Write a passage of 40 to 500 words with three questions, and it joins the library on your device to read together.</p></li>
+      <li class="card reveal"><span class="card__icon tone-mint"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><h3>Comfort for every reader</h3><p>Change the page color, letter style, word size and spacing. Sentence focus shows one sentence at a time.</p></li>
+      <li class="card reveal"><span class="card__icon tone-sun"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg></span><h3>Spanish help and calmer practice</h3><p>Turn on Spanish directions for games and little books, or choose calmer practice with less motion. Stories stay in English.</p></li>
+    </ul>
+    <div class="printable reveal">
+      <div><h3>Free pages for reading at home</h3><p>Eighteen printable pages: fifteen sound-pattern activities to do together, plus a short guide for grown-ups.</p></div>
+      <a class="btn" href="downloads/Sprout-Reading-at-home.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download the PDF</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Privacy ============ -->
+<section class="section band-forest" id="privacy" aria-labelledby="privacy-title">
+  <svg class="curve curve--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EB" d="M0 0h1440v30c-230 40-470 48-720 26S230 22 0 50z"/></svg>
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">Built for children</p>
+      <h2 id="privacy-title" class="reveal">Private by design.</h2>
+      <p class="lede reveal">A reading app for children should be a quiet place. Sprout Reading was built that way from the first page.</p>
+    </div>
+    <ul class="promises">
+      <li class="promise reveal"><svg class="icon" aria-hidden="true"><use href="#i-ban"/></svg><span><b>No ads</b><span>Nothing is sold to your child, and nothing interrupts a story.</span></span></li>
+      <li class="promise reveal"><svg class="icon" aria-hidden="true"><use href="#i-nouser"/></svg><span><b>No accounts</b><span>No sign-up and no email. Readers use a nickname on the device.</span></span></li>
+      <li class="promise reveal"><svg class="icon" aria-hidden="true"><use href="#i-eyeoff"/></svg><span><b>No tracking</b><span>No analytics and no advertising identifiers inside the app.</span></span></li>
+      <li class="promise reveal"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Stays on the device</b><span>Progress, saved words and settings are kept on your phone or tablet.</span></span></li>
+    </ul>
+    <p class="fineprint reveal">Listening practice is optional. If a grown-up turns it on, your device’s own speech service turns reading aloud into text and may process audio online. Sprout Reading does not save recordings. <a href="privacy.html">Read the privacy policy</a>.</p>
+  </div>
+  <svg class="curve curve--bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EB" d="M0 80h1440V42c-250-32-490-36-730-13S235 68 0 34z"/></svg>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow reveal">Questions</p>
+      <h2 id="faq-title" class="reveal">Good things to know.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Who is Sprout Reading for?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Children who are learning to read and building confidence, from first sounds and little books to longer stories of about 250 words. A grown-up chooses one of three reading lands for each child and can change it at any time.</p></div></details>
+      <details class="reveal"><summary>Does my child need to use the microphone?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>No. Every story, lesson and game works without it. Listening practice is an optional extra that stays off until a grown-up turns it on. It follows along as a child reads aloud. It is a practice aid, not a pronunciation test.</p></div></details>
+      <details class="reveal"><summary>Do the stories need the internet?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>The stories, pictures and narration are built into the app instead of being streamed. Optional listening practice uses your device’s speech service, which may go online.</p></div></details>
+      <details class="reveal"><summary>Which devices will it work on?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Sprout Reading is built for iPhone, iPad and Android. It is in testing now, starting with iPhone and iPad.</p></div></details>
+      <details class="reveal"><summary>Can more than one child use it?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Yes. One device holds up to eight reader profiles. Each has its own reading land, progress, saved words and comfort settings.</p></div></details>
+      <details class="reveal"><summary>How much will it cost?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Pricing will be shared when the app launches. There are no ads in the app.</p></div></details>
+      <details class="reveal"><summary>Where can I get help?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>The <a href="support.html">support page</a> has answers for sound, listening practice, profiles and resetting a device.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Get the app ============ -->
+<section class="section section--tight" id="get" aria-labelledby="get-title" style="padding-top:0">
+  <div class="container">
+    <div class="get reveal">
+      <div>
+        <p class="pill" data-when="soon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>In testing now</p>
+        <p class="pill" data-when="live" hidden><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg>Available now</p>
+        <h2 id="get-title">The gate opens soon.</h2>
+        <p data-when="soon">Sprout Reading is coming to iPhone and iPad. While you wait, print the free at-home pages and start reading together today.</p>
+        <p data-when="live" hidden>Sprout Reading is ready for your iPhone and iPad. Step through the gate and start a story together today.</p>
+        <div class="get__cta">
+          <a class="btn" href="#get" data-store-link data-when="live" hidden data-live-label="Get Sprout Reading"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-label>Get Sprout Reading</span></a>
+          <a class="btn" href="downloads/Sprout-Reading-at-home.pdf" download data-when="soon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Get the free at-home pages</a>
+          <a class="btn btn--white" href="#read-along"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Hear a story</a>
+        </div>
+      </div>
+      <img class="get__art" src="assets/img/trio.webp" width="640" height="640" loading="lazy" alt="Milo, Luna and Bibi smiling and waving.">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a class="brand footer__brand" href="#top" aria-label="Sprout Reading home"><svg aria-hidden="true"><use href="#i-logo"/></svg>sprout</a>
+        <p style="margin-top:12px;max-width:46ch">A world in every story. Reading practice for young readers, with Milo, Luna and Bibi.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#stories">Stories</a><a href="#read-along">Read along</a><a href="#practice">Practice</a><a href="#grown-ups">Grown-ups</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+    <div class="footer__fine">
+      <p>© <span data-year>2026</span> Sprout Reading.</p>
+      <p>This website uses no cookies and no trackers.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
