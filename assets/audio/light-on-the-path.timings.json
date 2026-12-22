@@ -1,0 +1,401 @@
+{
+ "storyId": "light-on-the-path",
+ "duration": 25.12,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 8.28,
+   "words": [
+    {
+     "word": "Max\u2019s",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "word": "family",
+     "start": 0.4,
+     "end": 0.7
+    },
+    {
+     "word": "is",
+     "start": 0.7,
+     "end": 0.96
+    },
+    {
+     "word": "from",
+     "start": 0.96,
+     "end": 1.14
+    },
+    {
+     "word": "Trinidad.",
+     "start": 1.14,
+     "end": 1.56
+    },
+    {
+     "word": "Now",
+     "start": 2.06,
+     "end": 2.22
+    },
+    {
+     "word": "they",
+     "start": 2.22,
+     "end": 2.48
+    },
+    {
+     "word": "live",
+     "start": 2.48,
+     "end": 2.68
+    },
+    {
+     "word": "in",
+     "start": 2.68,
+     "end": 2.92
+    },
+    {
+     "word": "Bristol,",
+     "start": 2.92,
+     "end": 3.22
+    },
+    {
+     "word": "England.",
+     "start": 3.4,
+     "end": 3.66
+    },
+    {
+     "word": "Max",
+     "start": 4.38,
+     "end": 4.54
+    },
+    {
+     "word": "and",
+     "start": 4.54,
+     "end": 4.72
+    },
+    {
+     "word": "Dad",
+     "start": 4.72,
+     "end": 4.96
+    },
+    {
+     "word": "walk",
+     "start": 4.96,
+     "end": 5.22
+    },
+    {
+     "word": "on",
+     "start": 5.22,
+     "end": 5.38
+    },
+    {
+     "word": "a",
+     "start": 5.38,
+     "end": 5.46
+    },
+    {
+     "word": "path.",
+     "start": 5.46,
+     "end": 5.82
+    },
+    {
+     "word": "It",
+     "start": 6.16,
+     "end": 6.22
+    },
+    {
+     "word": "is",
+     "start": 6.22,
+     "end": 6.36
+    },
+    {
+     "word": "dark.",
+     "start": 6.36,
+     "end": 6.7
+    },
+    {
+     "word": "Max",
+     "start": 7.22,
+     "end": 7.36
+    },
+    {
+     "word": "has",
+     "start": 7.36,
+     "end": 7.54
+    },
+    {
+     "word": "a",
+     "start": 7.54,
+     "end": 7.68
+    },
+    {
+     "word": "small",
+     "start": 7.68,
+     "end": 7.92
+    },
+    {
+     "word": "lamp.",
+     "start": 7.92,
+     "end": 8.28
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 9.16,
+   "end": 14.3,
+   "words": [
+    {
+     "word": "The",
+     "start": 9.16,
+     "end": 9.28
+    },
+    {
+     "word": "light",
+     "start": 9.28,
+     "end": 9.54
+    },
+    {
+     "word": "falls",
+     "start": 9.54,
+     "end": 9.86
+    },
+    {
+     "word": "on",
+     "start": 9.86,
+     "end": 10.08
+    },
+    {
+     "word": "a",
+     "start": 10.08,
+     "end": 10.18
+    },
+    {
+     "word": "rock.",
+     "start": 10.18,
+     "end": 10.44
+    },
+    {
+     "word": "\u201cLook,\u201d",
+     "start": 11.12,
+     "end": 11.3
+    },
+    {
+     "word": "Max",
+     "start": 11.5,
+     "end": 11.86
+    },
+    {
+     "word": "says.",
+     "start": 11.86,
+     "end": 12.2
+    },
+    {
+     "word": "Dad",
+     "start": 12.84,
+     "end": 13.0
+    },
+    {
+     "word": "steps",
+     "start": 13.0,
+     "end": 13.4
+    },
+    {
+     "word": "past",
+     "start": 13.4,
+     "end": 13.76
+    },
+    {
+     "word": "the",
+     "start": 13.76,
+     "end": 14.0
+    },
+    {
+     "word": "rock.",
+     "start": 14.0,
+     "end": 14.3
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 15.0,
+   "end": 20.1,
+   "words": [
+    {
+     "word": "A",
+     "start": 15.0,
+     "end": 15.12
+    },
+    {
+     "word": "man",
+     "start": 15.12,
+     "end": 15.4
+    },
+    {
+     "word": "and",
+     "start": 15.4,
+     "end": 15.64
+    },
+    {
+     "word": "his",
+     "start": 15.64,
+     "end": 15.82
+    },
+    {
+     "word": "dog",
+     "start": 15.82,
+     "end": 16.08
+    },
+    {
+     "word": "come",
+     "start": 16.08,
+     "end": 16.34
+    },
+    {
+     "word": "by.",
+     "start": 16.34,
+     "end": 16.66
+    },
+    {
+     "word": "Max",
+     "start": 17.08,
+     "end": 17.38
+    },
+    {
+     "word": "lifts",
+     "start": 17.38,
+     "end": 17.64
+    },
+    {
+     "word": "the",
+     "start": 17.64,
+     "end": 17.88
+    },
+    {
+     "word": "lamp.",
+     "start": 17.88,
+     "end": 18.26
+    },
+    {
+     "word": "Now",
+     "start": 18.76,
+     "end": 18.9
+    },
+    {
+     "word": "they",
+     "start": 18.9,
+     "end": 19.14
+    },
+    {
+     "word": "can",
+     "start": 19.14,
+     "end": 19.32
+    },
+    {
+     "word": "see",
+     "start": 19.32,
+     "end": 19.48
+    },
+    {
+     "word": "the",
+     "start": 19.48,
+     "end": 19.62
+    },
+    {
+     "word": "rock",
+     "start": 19.62,
+     "end": 19.86
+    },
+    {
+     "word": "too.",
+     "start": 19.86,
+     "end": 20.1
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 20.74,
+   "end": 22.0,
+   "words": [
+    {
+     "word": "\u201cThanks,\u201d",
+     "start": 20.74,
+     "end": 21.16
+    },
+    {
+     "word": "says",
+     "start": 21.42,
+     "end": 21.62
+    },
+    {
+     "word": "the",
+     "start": 21.62,
+     "end": 21.8
+    },
+    {
+     "word": "man.",
+     "start": 21.8,
+     "end": 22.0
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 22.66,
+   "end": 25.12,
+   "words": [
+    {
+     "word": "The",
+     "start": 22.66,
+     "end": 22.78
+    },
+    {
+     "word": "lamp",
+     "start": 22.78,
+     "end": 23.0
+    },
+    {
+     "word": "is",
+     "start": 23.0,
+     "end": 23.16
+    },
+    {
+     "word": "small.",
+     "start": 23.16,
+     "end": 23.6
+    },
+    {
+     "word": "But",
+     "start": 23.88,
+     "end": 24.06
+    },
+    {
+     "word": "it",
+     "start": 24.06,
+     "end": 24.36
+    },
+    {
+     "word": "can",
+     "start": 24.36,
+     "end": 24.5
+    },
+    {
+     "word": "help",
+     "start": 24.5,
+     "end": 24.7
+    },
+    {
+     "word": "a",
+     "start": 24.7,
+     "end": 24.84
+    },
+    {
+     "word": "lot.",
+     "start": 24.84,
+     "end": 25.12
+    }
+   ]
+  }
+ ]
+}

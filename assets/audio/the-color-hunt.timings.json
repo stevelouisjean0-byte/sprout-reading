@@ -1,0 +1,444 @@
+{
+ "storyId": "the-color-hunt",
+ "duration": 30.7,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 7.94,
+   "words": [
+    {
+     "word": "\u201cFind",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "word": "something",
+     "start": 0.2,
+     "end": 0.58
+    },
+    {
+     "word": "blue,\u201d",
+     "start": 0.58,
+     "end": 0.98
+    },
+    {
+     "word": "Maya",
+     "start": 1.2,
+     "end": 1.42
+    },
+    {
+     "word": "says.",
+     "start": 1.42,
+     "end": 1.76
+    },
+    {
+     "word": "She",
+     "start": 2.48,
+     "end": 2.78
+    },
+    {
+     "word": "and",
+     "start": 2.78,
+     "end": 3.14
+    },
+    {
+     "word": "her",
+     "start": 3.14,
+     "end": 3.34
+    },
+    {
+     "word": "little",
+     "start": 3.34,
+     "end": 3.54
+    },
+    {
+     "word": "brother,",
+     "start": 3.54,
+     "end": 3.78
+    },
+    {
+     "word": "Eli,",
+     "start": 3.78,
+     "end": 4.12
+    },
+    {
+     "word": "start",
+     "start": 4.12,
+     "end": 4.72
+    },
+    {
+     "word": "a",
+     "start": 4.72,
+     "end": 4.96
+    },
+    {
+     "word": "color",
+     "start": 4.96,
+     "end": 5.24
+    },
+    {
+     "word": "hunt",
+     "start": 5.24,
+     "end": 5.52
+    },
+    {
+     "word": "in",
+     "start": 5.52,
+     "end": 5.7
+    },
+    {
+     "word": "Minneapolis.",
+     "start": 5.7,
+     "end": 6.14
+    },
+    {
+     "word": "Mom",
+     "start": 6.82,
+     "end": 7.14
+    },
+    {
+     "word": "comes",
+     "start": 7.14,
+     "end": 7.42
+    },
+    {
+     "word": "with",
+     "start": 7.42,
+     "end": 7.66
+    },
+    {
+     "word": "them.",
+     "start": 7.66,
+     "end": 7.94
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 8.6,
+   "end": 16.02,
+   "words": [
+    {
+     "word": "Maya",
+     "start": 8.6,
+     "end": 8.78
+    },
+    {
+     "word": "rolls",
+     "start": 8.78,
+     "end": 9.16
+    },
+    {
+     "word": "along",
+     "start": 9.16,
+     "end": 9.52
+    },
+    {
+     "word": "the",
+     "start": 9.52,
+     "end": 9.74
+    },
+    {
+     "word": "smooth",
+     "start": 9.74,
+     "end": 10.14
+    },
+    {
+     "word": "park",
+     "start": 10.14,
+     "end": 10.5
+    },
+    {
+     "word": "path",
+     "start": 10.5,
+     "end": 10.88
+    },
+    {
+     "word": "in",
+     "start": 10.88,
+     "end": 11.02
+    },
+    {
+     "word": "her",
+     "start": 11.02,
+     "end": 11.14
+    },
+    {
+     "word": "wheelchair.",
+     "start": 11.14,
+     "end": 11.56
+    },
+    {
+     "word": "Eli",
+     "start": 12.16,
+     "end": 12.34
+    },
+    {
+     "word": "walks",
+     "start": 12.34,
+     "end": 12.66
+    },
+    {
+     "word": "beside",
+     "start": 12.66,
+     "end": 13.06
+    },
+    {
+     "word": "her.",
+     "start": 13.06,
+     "end": 13.36
+    },
+    {
+     "word": "He",
+     "start": 13.86,
+     "end": 13.96
+    },
+    {
+     "word": "spots",
+     "start": 13.96,
+     "end": 14.14
+    },
+    {
+     "word": "a",
+     "start": 14.14,
+     "end": 14.38
+    },
+    {
+     "word": "bright",
+     "start": 14.38,
+     "end": 14.82
+    },
+    {
+     "word": "blue",
+     "start": 14.82,
+     "end": 15.12
+    },
+    {
+     "word": "mural",
+     "start": 15.12,
+     "end": 15.46
+    },
+    {
+     "word": "on",
+     "start": 15.46,
+     "end": 15.68
+    },
+    {
+     "word": "a",
+     "start": 15.68,
+     "end": 15.78
+    },
+    {
+     "word": "wall.",
+     "start": 15.78,
+     "end": 16.02
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 16.7,
+   "end": 21.5,
+   "words": [
+    {
+     "word": "\u201cNow",
+     "start": 16.7,
+     "end": 16.94
+    },
+    {
+     "word": "find",
+     "start": 17.08,
+     "end": 17.36
+    },
+    {
+     "word": "red,\u201d",
+     "start": 17.36,
+     "end": 17.68
+    },
+    {
+     "word": "Eli",
+     "start": 18.0,
+     "end": 18.16
+    },
+    {
+     "word": "says.",
+     "start": 18.16,
+     "end": 18.52
+    },
+    {
+     "word": "Maya",
+     "start": 19.32,
+     "end": 19.52
+    },
+    {
+     "word": "points",
+     "start": 19.52,
+     "end": 19.9
+    },
+    {
+     "word": "to",
+     "start": 19.9,
+     "end": 20.14
+    },
+    {
+     "word": "a",
+     "start": 20.14,
+     "end": 20.28
+    },
+    {
+     "word": "leaf",
+     "start": 20.28,
+     "end": 20.48
+    },
+    {
+     "word": "near",
+     "start": 20.48,
+     "end": 20.8
+    },
+    {
+     "word": "the",
+     "start": 20.8,
+     "end": 20.92
+    },
+    {
+     "word": "next",
+     "start": 20.92,
+     "end": 21.14
+    },
+    {
+     "word": "bend.",
+     "start": 21.14,
+     "end": 21.5
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 22.12,
+   "end": 30.7,
+   "words": [
+    {
+     "word": "For",
+     "start": 22.12,
+     "end": 22.26
+    },
+    {
+     "word": "brown,",
+     "start": 22.26,
+     "end": 22.68
+    },
+    {
+     "word": "they",
+     "start": 22.98,
+     "end": 23.06
+    },
+    {
+     "word": "look",
+     "start": 23.06,
+     "end": 23.26
+    },
+    {
+     "word": "high",
+     "start": 23.26,
+     "end": 23.62
+    },
+    {
+     "word": "and",
+     "start": 23.62,
+     "end": 23.78
+    },
+    {
+     "word": "low.",
+     "start": 23.78,
+     "end": 24.08
+    },
+    {
+     "word": "Then",
+     "start": 24.54,
+     "end": 24.74
+    },
+    {
+     "word": "Mom",
+     "start": 24.74,
+     "end": 25.04
+    },
+    {
+     "word": "wiggles",
+     "start": 25.04,
+     "end": 25.46
+    },
+    {
+     "word": "her",
+     "start": 25.46,
+     "end": 25.7
+    },
+    {
+     "word": "brown",
+     "start": 25.7,
+     "end": 26.0
+    },
+    {
+     "word": "boots.",
+     "start": 26.0,
+     "end": 26.4
+    },
+    {
+     "word": "Both",
+     "start": 26.94,
+     "end": 27.22
+    },
+    {
+     "word": "children",
+     "start": 27.22,
+     "end": 27.56
+    },
+    {
+     "word": "laugh.",
+     "start": 27.56,
+     "end": 27.96
+    },
+    {
+     "word": "Their",
+     "start": 27.96,
+     "end": 28.68
+    },
+    {
+     "word": "color",
+     "start": 28.68,
+     "end": 28.96
+    },
+    {
+     "word": "hunt",
+     "start": 28.96,
+     "end": 29.24
+    },
+    {
+     "word": "was",
+     "start": 29.24,
+     "end": 29.52
+    },
+    {
+     "word": "right",
+     "start": 29.52,
+     "end": 30.06
+    },
+    {
+     "word": "at",
+     "start": 30.06,
+     "end": 30.24
+    },
+    {
+     "word": "their",
+     "start": 30.24,
+     "end": 30.42
+    },
+    {
+     "word": "feet!",
+     "start": 30.42,
+     "end": 30.7
+    }
+   ]
+  }
+ ]
+}

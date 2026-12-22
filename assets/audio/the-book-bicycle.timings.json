@@ -1,0 +1,1313 @@
+{
+ "storyId": "the-book-bicycle",
+ "duration": 96.8,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 15.82,
+   "words": [
+    {
+     "word": "Kwame's",
+     "start": 0.0,
+     "end": 0.46
+    },
+    {
+     "word": "neighborhood",
+     "start": 0.46,
+     "end": 0.72
+    },
+    {
+     "word": "reading",
+     "start": 0.72,
+     "end": 1.2
+    },
+    {
+     "word": "club",
+     "start": 1.2,
+     "end": 1.54
+    },
+    {
+     "word": "in",
+     "start": 1.54,
+     "end": 1.76
+    },
+    {
+     "word": "Accra",
+     "start": 1.76,
+     "end": 2.08
+    },
+    {
+     "word": "had",
+     "start": 2.08,
+     "end": 2.58
+    },
+    {
+     "word": "a",
+     "start": 2.58,
+     "end": 2.78
+    },
+    {
+     "word": "new",
+     "start": 2.78,
+     "end": 3.14
+    },
+    {
+     "word": "bicycle",
+     "start": 3.14,
+     "end": 3.6
+    },
+    {
+     "word": "book",
+     "start": 3.6,
+     "end": 3.92
+    },
+    {
+     "word": "cart.",
+     "start": 3.92,
+     "end": 4.2
+    },
+    {
+     "word": "An",
+     "start": 4.84,
+     "end": 4.96
+    },
+    {
+     "word": "adult",
+     "start": 4.96,
+     "end": 5.22
+    },
+    {
+     "word": "volunteer",
+     "start": 5.22,
+     "end": 5.74
+    },
+    {
+     "word": "named",
+     "start": 5.74,
+     "end": 6.06
+    },
+    {
+     "word": "Ama",
+     "start": 6.06,
+     "end": 6.46
+    },
+    {
+     "word": "would",
+     "start": 6.46,
+     "end": 6.92
+    },
+    {
+     "word": "pedal",
+     "start": 6.92,
+     "end": 7.36
+    },
+    {
+     "word": "it",
+     "start": 7.36,
+     "end": 7.54
+    },
+    {
+     "word": "between",
+     "start": 7.54,
+     "end": 7.82
+    },
+    {
+     "word": "community",
+     "start": 7.82,
+     "end": 8.34
+    },
+    {
+     "word": "stops.",
+     "start": 8.34,
+     "end": 8.76
+    },
+    {
+     "word": "Kwame",
+     "start": 9.34,
+     "end": 9.66
+    },
+    {
+     "word": "studied",
+     "start": 9.66,
+     "end": 10.02
+    },
+    {
+     "word": "the",
+     "start": 10.02,
+     "end": 10.24
+    },
+    {
+     "word": "map",
+     "start": 10.24,
+     "end": 10.58
+    },
+    {
+     "word": "and",
+     "start": 10.58,
+     "end": 10.84
+    },
+    {
+     "word": "proudly",
+     "start": 10.84,
+     "end": 11.36
+    },
+    {
+     "word": "drew",
+     "start": 11.36,
+     "end": 11.66
+    },
+    {
+     "word": "the",
+     "start": 11.66,
+     "end": 11.84
+    },
+    {
+     "word": "shortest",
+     "start": 11.84,
+     "end": 12.24
+    },
+    {
+     "word": "possible",
+     "start": 12.24,
+     "end": 12.7
+    },
+    {
+     "word": "route.",
+     "start": 12.7,
+     "end": 13.1
+    },
+    {
+     "word": "\u201cWe",
+     "start": 13.72,
+     "end": 13.92
+    },
+    {
+     "word": "can",
+     "start": 13.92,
+     "end": 14.08
+    },
+    {
+     "word": "visit",
+     "start": 14.08,
+     "end": 14.36
+    },
+    {
+     "word": "four",
+     "start": 14.36,
+     "end": 14.78
+    },
+    {
+     "word": "places,\u201d",
+     "start": 14.78,
+     "end": 15.26
+    },
+    {
+     "word": "he",
+     "start": 15.4,
+     "end": 15.52
+    },
+    {
+     "word": "announced.",
+     "start": 15.52,
+     "end": 15.82
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 16.66,
+   "end": 31.38,
+   "words": [
+    {
+     "word": "At",
+     "start": 16.66,
+     "end": 17.0
+    },
+    {
+     "word": "the",
+     "start": 17.0,
+     "end": 17.1
+    },
+    {
+     "word": "planning",
+     "start": 17.1,
+     "end": 17.44
+    },
+    {
+     "word": "meeting,",
+     "start": 17.44,
+     "end": 17.88
+    },
+    {
+     "word": "neighbors",
+     "start": 18.28,
+     "end": 18.54
+    },
+    {
+     "word": "asked",
+     "start": 18.54,
+     "end": 18.94
+    },
+    {
+     "word": "practical",
+     "start": 18.94,
+     "end": 19.44
+    },
+    {
+     "word": "questions.",
+     "start": 19.44,
+     "end": 19.88
+    },
+    {
+     "word": "Would",
+     "start": 20.54,
+     "end": 20.76
+    },
+    {
+     "word": "children",
+     "start": 20.76,
+     "end": 21.2
+    },
+    {
+     "word": "need",
+     "start": 21.2,
+     "end": 21.48
+    },
+    {
+     "word": "to",
+     "start": 21.48,
+     "end": 21.62
+    },
+    {
+     "word": "cross",
+     "start": 21.62,
+     "end": 21.8
+    },
+    {
+     "word": "a",
+     "start": 21.8,
+     "end": 21.98
+    },
+    {
+     "word": "busy",
+     "start": 21.98,
+     "end": 22.14
+    },
+    {
+     "word": "road?",
+     "start": 22.14,
+     "end": 22.6
+    },
+    {
+     "word": "Was",
+     "start": 22.92,
+     "end": 23.1
+    },
+    {
+     "word": "there",
+     "start": 23.1,
+     "end": 23.26
+    },
+    {
+     "word": "shade",
+     "start": 23.26,
+     "end": 23.68
+    },
+    {
+     "word": "for",
+     "start": 23.68,
+     "end": 23.96
+    },
+    {
+     "word": "reading?",
+     "start": 23.96,
+     "end": 24.26
+    },
+    {
+     "word": "Where",
+     "start": 24.84,
+     "end": 25.08
+    },
+    {
+     "word": "could",
+     "start": 25.08,
+     "end": 25.22
+    },
+    {
+     "word": "the",
+     "start": 25.22,
+     "end": 25.34
+    },
+    {
+     "word": "books",
+     "start": 25.34,
+     "end": 25.58
+    },
+    {
+     "word": "stay",
+     "start": 25.58,
+     "end": 25.86
+    },
+    {
+     "word": "dry",
+     "start": 25.86,
+     "end": 26.24
+    },
+    {
+     "word": "if",
+     "start": 26.24,
+     "end": 26.52
+    },
+    {
+     "word": "rain",
+     "start": 26.52,
+     "end": 26.76
+    },
+    {
+     "word": "arrived?",
+     "start": 26.76,
+     "end": 27.2
+    },
+    {
+     "word": "Kwame's",
+     "start": 28.0,
+     "end": 28.44
+    },
+    {
+     "word": "neat",
+     "start": 28.44,
+     "end": 28.78
+    },
+    {
+     "word": "line",
+     "start": 28.78,
+     "end": 29.04
+    },
+    {
+     "word": "did",
+     "start": 29.04,
+     "end": 29.38
+    },
+    {
+     "word": "not",
+     "start": 29.38,
+     "end": 29.8
+    },
+    {
+     "word": "answer",
+     "start": 29.8,
+     "end": 30.2
+    },
+    {
+     "word": "any",
+     "start": 30.2,
+     "end": 30.62
+    },
+    {
+     "word": "of",
+     "start": 30.62,
+     "end": 30.8
+    },
+    {
+     "word": "those",
+     "start": 30.8,
+     "end": 30.94
+    },
+    {
+     "word": "questions.",
+     "start": 30.94,
+     "end": 31.38
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 32.38,
+   "end": 48.02,
+   "words": [
+    {
+     "word": "Ama",
+     "start": 32.38,
+     "end": 32.72
+    },
+    {
+     "word": "walked",
+     "start": 32.72,
+     "end": 33.12
+    },
+    {
+     "word": "the",
+     "start": 33.12,
+     "end": 33.32
+    },
+    {
+     "word": "possible",
+     "start": 33.32,
+     "end": 33.64
+    },
+    {
+     "word": "route",
+     "start": 33.64,
+     "end": 33.96
+    },
+    {
+     "word": "with",
+     "start": 33.96,
+     "end": 34.12
+    },
+    {
+     "word": "the",
+     "start": 34.12,
+     "end": 34.26
+    },
+    {
+     "word": "group",
+     "start": 34.26,
+     "end": 34.56
+    },
+    {
+     "word": "before",
+     "start": 34.56,
+     "end": 34.96
+    },
+    {
+     "word": "taking",
+     "start": 34.96,
+     "end": 35.38
+    },
+    {
+     "word": "out",
+     "start": 35.38,
+     "end": 35.58
+    },
+    {
+     "word": "the",
+     "start": 35.58,
+     "end": 35.68
+    },
+    {
+     "word": "cart.",
+     "start": 35.68,
+     "end": 35.9
+    },
+    {
+     "word": "They",
+     "start": 36.46,
+     "end": 36.64
+    },
+    {
+     "word": "chose",
+     "start": 36.64,
+     "end": 36.96
+    },
+    {
+     "word": "two",
+     "start": 36.96,
+     "end": 37.34
+    },
+    {
+     "word": "welcoming",
+     "start": 37.34,
+     "end": 37.88
+    },
+    {
+     "word": "stops",
+     "start": 37.88,
+     "end": 38.28
+    },
+    {
+     "word": "with",
+     "start": 38.28,
+     "end": 38.68
+    },
+    {
+     "word": "sheltered",
+     "start": 38.68,
+     "end": 39.3
+    },
+    {
+     "word": "space",
+     "start": 39.3,
+     "end": 39.58
+    },
+    {
+     "word": "and",
+     "start": 39.58,
+     "end": 39.94
+    },
+    {
+     "word": "easier",
+     "start": 39.94,
+     "end": 40.32
+    },
+    {
+     "word": "access.",
+     "start": 40.32,
+     "end": 40.8
+    },
+    {
+     "word": "The",
+     "start": 41.52,
+     "end": 41.66
+    },
+    {
+     "word": "route",
+     "start": 41.66,
+     "end": 41.84
+    },
+    {
+     "word": "became",
+     "start": 41.84,
+     "end": 42.14
+    },
+    {
+     "word": "longer,",
+     "start": 42.14,
+     "end": 42.58
+    },
+    {
+     "word": "but",
+     "start": 42.58,
+     "end": 42.98
+    },
+    {
+     "word": "the",
+     "start": 42.98,
+     "end": 43.24
+    },
+    {
+     "word": "stops",
+     "start": 43.24,
+     "end": 43.54
+    },
+    {
+     "word": "could",
+     "start": 43.54,
+     "end": 43.74
+    },
+    {
+     "word": "work",
+     "start": 43.74,
+     "end": 43.96
+    },
+    {
+     "word": "for",
+     "start": 43.96,
+     "end": 44.14
+    },
+    {
+     "word": "more",
+     "start": 44.14,
+     "end": 44.44
+    },
+    {
+     "word": "readers.",
+     "start": 44.44,
+     "end": 44.84
+    },
+    {
+     "word": "Kwame",
+     "start": 45.48,
+     "end": 45.88
+    },
+    {
+     "word": "marked",
+     "start": 45.88,
+     "end": 46.28
+    },
+    {
+     "word": "the",
+     "start": 46.28,
+     "end": 46.5
+    },
+    {
+     "word": "reasons",
+     "start": 46.5,
+     "end": 46.94
+    },
+    {
+     "word": "beside",
+     "start": 46.94,
+     "end": 47.28
+    },
+    {
+     "word": "each",
+     "start": 47.28,
+     "end": 47.62
+    },
+    {
+     "word": "choice.",
+     "start": 47.62,
+     "end": 48.02
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 48.92,
+   "end": 64.48,
+   "words": [
+    {
+     "word": "Choosing",
+     "start": 48.92,
+     "end": 49.36
+    },
+    {
+     "word": "books",
+     "start": 49.36,
+     "end": 49.66
+    },
+    {
+     "word": "required",
+     "start": 49.66,
+     "end": 50.14
+    },
+    {
+     "word": "listening",
+     "start": 50.14,
+     "end": 50.7
+    },
+    {
+     "word": "too.",
+     "start": 50.7,
+     "end": 51.08
+    },
+    {
+     "word": "Some",
+     "start": 51.64,
+     "end": 51.88
+    },
+    {
+     "word": "children",
+     "start": 51.88,
+     "end": 52.14
+    },
+    {
+     "word": "wanted",
+     "start": 52.14,
+     "end": 52.48
+    },
+    {
+     "word": "animal",
+     "start": 52.48,
+     "end": 52.84
+    },
+    {
+     "word": "facts,",
+     "start": 52.84,
+     "end": 53.34
+    },
+    {
+     "word": "while",
+     "start": 53.34,
+     "end": 53.66
+    },
+    {
+     "word": "others",
+     "start": 53.66,
+     "end": 54.12
+    },
+    {
+     "word": "asked",
+     "start": 54.12,
+     "end": 54.42
+    },
+    {
+     "word": "for",
+     "start": 54.42,
+     "end": 54.6
+    },
+    {
+     "word": "comics",
+     "start": 54.6,
+     "end": 55.08
+    },
+    {
+     "word": "or",
+     "start": 55.08,
+     "end": 55.38
+    },
+    {
+     "word": "stories",
+     "start": 55.38,
+     "end": 55.96
+    },
+    {
+     "word": "they",
+     "start": 55.96,
+     "end": 56.2
+    },
+    {
+     "word": "could",
+     "start": 56.2,
+     "end": 56.34
+    },
+    {
+     "word": "read",
+     "start": 56.34,
+     "end": 56.6
+    },
+    {
+     "word": "with",
+     "start": 56.6,
+     "end": 56.78
+    },
+    {
+     "word": "younger",
+     "start": 56.78,
+     "end": 57.04
+    },
+    {
+     "word": "siblings.",
+     "start": 57.04,
+     "end": 57.5
+    },
+    {
+     "word": "The",
+     "start": 58.3,
+     "end": 58.42
+    },
+    {
+     "word": "club",
+     "start": 58.42,
+     "end": 58.62
+    },
+    {
+     "word": "packed",
+     "start": 58.62,
+     "end": 58.94
+    },
+    {
+     "word": "a",
+     "start": 58.94,
+     "end": 59.08
+    },
+    {
+     "word": "mixture",
+     "start": 59.08,
+     "end": 59.48
+    },
+    {
+     "word": "in",
+     "start": 59.48,
+     "end": 59.76
+    },
+    {
+     "word": "covered",
+     "start": 59.76,
+     "end": 60.12
+    },
+    {
+     "word": "containers.",
+     "start": 60.12,
+     "end": 60.66
+    },
+    {
+     "word": "Kwame",
+     "start": 61.34,
+     "end": 61.56
+    },
+    {
+     "word": "made",
+     "start": 61.56,
+     "end": 61.78
+    },
+    {
+     "word": "a",
+     "start": 61.78,
+     "end": 61.86
+    },
+    {
+     "word": "list",
+     "start": 61.86,
+     "end": 62.3
+    },
+    {
+     "word": "so",
+     "start": 62.3,
+     "end": 62.58
+    },
+    {
+     "word": "borrowed",
+     "start": 62.58,
+     "end": 62.98
+    },
+    {
+     "word": "books",
+     "start": 62.98,
+     "end": 63.32
+    },
+    {
+     "word": "could",
+     "start": 63.32,
+     "end": 63.52
+    },
+    {
+     "word": "find",
+     "start": 63.52,
+     "end": 63.86
+    },
+    {
+     "word": "their",
+     "start": 63.86,
+     "end": 64.04
+    },
+    {
+     "word": "way",
+     "start": 64.04,
+     "end": 64.18
+    },
+    {
+     "word": "back.",
+     "start": 64.18,
+     "end": 64.48
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 65.16,
+   "end": 80.94,
+   "words": [
+    {
+     "word": "On",
+     "start": 65.16,
+     "end": 65.52
+    },
+    {
+     "word": "the",
+     "start": 65.52,
+     "end": 65.62
+    },
+    {
+     "word": "first",
+     "start": 65.62,
+     "end": 65.96
+    },
+    {
+     "word": "afternoon,",
+     "start": 65.96,
+     "end": 66.54
+    },
+    {
+     "word": "Ama",
+     "start": 67.02,
+     "end": 67.16
+    },
+    {
+     "word": "pedaled",
+     "start": 67.16,
+     "end": 67.56
+    },
+    {
+     "word": "slowly",
+     "start": 67.56,
+     "end": 68.18
+    },
+    {
+     "word": "toward",
+     "start": 68.18,
+     "end": 68.44
+    },
+    {
+     "word": "the",
+     "start": 68.44,
+     "end": 68.68
+    },
+    {
+     "word": "community",
+     "start": 68.68,
+     "end": 69.1
+    },
+    {
+     "word": "courtyard.",
+     "start": 69.1,
+     "end": 69.56
+    },
+    {
+     "word": "Kwame",
+     "start": 70.2,
+     "end": 70.52
+    },
+    {
+     "word": "helped",
+     "start": 70.52,
+     "end": 70.82
+    },
+    {
+     "word": "set",
+     "start": 70.82,
+     "end": 71.12
+    },
+    {
+     "word": "out",
+     "start": 71.12,
+     "end": 71.3
+    },
+    {
+     "word": "books",
+     "start": 71.3,
+     "end": 71.6
+    },
+    {
+     "word": "after",
+     "start": 71.6,
+     "end": 71.94
+    },
+    {
+     "word": "the",
+     "start": 71.94,
+     "end": 72.14
+    },
+    {
+     "word": "cart",
+     "start": 72.14,
+     "end": 72.38
+    },
+    {
+     "word": "was",
+     "start": 72.38,
+     "end": 72.56
+    },
+    {
+     "word": "parked.",
+     "start": 72.56,
+     "end": 72.88
+    },
+    {
+     "word": "A",
+     "start": 73.46,
+     "end": 73.66
+    },
+    {
+     "word": "short",
+     "start": 73.66,
+     "end": 73.9
+    },
+    {
+     "word": "shower",
+     "start": 73.9,
+     "end": 74.26
+    },
+    {
+     "word": "arrived,",
+     "start": 74.26,
+     "end": 74.74
+    },
+    {
+     "word": "and",
+     "start": 74.74,
+     "end": 75.1
+    },
+    {
+     "word": "the",
+     "start": 75.1,
+     "end": 75.38
+    },
+    {
+     "word": "readers",
+     "start": 75.38,
+     "end": 75.62
+    },
+    {
+     "word": "moved",
+     "start": 75.62,
+     "end": 76.02
+    },
+    {
+     "word": "beneath",
+     "start": 76.02,
+     "end": 76.34
+    },
+    {
+     "word": "the",
+     "start": 76.34,
+     "end": 76.54
+    },
+    {
+     "word": "shelter.",
+     "start": 76.54,
+     "end": 76.86
+    },
+    {
+     "word": "Their",
+     "start": 77.54,
+     "end": 77.64
+    },
+    {
+     "word": "pages",
+     "start": 77.64,
+     "end": 77.94
+    },
+    {
+     "word": "stayed",
+     "start": 77.94,
+     "end": 78.24
+    },
+    {
+     "word": "dry",
+     "start": 78.24,
+     "end": 78.72
+    },
+    {
+     "word": "while",
+     "start": 78.72,
+     "end": 78.98
+    },
+    {
+     "word": "conversation",
+     "start": 78.98,
+     "end": 79.5
+    },
+    {
+     "word": "continued",
+     "start": 79.5,
+     "end": 80.18
+    },
+    {
+     "word": "around",
+     "start": 80.18,
+     "end": 80.46
+    },
+    {
+     "word": "the",
+     "start": 80.46,
+     "end": 80.62
+    },
+    {
+     "word": "tables.",
+     "start": 80.62,
+     "end": 80.94
+    }
+   ]
+  },
+  {
+   "paragraph": 5,
+   "start": 81.78,
+   "end": 96.8,
+   "words": [
+    {
+     "word": "Only",
+     "start": 81.78,
+     "end": 82.22
+    },
+    {
+     "word": "two",
+     "start": 82.22,
+     "end": 82.7
+    },
+    {
+     "word": "stops",
+     "start": 82.7,
+     "end": 83.12
+    },
+    {
+     "word": "appeared",
+     "start": 83.12,
+     "end": 83.42
+    },
+    {
+     "word": "on",
+     "start": 83.42,
+     "end": 83.64
+    },
+    {
+     "word": "the",
+     "start": 83.64,
+     "end": 83.74
+    },
+    {
+     "word": "day's",
+     "start": 83.74,
+     "end": 84.04
+    },
+    {
+     "word": "record,",
+     "start": 84.04,
+     "end": 84.36
+    },
+    {
+     "word": "instead",
+     "start": 84.36,
+     "end": 84.7
+    },
+    {
+     "word": "of",
+     "start": 84.7,
+     "end": 84.94
+    },
+    {
+     "word": "four.",
+     "start": 84.94,
+     "end": 85.2
+    },
+    {
+     "word": "Beside",
+     "start": 85.84,
+     "end": 86.28
+    },
+    {
+     "word": "them,",
+     "start": 86.28,
+     "end": 86.54
+    },
+    {
+     "word": "Kwame",
+     "start": 86.82,
+     "end": 86.98
+    },
+    {
+     "word": "wrote",
+     "start": 86.98,
+     "end": 87.2
+    },
+    {
+     "word": "the",
+     "start": 87.2,
+     "end": 87.38
+    },
+    {
+     "word": "books",
+     "start": 87.38,
+     "end": 87.72
+    },
+    {
+     "word": "people",
+     "start": 87.72,
+     "end": 88.02
+    },
+    {
+     "word": "had",
+     "start": 88.02,
+     "end": 88.2
+    },
+    {
+     "word": "requested",
+     "start": 88.2,
+     "end": 88.7
+    },
+    {
+     "word": "for",
+     "start": 88.7,
+     "end": 88.98
+    },
+    {
+     "word": "next",
+     "start": 88.98,
+     "end": 89.2
+    },
+    {
+     "word": "time.",
+     "start": 89.2,
+     "end": 89.56
+    },
+    {
+     "word": "The",
+     "start": 90.2,
+     "end": 90.32
+    },
+    {
+     "word": "route",
+     "start": 90.32,
+     "end": 90.54
+    },
+    {
+     "word": "had",
+     "start": 90.54,
+     "end": 90.72
+    },
+    {
+     "word": "grown",
+     "start": 90.72,
+     "end": 90.92
+    },
+    {
+     "word": "longer,",
+     "start": 90.92,
+     "end": 91.34
+    },
+    {
+     "word": "but",
+     "start": 91.6,
+     "end": 91.76
+    },
+    {
+     "word": "his",
+     "start": 91.76,
+     "end": 92.08
+    },
+    {
+     "word": "plan",
+     "start": 92.08,
+     "end": 92.4
+    },
+    {
+     "word": "had",
+     "start": 92.4,
+     "end": 92.58
+    },
+    {
+     "word": "become",
+     "start": 92.58,
+     "end": 92.84
+    },
+    {
+     "word": "more",
+     "start": 92.84,
+     "end": 93.18
+    },
+    {
+     "word": "useful.",
+     "start": 93.18,
+     "end": 93.62
+    },
+    {
+     "word": "It",
+     "start": 93.98,
+     "end": 94.1
+    },
+    {
+     "word": "now",
+     "start": 94.1,
+     "end": 94.32
+    },
+    {
+     "word": "showed",
+     "start": 94.32,
+     "end": 94.6
+    },
+    {
+     "word": "something",
+     "start": 94.6,
+     "end": 95.0
+    },
+    {
+     "word": "about",
+     "start": 95.0,
+     "end": 95.28
+    },
+    {
+     "word": "the",
+     "start": 95.28,
+     "end": 95.58
+    },
+    {
+     "word": "readers",
+     "start": 95.58,
+     "end": 96.08
+    },
+    {
+     "word": "along",
+     "start": 96.08,
+     "end": 96.48
+    },
+    {
+     "word": "it.",
+     "start": 96.48,
+     "end": 96.8
+    }
+   ]
+  }
+ ]
+}
