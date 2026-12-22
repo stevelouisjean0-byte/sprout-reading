@@ -295,6 +295,10 @@ export const checks = [
       ['Why did Mia get a stick?', 'To stir soup', 'To reach the kite', 'To draw a map'],
     ],
     answers: [0, 1],
+    practice: [
+      'Find a detail. Read “A red kite is in the tree.” Ask “Which words tell us where the kite is?”',
+      'Think about a character’s goal. Ask “How could a long stick help Mia get the kite out of the tree?”',
+    ],
   },
   {
     passage:
@@ -304,6 +308,10 @@ export const checks = [
       ['Why did Jo grin?', 'They could still have a picnic', 'The sun came out', 'They found a lost toy'],
     ],
     answers: [2, 0],
+    practice: [
+      'Look for a cause. Read “Rain drummed on the roof.” Ask “How might that change a picnic plan?”',
+      'Look for clues about feelings. Ask “Why might Jo smile when Ana spreads a picnic blanket in the kitchen?”',
+    ],
   },
   {
     passage:
@@ -323,11 +331,33 @@ export const checks = [
       ],
     ],
     answers: [1, 2],
+    practice: [
+      'Track a change. Ask “The water moved inside Niko’s chalk line. What happened to the size of the puddle?”',
+      'Use clues to explain why. Ask “The shaded side stayed wet longer. What might sunlight do to the other side?”',
+    ],
   },
 ];
 export function suggestedGroup(scores: number[]): Level {
   return scores[0] === 2 && scores[1] === 2 ? (scores[2] === 2 ? 'Stretching' : 'Growing') : 'Starting';
 }
+
+/** Finish a passage before suggesting a group. Revisit just the first missed skill. */
+export function checkInResult(choices: readonly number[]) {
+  const scores: number[] = [];
+  for (const [index, check] of checks.entries()) {
+    const pair = choices.slice(index * 2, index * 2 + 2);
+    if (pair.length < 2) return null;
+    const correct = pair.map((choice, step) => choice === check.answers[step]);
+    scores.push(correct.filter(Boolean).length);
+    const missed = correct.indexOf(false);
+    if (missed >= 0) return { scores, group: suggestedGroup(scores), practice: check.practice[missed] };
+  }
+  return {
+    scores, group: suggestedGroup(scores),
+    practice: 'Make a prediction. Ask “What might happen if Niko shaded the whole puddle?”',
+  };
+}
+
 export function skillReport(history: PracticeResult[], stories: Story[]) {
   const labels: Record<string, string> = {
     alphabet: 'ABCs',

@@ -3,21 +3,21 @@ import { AppState, Platform } from 'react-native';
 import { requireOptionalNativeModule } from 'expo';
 import { prepareSound } from './play-clip';
 import { recordedPrompt } from './spoken-library';
+import { listeningAllowed, listeningAttempt, SILENCE_MS, type ListeningState } from './listening-state';
 import type { Clip } from './audio-plan';
 
 type NativeRecognizer = typeof import('expo-speech-recognition').ExpoSpeechRecognitionModule;
 type VoiceStatus = 'idle' | 'requesting' | 'listening';
-type VoiceState = {
-  supported: boolean;
-  status: VoiceStatus;
-  transcript: string;
+type CaptureState = { status: VoiceStatus; feedback: ListeningState; highlights: number[] };
+const quiet: CaptureState = { status: 'idle', feedback: 'off', highlights: [] };
+type VoiceState = CaptureState & {
   error: string;
   speaking: boolean;
   spokenCharIndex: number | null;
 };
 
 export type ReadingVoice = VoiceState & {
-  start: () => Promise<void>;
+  start: (passage: string) => Promise<void>;
   /** False while the microphone or another recording still owns the audio session. */
   stop: () => Promise<boolean>;
   reset: () => void;
@@ -36,17 +36,14 @@ type BrowserRecognizer = {
   onerror: ((event: { error: string }) => void) | null;
   onresult: ((event: { resultIndex: number; results: ArrayLike<BrowserResult> }) => void) | null;
   start: () => void;
-  stop: () => void;
   abort: () => void;
 };
 type BrowserConstructor = new () => BrowserRecognizer;
 type ListeningSession = {
-  owner: symbol;
   closed: boolean;
   accepting: boolean;
   ended: Promise<void>;
   close: () => void;
-  stop: () => void;
   abort: () => void;
   native: NativeRecognizer | null;
 };
@@ -65,6 +62,7 @@ function serialized<T>(operation: () => Promise<T>): Promise<T> {
 }
 
 function browserConstructor(): BrowserConstructor | null {
+  if (!listeningAllowed(Platform.OS)) return null;
   const browser = globalThis as unknown as {
     SpeechRecognition?: BrowserConstructor;
     webkitSpeechRecognition?: BrowserConstructor;
@@ -83,61 +81,6 @@ function nativeRecognizer(): NativeRecognizer | null {
   }
 }
 
-function availability(): { supported: boolean; reason: string } {
-  if (Platform.OS === 'web') {
-    const supported = !!browserConstructor();
-    return {
-      supported,
-      reason: supported ? '' : 'Listening is not available in this browser. You can still read and use word help.',
-    };
-  }
-  const native = nativeRecognizer();
-  if (!native) {
-    return {
-      supported: false,
-      reason: 'This preview does not include voice listening. Use a development build instead of Expo Go, or keep reading without the microphone.',
-    };
-  }
-  try {
-    const supported = native.isRecognitionAvailable();
-    return {
-      supported,
-      reason: supported ? '' : 'Speech recognition is not available on this device. You can still read and use word help.',
-    };
-  } catch {
-    return { supported: false, reason: 'Listening is unavailable right now. You can keep reading without the microphone.' };
-  }
-}
-
-const join = (...parts: string[]) => parts.map((part) => part.trim()).filter(Boolean).join(' ');
-const comparable = (text: string) => text.toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
-
-function errorMessage(code: string): string {
-  switch (code) {
-    case 'not-allowed':
-      return 'Microphone or speech access is off. Enable it in your device or browser settings, or read without the microphone.';
-    case 'service-not-allowed':
-    case 'language-not-supported':
-      return 'English speech recognition is unavailable on this device. You can continue reading without the microphone.';
-    case 'network':
-      return 'Listening lost its connection. Check your internet connection and tap Listen to try again.';
-    case 'audio-capture':
-      return 'The microphone is unavailable. Close other apps using it, or continue reading without it.';
-    case 'no-speech':
-    case 'speech-timeout':
-      return 'I did not hear any words. Tap Listen when you are ready to read.';
-    case 'busy':
-    case 'too-many-requests':
-      return 'The microphone needs a moment. Please try Listen again shortly.';
-    case 'interrupted':
-      return 'Listening was interrupted. Tap Listen when you are ready to continue.';
-    case 'aborted':
-      return '';
-    default:
-      return 'Listening paused unexpectedly. Try Listen again, or keep reading without the microphone.';
-  }
-}
-
 function within(promise: Promise<unknown>, milliseconds: number): Promise<boolean> {
   return new Promise((resolve) => {
     const timer = setTimeout(() => resolve(false), milliseconds);
@@ -148,12 +91,11 @@ function within(promise: Promise<unknown>, milliseconds: number): Promise<boolea
   });
 }
 
-async function finishListening(session: ListeningSession, abort = false): Promise<boolean> {
+async function finishListening(session: ListeningSession): Promise<boolean> {
   if (session.closed) return true;
-  if (abort) session.accepting = false;
-  try { abort ? session.abort() : session.stop(); } catch { /* Wait for an in-flight end event. */ }
-  if (await within(session.ended, 1200)) return true;
   session.accepting = false;
+  try { session.abort(); } catch { /* Wait for an in-flight end event. */ }
+  if (await within(session.ended, 1200)) return true;
   try { session.abort(); } catch { /* A closed native recognizer can throw here. */ }
   if (await within(session.ended, 400)) return true;
   // Native state can establish closure even if an OS interruption lost 'end'.
@@ -170,21 +112,20 @@ async function finishListening(session: ListeningSession, abort = false): Promis
 }
 
 function makeSession(
-  owner: symbol,
   native: NativeRecognizer | null,
   callbacks: {
     started: () => void;
-    transcript: (finalText: string, interimText: string) => void;
-    error: (code: string) => void;
+    result: (speech: string, final: boolean) => void;
+    error: () => void;
     ended: () => void;
   },
 ): { session: ListeningSession; begin: () => void } {
   let resolveEnd!: () => void;
   let cleanUp = () => {};
   const session: ListeningSession = {
-    owner, native, closed: false, accepting: true,
+    native, closed: false, accepting: true,
     ended: new Promise<void>((resolve) => { resolveEnd = resolve; }),
-    stop: () => {}, abort: () => {},
+    abort: () => {},
     close: () => {
       if (session.closed) return;
       session.closed = true;
@@ -198,45 +139,16 @@ function makeSession(
   const mayDeliver = () => !session.closed && session.accepting && activeSession === session;
 
   if (native) {
-    let finalText = '';
-    let lastFinal = '';
-    let interimSinceFinal = false;
     const listeners = [
       native.addListener('start', () => { if (mayDeliver()) callbacks.started(); }),
       native.addListener('end', session.close),
-      native.addListener('error', (event) => { if (mayDeliver()) callbacks.error(event.error); }),
-      native.addListener('result', (event) => {
-        if (!mayDeliver()) return;
-        const text = event.results[0]?.transcript.trim() ?? '';
-        if (!text) return;
-        const normalized = comparable(text);
-        const committed = comparable(finalText);
-        // Some recognizers revise a cumulative utterance; others emit each
-        // utterance separately. Never append the already-committed prefix.
-        const cumulative = committed.length > 0 && normalized.startsWith(`${committed} `);
-        if (event.isFinal) {
-          if (normalized === lastFinal && !interimSinceFinal) return;
-          if (normalized !== committed) {
-            finalText = cumulative ? text : join(finalText, text);
-          }
-          lastFinal = normalized;
-          interimSinceFinal = false;
-          callbacks.transcript(finalText, '');
-        } else {
-          interimSinceFinal = true;
-          // Keep the confirmed prefix when a cumulative hypothesis is revised.
-          // Only the new suffix is provisional, so an interrupted hypothesis
-          // cannot erase words that were finalized earlier in the session.
-          if (cumulative || normalized === committed) {
-            const suffix = text.split(/\s+/).slice(finalText.split(/\s+/).length).join(' ');
-            callbacks.transcript(finalText, suffix);
-          }
-          else callbacks.transcript(finalText, text);
-        }
+      native.addListener('error', () => { if (mayDeliver()) callbacks.error(); }),
+      native.addListener('nomatch', () => { if (mayDeliver()) callbacks.error(); }),
+      native.addListener('result', event => {
+        if (mayDeliver()) callbacks.result(event.results[0]?.transcript ?? '', event.isFinal);
       }),
     ];
     cleanUp = () => listeners.forEach((listener) => listener.remove());
-    session.stop = () => native.stop();
     session.abort = () => native.abort();
     return {
       session,
@@ -256,30 +168,17 @@ function makeSession(
   recognition.interimResults = true;
   recognition.continuous = true;
   recognition.maxAlternatives = 1;
-  const results = new Map<number, { final: boolean; text: string }>();
   recognition.onstart = () => { if (mayDeliver()) callbacks.started(); };
-  recognition.onerror = (event) => { if (mayDeliver()) callbacks.error(event.error); };
+  recognition.onerror = () => { if (mayDeliver()) callbacks.error(); };
   recognition.onend = session.close;
-  recognition.onresult = (event) => {
+  recognition.onresult = event => {
     if (!mayDeliver()) return;
-    for (let index = event.resultIndex; index < event.results.length; index += 1) {
-      const result = event.results[index];
-      results.set(index, { final: result.isFinal, text: result[0]?.transcript ?? '' });
-    }
-    for (const index of results.keys()) {
-      if (index >= event.results.length) results.delete(index);
-    }
-    const ordered = [...results.entries()].sort(([left], [right]) => left - right).map(([, result]) => result);
-    callbacks.transcript(
-      join(...ordered.filter((result) => result.final).map((result) => result.text)),
-      join(...ordered.filter((result) => !result.final).map((result) => result.text)),
-    );
+    const results = Array.from(event.results);
+    callbacks.result(results.map(result => result[0]?.transcript ?? '').join(' '), results.every(r => r.isFinal));
   };
   cleanUp = () => {
     recognition.onstart = recognition.onend = recognition.onerror = recognition.onresult = null;
-    results.clear();
   };
-  session.stop = () => recognition.stop();
   session.abort = () => recognition.abort();
   return { session, begin: () => recognition.start() };
 }
@@ -290,12 +189,9 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
   const backgrounded = useRef(false);
   const epoch = useRef(0);
   const action = useRef(0);
-  const committed = useRef('');
   const sessionRef = useRef<ListeningSession | null>(null);
-  const [state, setState] = useState<VoiceState>(() => {
-    const available = availability();
-    return { supported: available.supported, status: 'idle', transcript: '', error: '', speaking: false, spokenCharIndex: null };
-  });
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [state, setState] = useState<VoiceState>({ ...quiet, error: '', speaking: false, spokenCharIndex: null });
   const stateRef = useRef(state);
 
   const update = useCallback((patch: Partial<VoiceState>) => {
@@ -303,22 +199,19 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     if (mounted.current) setState(stateRef.current);
   }, []);
 
-  const cancel = useCallback((clear: boolean) => {
+  const reset = useCallback(() => {
+    clearTimeout(timer.current);
     action.current += 1;
     epoch.current += 1;
     const session = sessionRef.current;
     sessionRef.current = null;
     if (session && !session.closed) {
       session.accepting = false;
-      void finishListening(session, true);
+      void finishListening(session);
     }
     if (activePlayback?.owner === owner) void activePlayback.cancel().catch(() => undefined);
-    if (clear) committed.current = '';
-    const available = availability();
-    update({ status: 'idle', speaking: false, spokenCharIndex: null, transcript: committed.current, error: '', supported: available.supported });
+    update({ ...quiet, speaking: false, spokenCharIndex: null, error: '' });
   }, [owner, update]);
-
-  const reset = useCallback(() => cancel(true), [cancel]);
 
   useEffect(() => {
     mounted.current = true;
@@ -326,16 +219,16 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
       if (next === 'active') backgrounded.current = false;
       if (next === 'background' || (next === 'inactive' && (sessionRef.current || activePlayback?.owner === owner))) {
         backgrounded.current = true;
-        cancel(false);
+        reset();
       }
     });
     const visibility = () => {
       if (typeof document === 'undefined') return;
       backgrounded.current = document.hidden;
-      if (document.hidden) cancel(false);
+      if (document.hidden) reset();
     };
     const pageShow = () => { backgrounded.current = document.hidden; };
-    const pageHide = () => { backgrounded.current = true; cancel(false); };
+    const pageHide = () => { backgrounded.current = true; reset(); };
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', visibility);
       globalThis.addEventListener?.('pagehide', pageHide);
@@ -343,7 +236,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     }
     return () => {
       mounted.current = false;
-      cancel(true);
+      reset();
       appState.remove();
       if (Platform.OS === 'web' && typeof document !== 'undefined') {
         document.removeEventListener('visibilitychange', visibility);
@@ -351,82 +244,102 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
         globalThis.removeEventListener?.('pageshow', pageShow);
       }
     };
-  }, [cancel, owner]);
+  }, [reset, owner]);
 
   useEffect(() => { reset(); }, [contextKey, reset]);
 
-  const start = useCallback(async () => {
-    if (stateRef.current.status !== 'idle' || backgrounded.current || !mounted.current) return;
-    const available = availability();
-    update({ supported: available.supported, error: available.reason });
-    if (!available.supported) return;
+  const start = useCallback(async (passage: string) => {
+    if (!listeningAllowed(Platform.OS) || backgrounded.current || !mounted.current) return;
+    if (stateRef.current.status !== 'idle' && stateRef.current.feedback !== 'unsure') return;
+    // Retry invalidates the old attempt before awaiting permission or the audio lock.
     const token = ++action.current;
-    const currentEpoch = epoch.current;
-    const current = () => mounted.current && !backgrounded.current && token === action.current && currentEpoch === epoch.current;
-    update({ status: 'requesting', error: '' });
+    const current = () => mounted.current && !backgrounded.current && token === action.current;
+    clearTimeout(timer.current);
+    const previous = sessionRef.current;
+    if (previous) previous.accepting = false;
+    update({ ...quiet, status: 'requesting', error: '' });
+    const stopped = () => {
+      if (!current()) return;
+      clearTimeout(timer.current);
+      update({ ...quiet, feedback: 'stopped' });
+    };
     const native = nativeRecognizer();
     try {
-      if (native) {
+      if (previous && !(await serialized(() => finishListening(previous)))) return stopped();
+      if (!current()) return;
+      if (Platform.OS !== 'web') {
+        if (!native?.isRecognitionAvailable()) return stopped();
         const permission = await native.requestPermissionsAsync();
         if (!current()) return;
-        if (!permission.granted) {
-          update({ status: 'idle', error: permission.restricted
-            ? 'This device restricts speech recognition. Ask a grown-up for help, or read without the microphone.'
-            : errorMessage('not-allowed') });
-          return;
-        }
+        if (!permission.granted || AppState.currentState === 'inactive' || AppState.currentState === 'background') return stopped();
       }
       await serialized(async () => {
         if (!current()) return;
-        if (activeSession && !(await finishListening(activeSession, true))) {
-          if (current()) update({ status: 'idle', error: 'The microphone is still closing. Please try Listen again shortly.' });
-          return;
-        }
+        if (activeSession && !(await finishListening(activeSession))) return stopped();
+        if (!current()) return;
         if (activePlayback) await activePlayback.cancel();
         if (!current()) return;
-        const base = committed.current;
-        const { session, begin } = makeSession(owner, native, {
-          started: () => { if (currentEpoch === epoch.current) update({ status: 'listening' }); },
-          transcript: (finalText, interimText) => {
-            if (currentEpoch !== epoch.current || !mounted.current) return;
-            committed.current = join(base, finalText);
-            update({ transcript: join(base, finalText, interimText) });
+        const attempt = listeningAttempt(passage, Date.now());
+        const interrupt = () => {
+          if (!current() || !session.accepting) return;
+          stopped();
+          // Some platforms emit an error without a matching end event.
+          void finishListening(session);
+        };
+        const refresh = () => {
+          if (!current() || !session.accepting) return;
+          const now = Date.now();
+          const { state, indices, next } = attempt.snapshot(now);
+          if (state === 'stopped') return interrupt();
+          update({ status: 'listening', feedback: state, highlights: indices });
+          clearTimeout(timer.current);
+          timer.current = setTimeout(refresh, next - now);
+        };
+        const { session, begin } = makeSession(native, {
+          started: refresh,
+          result: (speech, final) => {
+            if (!current()) return;
+            attempt.receive(speech, final, Date.now());
+            refresh();
           },
-          error: (code) => {
-            if (currentEpoch === epoch.current && code !== 'aborted') update({ error: errorMessage(code) });
-          },
+          error: interrupt,
           ended: () => {
             if (sessionRef.current !== session) return;
             sessionRef.current = null;
-            if (currentEpoch === epoch.current) update({ status: 'idle', transcript: committed.current });
+            if (!current()) return;
+            clearTimeout(timer.current);
+            if (stateRef.current.feedback === 'unsure' && attempt.snapshot(Date.now(), 'ended').state === 'unsure') {
+              update({ status: 'idle' });
+            } else stopped();
           },
         });
         sessionRef.current = session;
         activeSession = session;
-        try { begin(); } catch (error) { session.close(); throw error; }
+        // A failed start can also arrive without any event at all.
+        timer.current = setTimeout(interrupt, SILENCE_MS);
+        try { begin(); } catch { session.close(); }
       });
     } catch {
-      if (current()) update({ status: 'idle', error: 'Listening could not start. Check microphone access and try again, or read without it.' });
+      stopped();
     }
-  }, [owner, update]);
+  }, [update]);
 
   const stop = useCallback(async () => {
-    action.current += 1; // Cancels a permission request that has not completed.
-    const currentEpoch = epoch.current;
+    const token = ++action.current;
+    clearTimeout(timer.current);
+    const session = sessionRef.current;
+    if (session) session.accepting = false;
+    update({ ...quiet, error: '' });
     try {
       return await serialized(async () => {
-        const session = sessionRef.current;
         const closed = !session || await finishListening(session);
         if (activePlayback?.owner === owner) await activePlayback.cancel();
         const ready = closed && !activeSession && !activePlayback;
-        if (currentEpoch === epoch.current) update({
-          status: 'idle', speaking: false,
-          ...(!ready ? { error: 'Audio is still stopping. Please try again in a moment.' } : {}),
-        });
-        return ready && currentEpoch === epoch.current;
+        if (token === action.current) update({ speaking: false, spokenCharIndex: null });
+        return ready && token === action.current;
       });
     } catch {
-      if (currentEpoch === epoch.current) update({ status: 'idle', error: 'Audio is still stopping. Please try again in a moment.' });
+      if (token === action.current) update({ speaking: false, error: 'Audio is still stopping. Please try again in a moment.' });
       return false;
     }
   }, [owner, update]);
@@ -434,6 +347,8 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
   const playRecording = useCallback(async (clips: Clip[], rate = .82) => {
     if (!mounted.current || backgrounded.current) return;
     // The browser must see the gesture even if the microphone takes time to close.
+    clearTimeout(timer.current);
+    update({ ...quiet, error: '' });
     const play = clips.length ? prepareSound() : null;
     const token = ++action.current;
     const currentEpoch = epoch.current;
@@ -441,7 +356,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     try { await serialized(async () => {
       if (!current()) return;
       if (activeSession && !(await finishListening(activeSession))) {
-        if (current()) update({ status: 'idle', error: 'The microphone is still closing. Try again in a moment.' });
+        if (current()) update({ status: 'idle', error: 'Audio is still stopping. Please try again in a moment.' });
         return;
       }
       if (activePlayback) await activePlayback.cancel();

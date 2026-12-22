@@ -9,6 +9,7 @@ import {
   skillReport,
   suggestedGroup,
   checks,
+  checkInResult,
 } from '../src/growth.ts';
 import { createDefaultData, copyAppData, validateAppData } from '../src/data-schema.ts';
 import type { PracticeResult, SavedWord } from '../src/types.ts';
@@ -150,6 +151,42 @@ test('Starting suggestions respect early stops and every prompt has a valid answ
     assert.equal(c.prompts.length, 2);
     c.prompts.forEach((p, i) => assert.ok(p[c.answers[i] + 1]));
   }
+});
+test('check-in waits for a complete pair and the first passage below two ends the check-in', () => {
+  const correct = checks.flatMap((check) => check.answers);
+  for (let i = 0; i < correct.length; i++) assert.equal(checkInResult(correct.slice(0, i)), null);
+  assert.equal(checkInResult([2]), null);
+  const first = checkInResult([2, 2]);
+  assert.ok(first);
+  assert.deepEqual(first.scores, [0]);
+  assert.match(first.practice, /detail/);
+  assert.deepEqual(checkInResult([2, 2, ...correct.slice(2)]), first);
+});
+test('the same passage score gives different practice for each question without changing the group', () => {
+  const cases = [
+    { group: 'Starting', skills: [/detail/, /goal/] },
+    { group: 'Starting', skills: [/cause/, /feelings/] },
+    { group: 'Growing', skills: [/change/, /sunlight/] },
+  ];
+  for (const [index, { group, skills }] of cases.entries()) {
+    const prior = checks.slice(0, index).flatMap((check) => check.answers);
+    for (const [step, skill] of skills.entries()) {
+      const pair = [...checks[index].answers];
+      pair[step] = (pair[step] + 1) % 3;
+      const result = checkInResult([...prior, ...pair]);
+      assert.ok(result);
+      assert.equal(result.group, group);
+      assert.deepEqual(result.scores, [...Array(index).fill(2), 1]);
+      assert.match(result.practice, skill);
+    }
+  }
+});
+test('a complete check-in with all correct answers offers a new prediction about the final passage', () => {
+  const result = checkInResult(checks.flatMap((check) => check.answers));
+  assert.ok(result);
+  assert.equal(result.group, 'Stretching');
+  assert.deepEqual(result.scores, [2, 2, 2]);
+  assert.match(result.practice, /prediction.*puddle/);
 });
 test('Garden counts effort and known words and awards every third step', () => {
   const rows = [result('dog', false), result('hen', true)];
