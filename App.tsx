@@ -1,3 +1,4 @@
+import {WordPath, PathCard} from './src/WordPath';
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {ActivityIndicator,Platform,Pressable,ScrollView,TextInput,View,useWindowDimensions} from 'react-native';
 import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context';
@@ -40,6 +41,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const desktop=width>=1100;const compact=width<600;
   const {data,setData,ready,saveError,resetData}=useAppData();
   const [tab,setTab]=useState<Tab>('home');
+  const [pathReader,setPathReader]=useState<string|null>(null);
   const [parentOpen,setParentOpen]=useState(false);
   const [parentGateOpen,setParentGateOpen]=useState(false);
   const [customEditorOpen,setCustomEditorOpen]=useState(false);
@@ -95,7 +97,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const wordWidth=contentWidth>=750?(contentWidth-24)/2:contentWidth;
   const story=storyReaderId===reader.id?stories.find(s=>s.id===storyId):undefined;
   const immersive=tab==='practice'&&practiceActive;
-  useEffect(()=>{setStoryId(null);setStoryReaderId(null);setPlanOpen(false);setInitialActivity(undefined);setWorkshop(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
+  useEffect(()=>{setPathReader(null);setStoryId(null);setStoryReaderId(null);setPlanOpen(false);setInitialActivity(undefined);setWorkshop(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
   useEffect(()=>{setFilter(reader.groupShelf?reader.level:'All');setLibraryPage(0)},[reader.id,reader.level,reader.groupShelf]);
   const handlePracticeActivityChange=useCallback((active:boolean)=>{setPracticeActive(active);if(!active){setInitialActivity(undefined);setWorkshop(undefined)}},[]);
   useEffect(()=>{
@@ -183,7 +185,14 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
 
   if(!ready||!fontsSettled)return <View style={{flex:1,alignItems:'center',justifyContent:'center',gap:18,backgroundColor:C.paper}}><SproutLogo size={56}/><ActivityIndicator color={C.green}/><Text style={styles.body}>Opening your reading room…</Text></View>;
   return <>
-    {story?<ReaderScreen quiet={reader.quiet} key={story.id+':'+reader.id} story={story} readerId={reader.id} settings={settings} saveError={!!saveError} onComfortChange={updateComfort}
+    {pathReader===reader.id?<WordPath key={reader.id} reader={reader} history={practices} rate={settings.speechRate} saveError={!!saveError}
+      close={()=>setPathReader(null)}
+      change={(draft,result)=>{
+        const entry=result?{...result,id:'lesson-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),readerId:reader.id}:null;
+        setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,path:draft}:r),
+          ...(entry?{practices:[entry,...(d.practices??[])].slice(0,5000)}:{})}));
+      }}/>
+    :story?<ReaderScreen quiet={reader.quiet} key={story.id+':'+reader.id} story={story} readerId={reader.id} settings={settings} saveError={!!saveError} onComfortChange={updateComfort}
       initialPage={bookmark?.storyId===story.id?bookmark.page:0}
       initialSentence={bookmark?.storyId===story.id?bookmark.sentence:0}
       initialSeconds={bookmark?.storyId===story.id?bookmark.seconds??0:0}
@@ -217,7 +226,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
             <Text numberOfLines={1} style={{fontFamily:F.ui,fontSize:15,fontWeight:'700',color:C.ink,maxWidth:100,flexShrink:1,minWidth:0}}>{reader.name}</Text><Icon name="chevron-down" size={14} color={C.muted} weight={2.6}/>
           </Pressable>
         </View>}
-        {tab==='practice'?<PracticeScreen initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
+        {tab==='practice'?<PracticeScreen pathCard={<PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/>} initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
         :<ScrollView key={tab+':'+reader.id+':'+(tab==='library'?safePage:0)} contentContainerStyle={{paddingHorizontal:horizontalPadding,paddingTop:compact?6:14,paddingBottom:40}} keyboardShouldPersistTaps="handled">
           <View onLayout={e=>setMeasuredWidth(e.nativeEvent.layout.width)} style={{width:'100%',maxWidth:1240,alignSelf:'center',gap:compact?22:30}}>
             {saveError&&<Pressable accessibilityRole="button" onPress={openParent} style={{backgroundColor:C.coralTint,padding:16,borderRadius:R.md}}><Text style={{fontFamily:F.ui,fontSize:14,lineHeight:22,fontWeight:'700',color:C.coralInk}}>{saveError} Open the grown-up area for details.</Text></Pressable>}
@@ -231,14 +240,16 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                 {compact?<BuddyBadge size={70}/>
                   :<View style={[styles.row,{gap:14}]}><View style={{alignItems:'flex-end',gap:2}}><Text style={{fontFamily:F.display,fontSize:22,lineHeight:28,color:C.ink}}>{new Date().toLocaleDateString(undefined,{weekday:'long'})}</Text><Text style={styles.small}>{new Date().toLocaleDateString(undefined,{month:'long',day:'numeric'})}</Text></View><BuddyBadge size={72}/></View>}
               </View>
+              {(reader.path||(!hasBookmark&&!splitHero))&&<PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/>}
               <View style={{flexDirection:splitHero?'row':'column',gap:splitHero?28:18,alignItems:'stretch'}}>
                 <View style={{width:heroWidth,gap:6}}>
                   <FeaturedStory story={continueStory} width={heroWidth} resumePage={hasBookmark?Math.min(bookmark!.page+1,continueStory.paragraphs.length):undefined} onRead={()=>startStory(continueStory.id)} favorite={favorites.has(continueStory.id)} onFavorite={()=>toggleFavorite(continueStory.id)}/>
                   <View style={[styles.between,{gap:12,paddingHorizontal:4}]}><View style={{flex:1}}><LevelMeta story={continueStory}/></View><TextLink label={planOpen?'Hide suggestion':'Why this story?'} onPress={()=>setPlanOpen(v=>!v)}/></View>
                   {planOpen&&<View style={{padding:18,backgroundColor:C.mint,borderRadius:R.lg,gap:8}}><Text style={{fontFamily:F.display,fontSize:18,lineHeight:24,color:C.greenDark}}>{hasBookmark?'Your bookmark is waiting':plan.headline}</Text><Body style={{color:C.ink}}>{hasBookmark?'This is the story you last left open. Finish at your own pace, or choose another story from the library.':plan.reason}</Body>{plan.readyToExploreNextBand&&<TextLink arrow label="Explore reading groups with a grown-up" onPress={openParent}/>}</View>}
                 </View>
-                {splitHero&&<View style={{width:310,gap:20}}>{dailyRhythm}{practiceCard}</View>}
+                {splitHero&&<View style={{width:310,gap:20}}>{!reader.path&&<PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/>}{dailyRhythm}</View>}
               </View>
+              {!splitHero&&hasBookmark&&!reader.path&&<PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/>}
               {reader.level==='Starting'&&<View style={{...styles.between,backgroundColor:C.mint,gap:12,padding:16,borderRadius:R.lg,flexWrap:'wrap'}}>
                 <View style={{flex:1,minWidth:146,gap:4}}><Label>FIRST STEPS</Label><Heading style={{fontSize:21,lineHeight:26}}>Little books</Heading><Body style={{color:C.greenDark}}>Build a word and read a tiny tale.</Body></View>
                 <Button small label="Try a word" onPress={()=>openWorkshop('blend')}/>
@@ -257,7 +268,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                   </Pressable>;
                 })}</ScrollView>
               </View>
-              {!splitHero&&practiceCard}
+              {practiceCard}
             </>}
 
             {tab==='library'&&<>

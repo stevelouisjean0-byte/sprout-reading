@@ -45,6 +45,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   const fontFamily = readerFontFamily(settings.font);
   const [page, setPage] = useState(Math.max(0, Math.min(story.paragraphs.length - 1, initialPage)));
   const [mode, setMode] = useState<'reading' | 'quiz' | 'result'>('reading');
+  const [lookBack, setLookBack] = useState(false);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
@@ -62,6 +63,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   const usedListening = useRef(false);
   const saved = useRef(false);
   const scroll = useRef<React.ElementRef<typeof ScrollView>>(null);
+  const cluePage = mode==='quiz'?story.paragraphs.findIndex(p=>p.includes(story.questions[questionIndex].evidence)):-1;
   const pageText = (story.paragraphs[page] ?? '').trim();
   const pages = useMemo(() => story.paragraphs.map(readingSentences), [story.paragraphs]);
   const sentences = pages[page];
@@ -143,7 +145,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   const nextQuestion = () => {
     if (selected === null) return;
     return transition(() => {
-      const next = [...answers, selected]; setAnswers(next); setSelected(null);
+      const next = [...answers, selected]; setAnswers(next); setSelected(null); setLookBack(false);
       if (questionIndex < story.questions.length - 1) setQuestionIndex(value => value + 1);
       else {
         setMode('result');
@@ -259,6 +261,14 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
           </View>
           <Text accessibilityRole="header" style={{ fontFamily, fontSize: compact ? Math.max(24, quizSize) : 32, lineHeight: compact ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{story.questions[questionIndex].question}</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, marginTop: 8, marginBottom: 16 }}>Choose the answer that fits the story.</Text>
+          {cluePage>=0&&selected===null&&<View style={{gap:12,marginBottom:15}}>
+            <ReaderControl label={lookBack?'Hide story page':'Look back in the story'} small icon="book" palette={palette} variant="secondary" onPress={()=>{void voice.stop();setLookBack(!lookBack)}}/>
+            {lookBack&&<View style={{backgroundColor:palette.soft,padding:16,borderRadius:R.md,gap:10}}>
+              <Text style={{color:palette.accent,fontFamily:F.display,fontSize:17}}>Page {cluePage+1} · Which words are your clue?</Text>
+              <Text style={{fontFamily,fontSize:quizSize,lineHeight:quizLine,color:palette.ink}}>{story.paragraphs[cluePage]}</Text>
+              <ReaderControl small icon="volume" palette={palette} label="Hear this page again" onPress={()=>void voice.speak(story.paragraphs[cluePage],settings.speechRate)}/>
+            </View>}
+          </View>}
           <View style={{ gap: 10 }}>
             {story.questions[questionIndex].options.map((option, i) => {
               const correctChoice = story.questions[questionIndex].correctIndex === i;

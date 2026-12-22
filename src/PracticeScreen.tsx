@@ -15,7 +15,7 @@ import {
 } from './phonics-content';
 
 export type PracticeScreenProps = {
-  words?:SavedWord[];quiet?:boolean;spanish?:boolean;initialWorkshop?:Topic;
+  pathCard?: React.ReactNode; words?:SavedWord[];quiet?:boolean;spanish?:boolean;initialWorkshop?:Topic;
   level: Level;
   history?: SavedResult[];
   onClose: () => void;
@@ -68,7 +68,7 @@ function spokenQuestion(question: PracticeQuestion): string {
   return question.prompt;
 }
 
-export function PracticeScreen({ words=[],quiet,spanish,initialWorkshop,history = [], level, onClose, onComplete, speechRate, initialActivity, embedded = false, onWords, savedWordCount = 0, onActivityChange }: PracticeScreenProps) {
+export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop,history = [], level, onClose, onComplete, speechRate, initialActivity, embedded = false, onWords, savedWordCount = 0, onActivityChange }: PracticeScreenProps) {
   const { width } = useWindowDimensions();
   const [topic,setTopic]=useState<Topic|undefined>(initialWorkshop);
   const [game,setGame] = useState<Game | null>(null);
@@ -204,10 +204,11 @@ export function PracticeScreen({ words=[],quiet,spanish,initialWorkshop,history 
             <View style={{ flex: 1, gap: 5 }}>
               <Label>THE PRACTICE ROOM</Label>
               <Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 32 : 44, lineHeight: narrow ? 39 : 52 }]}>Choose an activity</Text>
-              <Body style={{ maxWidth: 560 }}>Learn a little, then play for stars.</Body>
+              <Body style={{ maxWidth: 560 }}>Choose a sound lesson or a favorite activity.</Body>
             </View>
             {availableWidth >= 760 && <BuddyBadge size={96} tint={C.mint}/>}
           </View>
+          {pathCard}
           <GameShelf history={history} open={id=>{voice.reset();setGame(id)}}/>
           <WorkshopShelf history={history} open={setTopic}/>
           <View style={{ flexDirection: wide ? 'row' : 'column', alignItems: 'flex-start', gap: wide ? 38 : 30 }}>
