@@ -215,7 +215,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
 
           <View style={s.section}>
             <View style={s.switchRow}><View style={{ flex: 1, gap: 6 }}><Heading style={s.sectionTitle}>Listening practice</Heading><Text style={s.caption}>Applies to every reader on this device.</Text></View><Switch accessibilityLabel="Enable listening practice for this device" value={data.settings.voiceEnabled} trackColor={{ false: C.lineDark, true: C.green }} thumbColor={C.white} onValueChange={(voiceEnabled) => setData((current) => ({ ...current, settings: { ...current.settings, voiceEnabled } }))} /></View>
-            <Text style={s.description}>When enabled, your device or browser’s speech service may process audio online. Sprout does not save audio or transcripts. Every lesson can be completed with listening turned off.</Text>
+            <Text style={s.description}>Read to me, word help and games play without microphone access. This switch only lets Sprout listen while a child reads aloud. Your device’s speech service may process speech online. Sprout does not save the child’s audio or transcripts.</Text>
             <Text style={s.caption}>Word highlighting supports practice. Speech recognition can miss words, accents, or self-corrections; it does not measure pronunciation or diagnose reading difficulties.</Text>
           </View>
 

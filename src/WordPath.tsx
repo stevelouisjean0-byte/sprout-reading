@@ -480,7 +480,7 @@ export function WordPath({
                       quiet
                       icon="volume"
                       label="Hear the question"
-                      onPress={() => say([scene.question, ...order.map((i) => scene.choices[i])].join('. '))}
+                      onPress={() => void voice.speak([scene.question, ...order.map((i) => scene.choices[i])], rate)}
                     />
                     {order.map((i) => (
                       <Button key={i} secondary label={scene.choices[i]} onPress={() => complete(i)} />

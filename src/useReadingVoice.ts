@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 import { requireOptionalNativeModule } from 'expo';
-import * as Speech from 'expo-speech';
+import { playClips, prepareSound } from './play-clip';
+import { recordedPrompt } from './spoken-library';
+import type { Clip } from './audio-plan';
 
 type NativeRecognizer = typeof import('expo-speech-recognition').ExpoSpeechRecognitionModule;
 type VoiceStatus = 'idle' | 'requesting' | 'listening';
@@ -16,10 +18,11 @@ type VoiceState = {
 
 export type ReadingVoice = VoiceState & {
   start: () => Promise<void>;
-  /** False while the microphone or device voice still owns the audio session. */
+  /** False while the microphone or another recording still owns the audio session. */
   stop: () => Promise<boolean>;
   reset: () => void;
-  speak: (text: string, rate?: number, language?: string) => Promise<void>;
+  speak: (text: string | string[], rate?: number, language?: string) => Promise<void>;
+  playRecording: (clips: Clip[], rate?: number) => Promise<void>;
 };
 
 type BrowserResult = { isFinal: boolean; 0?: { transcript: string } };
@@ -49,7 +52,7 @@ type ListeningSession = {
 };
 type Playback = { owner: symbol; cancel: () => Promise<void> };
 
-// The native recognizer and text-to-speech engine are process-wide resources.
+// Hold one audio session across the reader, activities and modals.
 // Share their ownership across hook instances, including a vocabulary modal.
 let activeSession: ListeningSession | null = null;
 let activePlayback: Playback | null = null;
@@ -155,7 +158,7 @@ async function finishListening(session: ListeningSession, abort = false): Promis
   if (await within(session.ended, 400)) return true;
   // Native state can establish closure even if an OS interruption lost 'end'.
   // A browser instance has no equivalent state query: retain the microphone
-  // lock until its end event, rather than risk overlapping capture and TTS.
+  // lock until its end event, rather than risk overlapping capture and playback.
   if (session.native) {
     let inactive = false;
     try {
@@ -291,7 +294,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
   const sessionRef = useRef<ListeningSession | null>(null);
   const [state, setState] = useState<VoiceState>(() => {
     const available = availability();
-    return { supported: available.supported, status: 'idle', transcript: '', error: available.reason, speaking: false, spokenCharIndex: null };
+    return { supported: available.supported, status: 'idle', transcript: '', error: '', speaking: false, spokenCharIndex: null };
   });
   const stateRef = useRef(state);
 
@@ -312,7 +315,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     if (activePlayback?.owner === owner) void activePlayback.cancel().catch(() => undefined);
     if (clear) committed.current = '';
     const available = availability();
-    update({ status: 'idle', speaking: false, spokenCharIndex: null, transcript: committed.current, error: available.reason, supported: available.supported });
+    update({ status: 'idle', speaking: false, spokenCharIndex: null, transcript: committed.current, error: '', supported: available.supported });
   }, [owner, update]);
 
   const reset = useCallback(() => cancel(true), [cancel]);
@@ -425,64 +428,52 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     }
   }, [owner, update]);
 
-  const speak = useCallback(async (text: string, rate = 0.8, language = 'en-US') => {
-    const words = text.trim();
-    if (!words || !mounted.current || backgrounded.current) return;
+  const playRecording = useCallback(async (clips: Clip[], rate = .82) => {
+    if (!mounted.current || backgrounded.current) return;
+    // The browser must see the gesture even if the microphone takes time to close.
+    if (clips.length) prepareSound();
     const token = ++action.current;
     const currentEpoch = epoch.current;
     const current = () => mounted.current && !backgrounded.current && token === action.current && currentEpoch === epoch.current;
     try { await serialized(async () => {
       if (!current()) return;
-      // Finalize the reader's last words before requesting any speaker audio.
       if (activeSession && !(await finishListening(activeSession))) {
-        if (current()) update({ status: 'idle', error: 'The microphone is still closing. Try word help again in a moment.' });
+        if (current()) update({ status: 'idle', error: 'The microphone is still closing. Try again in a moment.' });
         return;
       }
       if (activePlayback) await activePlayback.cancel();
       if (!current()) return;
+      if (!clips.length) {
+        update({ status: 'idle', speaking: false, spokenCharIndex: null, error: 'No recording for this text yet. Try reading it together.' });
+        return;
+      }
       update({ status: 'idle', speaking: true, spokenCharIndex: null, error: '' });
       let finished = false;
-      const done = () => {
+      let cancel: () => void = () => {};
+      const done = (error = '') => {
         if (finished) return;
         finished = true;
         if (activePlayback === playback) activePlayback = null;
-        if (currentEpoch === epoch.current) update({ speaking: false, spokenCharIndex: null });
+        if (currentEpoch === epoch.current) update({ speaking: false, spokenCharIndex: null, error });
       };
-      const playback: Playback = {
-        owner,
-        cancel: async () => {
-          if (finished) return;
-          let stopped = false;
-          try { stopped = await within(Speech.stop(), 1000); } catch { /* Check the engine below. */ }
-          if (!stopped && !finished) {
-            let playing = true;
-            try { await within(Speech.isSpeakingAsync().then((value) => { playing = value; }), 300); } catch { /* Keep the lock if unknown. */ }
-            if (playing && !finished) throw new Error('playback-still-active');
-          }
-          done();
-        },
-      };
+      const playback: Playback = { owner, cancel: async () => {
+        try { cancel(); } finally { done(); }
+      }};
       activePlayback = playback;
+      const fail = () => done('Audio couldn’t play. Check your volume and connection, then tap to retry.');
       try {
-        Speech.speak(words, {
-          language, rate: Math.max(0.5, Math.min(1.2, rate)),
-          onBoundary: (event: {charIndex:number}) => {
-            if(current()&&Number.isFinite(event.charIndex)) update({spokenCharIndex:event.charIndex});
-          },
-          onDone: done, onStopped: done,
-          onError: () => {
-            done();
-            if (current()) update({ error: 'Word help could not play. Check your sound settings and try again.' });
-          },
+        cancel = playClips(clips, rate, {
+          position: char => { if (!finished && current()) update({ spokenCharIndex: char }); },
+          end: () => done(), fail,
         });
-      } catch {
-        done();
-        if (current()) update({ error: 'Word help is unavailable on this device. You can keep reading.' });
-      }
+      } catch { fail(); }
     }); } catch {
-      if (current()) update({ status: 'idle', speaking: false, error: 'Audio is still stopping. Please try word help again in a moment.' });
+      if (current()) update({ status: 'idle', speaking: false, error: 'Audio is still stopping. Please try again in a moment.' });
     }
   }, [owner, update]);
 
-  return { ...state, start, stop, reset, speak };
+  const speak = useCallback((text: string | string[], rate = .82) =>
+    playRecording(recordedPrompt(text), rate), [playRecording]);
+
+  return { ...state, start, stop, reset, speak, playRecording };
 }

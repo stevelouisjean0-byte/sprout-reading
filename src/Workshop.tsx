@@ -153,7 +153,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
   const scroller = useRef<React.ElementRef<typeof ScrollView>>(null),
     locked = useRef(false);
   const voice = useReadingVoice('workshop-' + topic + '-' + index + '-' + done);
-  const say = (s: string) => void voice.speak(s, rate);
+  const say = (s: string | string[]) => void voice.speak(s, rate);
   const q = round[index],
     book = q?.book;
   const right = log.filter((a) => a.right).length;
@@ -390,7 +390,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                         say(
                           book
                             ? book.word + '. ' + book.text
-                            : q.prompt +
+                            : topic === 'review' ? [q.prompt, q.display] : q.prompt +
                                 ' ' +
                                 q.display.replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/   /g, ', '),
                         )
@@ -498,7 +498,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                       label={book ? 'Read together' : 'Hear the answer'}
                       onPress={() => {
                         selectWord(-1);
-                        say(book ? book.word + '. ' + book.text : q.clue);
+                        say(book ? book.word + '. ' + book.text : topic === 'review' ? [q.answer, q.clue.slice(q.answer.length + 3)] : q.clue);
                       }}
                     />
                     <Button label={index + 1 === round.length ? 'Finish round' : 'Next card'} onPress={advance} />

@@ -99,7 +99,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
   const completedCorrect = answers.filter(Boolean).length;
   const completedQuestions = questionIndex + (feedback !== null ? 1 : 0);
   const wordCount = Number.isFinite(savedWordCount) ? Math.max(0, Math.floor(savedWordCount)) : 0;
-  const playbackError = /^(Word help|Audio is still stopping|The microphone is still closing)/.test(voice.error) ? voice.error : '';
+  const playbackError = /^(No recording|Audio|The microphone is still closing)/.test(voice.error) ? voice.error : '';
 
   useEffect(() => {
     mounted.current = true;
@@ -117,7 +117,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
     answered.current = false; saved.current = false; advancing.current = false; setBusy(false);
   }, [level, initialActivity]);
 
-  const say = (text: string) => { if (!advancing.current && mounted.current) void voice.speak(text, speechRate); };
+  const say = (text: string | string[]) => { if (!advancing.current && mounted.current) void voice.speak(text, speechRate); };
   const resetQuestion = () => {
     answered.current = false; setSelectedOption(null); setSelectedWords([]); setFeedback(null);
   };
@@ -290,7 +290,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
                 {selectedWords.length === 0 ? <Text style={{ fontSize: 18, lineHeight: 28, color: P.muted, alignSelf: 'center' }}>Tap a word below to begin.</Text> : selectedWords.map((index, position) => <Pressable key={`${question.id}-${index}`} accessibilityRole="button" accessibilityLabel={`${question.words[index]}, word ${position + 1}. Tap to put it back.`} accessibilityState={{ disabled: feedback !== null }} disabled={feedback !== null} onPress={() => setSelectedWords((current) => current.filter((item) => item !== index))} style={({ pressed }) => [s.wordToken, { backgroundColor: P.sage, borderColor: C.mintDeep, opacity: pressed ? .7 : 1 }]}><Text style={s.tokenText}>{question.words[index]}</Text></Pressable>)}
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 5 }}>
-                <Button quiet label="Hear my sentence" icon="volume" disabled={selectedWords.length === 0 || busy} onPress={() => say(selectedWords.map((index) => question.words[index]).join(' '))} style={{ paddingHorizontal: 4 }}/>
+                <Button quiet label="Hear my sentence" icon="volume" disabled={selectedWords.length === 0 || busy} onPress={() => say(sentenceAnswerMatches(question, selectedWords) ? question.answer : selectedWords.map((index) => question.words[index]))} style={{ paddingHorizontal: 4 }}/>
                 <Button quiet label="Start again" icon="refresh" disabled={selectedWords.length === 0 || feedback !== null || busy} onPress={() => setSelectedWords([])} style={{ paddingHorizontal: 4 }}/>
               </View>
             </View>

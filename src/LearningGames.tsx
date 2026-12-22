@@ -78,7 +78,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
   const locked = useRef(false);
   const i = attempts.length;
   const voice = useReadingVoice('game-' + game + '-' + i + '-' + challenge + '-' + done);
-  const say = (text: string) => void voice.speak(text, speechRate);
+  const say = (text: string | string[]) => void voice.speak(text, speechRate);
   const g = games[game];
   const q = round[Math.min(i, round.length - 1)];
   const { item, answer, prompt, choices, harder } = q;
@@ -94,14 +94,14 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
       ? 'Tap the stars to count. ' + item.hint + '.'
       : sight
         ? item.word + '. ' + item.example
-        : item.word + '. ' + item.hint + ' ' + item.example;
+        : [item.word, item.hint, item.example];
   const instruction = alphabet
-    ? prompt + ' ' + item.word + ' as in ' + item.example + '.'
+    ? [prompt, item.word + ' as in ' + item.example + '.']
     : sight
-      ? prompt + ' ' + item.example
+      ? [prompt, item.example]
       : counting
         ? prompt + ' Tap each star once.'
-        : prompt + ' ' + (harder ? item.hint : item.word);
+        : [prompt, harder ? item.hint : item.word];
   const directions=alphabet?(harder?'Busca la mayúscula.':'Busca la minúscula.'):counting?'Cuenta las estrellas.':sight?'¿Qué palabra falta?':harder?'¿Qué palabra significa esto?':'Elige el significado de la palabra.';
   const title = alphabet
     ? challenge

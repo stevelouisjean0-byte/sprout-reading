@@ -3,7 +3,9 @@ import { AppState, Platform, Pressable, ScrollView, View, useWindowDimensions, t
 import type { Story, Settings, Session, Vocabulary, ReadingComfort } from './types';
 import { alignReading, normalize } from './reading-engine';
 import { useReadingVoice } from './useReadingVoice';
-import { useStoryNarration } from './useStoryNarration';
+import { STORY_NARRATION } from './story-audio';
+import { findRange, storyRange, type Clip } from './audio-plan';
+import { recordedWord } from './spoken-library';
 import { HappyBuddy } from './Garden';
 import { Icon, StoryArt } from './Artwork';
 import { readingSentences, readingStep, pagePosition, sentenceAt } from './reading-flow';
@@ -59,7 +61,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   const [dismissedError, setDismissedError] = useState('');
   const [audioAttempted, setAudioAttempted] = useState(false);
   const voice = useReadingVoice(`${story.id}:${page}:${mode}:${questionIndex}:${settings.sentenceFocus ? sentenceIndex : 'page'}`);
-  const narration = useStoryNarration(story.id);
+  const recording = STORY_NARRATION[story.id];
   const busyRef = useRef(false);
   const mounted = useRef(true);
   const usedListening = useRef(false);
@@ -81,14 +83,16 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
   useEffect(() => { setFinger(null); }, [story.id, page, focusedIndex, mode, focus]);
   useEffect(() => { if (voice.status === 'listening') setFinger(null); }, [voice.status]);
   const nextWord = words.findIndex((w, i) => i > (finger ?? -1) && !!normalize(w.text));
-  const anySpeaking = voice.speaking || narration.speaking;
+  const anySpeaking = voice.speaking;
+  const readingAloud = voice.speaking && voice.spokenCharIndex !== null;
+  const playbackError = /^(No recording|Audio)/.test(voice.error) ? voice.error : '';
   const following = finger !== null && !!words[finger] && voice.status !== 'listening';
   const cue = anySpeaking ? -1 : following ? finger : settings.voiceEnabled && !voice.speaking && (voice.status==='listening'||alignment.heardWords>0) ? cueIndex : -1;
   const matched = new Set(alignment.matchedIndices);
-  const spokenCharIndex = narration.speaking ? narration.spokenCharIndex : voice.spokenCharIndex;
+  const spokenCharIndex = voice.spokenCharIndex;
   const correct = answers.reduce((sum, a, i) => sum + (a === story.questions[i].correctIndex ? 1 : 0), 0);
   const suspended = paused || comfortOpen || takingBreak || !active;
-  const showError = voice.error !== '' && voice.error !== dismissedError && (settings.voiceEnabled || audioAttempted);
+  const showError = !playbackError && voice.error !== '' && voice.error !== dismissedError && (settings.voiceEnabled || audioAttempted);
   const progress = mode === 'reading' ? pagePosition(page, story.paragraphs.length, focusedIndex, sentences.length, focus) : 1;
   const compact = width < 600;
   const spread = width >= 980;
@@ -121,22 +125,14 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
     return () => clearInterval(timer);
   }, [mode, suspended, anySpeaking, busy]);
   useEffect(() => { if (suspended) void voice.stop(); }, [suspended, voice.stop]);
-  const stopNarration = narration.stop;
-  const suspendedRef = useRef(suspended);
-  useEffect(() => {
-    suspendedRef.current = suspended;
-    if (suspended) stopNarration();
-  }, [suspended, stopNarration]);
-  useEffect(() => { stopNarration(); }, [page, story.id, mode, focus, stopNarration]);
   useEffect(() => { if (voice.status === 'listening') usedListening.current = true; }, [voice.status]);
 
-  const transition = async (action: () => void, needsAudio = false) => {
+  const transition = async (action: () => void) => {
     if (busyRef.current || !mounted.current) return;
     busyRef.current = true; setBusy(true);
     try {
-      narration.stop();
-      const ready = await voice.stop();
-      if (mounted.current && (!needsAudio || ready)) action();
+      await voice.stop();
+      if (mounted.current) action();
     }
     finally { if (mounted.current) { busyRef.current = false; setBusy(false); } }
   };
@@ -172,21 +168,21 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
       }
     });
   };
-  const hearText = () => {
+  const play = (clip?: Clip) => {
     if (suspended || busy || voice.status === 'requesting') return;
-    setAudioAttempted(true); setDismissedError(''); setFinger(null);
-    if (narration.speaking) return narration.stop();
-    if (voice.speaking) { void voice.stop(); return; }
-    const play = () => {
-      if (suspendedRef.current) return;
-      if (narration.available && !focus) narration.toggle(pageText, page);
-      else void voice.speak(readingText, settings.speechRate);
-    };
-    if ((narration.available && !focus) || voice.status === 'listening') void transition(play, true);
-    else play();
+    setAudioAttempted(true); setDismissedError('');
+    void voice.playRecording(clip ? [clip] : [], settings.speechRate);
+  };
+  const readFrom = (char = 0) => {
+    setFinger(null);
+    const first = focus ? sentences.slice(0, focusedIndex).reduce((n, line) => n + line.split(/\s+/u).length, 0) : 0;
+    play(recording && storyRange(recording, page, readingText, first, char));
+  };
+  const hearText = () => {
+    if (voice.speaking) void voice.stop();
+    else readFrom();
   };
   const listen = () => {
-    narration.stop();
     setAudioAttempted(true); setDismissedError('');
     if (!settings.voiceEnabled) onParent();
     else if (voice.status === 'listening') void voice.stop();
@@ -249,29 +245,24 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
                     if (!normalize(word.text)) return <Text key={i}>{word.text}{i === words.length - 1 ? '' : ' '}</Text>;
                     const narrated = anySpeaking && spokenCharIndex !== null && spokenCharIndex >= word.start && spokenCharIndex < word.end;
                     const recognized = !anySpeaking && matched.has(i);
-                    return <Text key={`${page}:${focusedIndex}:${i}`} accessibilityRole="button" accessibilityLabel={(narration.speaking ? 'Read from ' : 'Word help for ') + word.text} onPress={() => { if (busy) return; if (narration.speaking) narration.seekToChar(pageText, page, word.start); else void wordHelp(word.text, word.start); }}
+                    return <Text key={`${page}:${focusedIndex}:${i}`} accessibilityRole="button" accessibilityLabel={(readingAloud ? 'Read from ' : 'Word help for ') + word.text} onPress={() => { if (busy) return; if (readingAloud) readFrom(word.start); else void wordHelp(word.text, word.start); }}
                       style={{ textDecorationLine:cue===i?'underline':'none', textDecorationColor:palette.accent, backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink }}>{word.text}{i === words.length - 1 ? '' : ' '}</Text>;
                   })}
                 </Text>
                 <View style={{ marginTop: 22, gap: 12 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.soft, borderRadius: R.md, paddingVertical: 9, paddingLeft: 12, paddingRight: 14 }}>
                     <Icon name={voice.status === 'listening' ? 'mic' : anySpeaking ? 'volume' : 'book'} color={palette.accent} size={18} weight={2.3}/>
-                    <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 21, fontWeight: '700', color: palette.ink, flex: 1 }}>{voice.status === 'listening' ? 'I’m listening. Take your time.' : narration.speaking ? 'Tap a word to hear it from there.' : voice.speaking ? 'Listen, then give it a try.' : 'Tap any word for a little help.'}</Text>
+                    <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 21, fontWeight: '700', color: palette.ink, flex: 1 }}>{voice.status === 'listening' ? 'I’m listening. Take your time.' : readingAloud ? 'Tap a word to hear it from there.' : voice.speaking ? 'Listen, then give it a try.' : 'Tap any word for a little help.'}</Text>
                     <Text accessibilityLabel={`${Math.floor(seconds / 60)} minutes ${seconds % 60} seconds of reading practice`} style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', color: palette.accent }}>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</Text>
                   </View>
-                  {narration.failed && !focus && <>
-                    <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, color: palette.muted }}>The recording couldn’t play. Try again or use the device voice.</Text>
-                    <ReaderControl label="Use device voice" icon="volume" palette={palette} small disabled={busy || voice.status === 'requesting'}
-                      onPress={() => { narration.stop(); void voice.speak(pageText, settings.speechRate); }}/>
-                  </>}
                   {cue>=0&&<ReaderControl label={'Help with “'+words[cue].text+'”'} icon="volume" palette={palette} small disabled={busy}
-                    onPress={()=>{setAudioAttempted(true);void voice.speak(words[cue].text,settings.speechRate)}}/>}
+                    onPress={()=>{play(recordedWord(words[cue].text, story.id))}}/>}
                   {following ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
                     {nextWord >= 0 && <ReaderControl label="Next word" icon="chevron-right" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(nextWord); }}/>}
                     <ReaderControl label="Stop guide" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(null); }}/>
                   </View> : nextWord >= 0 && !anySpeaking && voice.status !== 'listening' && voice.status !== 'requesting' &&
                     <ReaderControl label="Guide me" icon="book" palette={palette} small disabled={busy} onPress={() => setFinger(cue >= 0 ? cue : nextWord)}/>}
-                  {!settings.voiceEnabled && !following && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>Read on your own, or ask a grown-up to turn on listening.</Text>}
+                  {!settings.voiceEnabled && !following && !anySpeaking && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>{recording ? (focus ? 'Tap Hear sentence to listen. No microphone needed.' : 'Tap Read to me to hear the story. No microphone needed.') : 'This is a family story. Try reading it together.'}</Text>}
                 </View>
               </View>
             </View>
@@ -281,7 +272,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
                 <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, fontWeight: '600', color: palette.noticeInk }}>You can try again, hear the words, or keep reading at your own pace.</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5 }}>
                   {settings.voiceEnabled && voice.supported && <ReaderControl label="Try listening again" icon="mic" palette={palette} small disabled={busy || voice.status === 'requesting'} onPress={() => { setDismissedError(''); setAudioAttempted(true); void voice.start(); }} style={{ paddingHorizontal: 0, marginRight: 14 }}/>}
-                  <ReaderControl label="Hear it first" icon="volume" palette={palette} small disabled={busy || voice.status === 'requesting'} onPress={hearText} style={{ paddingHorizontal: 0, marginRight: 14 }}/>
+                  {recording && <ReaderControl label="Hear it first" icon="volume" palette={palette} small disabled={busy || voice.status === 'requesting'} onPress={hearText} style={{ paddingHorizontal: 0, marginRight: 14 }}/>}
                   <ReaderControl label="Keep reading myself" palette={palette} small disabled={busy} onPress={() => { setDismissedError(voice.error); void voice.stop(); }} style={{ paddingHorizontal: 0 }}/>
                 </View>
               </View>}
@@ -297,7 +288,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
         {mode === 'quiz' && <View style={{ width: '100%', maxWidth: 720, alignSelf: 'center' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 17 }}>
             <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>LET’S THINK ABOUT IT</Text>
-            <ReaderControl icon="volume" accessibilityLabel="Hear this question and choices" palette={palette} onPress={() => void voice.speak([story.questions[questionIndex].question, ...story.questions[questionIndex].options.map((option, i) => `${String.fromCharCode(65 + i)}. ${option}`)].join(' '), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>
+            {recording && <ReaderControl icon={voice.speaking ? "pause" : "volume"} accessibilityLabel={voice.speaking ? 'Stop audio' : 'Hear this question and choices'} palette={palette} onPress={() => voice.speaking ? void voice.stop() : void voice.speak([story.questions[questionIndex].question, ...story.questions[questionIndex].options.map((option, i) => `${String.fromCharCode(65 + i)}. ${option}`)].join(' '), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>}
           </View>
           <Text accessibilityRole="header" style={{ fontFamily, fontSize: compact ? Math.max(24, quizSize) : 32, lineHeight: compact ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{story.questions[questionIndex].question}</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, marginTop: 8, marginBottom: 16 }}>Choose the answer that fits the story.</Text>
@@ -306,7 +297,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
             {lookBack&&<View style={{backgroundColor:palette.soft,padding:16,borderRadius:R.md,gap:10}}>
               <Text style={{color:palette.accent,fontFamily:F.display,fontSize:17}}>Page {cluePage+1} · Which words are your clue?</Text>
               <Text style={{fontFamily,fontSize:quizSize,lineHeight:quizLine,color:palette.ink}}>{story.paragraphs[cluePage]}</Text>
-              <ReaderControl small icon="volume" palette={palette} label="Hear this page again" onPress={()=>void voice.speak(story.paragraphs[cluePage],settings.speechRate)}/>
+              {recording && <ReaderControl small icon="volume" palette={palette} label="Hear this page again" onPress={()=>play(recording && storyRange(recording, cluePage, story.paragraphs[cluePage]))}/>}
             </View>}
           </View>}
           <View style={{ gap: 10 }}>
@@ -333,7 +324,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
             <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{story.questions[questionIndex].explanation}</Text>
             <View style={{ borderLeftWidth: 4, borderColor: palette.accent, borderRadius: 2, paddingLeft: 18, marginTop: 3, gap: 6 }}>
               <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{story.questions[questionIndex].evidence}”</Text>
-              <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} onPress={() => void voice.speak(story.questions[questionIndex].evidence, settings.speechRate)} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>
+              {recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} onPress={() => play(recording && findRange(recording, story.questions[questionIndex].evidence, cluePage))} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
             </View>
           </View>}
           {voice.error !== '' && <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, marginTop: 22 }}>{voice.error}</Text>}
@@ -366,6 +357,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
 
     <View style={{ backgroundColor: palette.surface, borderTopWidth: 1, borderColor: palette.line, paddingHorizontal: compact ? 12 : 28, paddingTop: 10, paddingBottom: 10 }}>
       <View style={{ width: '100%', maxWidth: 1040, alignSelf: 'center' }}>
+        {!!playbackError && <Text accessibilityRole="alert" style={{ color: palette.noticeInk, backgroundColor: palette.notice, padding: 10, fontSize: 15, lineHeight: 21, marginBottom: 8 }}>{playbackError}</Text>}
         {mode === 'reading' && (takingBreak
           ? <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
             <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{saveError ? 'Reading paused.' : 'Your place is saved.'}</Text>
@@ -374,7 +366,7 @@ export function ReaderScreen({ quiet,story, readerId, settings, saveError, initi
           : <View style={{ flexDirection: wideToolbar ? 'row' : 'column', alignItems: wideToolbar ? 'center' : 'stretch', gap: wideToolbar ? 22 : 8 }}>
             <View style={{ flexDirection: 'row', gap: 10, flex: wideToolbar ? 1 : undefined }}>
               <ReaderControl label={voice.status === 'requesting' ? 'Getting ready…' : voice.status === 'listening' ? 'Stop listening' : settings.voiceEnabled ? 'Listen to me' : 'Ask a grown-up'} accessibilityLabel={voice.status === 'requesting' ? 'Getting ready' : voice.status === 'listening' ? 'Stop listening' : settings.voiceEnabled ? 'Listen as I read' : 'Ask a grown-up to turn on listening'} icon={voice.status === 'listening' ? 'pause' : 'mic'} variant="secondary" small={compact} palette={palette} disabled={voice.status === 'requesting' || busy} onPress={listen} style={{ flex: 1, paddingHorizontal: 5 }}/>
-              <ReaderControl label={anySpeaking ? 'Stop reading' : settings.sentenceFocus ? 'Hear sentence' : 'Read to me'} accessibilityLabel={anySpeaking ? 'Stop reading to me' : settings.sentenceFocus ? 'Hear this sentence' : 'Hear this page'} icon="volume" variant="secondary" small={compact} palette={palette} disabled={busy || voice.status === 'requesting'} onPress={hearText} style={{ flex: 1, paddingHorizontal: 5 }}/>
+              {recording && <ReaderControl label={anySpeaking ? 'Stop reading' : settings.sentenceFocus ? 'Hear sentence' : 'Read to me'} accessibilityLabel={anySpeaking ? 'Stop reading to me' : settings.sentenceFocus ? 'Hear this sentence' : 'Hear this page'} icon={anySpeaking ? 'pause' : 'volume'} variant="primary" small={compact} palette={palette} disabled={busy || voice.status === 'requesting'} onPress={hearText} style={{ flex: 1, paddingHorizontal: 5 }}/>}
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9, justifyContent: 'space-between' }}>
               <ReaderControl label={wideToolbar ? previous.label : undefined} accessibilityLabel={previous.label} icon="chevron-left" palette={palette} disabled={previous.disabled || busy} onPress={() => void move(previous)} style={{ minWidth: 44, paddingHorizontal: wideToolbar ? 10 : 0 }}/>

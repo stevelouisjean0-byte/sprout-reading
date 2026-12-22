@@ -398,7 +398,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     {parentOpen&&<ParentPanel data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
     {parentGateOpen&&<ParentGate lock={data.parentLock} onCancel={()=>setParentGateOpen(false)} onUnlock={()=>{setParentGateOpen(false);setParentOpen(true);}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGateOpen(false);setParentOpen(true);}}/>}
     {customEditorOpen&&<CustomStoryEditor onClose={()=>{setCustomEditorOpen(false);setParentOpen(true);}} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
-    {wordModal&&<WordSheet word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={saveWord} onClose={()=>setWordModal(null)}/>}
+    {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={saveWord} onClose={()=>setWordModal(null)}/>}
   </>;
 }
 export default function App(){

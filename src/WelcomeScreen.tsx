@@ -3,6 +3,8 @@ import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, View, useWindowDi
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { Icon, SproutLogo, TrioWelcomeHero } from './Artwork';
+import { useReadingVoice } from './useReadingVoice';
+import { welcomeLine } from './spoken-library';
 import { C, F, R, Text } from './ui';
 
 const welcomeVideo = require('../assets/video/welcome-loop.mp4');
@@ -31,6 +33,7 @@ function WelcomeFilm() {
 export function WelcomeScreen({ onStart, onParent, quiet }: { quiet?: boolean; onStart: () => void; onParent?: () => void }) {
   const { width, height } = useWindowDimensions();
   const compact = width < 600;
+  const voice = useReadingVoice('welcome');
   const [reduceMotion, setReduceMotion] = useState(true);
   useEffect(() => {
     let live = true;
@@ -75,7 +78,14 @@ export function WelcomeScreen({ onStart, onParent, quiet }: { quiet?: boolean; o
           <Icon name="book" size={25} color={C.sunInk} weight={2.4} />
           <Text style={{ fontFamily: F.display, fontSize: 22, lineHeight: 28, fontWeight: '600', color: C.sunInk, flexShrink: 1, textAlign: 'center' }}>Start Reading</Text>
         </Pressable>
-        {onParent && <Pressable accessibilityRole="button" accessibilityLabel="Open grown-up area" onPress={onParent}
+        <Pressable accessibilityRole="button" accessibilityLabel={voice.speaking ? 'Stop welcome' : 'Hear welcome'}
+          onPress={() => voice.speaking ? void voice.stop() : void voice.speak(welcomeLine)}
+          style={({pressed}) => ({ flexDirection: 'row', gap: 9, alignItems: 'center', paddingHorizontal: 18, minHeight: 46, borderRadius: R.pill, backgroundColor: C.white, opacity: pressed ? .8 : 1 })}>
+          <Icon name={voice.speaking ? 'pause' : 'volume'} size={19} color={C.greenDark}/>
+          <Text style={{fontFamily:F.ui, fontSize:16, fontWeight:'700', color:C.greenDark}}>{voice.speaking ? 'Stop welcome' : 'Hear welcome'}</Text>
+        </Pressable>
+        {!!voice.error && <Text accessibilityRole="alert" style={{color:C.white, backgroundColor:C.forest, padding:8}}>{voice.error}</Text>}
+        {onParent && <Pressable accessibilityRole="button" accessibilityLabel="Open grown-up area" onPress={() => { voice.reset(); onParent(); }}
           style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center', opacity: pressed ? .65 : 1 })}>
           <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: '#FFE9B0' }}>For grown-ups</Text>
         </Pressable>}
