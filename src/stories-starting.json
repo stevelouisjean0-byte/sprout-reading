@@ -1312,5 +1312,94 @@
       }
     ],
     "wordCount": 87
+  },
+  {
+    "id": "water-for-the-little-plant",
+    "title": "Water for the Little Plant",
+    "subtitle": "A small plant needs water, and three friends help.",
+    "level": "Starting",
+    "category": "Nature",
+    "readingMinutes": 2,
+    "themeColor": "#DCEEE6",
+    "paragraphs": [
+      "Milo and Luna walk to the park. Bibi flies over their heads. The sun is warm and bright.",
+      "Luna sees a small plant by the path. Its leaves droop down. The dirt is dry.",
+      "“It needs water,” Luna says. Milo looks for a cup. Bibi sees a blue cup by the bench.",
+      "Milo fills the cup at the tap. He walks slowly so he does not spill. Luna holds the leaves up with care.",
+      "Milo pours the water on the dirt. The dirt turns dark. Luna smiles. “Now it can grow,” she says.",
+      "Bibi chirps a happy song. The three friends sit by the plant. They will come back to check on it."
+    ],
+    "vocabulary": [
+      {
+        "word": "droop",
+        "definition": "To hang down low.",
+        "hint": "Look at the leaves in the picture."
+      },
+      {
+        "word": "spill",
+        "definition": "To let water fall out by mistake.",
+        "hint": "Milo walks slowly so this does not happen."
+      },
+      {
+        "word": "pours",
+        "definition": "Makes water flow out of a cup.",
+        "hint": "Milo does this over the dirt."
+      },
+      {
+        "word": "care",
+        "definition": "Gentle, kind help.",
+        "hint": "Luna holds the leaves up this way."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where does this story happen?",
+        "options": [
+          "At school",
+          "At the park",
+          "At the beach",
+          "In a store"
+        ],
+        "correctIndex": 1,
+        "evidence": "Milo and Luna walk to the park.",
+        "explanation": "Milo and Luna walk to the park, and everything in the story happens there."
+      },
+      {
+        "question": "What is this story mostly about?",
+        "options": [
+          "Flying over the park",
+          "Singing a happy song",
+          "Giving water to a dry plant",
+          "Sitting on a bench"
+        ],
+        "correctIndex": 2,
+        "evidence": "Milo pours the water on the dirt.",
+        "explanation": "The friends find a dry plant, carry water to it, and pour the water on the dirt so it can grow."
+      },
+      {
+        "question": "In the story, what does “droop” mean?",
+        "options": [
+          "To hang down low",
+          "To grow very tall",
+          "To turn dark",
+          "To fly away"
+        ],
+        "correctIndex": 0,
+        "evidence": "Its leaves droop down. The dirt is dry.",
+        "explanation": "The leaves hang down low because the plant is dry and needs water."
+      }
+    ],
+    "wordCount": 113,
+    "gradeLevel": "Florida Grade 1",
+    "benchmarks": [
+      "ELA.1.R.1.1",
+      "ELA.1.R.2.2",
+      "ELA.1.V.1.3"
+    ],
+    "narrator": "Warm & Friendly",
+    "fleschKincaid": 0.6,
+    "region": "North America",
+    "setting": "Neighborhood park, United States",
+    "genre": "Fiction"
   }
 ]

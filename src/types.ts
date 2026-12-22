@@ -1,7 +1,7 @@
 export type Level = 'Starting' | 'Growing' | 'Stretching';
 export type Vocabulary = { word: string; definition: string; hint: string };
 export type Question = { question: string; options: string[]; correctIndex: number; evidence: string; explanation: string };
-export type Story = { id: string; title: string; subtitle: string; level: Level; category: string; readingMinutes: number; themeColor: string; paragraphs: string[]; vocabulary: Vocabulary[]; questions: Question[]; wordCount: number; region?: string; setting?: string; genre?: 'Fiction'|'Nonfiction' };
+export type Story = { id: string; title: string; subtitle: string; level: Level; category: string; readingMinutes: number; themeColor: string; paragraphs: string[]; vocabulary: Vocabulary[]; questions: Question[]; wordCount: number; region?: string; setting?: string; genre?: 'Fiction'|'Nonfiction'; gradeLevel?: string; benchmarks?: string[]; narrator?: string; fleschKincaid?: number };
 export type ReadingComfort = { textSize?: number; speechRate?: number; theme?: 'paper'|'cream'|'night'; font?: 'book'|'simple'; letterSpacing?: number; lineSpacing?: number; sentenceFocus?: boolean };
 export type Reader = { id: string; name: string; level: Level; goal: number; avatar: string; comfort?: ReadingComfort };
 export type Session = { id: string; readerId: string; storyId: string; completedAt: string; seconds: number; correct: number; total: number; answers: number[]; usedListening: boolean };
