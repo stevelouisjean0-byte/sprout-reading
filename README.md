@@ -4,7 +4,7 @@
 
 ## Delivery status
 
-The **v0.3 app combines sixty illustrated multicultural stories with an editorial interface redesign**. Four primary destinations—Today, Library, Practice, and Progress—organize the experience; saved words sit inside Practice. The reader uses an open book layout and anchored controls. See [the design notes](docs/DESIGN.md) and [the verification record](docs/VERIFICATION.md) for implemented scope and verification limits. Earlier v0.2 browser checks do not certify this redesigned layout.
+The **v0.3 app combines sixty illustrated multicultural stories with four primary destinations**: Today, Library, Practice, and Progress. Saved words sit inside Practice. A December 21, 2026 interface refresh gives every screen a warmer storybook look with rounded type, raised buttons, color-coded cards, and the mascot on key screens. See [the design notes](docs/DESIGN.md) and [the refresh verification record](docs/VERIFICATION-UI-REFRESH.md) for scope and limits. [The v0.3 record](docs/VERIFICATION.md) and the earlier v0.2 browser checks describe previous revisions.
 
 The iOS project is linked to Expo and App Store Connect. The first signed iOS archive was built for internal testing. The browser preview shares the same application code. For contributions, start with [the editing guide](docs/EDITING.md).
 

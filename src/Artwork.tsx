@@ -5,7 +5,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 type StoryArtProps = { id: string; width?: number; height?: number };
 type SizeProps = { size?: number };
-type IconProps = { name: string; size?: number; color?: string };
+type IconProps = { name: string; size?: number; color?: string; fill?: string; weight?: number };
 const decorative = { accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' as const };
 
 
@@ -27,7 +27,7 @@ export function SproutBuddy({size=160}:SizeProps) {
 
 export function SproutLogo({ size = 36 }: SizeProps) {
   return <Svg width={size} height={size} viewBox="0 0 48 48" {...decorative}>
-    <Rect width="48" height="48" rx="13" fill="#245D4C" />
+    <Rect width="48" height="48" rx="15" fill="#1B7850" />
     <Path d="M9 23C15 21 20 22 24 25C28 22 33 21 39 23V37C33 35 28 36 24 39C20 36 15 35 9 37Z" fill="#F5F7DD" />
     <Path d="M24 26V37" stroke="#BAD5B3" strokeWidth="1.6" strokeLinecap="round" />
     <Path d="M24 25V16" stroke="#B8DCA6" strokeWidth="2.3" strokeLinecap="round" />
@@ -37,7 +37,7 @@ export function SproutLogo({ size = 36 }: SizeProps) {
   </Svg>;
 }
 
-export function Icon({ name, size = 22, color = '#29483E' }: IconProps) {
+export function Icon({ name, size = 22, color = '#145A3D', fill = 'none', weight = 2.1 }: IconProps) {
   let paths: React.ReactNode;
   switch (name) {
     case 'home': paths = <><Path d="M3 10L12 3L21 10V20A1 1 0 0 1 20 21H15V14H9V21H4A1 1 0 0 1 3 20Z" /></>; break;
@@ -69,5 +69,5 @@ export function Icon({ name, size = 22, color = '#29483E' }: IconProps) {
     case 'trash': paths = <><Path d="M3 6H21M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17" /></>; break;
     default: paths = <Circle cx="12" cy="12" r="8" />;
   }
-  return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...decorative}>{paths}</Svg>;
+  return <Svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={color} strokeWidth={weight} strokeLinecap="round" strokeLinejoin="round" {...decorative}>{paths}</Svg>;
 }

@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Switch, TextInput, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { AppData, Level, ReadingComfort, Story } from './types';
-import { Button, C, Chip, F, Heading, IconButton } from './ui';
+import { Button, C, Chip, F, R, Heading, IconButton, Text } from './ui';
+import { readerFontFamily, readerPalette } from './ReadingComfortSheet';
 import { Icon } from './Artwork';
 import { buildLearningPlan, getWeeklySummary } from './learning-plan';
 import { localDateKey } from './reading-engine';
@@ -89,10 +90,9 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
     lineSpacing: reader.comfort?.lineSpacing ?? data.settings.lineSpacing ?? 1.7,
     sentenceFocus: reader.comfort?.sentenceFocus ?? data.settings.sentenceFocus ?? false,
   };
-  const previewPalette = comfort.theme === 'night' ? { background: '#1E2F2B', text: '#EFF5ED', border: '#314B43', focus: '#304C40' }
-    : comfort.theme === 'cream' ? { background: '#FFF5E6', text: '#493F32', border: '#EADDC7', focus: '#F1E4C6' }
-      : { background: '#FFFFFF', text: '#203E36', border: C.line, focus: '#E3F0E6' };
-  const previewFont = comfort.font === 'book' ? Platform.select({ ios: 'Georgia', android: 'serif', web: 'Georgia, serif' }) : undefined;
+  const readerColors = readerPalette(comfort.theme);
+  const previewPalette = { background: readerColors.canvas, text: readerColors.ink, border: readerColors.line, focus: readerColors.soft };
+  const previewFont = readerFontFamily(comfort.font);
   useEffect(() => { setName(reader.name); setSaved(false); setNewName(''); setExportError(''); setConfirmClear(false); }, [reader.id]);
   const updateReader = (patch: Partial<typeof reader>) => setData((current) => ({ ...current, readers: current.readers.map((item) => item.id === reader.id ? { ...item, ...patch } : item) }));
   const updateComfort = (patch: ReadingComfort) => setData((current) => ({ ...current, readers: current.readers.map((item) => item.id === reader.id ? { ...item, comfort: { ...item.comfort, ...patch } } : item) }));
@@ -187,7 +187,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
             </View>
             <View style={s.field}><Text style={s.fieldLabel}>Space between letters</Text><View style={s.chips}>{[0.2, 0.8, 1.5].map((letterSpacing, index) => <Chip key={letterSpacing} label={['Standard', 'More', 'Most'][index]} selected={comfort.letterSpacing === letterSpacing} onPress={() => updateComfort({ letterSpacing })} />)}</View></View>
             <View style={s.field}><Text style={s.fieldLabel}>Space between lines</Text><View style={s.chips}>{[1.5, 1.7, 2.1].map((lineSpacing, index) => <Chip key={lineSpacing} label={['Compact', 'Comfortable', 'Roomy'][index]} selected={comfort.lineSpacing === lineSpacing} onPress={() => updateComfort({ lineSpacing })} />)}</View></View>
-            <View style={s.switchRow}><View style={{ flex: 1, gap: 5 }}><Text style={s.fieldLabel}>Focus on one sentence</Text><Text style={s.caption}>Keep one sentence prominent while reading.</Text></View><Switch accessibilityLabel={'Focus on one sentence for ' + reader.name} value={comfort.sentenceFocus} trackColor={{ false: '#C6D0C9', true: C.green }} thumbColor={C.white} onValueChange={(sentenceFocus) => updateComfort({ sentenceFocus })} /></View>
+            <View style={s.switchRow}><View style={{ flex: 1, gap: 5 }}><Text style={s.fieldLabel}>Focus on one sentence</Text><Text style={s.caption}>Keep one sentence prominent while reading.</Text></View><Switch accessibilityLabel={'Focus on one sentence for ' + reader.name} value={comfort.sentenceFocus} trackColor={{ false: C.lineDark, true: C.green }} thumbColor={C.white} onValueChange={(sentenceFocus) => updateComfort({ sentenceFocus })} /></View>
             <View style={s.field}><Text style={s.fieldLabel}>Read-to-me speed</Text><View style={s.chips}>{[0.65, 0.82, 1].map((speechRate, index) => <Chip key={speechRate} label={['Slow', 'Gentle', 'Normal'][index]} selected={comfort.speechRate === speechRate} onPress={() => updateComfort({ speechRate })} />)}</View></View>
           </View>
 
@@ -199,7 +199,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
           </View>
 
           <View style={s.section}>
-            <View style={s.switchRow}><View style={{ flex: 1, gap: 6 }}><Heading style={s.sectionTitle}>Listening practice</Heading><Text style={s.caption}>Applies to every reader on this device.</Text></View><Switch accessibilityLabel="Enable listening practice for this device" value={data.settings.voiceEnabled} trackColor={{ false: '#C6D0C9', true: C.green }} thumbColor={C.white} onValueChange={(voiceEnabled) => setData((current) => ({ ...current, settings: { ...current.settings, voiceEnabled } }))} /></View>
+            <View style={s.switchRow}><View style={{ flex: 1, gap: 6 }}><Heading style={s.sectionTitle}>Listening practice</Heading><Text style={s.caption}>Applies to every reader on this device.</Text></View><Switch accessibilityLabel="Enable listening practice for this device" value={data.settings.voiceEnabled} trackColor={{ false: C.lineDark, true: C.green }} thumbColor={C.white} onValueChange={(voiceEnabled) => setData((current) => ({ ...current, settings: { ...current.settings, voiceEnabled } }))} /></View>
             <Text style={s.description}>When enabled, your device or browser’s speech service may process audio online. Sprout does not save audio or transcripts. Every lesson can be completed with listening turned off.</Text>
             <Text style={s.caption}>Word highlighting supports practice. Speech recognition can miss words, accents, or self-corrections; it does not measure pronunciation or diagnose reading difficulties.</Text>
           </View>
@@ -225,43 +225,43 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
 const s = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(11,30,24,.38)', justifyContent: 'flex-end', alignItems: 'flex-end' },
   sheet: { height: '100%', backgroundColor: C.white },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 26, paddingTop: 24, paddingBottom: 24, borderBottomWidth: 1, borderColor: C.line },
-  overline: { fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '500', color: C.muted },
-  title: { fontFamily: F.display, fontSize: 35, lineHeight: 42, fontWeight: '400', letterSpacing: -0.8, color: C.ink },
-  close: { width: 44, height: 44, borderWidth: 0, borderRadius: 8, backgroundColor: 'transparent' },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 24, paddingTop: 20, paddingBottom: 18, borderBottomWidth: 1, borderColor: C.line },
+  overline: { fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '800', color: C.green },
+  title: { fontFamily: F.display, fontSize: 30, lineHeight: 37, fontWeight: '400', color: C.ink },
+  close: { width: 44, height: 44, borderWidth: 0, borderRadius: 22, backgroundColor: C.sand },
   content: { paddingHorizontal: 26, paddingTop: 28, paddingBottom: 36, gap: 30 },
   firstSection: { gap: 21 },
   section: { paddingTop: 29, borderTopWidth: 1, borderColor: C.line, gap: 21 },
   sectionHeading: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' },
-  sectionTitle: { fontFamily: F.display, fontSize: 26, lineHeight: 33, fontWeight: '400', letterSpacing: -0.45 },
+  sectionTitle: { fontFamily: F.display, fontSize: 23, lineHeight: 30, fontWeight: '400' },
   field: { gap: 10 },
-  fieldLabel: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: C.ink, fontWeight: '600' },
+  fieldLabel: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: C.ink, fontWeight: '800' },
   caption: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted },
   description: { fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: C.muted },
   chips: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
-  readerList: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 0 },
-  readerItem: { flexBasis: '45%', flexGrow: 1, minWidth: 130, minHeight: 62, flexDirection: 'row', alignItems: 'center', gap: 9, borderBottomWidth: 1, borderColor: C.line, paddingHorizontal: 8, paddingVertical: 12 },
-  readerSelected: { backgroundColor: C.mint, borderBottomColor: C.green },
-  readerInitial: { width: 31, height: 31, borderRadius: 16, backgroundColor: C.paper, alignItems: 'center', justifyContent: 'center' },
-  readerLetter: { fontFamily: F.display, fontSize: 18, color: C.ink },
+  readerList: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 10, rowGap: 10 },
+  readerItem: { flexBasis: '45%', flexGrow: 1, minWidth: 130, minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1.5, borderRadius: R.md, borderColor: C.line, paddingHorizontal: 10, paddingVertical: 9 },
+  readerSelected: { backgroundColor: C.mint, borderColor: C.green },
+  readerInitial: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.sand, alignItems: 'center', justifyContent: 'center' },
+  readerLetter: { fontFamily: F.display, fontWeight: '600', fontSize: 17, lineHeight: 22, color: C.ink },
   readerName: { flex: 1, fontFamily: F.ui, fontSize: 15, lineHeight: 22, color: C.ink },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  input: { minHeight: 50, minWidth: 0, backgroundColor: C.white, borderWidth: 1, borderColor: C.line, paddingHorizontal: 14, paddingVertical: 13, borderRadius: 8, fontFamily: F.ui, fontSize: 16, color: C.ink },
-  compactButton: { minWidth: 76, borderRadius: 8, paddingHorizontal: 17 },
-  actionButton: { borderRadius: 9 },
-  summaryGrid: { flexDirection: 'row', flexWrap: 'wrap', borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.line, columnGap: 20, rowGap: 0, paddingVertical: 4 },
-  summaryStat: { flexGrow: 1, flexBasis: '43%', minWidth: 125, paddingVertical: 15, gap: 7 },
-  summaryValue: { fontFamily: F.display, fontSize: 37, lineHeight: 44, fontWeight: '400', letterSpacing: -0.8, color: C.ink },
-  summaryLabel: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted },
-  nextStep: { gap: 12, paddingLeft: 19, paddingVertical: 4, borderLeftWidth: 2, borderLeftColor: '#D8B76A' },
-  planTitle: { fontFamily: F.display, fontSize: 24, lineHeight: 31, color: C.ink, letterSpacing: -0.35 },
+  input: { minHeight: 52, minWidth: 0, backgroundColor: C.white, borderWidth: 1.5, borderColor: C.line, paddingHorizontal: 15, paddingVertical: 13, borderRadius: 14, fontFamily: F.ui, fontSize: 16, color: C.ink },
+  compactButton: { minWidth: 76, paddingHorizontal: 17 },
+  actionButton: {},
+  summaryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  summaryStat: { flexGrow: 1, flexBasis: '43%', minWidth: 125, padding: 14, gap: 4, borderRadius: R.md, backgroundColor: C.paper },
+  summaryValue: { fontFamily: F.display, fontSize: 30, lineHeight: 36, fontWeight: '600', color: C.greenDark },
+  summaryLabel: { fontFamily: F.ui, fontSize: 14, lineHeight: 20, color: C.muted },
+  nextStep: { gap: 10, padding: 18, borderRadius: R.lg, backgroundColor: C.sunTint },
+  planTitle: { fontFamily: F.display, fontSize: 21, lineHeight: 27, color: C.ink },
   suggestedStory: { flexDirection: 'row', alignItems: 'flex-start', gap: 11, paddingVertical: 10 },
-  suggestedTitle: { fontFamily: F.display, fontSize: 21, lineHeight: 28, color: C.ink },
-  readingPreview: { padding: 22, borderRadius: 9, borderWidth: 1, gap: 17 },
+  suggestedTitle: { fontFamily: F.display, fontSize: 19, lineHeight: 25, color: C.ink },
+  readingPreview: { padding: 20, borderRadius: R.md, borderWidth: 1.5, gap: 14 },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 20 },
-  notice: { backgroundColor: C.peach, borderLeftWidth: 3, borderLeftColor: '#B9734D', padding: 17, gap: 13, borderRadius: 6 },
-  noticeText: { fontFamily: F.ui, fontSize: 15, lineHeight: 24, color: '#86472D' },
+  notice: { backgroundColor: C.coralTint, padding: 16, gap: 12, borderRadius: R.md },
+  noticeText: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, fontWeight: '700', color: C.coralInk },
   resetArea: { paddingTop: 5 },
-  resetTitle: { fontFamily: F.display, fontSize: 23, lineHeight: 30, color: '#86472D' },
+  resetTitle: { fontFamily: F.display, fontSize: 21, lineHeight: 28, color: C.coralInk },
   footer: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted, paddingTop: 7 },
 });

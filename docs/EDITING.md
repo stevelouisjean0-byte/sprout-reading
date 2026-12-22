@@ -9,6 +9,7 @@ Use Node 24 and npm. Run `npm ci`, `npm run typecheck`, `npm test`, then `npm ru
 ## Where to edit
 
 - `App.tsx`, `src/ui.tsx`, `src/Premium.tsx`, `src/Artwork.tsx` contain the main screens, shared controls and story art.
+- `assets/fonts` holds the interface fonts. Import `Text` from `src/ui.tsx` instead of `react-native` so text uses the right font file. Colors, radii and buttons come from the same file. See `docs/DESIGN.md`.
 - `src/PracticeScreen.tsx`, `src/LearningGames.tsx`, `src/games.ts` and `tests/games.test.ts` cover practice, adaptive rounds, stars and review scheduling.
 - `src/ReaderScreen.tsx`, `src/reading-flow.ts` and `src/useReadingVoice.ts` handle reading, bookmarks, speech and audio.
 - `src/data-schema.ts`, `src/useAppData.ts`, `src/ParentPanel.tsx` and `src/ParentGate.tsx` handle local profiles, saved progress and adult controls. Test upgrades with synthetic records and keep reader histories isolated.

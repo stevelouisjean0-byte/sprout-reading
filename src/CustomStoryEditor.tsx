@@ -1,9 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { validCustomStory } from './data-schema';
 import type { Level, Story } from './types';
-import { Button, C, Chip, F, IconButton } from './ui';
+import { Button, C, Chip, F, R, IconButton, Text } from './ui';
+import { readerFontFamily } from './ReadingComfortSheet';
 
 type QuestionDraft = { question: string; correct: string; alternatives: [string, string]; evidence: string };
 type StoryDraft = { title: string; subtitle: string; level: Level; passage: string; questions: QuestionDraft[] };
@@ -136,7 +137,7 @@ export function CustomStoryEditor({ onSave, onClose }: Props) {
             <View style={e.section}>
               <View style={e.sectionHeading}><Text style={e.sectionNumber}>02</Text><Text style={e.sectionTitle}>Reading passage</Text></View>
               <View style={e.field}>
-                <View style={e.passageLabel}><Text style={e.label}>Your passage</Text><Text style={[e.caption, { color: wordCount > 500 ? '#86472D' : C.muted }]}>{wordCount} / 500 words</Text></View>
+                <View style={e.passageLabel}><Text style={e.label}>Your passage</Text><Text style={[e.caption, { color: wordCount > 500 ? C.coralInk : C.muted }]}>{wordCount} / 500 words</Text></View>
                 <TextInput accessibilityLabel="Paste your reading passage, 40 to 500 words" value={passage} onChangeText={setPassage} multiline maxLength={5_000} placeholder="Paste 40–500 words here. Leave a blank line between paragraphs." placeholderTextColor={C.muted} style={[e.input, e.passage]}/>
                 <Text style={e.caption}>{passage.length} of 5,000 characters · Long paragraphs become shorter reading pages. The story’s words stay the same.</Text>
               </View>
@@ -173,28 +174,28 @@ const e = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.white },
   header: { borderBottomWidth: 1, borderColor: C.line, backgroundColor: C.white, paddingHorizontal: 22, paddingVertical: 22 },
   headerInner: { width: '100%', maxWidth: 760, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 18 },
-  overline: { fontFamily: F.ui, fontSize: 14, lineHeight: 21, fontWeight: '500', color: C.muted },
-  title: { fontFamily: F.display, fontSize: 34, lineHeight: 41, fontWeight: '400', letterSpacing: -0.7, color: C.ink },
-  close: { width: 44, height: 44, borderWidth: 0, borderRadius: 8, backgroundColor: 'transparent' },
+  overline: { fontFamily: F.ui, fontSize: 14, lineHeight: 21, fontWeight: '800', color: C.green },
+  title: { fontFamily: F.display, fontSize: 29, lineHeight: 36, fontWeight: '400', color: C.ink },
+  close: { width: 44, height: 44, borderWidth: 0, borderRadius: 22, backgroundColor: C.sand },
   content: { width: '100%', maxWidth: 760, alignSelf: 'center', gap: 35 },
   section: { gap: 21 },
   sectionHeading: { flexDirection: 'row', alignItems: 'baseline', gap: 14, paddingBottom: 15, borderBottomWidth: 1, borderColor: C.line },
-  sectionNumber: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted, fontWeight: '500' },
-  sectionTitle: { flex: 1, fontFamily: F.display, fontSize: 27, lineHeight: 34, fontWeight: '400', letterSpacing: -0.45, color: C.ink },
+  sectionNumber: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.green, fontWeight: '800' },
+  sectionTitle: { flex: 1, fontFamily: F.display, fontSize: 24, lineHeight: 31, fontWeight: '400', color: C.ink },
   description: { fontFamily: F.ui, fontSize: 16, lineHeight: 26, color: C.muted },
   field: { gap: 9 },
-  label: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, fontWeight: '600', color: C.ink },
+  label: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, fontWeight: '800', color: C.ink },
   optional: { fontWeight: '400', color: C.muted },
   caption: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted },
-  input: { minHeight: 51, backgroundColor: C.white, borderWidth: 1, borderColor: C.line, borderRadius: 8, paddingHorizontal: 15, paddingVertical: 13, fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: C.ink },
+  input: { minHeight: 52, backgroundColor: C.white, borderWidth: 1.5, borderColor: C.line, borderRadius: 14, paddingHorizontal: 15, paddingVertical: 13, fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: C.ink },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   passageLabel: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' },
-  passage: { minHeight: 260, padding: 21, textAlignVertical: 'top', backgroundColor: C.paper, fontFamily: F.display, fontSize: 20, lineHeight: 32 },
+  passage: { minHeight: 260, padding: 20, textAlignVertical: 'top', backgroundColor: C.paper, fontFamily: readerFontFamily('book'), fontSize: 20, lineHeight: 32 },
   question: { gap: 18, paddingTop: 25, paddingBottom: 10, borderTopWidth: 1, borderColor: C.line },
-  questionTitle: { fontFamily: F.display, fontSize: 25, lineHeight: 32, fontWeight: '400', letterSpacing: -0.3, color: C.ink },
+  questionTitle: { fontFamily: F.display, fontSize: 22, lineHeight: 29, fontWeight: '400', color: C.ink },
   questionCount: { fontFamily: F.ui, fontSize: 14, fontWeight: '400', color: C.muted, letterSpacing: 0 },
   evidence: { minHeight: 104, textAlignVertical: 'top', backgroundColor: C.paper },
-  notice: { backgroundColor: C.peach, borderLeftWidth: 3, borderLeftColor: '#B9734D', padding: 16, borderRadius: 6 },
-  noticeText: { fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: '#86472D' },
+  notice: { backgroundColor: C.coralTint, padding: 16, borderRadius: R.md },
+  noticeText: { fontFamily: F.ui, fontSize: 16, lineHeight: 25, fontWeight: '700', color: C.coralInk },
   footer: { paddingTop: 26, borderTopWidth: 1, borderColor: C.line, gap: 18 },
 });

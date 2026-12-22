@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, View, Text, Pressable, useWindowDimensions } from 'react-native';
+import { ScrollView, View, Pressable, useWindowDimensions } from 'react-native';
 import { games, lessons, nextRound, progress, gap, type Game, type Attempt } from './games';
-import { Icon, SproutBuddy } from './Artwork';
-import { C, F, Heading, Body, Button, IconButton, Label, styles } from './ui';
+import { Icon } from './Artwork';
+import { C, F, R, Heading, Body, BuddyBadge, Button, IconButton, Label, styles, Text } from './ui';
 import { storyCatalog } from './catalog';
 import { useReadingVoice } from './useReadingVoice';
 import type { Level, PracticeResult } from './types';
@@ -34,25 +34,28 @@ export function GameShelf({ history, open }: { history: PracticeResult[]; open: 
               flexBasis: slim ? '100%' : width >= 1000 ? '22%' : '46%',
               flexGrow: 1,
               minWidth: 0,
-              padding: 17,
-              borderRadius: 18,
-              gap: 8,
+              padding: 16,
+              borderRadius: R.lg,
+              gap: 6,
               backgroundColor: g.color,
-              opacity: pressed ? 0.7 : 1,
+              opacity: pressed ? 0.85 : 1,
+              transform: [{ scale: pressed ? 0.98 : 1 }],
             })}
           >
-            <View style={styles.between}>
-              <Text style={{ fontFamily: F.display, fontSize: 32, color: g.ink }}>{g.mark}</Text>
-              <View style={[styles.row, { gap: 4 }]}>
-                <Icon name="star" size={16} color={g.ink} />
-                <Text style={{ fontSize: 15, color: g.ink }}>{stars}</Text>
+            <View style={[styles.between, { marginBottom: 4 }]}>
+              <View style={{ minWidth: 58, height: 52, paddingHorizontal: 10, borderRadius: R.md, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 25, lineHeight: 31, color: g.ink }}>{g.mark}</Text>
+              </View>
+              <View style={[styles.row, { gap: 4, paddingHorizontal: 9, height: 28, borderRadius: 14, backgroundColor: '#FFFFFFB3' }]}>
+                <Icon name="star" size={14} color={g.ink} fill={stars > 0 ? g.ink : 'none'} weight={2.4} />
+                <Text style={{ fontSize: 14, lineHeight: 19, fontWeight: '800', color: g.ink }}>{stars}</Text>
               </View>
             </View>
-            <Text style={{ fontFamily: F.ui, fontSize: 19, fontWeight: '700', color: g.ink }}>{g.title}</Text>
-            <Body style={{ color: g.ink, flexGrow: 1 }}>{g.hint}</Body>
-            <View style={[styles.row, { gap: 6 }]}>
-              <Icon name="play" size={17} color={g.ink} />
-              <Text style={{ color: g.ink, fontWeight: '600', fontSize: 16 }}>Play</Text>
+            <Text style={{ fontFamily: F.display, fontSize: 20, lineHeight: 26, fontWeight: '600', color: g.ink }}>{g.title}</Text>
+            <Body style={{ fontSize: 15, lineHeight: 21, color: g.ink, flexGrow: 1 }}>{g.hint}</Body>
+            <View style={[styles.row, { alignSelf: 'flex-start', gap: 6, height: 36, paddingLeft: 12, paddingRight: 15, marginTop: 6, borderRadius: 18, backgroundColor: g.ink }]}>
+              <Icon name="play" size={13} color={C.white} fill={C.white} />
+              <Text style={{ fontFamily: F.display, color: C.white, fontWeight: '600', fontSize: 15, lineHeight: 20 }}>Play</Text>
             </View>
           </Pressable>
         );
@@ -175,16 +178,16 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
             style={{
               width: compact ? 45 : 57,
               height: 54,
-              borderRadius: 14,
+              borderRadius: R.md,
               alignItems: 'center',
               justifyContent: 'center',
               backgroundColor: tapped.includes(n) ? g.ink : C.white,
             }}
           >
             {tapped.includes(n) ? (
-              <Text style={{ color: 'white', fontWeight: '700', fontSize: 24 }}>{tapped.indexOf(n) + 1}</Text>
+              <Text style={{ fontFamily: F.display, color: 'white', fontWeight: '600', fontSize: 24 }}>{tapped.indexOf(n) + 1}</Text>
             ) : (
-              <Icon name="star" size={29} color={g.ink} />
+              <Icon name="star" size={29} color={C.sunDark} fill={C.sun} />
             )}
           </Pressable>
         ))}
@@ -199,30 +202,29 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
   );
   return (
     <View style={{ flex: 1, backgroundColor: C.paper }}>
-      <View style={{ backgroundColor: C.white, borderBottomWidth: 1, borderColor: C.line, padding: 12 }}>
+      <View style={{ backgroundColor: C.paper, borderBottomWidth: 1, borderColor: C.line, paddingHorizontal: 16, paddingVertical: 10 }}>
         <View style={[styles.row, { width: '100%', maxWidth: 700, alignSelf: 'center', gap: 12 }]}>
           <IconButton label="Back to practice activities" name="chevron-left" onPress={back} />
-          <Text style={{ flex: 1, color: C.ink, fontSize: 18, fontWeight: '600' }}>{g.title}</Text>
-          <Icon name="star" color={C.greenDark} size={22} />
-          <Text accessibilityLiveRegion="polite" style={{ fontSize: 18, color: C.greenDark }}>
-            {score + Number(!!selected && correct)}
-          </Text>
+          <Text style={{ flex: 1, fontFamily: F.display, color: C.ink, fontSize: 20, lineHeight: 26 }}>{g.title}</Text>
+          <View style={[styles.row, { gap: 6, height: 36, paddingHorizontal: 13, borderRadius: 18, backgroundColor: C.sunTint }]}>
+            <Icon name="star" color={C.sunInk} fill={C.sunInk} size={17} />
+            <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.display, fontWeight: '600', fontSize: 18, lineHeight: 23, color: C.sunInk }}>
+              {score + Number(!!selected && correct)}
+            </Text>
+          </View>
         </View>
       </View>
       <ScrollView ref={scroll} contentContainerStyle={{ padding: compact ? 16 : 30, paddingBottom: 40 }}>
         <View style={{ maxWidth: 640, width: '100%', alignSelf: 'center', gap: 16 }}>
           {done ? (
             <View style={{ gap: 18, alignItems: 'center', paddingTop: 18 }}>
-              <SproutBuddy size={120} />
+              <BuddyBadge size={132} />
               <Heading>Round complete!</Heading>
-              <View style={[styles.row, { gap: 10 }]}>
+              <View style={[styles.row, { gap: 8 }]}>
                 {attempts.map((a, n) => (
-                  <Icon
-                    key={n}
-                    name={a.right ? 'star' : 'leaf'}
-                    size={32}
-                    color={a.right ? '#986000' : C.green}
-                  />
+                  <View key={n} style={{ width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: a.right ? C.sun : C.mint }}>
+                    <Icon name={a.right ? 'star' : 'leaf'} size={24} color={a.right ? C.sunInk : C.green} fill={a.right ? C.sunInk : 'none'} />
+                  </View>
                 ))}
               </View>
               <Text style={styles.body} accessibilityLiveRegion="polite">
@@ -249,10 +251,10 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
                     <View
                       key={n}
                       style={{
-                        height: 8,
-                        width: 19,
+                        height: 10,
+                        width: 24,
                         borderRadius: 5,
-                        backgroundColor: n < i ? C.green : n === i ? '#AD7823' : C.line,
+                        backgroundColor: n < i ? C.green : n === i ? C.sunDark : C.sand,
                       }}
                     />
                   ))}
@@ -261,9 +263,11 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
               {answered ? (
                 <View
                   accessibilityLiveRegion="polite"
-                  style={{ backgroundColor: g.color, borderRadius: 22, padding: 22, gap: 14 }}
+                  style={{ backgroundColor: g.color, borderRadius: R.xl, padding: 22, gap: 12 }}
                 >
-                  <Icon name={correct ? 'star' : 'leaf'} color={g.ink} size={40} />
+                  <View style={{ width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center', backgroundColor: C.white }}>
+                    <Icon name={correct ? 'star' : 'leaf'} color={correct ? C.sunDark : g.ink} fill={correct ? C.sun : 'none'} size={34} />
+                  </View>
                   <Heading style={{ color: g.ink }}>
                     {correct ? 'You earned a star!' : 'Let’s try that together.'}
                   </Heading>
@@ -277,8 +281,8 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
                   <View
                     style={{
                       backgroundColor: g.color,
-                      borderRadius: 22,
-                      padding: compact ? 16 : 26,
+                      borderRadius: R.xl,
+                      padding: compact ? 18 : 26,
                       gap: 12,
                       alignItems: 'center',
                     }}
@@ -292,7 +296,8 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
                       <Text
                         accessibilityRole="header"
                         style={{
-                          fontFamily: alphabet ? F.ui : F.display,
+                          fontFamily: F.display,
+                          fontWeight: '600',
                           fontSize: textSize,
                           lineHeight: textSize * 1.24,
                           color: g.ink,
@@ -337,10 +342,12 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
                           }}
                           style={({ pressed }) => ({
                             backgroundColor: pressed ? C.mint : C.white,
-                            borderWidth: 1,
-                            borderColor: '#94AAA0',
-                            padding: 15,
-                            borderRadius: 14,
+                            borderWidth: 1.5,
+                            borderBottomWidth: 4,
+                            borderColor: C.lineDark,
+                            padding: 13,
+                            borderRadius: R.md,
+                            transform: [{ translateY: pressed ? 2 : 0 }],
                             flex: alphabet || counting ? 1 : undefined,
                             minHeight: 62,
                             justifyContent: 'center',
@@ -350,6 +357,7 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
                             style={{
                               fontSize: alphabet || counting ? 30 : 20,
                               lineHeight: alphabet || counting ? 38 : 28,
+                              fontFamily: F.display,
                               color: C.greenDark,
                               textAlign: 'center',
                               fontWeight: '600',
@@ -377,7 +385,7 @@ export function LearningGame({ game, level, history, speechRate, close, onComple
               {answered && (
                 <Button
                   label={i + 1 === round.length ? 'See my stars' : 'Next card'}
-                  icon="chevron-right"
+                  trailingIcon="chevron-right"
                   onPress={advance}
                 />
               )}
