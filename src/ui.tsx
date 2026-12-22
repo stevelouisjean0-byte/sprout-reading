@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from 'react';
 import { Text as RNText, View, Pressable, StyleSheet, Platform, type ViewStyle, type StyleProp, type TextStyle, type TextProps } from 'react-native';
-import { Icon, SproutBuddy } from './Artwork';
+import { Icon, SproutBuddy, TrioArt } from './Artwork';
 import type { Level } from './types';
 
 /** Storybook-garden palette. Text pairs are checked for WCAG AA contrast in docs/DESIGN.md. */
@@ -154,6 +154,12 @@ export function Stat({value,label,icon,tone='mint'}:{value:string|number;label:s
 export function BuddyBadge({size=72,tint=C.sunTint}:{size?:number;tint?:string}) {
   return <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{width:size,height:size,borderRadius:size/2,backgroundColor:tint,alignItems:'center',justifyContent:'flex-end',overflow:'hidden'}}>
     <SproutBuddy size={size*.94}/>
+  </View>;
+}
+/** Milo, Luna & Bibi on a soft round badge. Decorative. */
+export function TrioBadge({size=72,tint=C.sunTint}:{size?:number;tint?:string}) {
+  return <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{width:size,height:size,borderRadius:size/2,backgroundColor:tint,alignItems:'center',justifyContent:'center',overflow:'hidden'}}>
+    <TrioArt size={size}/>
   </View>;
 }
 export function Empty({title,text,children}:{title:string;text:string;children?:React.ReactNode}) {
