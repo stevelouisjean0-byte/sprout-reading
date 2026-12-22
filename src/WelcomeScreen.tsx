@@ -20,7 +20,7 @@ function WelcomeFilm() {
   const [ready, setReady] = useState(false);
   const player = useVideoPlayer(welcomeVideo, p => { p.loop = true; p.muted = true; p.play(); });
   return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: ready ? 1 : 0 }]}>
-    <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false}
+    <VideoView player={player} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]} contentFit="cover" nativeControls={false}
       playsInline onFirstFrameRender={() => setReady(true)} surfaceType="textureView"
       accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
   </View>;

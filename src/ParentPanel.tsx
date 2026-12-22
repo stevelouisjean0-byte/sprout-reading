@@ -6,13 +6,17 @@ import type { AppData, Level, ReadingComfort, Story } from './types';
 import { Button, C, Chip, F, R, Heading, IconButton, Text } from './ui';
 import { readerFontFamily, readerPalette } from './ReadingComfortSheet';
 import {CheckIn,SkillReport} from './Garden';
-import {topics} from './growth';
+import { activityNames, createProgressCsv, hasProgressRecords } from './family-csv';
+import { CarryCheck } from './CarryCheck';
+import { PaperSummary } from './PaperSummary';
+import { paperCheckEnabled, saveAnswer } from './paper-check';
 import { Icon } from './Artwork';
 import { buildLearningPlan, getWeeklySummary } from './learning-plan';
 import { localDateKey } from './reading-engine';
 
-type Props = { data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
-const activityNames: Record<string, string> = { ...topics, path:'Word lessons', phonics: 'Word families', sentences: 'Sentence studio', vocabulary: 'Word detective', alphabet:'ABCs', counting:'Counting', sight:'Sight words', builder:'Vocabulary builder' };
+export { createProgressCsv } from './family-csv';
+
+type Props = { data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onPractice: () => void; onAddStory: () => void };
 const cleanName = (value: string) => value.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').slice(0, 30);
 const duration = (seconds: number) => {
   const total = Math.max(0, Math.floor(seconds));
@@ -24,47 +28,16 @@ const dateLabel = (date: string) => {
   const [year, month, day] = date.split('-').map(Number);
   return new Date(year, month - 1, day, 12).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 };
-const csvCell = (value: unknown) => {
-  const raw = String(value ?? '');
-  // Quoting alone does not prevent spreadsheet formula interpretation.
-  const safe = /^[\s\u0000-\u001f\uFEFF]*[=+@-]/u.test(raw) || /^[\t\r\n]/u.test(raw) ? `'${raw}` : raw;
-  return `"${safe.replaceAll('"', '""')}"`;
-};
-/** All readers, both record kinds. Practice duration is blank because it is not recorded. */
-export function createProgressCsv(data: AppData, stories: Story[]): string {
-  let timeZone = 'Device local time';
-  try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || timeZone; } catch { /* Local date remains available. */ }
-  const readerName = (id: string) => data.readers.find((reader) => reader.id === id)?.name ?? 'Reader';
-  const dates = (value: string) => {
-    const date = new Date(value);
-    return Number.isFinite(date.getTime()) ? [date.toISOString(), localDateKey(date)] : [value, ''];
-  };
-  const records = [
-    ...data.sessions.map((session) => ({ completedAt: session.completedAt, row: [
-      'story_lesson', session.id, session.readerId, readerName(session.readerId), session.storyId,
-      stories.find((story) => story.id === session.storyId)?.title ?? session.storyId,
-      ...dates(session.completedAt), timeZone, String(session.seconds), String(session.correct), String(session.total), session.usedListening ? 'Yes' : 'No',
-    ] })),
-    ...(data.practices ?? []).map((practice) => ({ completedAt: practice.completedAt, row: [
-      'practice_activity', practice.id, practice.readerId, readerName(practice.readerId), practice.activity,
-      activityNames[practice.activity] ?? practice.activity, ...dates(practice.completedAt), timeZone,
-      '', String(practice.correct), String(practice.total), '',
-    ] })),
-  ].sort((left, right) => Date.parse(left.completedAt) - Date.parse(right.completedAt));
-  const rows = [[
-    'Record kind', 'Record ID', 'Reader ID', 'Reader nickname', 'Story or activity ID', 'Story or activity title',
-    'Completed at (UTC ISO 8601)', 'Completed local date', 'Reporting time zone', 'Reading seconds (story only)',
-    'Correct on first attempt', 'Questions', 'Listening used (story only)',
-  ], ...records.map((record) => record.row)];
-  return rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
-}
 function SummaryStat({ value, label }: { value: string | number; label: string }) {
   return <View style={s.summaryStat}><Text style={s.summaryValue}>{value}</Text><Text style={s.summaryLabel}>{label}</Text></View>;
 }
-export function ParentPanel({ data, setData, close, reset, saveError, stories, onAddStory }: Props) {
+export function ParentPanel({ data, setData, close, reset, saveError, stories, onPractice, onAddStory }: Props) {
   const { width } = useWindowDimensions();
   const reader = data.readers.find((item) => item.id === data.activeReaderId) ?? data.readers[0];
   const [name, setName] = useState(reader.name);
+  const [check, setCheck] = useState<{ id: string; unit: string; open: boolean }>();
+  const openCheck = (unit: string) => setCheck({ id: reader.id, unit, open: true });
+  const back = () => setCheck(current => current && { ...current, open: false });
   const [newName, setNewName] = useState('');
   const [saved, setSaved] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -110,7 +83,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
     if (exportBusy.current) return;
     exportBusy.current = true; setExporting(true); setExportError('');
     try {
-      const csv = createProgressCsv(data, stories);
+      const csv = createProgressCsv(data, stories, paperCheckEnabled);
       if (Platform.OS === 'web') {
         const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -122,6 +95,21 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
     } catch { setExportError('Your progress could not be exported. Please try again.'); }
     finally { exportBusy.current = false; setExporting(false); }
   };
+  if (paperCheckEnabled && check?.open && check.id === reader.id) {
+    return <Modal visible transparent animationType="none" onRequestClose={back}>
+      <View style={s.backdrop}>
+        <SafeAreaView edges={['top', 'bottom']} style={[s.sheet, { width: width > 650 ? 600 : '100%' }]} accessibilityViewIsModal>
+          <CarryCheck key={reader.id + ':' + check.unit} reader={reader} unit={check.unit}
+            history={readerPractices} saveError={saveError} close={back}
+            save={note => {
+              const when = new Date();
+              setData(current => saveAnswer(current, check.id, note, when));
+            }}
+            practice={draft => { updateReader({ path: draft }); onPractice(); }}/>
+        </SafeAreaView>
+      </View>
+    </Modal>;
+  }
   return <Modal visible animationType="slide" transparent onRequestClose={close}>
     <View style={s.backdrop}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close parent area" onPress={close} style={StyleSheet.absoluteFill} />
@@ -143,6 +131,8 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
                 {selected && <Icon name="check" size={17} color={C.green} />}
               </Pressable>;
             })}</View>
+            {paperCheckEnabled && <PaperSummary key={reader.id} reader={reader} history={readerPractices} open={openCheck}
+              initialUnit={check?.id === reader.id ? check.unit : undefined}/>}
             <View style={s.field}>
               <Text style={s.fieldLabel}>Reader nickname</Text>
               <View style={s.inputRow}>
@@ -157,7 +147,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
             <CheckIn key={reader.id} apply={level=>updateReader({level})}/>
           </View>
           <View style={s.section}>
-            <FamilyPath key={reader.id} reader={reader} history={readerPractices} save={paper=>updateReader({paper})}/>
+            <FamilyPath key={reader.id} reader={reader} history={readerPractices} save={paper=>updateReader({paper})} check={paperCheckEnabled ? openCheck : undefined}/>
           </View>
           <View style={s.section}>
             <View style={{ gap: 6 }}><Heading style={s.sectionTitle}>{reader.name}’s reading week</Heading><Text style={s.caption}>{dateLabel(weekly.thisWeek.startDate)} – {dateLabel(weekly.thisWeek.endDate)}</Text></View>
@@ -223,8 +213,8 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
             <Heading style={s.sectionTitle}>Data &amp; reports</Heading>
             <View style={s.field}><Text style={s.fieldLabel}>On this device</Text><Text style={s.description}>Reader profiles, comfort settings, worksheet notes, saved words, added stories, and results stay on this device or browser. They do not sync between devices. Clearing app or browser storage removes them.</Text></View>
             <View style={s.field}><Text style={s.fieldLabel}>Progress report</Text><Text style={s.caption}>Reading time includes active time in the story, across resumed visits. It excludes read-to-me playback, question time, and time in the background. Completed lesson time is grouped by the lesson’s completion date in your device’s local calendar. Skill practice activities have no recorded duration.</Text>
-              <Text style={s.caption}>The CSV includes completed story lessons and skill practice for every reader, with first-attempt scores (word lessons count independent first tries and exclude paper notes), UTC completion times, and local completion dates. It contains results only.{Platform.OS !== 'web' ? ' On mobile, the share sheet receives the report as CSV text.' : ''}</Text>
-              <Button secondary label={exporting ? 'Preparing progress…' : Platform.OS === 'web' ? 'Export all progress CSV' : 'Share all progress CSV'} icon="download" disabled={exporting || (data.sessions.length === 0 && (data.practices?.length ?? 0) === 0)} onPress={() => void exportProgress()} style={s.actionButton} />
+              <Text style={s.caption}>The CSV includes completed story lessons and skill practice for every reader, with first-attempt scores (word lessons count independent first tries and exclude paper notes), UTC completion times, and local completion dates. {paperCheckEnabled ? 'Paper checks appear in separate rows with the date, task, word and result. Earlier worksheet notes stay on this device.' : 'It contains results only.'}{Platform.OS !== 'web' ? ' On mobile, the share sheet receives the report as CSV text.' : ''}</Text>
+              <Button secondary label={exporting ? 'Preparing progress…' : Platform.OS === 'web' ? 'Export all progress CSV' : 'Share all progress CSV'} icon="download" disabled={exporting || !hasProgressRecords(data, paperCheckEnabled)} onPress={() => void exportProgress()} style={s.actionButton} />
               {exportError !== '' && <Text accessibilityLiveRegion="polite" style={s.noticeText}>{exportError}</Text>}
             </View>
             <View style={s.resetArea}>

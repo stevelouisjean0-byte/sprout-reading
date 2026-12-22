@@ -395,7 +395,8 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
         {!desktop&&!immersive&&nav(true)}
       </View>
     </View>}
-    {parentOpen&&<ParentPanel data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
+    {parentOpen&&<ParentPanel data={data} setData={setData} close={()=>setParentOpen(false)}
+      onPractice={()=>{setParentOpen(false);setPathReader(reader.id);}} reset={()=>{setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
     {parentGate&&<ParentGate explainListening={parentGate==='listening'} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>{setParentGate(null);setParentOpen(true);}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);setParentOpen(true);}}/>}
     {customEditorOpen&&<CustomStoryEditor onClose={()=>{setCustomEditorOpen(false);setParentOpen(true);}} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
     {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={saveWord} onClose={()=>setWordModal(null)}/>}
