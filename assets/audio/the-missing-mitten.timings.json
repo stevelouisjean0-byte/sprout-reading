@@ -1,0 +1,439 @@
+{
+ "storyId": "the-missing-mitten",
+ "duration": 25.9,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 5.9,
+   "words": [
+    {
+     "word": "Min",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "word": "puts",
+     "start": 0.22,
+     "end": 0.52
+    },
+    {
+     "word": "on",
+     "start": 0.52,
+     "end": 0.7
+    },
+    {
+     "word": "his",
+     "start": 0.7,
+     "end": 0.84
+    },
+    {
+     "word": "yellow",
+     "start": 0.84,
+     "end": 1.14
+    },
+    {
+     "word": "coat",
+     "start": 1.14,
+     "end": 1.42
+    },
+    {
+     "word": "at",
+     "start": 1.42,
+     "end": 1.64
+    },
+    {
+     "word": "school",
+     "start": 1.64,
+     "end": 1.86
+    },
+    {
+     "word": "in",
+     "start": 1.86,
+     "end": 2.04
+    },
+    {
+     "word": "Toronto.",
+     "start": 2.04,
+     "end": 2.4
+    },
+    {
+     "word": "One",
+     "start": 2.98,
+     "end": 3.2
+    },
+    {
+     "word": "red",
+     "start": 3.2,
+     "end": 3.44
+    },
+    {
+     "word": "mitten",
+     "start": 3.44,
+     "end": 3.7
+    },
+    {
+     "word": "is",
+     "start": 3.7,
+     "end": 4.0
+    },
+    {
+     "word": "in",
+     "start": 4.0,
+     "end": 4.1
+    },
+    {
+     "word": "his",
+     "start": 4.1,
+     "end": 4.2
+    },
+    {
+     "word": "pocket.",
+     "start": 4.2,
+     "end": 4.48
+    },
+    {
+     "word": "The",
+     "start": 4.92,
+     "end": 5.04
+    },
+    {
+     "word": "other",
+     "start": 5.04,
+     "end": 5.26
+    },
+    {
+     "word": "is",
+     "start": 5.26,
+     "end": 5.5
+    },
+    {
+     "word": "gone.",
+     "start": 5.5,
+     "end": 5.9
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 6.64,
+   "end": 11.52,
+   "words": [
+    {
+     "word": "He",
+     "start": 6.64,
+     "end": 6.74
+    },
+    {
+     "word": "checks",
+     "start": 6.74,
+     "end": 6.96
+    },
+    {
+     "word": "under",
+     "start": 6.96,
+     "end": 7.24
+    },
+    {
+     "word": "his",
+     "start": 7.24,
+     "end": 7.46
+    },
+    {
+     "word": "desk.",
+     "start": 7.46,
+     "end": 7.86
+    },
+    {
+     "word": "No",
+     "start": 8.22,
+     "end": 8.36
+    },
+    {
+     "word": "mitten.",
+     "start": 8.36,
+     "end": 8.62
+    },
+    {
+     "word": "He",
+     "start": 9.16,
+     "end": 9.32
+    },
+    {
+     "word": "checks",
+     "start": 9.32,
+     "end": 9.54
+    },
+    {
+     "word": "his",
+     "start": 9.54,
+     "end": 9.72
+    },
+    {
+     "word": "bag.",
+     "start": 9.72,
+     "end": 10.02
+    },
+    {
+     "word": "No",
+     "start": 10.44,
+     "end": 10.64
+    },
+    {
+     "word": "mitten",
+     "start": 10.64,
+     "end": 10.96
+    },
+    {
+     "word": "there,",
+     "start": 10.96,
+     "end": 11.2
+    },
+    {
+     "word": "either.",
+     "start": 11.2,
+     "end": 11.52
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 12.28,
+   "end": 18.34,
+   "words": [
+    {
+     "word": "Then",
+     "start": 12.28,
+     "end": 12.54
+    },
+    {
+     "word": "Min",
+     "start": 12.54,
+     "end": 12.98
+    },
+    {
+     "word": "sees",
+     "start": 12.98,
+     "end": 13.22
+    },
+    {
+     "word": "a",
+     "start": 13.22,
+     "end": 13.44
+    },
+    {
+     "word": "bit",
+     "start": 13.44,
+     "end": 13.66
+    },
+    {
+     "word": "of",
+     "start": 13.66,
+     "end": 13.84
+    },
+    {
+     "word": "red",
+     "start": 13.84,
+     "end": 14.08
+    },
+    {
+     "word": "wool",
+     "start": 14.08,
+     "end": 14.4
+    },
+    {
+     "word": "by",
+     "start": 14.4,
+     "end": 14.64
+    },
+    {
+     "word": "the",
+     "start": 14.64,
+     "end": 14.74
+    },
+    {
+     "word": "coat",
+     "start": 14.74,
+     "end": 14.92
+    },
+    {
+     "word": "rack.",
+     "start": 14.92,
+     "end": 15.14
+    },
+    {
+     "word": "He",
+     "start": 15.52,
+     "end": 15.62
+    },
+    {
+     "word": "bends",
+     "start": 15.62,
+     "end": 15.8
+    },
+    {
+     "word": "down.",
+     "start": 15.8,
+     "end": 16.18
+    },
+    {
+     "word": "A",
+     "start": 16.66,
+     "end": 16.8
+    },
+    {
+     "word": "mitten",
+     "start": 16.8,
+     "end": 17.14
+    },
+    {
+     "word": "is",
+     "start": 17.14,
+     "end": 17.42
+    },
+    {
+     "word": "caught",
+     "start": 17.42,
+     "end": 17.62
+    },
+    {
+     "word": "behind",
+     "start": 17.62,
+     "end": 17.94
+    },
+    {
+     "word": "a",
+     "start": 17.94,
+     "end": 18.08
+    },
+    {
+     "word": "boot.",
+     "start": 18.08,
+     "end": 18.34
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 19.0,
+   "end": 25.9,
+   "words": [
+    {
+     "word": "Min",
+     "start": 19.0,
+     "end": 19.22
+    },
+    {
+     "word": "looks",
+     "start": 19.22,
+     "end": 19.54
+    },
+    {
+     "word": "at",
+     "start": 19.54,
+     "end": 19.72
+    },
+    {
+     "word": "its",
+     "start": 19.72,
+     "end": 19.84
+    },
+    {
+     "word": "white",
+     "start": 19.84,
+     "end": 20.08
+    },
+    {
+     "word": "stripe.",
+     "start": 20.08,
+     "end": 20.42
+    },
+    {
+     "word": "It",
+     "start": 20.76,
+     "end": 20.88
+    },
+    {
+     "word": "matches",
+     "start": 20.88,
+     "end": 21.34
+    },
+    {
+     "word": "the",
+     "start": 21.34,
+     "end": 21.58
+    },
+    {
+     "word": "mitten",
+     "start": 21.58,
+     "end": 21.76
+    },
+    {
+     "word": "in",
+     "start": 21.76,
+     "end": 21.94
+    },
+    {
+     "word": "his",
+     "start": 21.94,
+     "end": 22.06
+    },
+    {
+     "word": "pocket!",
+     "start": 22.06,
+     "end": 22.38
+    },
+    {
+     "word": "He",
+     "start": 23.02,
+     "end": 23.16
+    },
+    {
+     "word": "puts",
+     "start": 23.16,
+     "end": 23.34
+    },
+    {
+     "word": "on",
+     "start": 23.34,
+     "end": 23.54
+    },
+    {
+     "word": "both",
+     "start": 23.54,
+     "end": 23.84
+    },
+    {
+     "word": "mittens",
+     "start": 23.84,
+     "end": 24.32
+    },
+    {
+     "word": "and",
+     "start": 24.32,
+     "end": 24.66
+    },
+    {
+     "word": "joins",
+     "start": 24.66,
+     "end": 25.0
+    },
+    {
+     "word": "his",
+     "start": 25.0,
+     "end": 25.24
+    },
+    {
+     "word": "class",
+     "start": 25.24,
+     "end": 25.46
+    },
+    {
+     "word": "outside.",
+     "start": 25.46,
+     "end": 25.9
+    }
+   ]
+  }
+ ]
+}

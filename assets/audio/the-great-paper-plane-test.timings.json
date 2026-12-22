@@ -1,0 +1,846 @@
+{
+ "storyId": "the-great-paper-plane-test",
+ "duration": 69.06,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 13.7,
+   "words": [
+    {
+     "word": "Beatriz",
+     "start": 0.0,
+     "end": 0.62
+    },
+    {
+     "word": "and",
+     "start": 0.62,
+     "end": 1.02
+    },
+    {
+     "word": "her",
+     "start": 1.02,
+     "end": 1.18
+    },
+    {
+     "word": "classmate",
+     "start": 1.18,
+     "end": 1.7
+    },
+    {
+     "word": "Ivo",
+     "start": 1.7,
+     "end": 2.1
+    },
+    {
+     "word": "folded",
+     "start": 2.1,
+     "end": 2.92
+    },
+    {
+     "word": "paper",
+     "start": 2.92,
+     "end": 3.34
+    },
+    {
+     "word": "planes",
+     "start": 3.34,
+     "end": 3.76
+    },
+    {
+     "word": "in",
+     "start": 3.76,
+     "end": 4.08
+    },
+    {
+     "word": "their",
+     "start": 4.08,
+     "end": 4.26
+    },
+    {
+     "word": "S\u00e3o",
+     "start": 4.26,
+     "end": 4.6
+    },
+    {
+     "word": "Paulo",
+     "start": 4.6,
+     "end": 4.96
+    },
+    {
+     "word": "classroom.",
+     "start": 4.96,
+     "end": 5.58
+    },
+    {
+     "word": "Beatriz",
+     "start": 6.2,
+     "end": 6.82
+    },
+    {
+     "word": "made",
+     "start": 6.82,
+     "end": 7.16
+    },
+    {
+     "word": "wide",
+     "start": 7.16,
+     "end": 7.64
+    },
+    {
+     "word": "wings.",
+     "start": 7.64,
+     "end": 7.96
+    },
+    {
+     "word": "Ivo",
+     "start": 8.58,
+     "end": 8.9
+    },
+    {
+     "word": "made",
+     "start": 8.9,
+     "end": 9.26
+    },
+    {
+     "word": "narrow",
+     "start": 9.26,
+     "end": 9.66
+    },
+    {
+     "word": "ones.",
+     "start": 9.66,
+     "end": 10.06
+    },
+    {
+     "word": "Both",
+     "start": 10.74,
+     "end": 11.0
+    },
+    {
+     "word": "wanted",
+     "start": 11.0,
+     "end": 11.36
+    },
+    {
+     "word": "to",
+     "start": 11.36,
+     "end": 11.52
+    },
+    {
+     "word": "know",
+     "start": 11.52,
+     "end": 11.68
+    },
+    {
+     "word": "which",
+     "start": 11.68,
+     "end": 12.06
+    },
+    {
+     "word": "design",
+     "start": 12.06,
+     "end": 12.6
+    },
+    {
+     "word": "would",
+     "start": 12.6,
+     "end": 12.82
+    },
+    {
+     "word": "travel",
+     "start": 12.82,
+     "end": 13.18
+    },
+    {
+     "word": "farther.",
+     "start": 13.18,
+     "end": 13.7
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 14.58,
+   "end": 28.16,
+   "words": [
+    {
+     "word": "In",
+     "start": 14.58,
+     "end": 14.76
+    },
+    {
+     "word": "the",
+     "start": 14.76,
+     "end": 14.86
+    },
+    {
+     "word": "schoolyard,",
+     "start": 14.86,
+     "end": 15.34
+    },
+    {
+     "word": "Ivo",
+     "start": 15.74,
+     "end": 16.06
+    },
+    {
+     "word": "threw",
+     "start": 16.06,
+     "end": 16.38
+    },
+    {
+     "word": "his",
+     "start": 16.38,
+     "end": 16.68
+    },
+    {
+     "word": "plane",
+     "start": 16.68,
+     "end": 16.98
+    },
+    {
+     "word": "hard",
+     "start": 16.98,
+     "end": 17.54
+    },
+    {
+     "word": "while",
+     "start": 17.82,
+     "end": 18.1
+    },
+    {
+     "word": "Beatriz",
+     "start": 18.1,
+     "end": 18.7
+    },
+    {
+     "word": "tossed",
+     "start": 18.7,
+     "end": 19.04
+    },
+    {
+     "word": "hers",
+     "start": 19.04,
+     "end": 19.36
+    },
+    {
+     "word": "gently.",
+     "start": 19.36,
+     "end": 19.88
+    },
+    {
+     "word": "Ivo\u2019s",
+     "start": 20.74,
+     "end": 21.24
+    },
+    {
+     "word": "plane",
+     "start": 21.24,
+     "end": 21.48
+    },
+    {
+     "word": "went",
+     "start": 21.48,
+     "end": 21.68
+    },
+    {
+     "word": "farther.",
+     "start": 21.68,
+     "end": 22.1
+    },
+    {
+     "word": "Beatriz",
+     "start": 22.9,
+     "end": 23.42
+    },
+    {
+     "word": "looked",
+     "start": 23.42,
+     "end": 23.82
+    },
+    {
+     "word": "at",
+     "start": 23.82,
+     "end": 24.0
+    },
+    {
+     "word": "their",
+     "start": 24.0,
+     "end": 24.14
+    },
+    {
+     "word": "notes.",
+     "start": 24.14,
+     "end": 24.52
+    },
+    {
+     "word": "\u201cWe",
+     "start": 25.12,
+     "end": 25.32
+    },
+    {
+     "word": "changed",
+     "start": 25.32,
+     "end": 25.7
+    },
+    {
+     "word": "the",
+     "start": 25.7,
+     "end": 25.92
+    },
+    {
+     "word": "wings",
+     "start": 25.92,
+     "end": 26.32
+    },
+    {
+     "word": "and",
+     "start": 26.32,
+     "end": 26.66
+    },
+    {
+     "word": "the",
+     "start": 26.66,
+     "end": 26.82
+    },
+    {
+     "word": "way",
+     "start": 26.82,
+     "end": 26.94
+    },
+    {
+     "word": "we",
+     "start": 26.94,
+     "end": 27.1
+    },
+    {
+     "word": "threw,\u201d",
+     "start": 27.1,
+     "end": 27.42
+    },
+    {
+     "word": "she",
+     "start": 27.72,
+     "end": 27.9
+    },
+    {
+     "word": "said.",
+     "start": 27.9,
+     "end": 28.16
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 28.88,
+   "end": 40.92,
+   "words": [
+    {
+     "word": "They",
+     "start": 28.88,
+     "end": 29.32
+    },
+    {
+     "word": "decided",
+     "start": 29.32,
+     "end": 29.74
+    },
+    {
+     "word": "to",
+     "start": 29.74,
+     "end": 29.94
+    },
+    {
+     "word": "compare",
+     "start": 29.94,
+     "end": 30.36
+    },
+    {
+     "word": "the",
+     "start": 30.36,
+     "end": 30.6
+    },
+    {
+     "word": "designs",
+     "start": 30.6,
+     "end": 31.02
+    },
+    {
+     "word": "more",
+     "start": 31.02,
+     "end": 31.48
+    },
+    {
+     "word": "carefully.",
+     "start": 31.48,
+     "end": 32.0
+    },
+    {
+     "word": "They",
+     "start": 32.62,
+     "end": 32.8
+    },
+    {
+     "word": "used",
+     "start": 32.8,
+     "end": 33.08
+    },
+    {
+     "word": "matching",
+     "start": 33.08,
+     "end": 33.58
+    },
+    {
+     "word": "sheets",
+     "start": 33.58,
+     "end": 33.94
+    },
+    {
+     "word": "of",
+     "start": 33.94,
+     "end": 34.14
+    },
+    {
+     "word": "paper,",
+     "start": 34.14,
+     "end": 34.46
+    },
+    {
+     "word": "marked",
+     "start": 34.9,
+     "end": 35.16
+    },
+    {
+     "word": "one",
+     "start": 35.16,
+     "end": 35.6
+    },
+    {
+     "word": "starting",
+     "start": 35.6,
+     "end": 36.0
+    },
+    {
+     "word": "line,",
+     "start": 36.0,
+     "end": 36.34
+    },
+    {
+     "word": "and",
+     "start": 36.68,
+     "end": 36.94
+    },
+    {
+     "word": "asked",
+     "start": 36.94,
+     "end": 37.28
+    },
+    {
+     "word": "the",
+     "start": 37.28,
+     "end": 37.52
+    },
+    {
+     "word": "same",
+     "start": 37.52,
+     "end": 37.92
+    },
+    {
+     "word": "person",
+     "start": 37.92,
+     "end": 38.34
+    },
+    {
+     "word": "to",
+     "start": 38.34,
+     "end": 38.52
+    },
+    {
+     "word": "make",
+     "start": 38.52,
+     "end": 38.66
+    },
+    {
+     "word": "all",
+     "start": 38.66,
+     "end": 39.16
+    },
+    {
+     "word": "the",
+     "start": 39.16,
+     "end": 39.36
+    },
+    {
+     "word": "throws",
+     "start": 39.36,
+     "end": 39.68
+    },
+    {
+     "word": "with",
+     "start": 39.68,
+     "end": 39.96
+    },
+    {
+     "word": "a",
+     "start": 39.96,
+     "end": 40.08
+    },
+    {
+     "word": "similar",
+     "start": 40.08,
+     "end": 40.46
+    },
+    {
+     "word": "motion.",
+     "start": 40.46,
+     "end": 40.92
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 41.86,
+   "end": 54.72,
+   "words": [
+    {
+     "word": "Each",
+     "start": 41.86,
+     "end": 42.16
+    },
+    {
+     "word": "plane",
+     "start": 42.16,
+     "end": 42.5
+    },
+    {
+     "word": "flew",
+     "start": 42.5,
+     "end": 42.82
+    },
+    {
+     "word": "three",
+     "start": 42.82,
+     "end": 43.28
+    },
+    {
+     "word": "times.",
+     "start": 43.28,
+     "end": 43.84
+    },
+    {
+     "word": "They",
+     "start": 44.4,
+     "end": 44.58
+    },
+    {
+     "word": "measured",
+     "start": 44.58,
+     "end": 45.06
+    },
+    {
+     "word": "from",
+     "start": 45.06,
+     "end": 45.32
+    },
+    {
+     "word": "the",
+     "start": 45.32,
+     "end": 45.46
+    },
+    {
+     "word": "line",
+     "start": 45.46,
+     "end": 45.9
+    },
+    {
+     "word": "to",
+     "start": 45.9,
+     "end": 46.12
+    },
+    {
+     "word": "where",
+     "start": 46.12,
+     "end": 46.3
+    },
+    {
+     "word": "it",
+     "start": 46.3,
+     "end": 46.42
+    },
+    {
+     "word": "landed",
+     "start": 46.42,
+     "end": 46.78
+    },
+    {
+     "word": "and",
+     "start": 46.78,
+     "end": 47.28
+    },
+    {
+     "word": "recorded",
+     "start": 47.28,
+     "end": 47.7
+    },
+    {
+     "word": "every",
+     "start": 47.7,
+     "end": 48.4
+    },
+    {
+     "word": "distance.",
+     "start": 48.4,
+     "end": 48.88
+    },
+    {
+     "word": "On",
+     "start": 49.72,
+     "end": 49.92
+    },
+    {
+     "word": "one",
+     "start": 49.92,
+     "end": 50.18
+    },
+    {
+     "word": "flight,",
+     "start": 50.18,
+     "end": 50.58
+    },
+    {
+     "word": "the",
+     "start": 50.88,
+     "end": 51.02
+    },
+    {
+     "word": "narrow",
+     "start": 51.02,
+     "end": 51.42
+    },
+    {
+     "word": "plane",
+     "start": 51.42,
+     "end": 51.84
+    },
+    {
+     "word": "turned",
+     "start": 51.84,
+     "end": 52.18
+    },
+    {
+     "word": "sideways",
+     "start": 52.18,
+     "end": 52.7
+    },
+    {
+     "word": "and",
+     "start": 52.7,
+     "end": 53.1
+    },
+    {
+     "word": "stopped",
+     "start": 53.1,
+     "end": 53.58
+    },
+    {
+     "word": "sooner",
+     "start": 53.58,
+     "end": 54.06
+    },
+    {
+     "word": "than",
+     "start": 54.06,
+     "end": 54.28
+    },
+    {
+     "word": "expected.",
+     "start": 54.28,
+     "end": 54.72
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 55.6,
+   "end": 69.06,
+   "words": [
+    {
+     "word": "The",
+     "start": 55.6,
+     "end": 55.74
+    },
+    {
+     "word": "wide",
+     "start": 55.74,
+     "end": 56.12
+    },
+    {
+     "word": "plane",
+     "start": 56.12,
+     "end": 56.44
+    },
+    {
+     "word": "traveled",
+     "start": 56.44,
+     "end": 56.82
+    },
+    {
+     "word": "farther",
+     "start": 56.82,
+     "end": 57.22
+    },
+    {
+     "word": "on",
+     "start": 57.22,
+     "end": 57.5
+    },
+    {
+     "word": "two",
+     "start": 57.5,
+     "end": 57.94
+    },
+    {
+     "word": "of",
+     "start": 57.94,
+     "end": 58.22
+    },
+    {
+     "word": "the",
+     "start": 58.22,
+     "end": 58.36
+    },
+    {
+     "word": "three",
+     "start": 58.36,
+     "end": 58.7
+    },
+    {
+     "word": "flights.",
+     "start": 58.7,
+     "end": 59.18
+    },
+    {
+     "word": "Beatriz",
+     "start": 59.86,
+     "end": 60.38
+    },
+    {
+     "word": "wrote",
+     "start": 60.38,
+     "end": 60.76
+    },
+    {
+     "word": "that",
+     "start": 60.76,
+     "end": 60.98
+    },
+    {
+     "word": "result",
+     "start": 60.98,
+     "end": 61.4
+    },
+    {
+     "word": "instead",
+     "start": 61.4,
+     "end": 61.96
+    },
+    {
+     "word": "of",
+     "start": 61.96,
+     "end": 62.16
+    },
+    {
+     "word": "calling",
+     "start": 62.16,
+     "end": 62.42
+    },
+    {
+     "word": "it",
+     "start": 62.42,
+     "end": 62.62
+    },
+    {
+     "word": "the",
+     "start": 62.62,
+     "end": 62.82
+    },
+    {
+     "word": "best",
+     "start": 62.82,
+     "end": 63.3
+    },
+    {
+     "word": "plane",
+     "start": 63.3,
+     "end": 63.72
+    },
+    {
+     "word": "ever.",
+     "start": 63.72,
+     "end": 64.04
+    },
+    {
+     "word": "Next",
+     "start": 64.86,
+     "end": 65.14
+    },
+    {
+     "word": "time,",
+     "start": 65.14,
+     "end": 65.48
+    },
+    {
+     "word": "they",
+     "start": 65.76,
+     "end": 65.92
+    },
+    {
+     "word": "would",
+     "start": 65.92,
+     "end": 66.08
+    },
+    {
+     "word": "repeat",
+     "start": 66.08,
+     "end": 66.44
+    },
+    {
+     "word": "the",
+     "start": 66.44,
+     "end": 66.64
+    },
+    {
+     "word": "test",
+     "start": 66.64,
+     "end": 66.98
+    },
+    {
+     "word": "indoors,",
+     "start": 66.98,
+     "end": 67.58
+    },
+    {
+     "word": "away",
+     "start": 68.06,
+     "end": 68.34
+    },
+    {
+     "word": "from",
+     "start": 68.34,
+     "end": 68.64
+    },
+    {
+     "word": "the",
+     "start": 68.64,
+     "end": 68.76
+    },
+    {
+     "word": "breeze.",
+     "start": 68.76,
+     "end": 69.06
+    }
+   ]
+  }
+ ]
+}

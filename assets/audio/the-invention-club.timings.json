@@ -1,0 +1,1248 @@
+{
+ "storyId": "the-invention-club",
+ "duration": 87.64,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 14.14,
+   "words": [
+    {
+     "word": "Kavya",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "word": "arrived",
+     "start": 0.36,
+     "end": 0.72
+    },
+    {
+     "word": "at",
+     "start": 0.72,
+     "end": 0.98
+    },
+    {
+     "word": "her",
+     "start": 0.98,
+     "end": 1.2
+    },
+    {
+     "word": "invention",
+     "start": 1.2,
+     "end": 1.64
+    },
+    {
+     "word": "club",
+     "start": 1.64,
+     "end": 2.0
+    },
+    {
+     "word": "in",
+     "start": 2.0,
+     "end": 2.2
+    },
+    {
+     "word": "Chennai",
+     "start": 2.2,
+     "end": 2.7
+    },
+    {
+     "word": "carrying",
+     "start": 2.7,
+     "end": 3.24
+    },
+    {
+     "word": "a",
+     "start": 3.24,
+     "end": 3.62
+    },
+    {
+     "word": "sketch",
+     "start": 3.62,
+     "end": 3.94
+    },
+    {
+     "word": "of",
+     "start": 3.94,
+     "end": 4.22
+    },
+    {
+     "word": "a",
+     "start": 4.22,
+     "end": 4.32
+    },
+    {
+     "word": "book",
+     "start": 4.32,
+     "end": 4.54
+    },
+    {
+     "word": "stand.",
+     "start": 4.54,
+     "end": 4.9
+    },
+    {
+     "word": "She",
+     "start": 5.48,
+     "end": 5.72
+    },
+    {
+     "word": "had",
+     "start": 5.72,
+     "end": 5.84
+    },
+    {
+     "word": "drawn",
+     "start": 5.84,
+     "end": 6.1
+    },
+    {
+     "word": "tall",
+     "start": 6.1,
+     "end": 6.56
+    },
+    {
+     "word": "legs",
+     "start": 6.56,
+     "end": 7.08
+    },
+    {
+     "word": "and",
+     "start": 7.08,
+     "end": 7.26
+    },
+    {
+     "word": "a",
+     "start": 7.26,
+     "end": 7.38
+    },
+    {
+     "word": "wide",
+     "start": 7.38,
+     "end": 7.64
+    },
+    {
+     "word": "shelf.",
+     "start": 7.64,
+     "end": 7.98
+    },
+    {
+     "word": "Her",
+     "start": 8.62,
+     "end": 8.72
+    },
+    {
+     "word": "classmate",
+     "start": 8.72,
+     "end": 9.1
+    },
+    {
+     "word": "Dev,",
+     "start": 9.26,
+     "end": 9.4
+    },
+    {
+     "word": "who",
+     "start": 9.64,
+     "end": 9.86
+    },
+    {
+     "word": "used",
+     "start": 9.86,
+     "end": 10.18
+    },
+    {
+     "word": "a",
+     "start": 10.18,
+     "end": 10.3
+    },
+    {
+     "word": "wheelchair,",
+     "start": 10.3,
+     "end": 10.62
+    },
+    {
+     "word": "had",
+     "start": 11.18,
+     "end": 11.36
+    },
+    {
+     "word": "suggested",
+     "start": 11.36,
+     "end": 11.84
+    },
+    {
+     "word": "a",
+     "start": 11.84,
+     "end": 12.24
+    },
+    {
+     "word": "stand",
+     "start": 12.24,
+     "end": 12.66
+    },
+    {
+     "word": "for",
+     "start": 12.66,
+     "end": 12.88
+    },
+    {
+     "word": "their",
+     "start": 12.88,
+     "end": 13.06
+    },
+    {
+     "word": "shared",
+     "start": 13.06,
+     "end": 13.48
+    },
+    {
+     "word": "reading",
+     "start": 13.48,
+     "end": 13.76
+    },
+    {
+     "word": "table.",
+     "start": 13.76,
+     "end": 14.14
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 14.76,
+   "end": 27.94,
+   "words": [
+    {
+     "word": "\u201cI",
+     "start": 14.76,
+     "end": 15.0
+    },
+    {
+     "word": "made",
+     "start": 15.0,
+     "end": 15.14
+    },
+    {
+     "word": "it",
+     "start": 15.14,
+     "end": 15.24
+    },
+    {
+     "word": "taller",
+     "start": 15.24,
+     "end": 15.52
+    },
+    {
+     "word": "for",
+     "start": 15.52,
+     "end": 15.78
+    },
+    {
+     "word": "you,\u201d",
+     "start": 15.78,
+     "end": 15.98
+    },
+    {
+     "word": "Kavya",
+     "start": 16.18,
+     "end": 16.52
+    },
+    {
+     "word": "said.",
+     "start": 16.52,
+     "end": 16.78
+    },
+    {
+     "word": "Dev",
+     "start": 17.44,
+     "end": 17.7
+    },
+    {
+     "word": "studied",
+     "start": 17.7,
+     "end": 18.06
+    },
+    {
+     "word": "the",
+     "start": 18.06,
+     "end": 18.28
+    },
+    {
+     "word": "sketch.",
+     "start": 18.28,
+     "end": 18.46
+    },
+    {
+     "word": "\u201cHeight",
+     "start": 19.22,
+     "end": 19.62
+    },
+    {
+     "word": "is",
+     "start": 19.62,
+     "end": 19.92
+    },
+    {
+     "word": "only",
+     "start": 19.92,
+     "end": 20.28
+    },
+    {
+     "word": "one",
+     "start": 20.28,
+     "end": 20.62
+    },
+    {
+     "word": "part,\u201d",
+     "start": 20.62,
+     "end": 21.0
+    },
+    {
+     "word": "he",
+     "start": 21.22,
+     "end": 21.3
+    },
+    {
+     "word": "replied.",
+     "start": 21.3,
+     "end": 21.56
+    },
+    {
+     "word": "\u201cMay",
+     "start": 22.34,
+     "end": 22.56
+    },
+    {
+     "word": "I",
+     "start": 22.56,
+     "end": 22.8
+    },
+    {
+     "word": "show",
+     "start": 22.8,
+     "end": 23.1
+    },
+    {
+     "word": "you",
+     "start": 23.1,
+     "end": 23.3
+    },
+    {
+     "word": "how",
+     "start": 23.3,
+     "end": 23.46
+    },
+    {
+     "word": "I",
+     "start": 23.46,
+     "end": 23.62
+    },
+    {
+     "word": "reach",
+     "start": 23.62,
+     "end": 23.8
+    },
+    {
+     "word": "the",
+     "start": 23.8,
+     "end": 23.98
+    },
+    {
+     "word": "pages?\u201d",
+     "start": 23.98,
+     "end": 24.24
+    },
+    {
+     "word": "Kavya",
+     "start": 24.98,
+     "end": 25.44
+    },
+    {
+     "word": "slid",
+     "start": 25.44,
+     "end": 25.82
+    },
+    {
+     "word": "her",
+     "start": 25.82,
+     "end": 26.0
+    },
+    {
+     "word": "notebook",
+     "start": 26.0,
+     "end": 26.24
+    },
+    {
+     "word": "toward",
+     "start": 26.24,
+     "end": 26.56
+    },
+    {
+     "word": "him",
+     "start": 26.56,
+     "end": 26.84
+    },
+    {
+     "word": "and",
+     "start": 26.84,
+     "end": 27.02
+    },
+    {
+     "word": "handed",
+     "start": 27.02,
+     "end": 27.38
+    },
+    {
+     "word": "him",
+     "start": 27.38,
+     "end": 27.56
+    },
+    {
+     "word": "the",
+     "start": 27.56,
+     "end": 27.66
+    },
+    {
+     "word": "pencil.",
+     "start": 27.66,
+     "end": 27.94
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 28.68,
+   "end": 42.34,
+   "words": [
+    {
+     "word": "Dev",
+     "start": 28.68,
+     "end": 28.98
+    },
+    {
+     "word": "drew",
+     "start": 28.98,
+     "end": 29.32
+    },
+    {
+     "word": "a",
+     "start": 29.32,
+     "end": 29.52
+    },
+    {
+     "word": "shelf",
+     "start": 29.52,
+     "end": 29.82
+    },
+    {
+     "word": "that",
+     "start": 29.82,
+     "end": 30.02
+    },
+    {
+     "word": "could",
+     "start": 30.02,
+     "end": 30.18
+    },
+    {
+     "word": "tilt",
+     "start": 30.18,
+     "end": 30.54
+    },
+    {
+     "word": "and",
+     "start": 30.54,
+     "end": 31.06
+    },
+    {
+     "word": "a",
+     "start": 31.06,
+     "end": 31.28
+    },
+    {
+     "word": "base",
+     "start": 31.28,
+     "end": 31.6
+    },
+    {
+     "word": "that",
+     "start": 31.6,
+     "end": 31.84
+    },
+    {
+     "word": "left",
+     "start": 31.84,
+     "end": 32.02
+    },
+    {
+     "word": "space",
+     "start": 32.02,
+     "end": 32.44
+    },
+    {
+     "word": "near",
+     "start": 32.44,
+     "end": 32.7
+    },
+    {
+     "word": "his",
+     "start": 32.7,
+     "end": 32.88
+    },
+    {
+     "word": "chair.",
+     "start": 32.88,
+     "end": 33.2
+    },
+    {
+     "word": "He",
+     "start": 33.84,
+     "end": 34.0
+    },
+    {
+     "word": "wanted",
+     "start": 34.0,
+     "end": 34.18
+    },
+    {
+     "word": "to",
+     "start": 34.18,
+     "end": 34.36
+    },
+    {
+     "word": "move",
+     "start": 34.36,
+     "end": 34.6
+    },
+    {
+     "word": "the",
+     "start": 34.6,
+     "end": 34.8
+    },
+    {
+     "word": "stand",
+     "start": 34.8,
+     "end": 35.02
+    },
+    {
+     "word": "himself",
+     "start": 35.02,
+     "end": 35.5
+    },
+    {
+     "word": "and",
+     "start": 35.5,
+     "end": 35.84
+    },
+    {
+     "word": "turn",
+     "start": 35.84,
+     "end": 36.2
+    },
+    {
+     "word": "pages",
+     "start": 36.2,
+     "end": 36.6
+    },
+    {
+     "word": "without",
+     "start": 36.6,
+     "end": 36.94
+    },
+    {
+     "word": "stretching",
+     "start": 36.94,
+     "end": 37.56
+    },
+    {
+     "word": "across",
+     "start": 37.56,
+     "end": 37.88
+    },
+    {
+     "word": "a",
+     "start": 37.88,
+     "end": 38.16
+    },
+    {
+     "word": "deep",
+     "start": 38.16,
+     "end": 38.32
+    },
+    {
+     "word": "ledge.",
+     "start": 38.32,
+     "end": 38.58
+    },
+    {
+     "word": "Together,",
+     "start": 39.26,
+     "end": 39.64
+    },
+    {
+     "word": "they",
+     "start": 39.88,
+     "end": 40.02
+    },
+    {
+     "word": "listed",
+     "start": 40.02,
+     "end": 40.46
+    },
+    {
+     "word": "those",
+     "start": 40.46,
+     "end": 40.7
+    },
+    {
+     "word": "needs",
+     "start": 40.7,
+     "end": 41.04
+    },
+    {
+     "word": "before",
+     "start": 41.04,
+     "end": 41.36
+    },
+    {
+     "word": "choosing",
+     "start": 41.36,
+     "end": 41.88
+    },
+    {
+     "word": "materials.",
+     "start": 41.88,
+     "end": 42.34
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 43.22,
+   "end": 57.52,
+   "words": [
+    {
+     "word": "The",
+     "start": 43.22,
+     "end": 43.34
+    },
+    {
+     "word": "group",
+     "start": 43.34,
+     "end": 43.52
+    },
+    {
+     "word": "built",
+     "start": 43.52,
+     "end": 43.84
+    },
+    {
+     "word": "a",
+     "start": 43.84,
+     "end": 44.04
+    },
+    {
+     "word": "cardboard",
+     "start": 44.04,
+     "end": 44.48
+    },
+    {
+     "word": "prototype.",
+     "start": 44.48,
+     "end": 45.06
+    },
+    {
+     "word": "During",
+     "start": 45.68,
+     "end": 45.86
+    },
+    {
+     "word": "the",
+     "start": 45.86,
+     "end": 46.0
+    },
+    {
+     "word": "first",
+     "start": 46.0,
+     "end": 46.22
+    },
+    {
+     "word": "test,",
+     "start": 46.22,
+     "end": 46.6
+    },
+    {
+     "word": "the",
+     "start": 46.86,
+     "end": 46.92
+    },
+    {
+     "word": "book",
+     "start": 46.92,
+     "end": 47.14
+    },
+    {
+     "word": "slid",
+     "start": 47.14,
+     "end": 47.58
+    },
+    {
+     "word": "forward",
+     "start": 47.58,
+     "end": 48.04
+    },
+    {
+     "word": "when",
+     "start": 48.04,
+     "end": 48.32
+    },
+    {
+     "word": "Dev",
+     "start": 48.32,
+     "end": 48.56
+    },
+    {
+     "word": "tilted",
+     "start": 48.56,
+     "end": 48.88
+    },
+    {
+     "word": "it.",
+     "start": 48.88,
+     "end": 49.14
+    },
+    {
+     "word": "Another",
+     "start": 49.8,
+     "end": 50.08
+    },
+    {
+     "word": "classmate",
+     "start": 50.08,
+     "end": 50.68
+    },
+    {
+     "word": "suggested",
+     "start": 50.68,
+     "end": 51.06
+    },
+    {
+     "word": "a",
+     "start": 51.06,
+     "end": 51.44
+    },
+    {
+     "word": "small",
+     "start": 51.44,
+     "end": 51.86
+    },
+    {
+     "word": "removable",
+     "start": 51.86,
+     "end": 52.34
+    },
+    {
+     "word": "clip.",
+     "start": 52.34,
+     "end": 52.74
+    },
+    {
+     "word": "Kavya",
+     "start": 53.48,
+     "end": 53.74
+    },
+    {
+     "word": "wanted",
+     "start": 53.74,
+     "end": 54.0
+    },
+    {
+     "word": "to",
+     "start": 54.0,
+     "end": 54.18
+    },
+    {
+     "word": "glue",
+     "start": 54.18,
+     "end": 54.5
+    },
+    {
+     "word": "it",
+     "start": 54.5,
+     "end": 54.68
+    },
+    {
+     "word": "in",
+     "start": 54.68,
+     "end": 54.8
+    },
+    {
+     "word": "place,",
+     "start": 54.8,
+     "end": 55.1
+    },
+    {
+     "word": "but",
+     "start": 55.1,
+     "end": 55.5
+    },
+    {
+     "word": "Dev",
+     "start": 55.5,
+     "end": 55.92
+    },
+    {
+     "word": "asked",
+     "start": 55.92,
+     "end": 56.32
+    },
+    {
+     "word": "to",
+     "start": 56.32,
+     "end": 56.64
+    },
+    {
+     "word": "test",
+     "start": 56.64,
+     "end": 57.1
+    },
+    {
+     "word": "it",
+     "start": 57.1,
+     "end": 57.26
+    },
+    {
+     "word": "first.",
+     "start": 57.26,
+     "end": 57.52
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 58.28,
+   "end": 71.6,
+   "words": [
+    {
+     "word": "The",
+     "start": 58.28,
+     "end": 58.48
+    },
+    {
+     "word": "clip",
+     "start": 58.48,
+     "end": 58.66
+    },
+    {
+     "word": "held",
+     "start": 58.66,
+     "end": 58.98
+    },
+    {
+     "word": "the",
+     "start": 58.98,
+     "end": 59.16
+    },
+    {
+     "word": "book,",
+     "start": 59.16,
+     "end": 59.46
+    },
+    {
+     "word": "yet",
+     "start": 59.56,
+     "end": 59.74
+    },
+    {
+     "word": "covered",
+     "start": 59.74,
+     "end": 60.2
+    },
+    {
+     "word": "part",
+     "start": 60.2,
+     "end": 60.5
+    },
+    {
+     "word": "of",
+     "start": 60.5,
+     "end": 60.62
+    },
+    {
+     "word": "a",
+     "start": 60.62,
+     "end": 60.74
+    },
+    {
+     "word": "sentence.",
+     "start": 60.74,
+     "end": 61.06
+    },
+    {
+     "word": "They",
+     "start": 61.78,
+     "end": 61.96
+    },
+    {
+     "word": "moved",
+     "start": 61.96,
+     "end": 62.2
+    },
+    {
+     "word": "it",
+     "start": 62.2,
+     "end": 62.36
+    },
+    {
+     "word": "to",
+     "start": 62.36,
+     "end": 62.46
+    },
+    {
+     "word": "the",
+     "start": 62.46,
+     "end": 62.58
+    },
+    {
+     "word": "edge",
+     "start": 62.58,
+     "end": 62.94
+    },
+    {
+     "word": "and",
+     "start": 62.94,
+     "end": 63.14
+    },
+    {
+     "word": "tried",
+     "start": 63.14,
+     "end": 63.44
+    },
+    {
+     "word": "again.",
+     "start": 63.44,
+     "end": 63.76
+    },
+    {
+     "word": "Each",
+     "start": 64.44,
+     "end": 64.72
+    },
+    {
+     "word": "revision",
+     "start": 64.72,
+     "end": 65.08
+    },
+    {
+     "word": "solved",
+     "start": 65.08,
+     "end": 65.64
+    },
+    {
+     "word": "a",
+     "start": 65.64,
+     "end": 65.86
+    },
+    {
+     "word": "specific",
+     "start": 65.86,
+     "end": 66.42
+    },
+    {
+     "word": "problem.",
+     "start": 66.42,
+     "end": 67.04
+    },
+    {
+     "word": "Their",
+     "start": 67.64,
+     "end": 67.78
+    },
+    {
+     "word": "teacher",
+     "start": 67.78,
+     "end": 68.02
+    },
+    {
+     "word": "helped",
+     "start": 68.02,
+     "end": 68.36
+    },
+    {
+     "word": "with",
+     "start": 68.36,
+     "end": 68.54
+    },
+    {
+     "word": "the",
+     "start": 68.54,
+     "end": 68.66
+    },
+    {
+     "word": "final",
+     "start": 68.66,
+     "end": 68.92
+    },
+    {
+     "word": "cutting,",
+     "start": 68.92,
+     "end": 69.3
+    },
+    {
+     "word": "while",
+     "start": 69.3,
+     "end": 69.7
+    },
+    {
+     "word": "the",
+     "start": 69.7,
+     "end": 70.04
+    },
+    {
+     "word": "children",
+     "start": 70.04,
+     "end": 70.3
+    },
+    {
+     "word": "checked",
+     "start": 70.3,
+     "end": 70.7
+    },
+    {
+     "word": "the",
+     "start": 70.7,
+     "end": 70.92
+    },
+    {
+     "word": "stand's",
+     "start": 70.92,
+     "end": 71.3
+    },
+    {
+     "word": "balance.",
+     "start": 71.3,
+     "end": 71.6
+    }
+   ]
+  },
+  {
+   "paragraph": 5,
+   "start": 72.4,
+   "end": 87.64,
+   "words": [
+    {
+     "word": "By",
+     "start": 72.4,
+     "end": 72.62
+    },
+    {
+     "word": "the",
+     "start": 72.62,
+     "end": 72.74
+    },
+    {
+     "word": "end,",
+     "start": 72.74,
+     "end": 73.1
+    },
+    {
+     "word": "several",
+     "start": 73.44,
+     "end": 73.76
+    },
+    {
+     "word": "classmates",
+     "start": 73.76,
+     "end": 74.24
+    },
+    {
+     "word": "wanted",
+     "start": 74.24,
+     "end": 74.64
+    },
+    {
+     "word": "to",
+     "start": 74.64,
+     "end": 74.84
+    },
+    {
+     "word": "use",
+     "start": 74.84,
+     "end": 75.1
+    },
+    {
+     "word": "the",
+     "start": 75.1,
+     "end": 75.24
+    },
+    {
+     "word": "adjustable",
+     "start": 75.24,
+     "end": 75.62
+    },
+    {
+     "word": "stand.",
+     "start": 75.62,
+     "end": 76.0
+    },
+    {
+     "word": "Dev",
+     "start": 76.7,
+     "end": 76.94
+    },
+    {
+     "word": "signed",
+     "start": 76.94,
+     "end": 77.46
+    },
+    {
+     "word": "the",
+     "start": 77.46,
+     "end": 77.68
+    },
+    {
+     "word": "design",
+     "start": 77.68,
+     "end": 78.0
+    },
+    {
+     "word": "sheet",
+     "start": 78.0,
+     "end": 78.32
+    },
+    {
+     "word": "beside",
+     "start": 78.32,
+     "end": 78.66
+    },
+    {
+     "word": "Kavya",
+     "start": 78.66,
+     "end": 79.16
+    },
+    {
+     "word": "and",
+     "start": 79.16,
+     "end": 79.38
+    },
+    {
+     "word": "the",
+     "start": 79.38,
+     "end": 79.48
+    },
+    {
+     "word": "others.",
+     "start": 79.48,
+     "end": 79.72
+    },
+    {
+     "word": "Her",
+     "start": 80.4,
+     "end": 80.56
+    },
+    {
+     "word": "first",
+     "start": 80.56,
+     "end": 80.9
+    },
+    {
+     "word": "sketch",
+     "start": 80.9,
+     "end": 81.24
+    },
+    {
+     "word": "stayed",
+     "start": 81.24,
+     "end": 81.78
+    },
+    {
+     "word": "pinned",
+     "start": 81.78,
+     "end": 82.3
+    },
+    {
+     "word": "above",
+     "start": 82.3,
+     "end": 82.52
+    },
+    {
+     "word": "the",
+     "start": 82.52,
+     "end": 82.74
+    },
+    {
+     "word": "table,",
+     "start": 82.74,
+     "end": 83.06
+    },
+    {
+     "word": "with",
+     "start": 83.06,
+     "end": 83.36
+    },
+    {
+     "word": "his",
+     "start": 83.36,
+     "end": 83.84
+    },
+    {
+     "word": "pencil",
+     "start": 83.84,
+     "end": 84.24
+    },
+    {
+     "word": "marks",
+     "start": 84.24,
+     "end": 84.54
+    },
+    {
+     "word": "crossing",
+     "start": 84.54,
+     "end": 84.98
+    },
+    {
+     "word": "it.",
+     "start": 84.98,
+     "end": 85.26
+    },
+    {
+     "word": "Those",
+     "start": 85.86,
+     "end": 85.98
+    },
+    {
+     "word": "marks",
+     "start": 85.98,
+     "end": 86.4
+    },
+    {
+     "word": "were",
+     "start": 86.4,
+     "end": 86.64
+    },
+    {
+     "word": "part",
+     "start": 86.64,
+     "end": 87.02
+    },
+    {
+     "word": "of",
+     "start": 87.02,
+     "end": 87.18
+    },
+    {
+     "word": "the",
+     "start": 87.18,
+     "end": 87.28
+    },
+    {
+     "word": "invention.",
+     "start": 87.28,
+     "end": 87.64
+    }
+   ]
+  }
+ ]
+}

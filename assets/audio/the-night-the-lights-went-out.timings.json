@@ -1,0 +1,801 @@
+{
+ "storyId": "the-night-the-lights-went-out",
+ "duration": 64.1,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 10.98,
+   "words": [
+    {
+     "word": "Arun",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "word": "was",
+     "start": 0.4,
+     "end": 0.82
+    },
+    {
+     "word": "building",
+     "start": 0.82,
+     "end": 1.2
+    },
+    {
+     "word": "a",
+     "start": 1.2,
+     "end": 1.38
+    },
+    {
+     "word": "puzzle",
+     "start": 1.38,
+     "end": 1.76
+    },
+    {
+     "word": "when",
+     "start": 1.76,
+     "end": 2.34
+    },
+    {
+     "word": "the",
+     "start": 2.34,
+     "end": 2.54
+    },
+    {
+     "word": "lights",
+     "start": 2.54,
+     "end": 2.92
+    },
+    {
+     "word": "went",
+     "start": 2.92,
+     "end": 3.2
+    },
+    {
+     "word": "out",
+     "start": 3.2,
+     "end": 3.42
+    },
+    {
+     "word": "in",
+     "start": 3.42,
+     "end": 3.68
+    },
+    {
+     "word": "his",
+     "start": 3.68,
+     "end": 3.96
+    },
+    {
+     "word": "Edison,",
+     "start": 3.96,
+     "end": 4.58
+    },
+    {
+     "word": "New",
+     "start": 4.72,
+     "end": 4.86
+    },
+    {
+     "word": "Jersey,",
+     "start": 4.86,
+     "end": 5.16
+    },
+    {
+     "word": "home.",
+     "start": 5.16,
+     "end": 5.66
+    },
+    {
+     "word": "The",
+     "start": 6.68,
+     "end": 6.82
+    },
+    {
+     "word": "room",
+     "start": 6.82,
+     "end": 7.06
+    },
+    {
+     "word": "grew",
+     "start": 7.06,
+     "end": 7.34
+    },
+    {
+     "word": "quiet.",
+     "start": 7.34,
+     "end": 7.92
+    },
+    {
+     "word": "His",
+     "start": 8.8,
+     "end": 8.88
+    },
+    {
+     "word": "little",
+     "start": 8.88,
+     "end": 9.14
+    },
+    {
+     "word": "sister",
+     "start": 9.14,
+     "end": 9.58
+    },
+    {
+     "word": "reached",
+     "start": 9.58,
+     "end": 10.08
+    },
+    {
+     "word": "for",
+     "start": 10.08,
+     "end": 10.32
+    },
+    {
+     "word": "his",
+     "start": 10.32,
+     "end": 10.5
+    },
+    {
+     "word": "hand.",
+     "start": 10.5,
+     "end": 10.98
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 12.04,
+   "end": 22.84,
+   "words": [
+    {
+     "word": "Dad",
+     "start": 12.04,
+     "end": 12.22
+    },
+    {
+     "word": "checked",
+     "start": 12.22,
+     "end": 12.56
+    },
+    {
+     "word": "his",
+     "start": 12.56,
+     "end": 12.82
+    },
+    {
+     "word": "phone",
+     "start": 12.82,
+     "end": 13.12
+    },
+    {
+     "word": "for",
+     "start": 13.12,
+     "end": 13.36
+    },
+    {
+     "word": "an",
+     "start": 13.36,
+     "end": 13.5
+    },
+    {
+     "word": "update",
+     "start": 13.5,
+     "end": 13.94
+    },
+    {
+     "word": "while",
+     "start": 13.94,
+     "end": 14.38
+    },
+    {
+     "word": "Mum",
+     "start": 14.38,
+     "end": 14.76
+    },
+    {
+     "word": "brought",
+     "start": 14.76,
+     "end": 15.12
+    },
+    {
+     "word": "a",
+     "start": 15.12,
+     "end": 15.28
+    },
+    {
+     "word": "battery",
+     "start": 15.28,
+     "end": 15.68
+    },
+    {
+     "word": "lantern.",
+     "start": 15.68,
+     "end": 16.16
+    },
+    {
+     "word": "Arun",
+     "start": 17.12,
+     "end": 17.48
+    },
+    {
+     "word": "placed",
+     "start": 17.48,
+     "end": 17.88
+    },
+    {
+     "word": "his",
+     "start": 17.88,
+     "end": 18.24
+    },
+    {
+     "word": "puzzle",
+     "start": 18.24,
+     "end": 18.6
+    },
+    {
+     "word": "pieces",
+     "start": 18.6,
+     "end": 19.06
+    },
+    {
+     "word": "in",
+     "start": 19.06,
+     "end": 19.32
+    },
+    {
+     "word": "a",
+     "start": 19.32,
+     "end": 19.44
+    },
+    {
+     "word": "box",
+     "start": 19.44,
+     "end": 19.8
+    },
+    {
+     "word": "so",
+     "start": 19.8,
+     "end": 20.18
+    },
+    {
+     "word": "nobody",
+     "start": 20.18,
+     "end": 21.08
+    },
+    {
+     "word": "would",
+     "start": 21.08,
+     "end": 21.36
+    },
+    {
+     "word": "step",
+     "start": 21.36,
+     "end": 21.68
+    },
+    {
+     "word": "on",
+     "start": 21.68,
+     "end": 21.96
+    },
+    {
+     "word": "them",
+     "start": 21.96,
+     "end": 22.14
+    },
+    {
+     "word": "in",
+     "start": 22.14,
+     "end": 22.36
+    },
+    {
+     "word": "the",
+     "start": 22.36,
+     "end": 22.48
+    },
+    {
+     "word": "dark.",
+     "start": 22.48,
+     "end": 22.84
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 23.76,
+   "end": 36.28,
+   "words": [
+    {
+     "word": "He",
+     "start": 23.76,
+     "end": 24.02
+    },
+    {
+     "word": "set",
+     "start": 24.02,
+     "end": 24.22
+    },
+    {
+     "word": "a",
+     "start": 24.22,
+     "end": 24.38
+    },
+    {
+     "word": "flashlight",
+     "start": 24.38,
+     "end": 24.86
+    },
+    {
+     "word": "beside",
+     "start": 24.86,
+     "end": 25.34
+    },
+    {
+     "word": "the",
+     "start": 25.34,
+     "end": 25.64
+    },
+    {
+     "word": "sofa",
+     "start": 25.64,
+     "end": 26.04
+    },
+    {
+     "word": "and",
+     "start": 26.04,
+     "end": 26.52
+    },
+    {
+     "word": "invited",
+     "start": 26.52,
+     "end": 27.52
+    },
+    {
+     "word": "his",
+     "start": 27.52,
+     "end": 27.8
+    },
+    {
+     "word": "sister",
+     "start": 27.8,
+     "end": 28.16
+    },
+    {
+     "word": "to",
+     "start": 28.16,
+     "end": 28.46
+    },
+    {
+     "word": "choose",
+     "start": 28.46,
+     "end": 28.9
+    },
+    {
+     "word": "a",
+     "start": 28.9,
+     "end": 29.08
+    },
+    {
+     "word": "story.",
+     "start": 29.08,
+     "end": 29.48
+    },
+    {
+     "word": "She",
+     "start": 30.34,
+     "end": 30.6
+    },
+    {
+     "word": "wanted",
+     "start": 30.6,
+     "end": 30.88
+    },
+    {
+     "word": "a",
+     "start": 30.88,
+     "end": 31.12
+    },
+    {
+     "word": "dragon,",
+     "start": 31.12,
+     "end": 31.58
+    },
+    {
+     "word": "but",
+     "start": 31.82,
+     "end": 32.04
+    },
+    {
+     "word": "Arun",
+     "start": 32.04,
+     "end": 32.86
+    },
+    {
+     "word": "could",
+     "start": 32.86,
+     "end": 33.16
+    },
+    {
+     "word": "not",
+     "start": 33.16,
+     "end": 33.5
+    },
+    {
+     "word": "find",
+     "start": 33.5,
+     "end": 33.86
+    },
+    {
+     "word": "their",
+     "start": 33.86,
+     "end": 34.12
+    },
+    {
+     "word": "dragon",
+     "start": 34.12,
+     "end": 34.52
+    },
+    {
+     "word": "book",
+     "start": 34.52,
+     "end": 34.82
+    },
+    {
+     "word": "without",
+     "start": 34.82,
+     "end": 35.18
+    },
+    {
+     "word": "leaving",
+     "start": 35.18,
+     "end": 35.74
+    },
+    {
+     "word": "the",
+     "start": 35.74,
+     "end": 36.02
+    },
+    {
+     "word": "room.",
+     "start": 36.02,
+     "end": 36.28
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 37.22,
+   "end": 49.2,
+   "words": [
+    {
+     "word": "\u201cWe",
+     "start": 37.22,
+     "end": 37.62
+    },
+    {
+     "word": "can",
+     "start": 37.62,
+     "end": 37.84
+    },
+    {
+     "word": "make",
+     "start": 37.84,
+     "end": 38.14
+    },
+    {
+     "word": "one,\u201d",
+     "start": 38.14,
+     "end": 38.48
+    },
+    {
+     "word": "he",
+     "start": 38.74,
+     "end": 38.9
+    },
+    {
+     "word": "said.",
+     "start": 38.9,
+     "end": 39.2
+    },
+    {
+     "word": "He",
+     "start": 39.94,
+     "end": 40.1
+    },
+    {
+     "word": "began",
+     "start": 40.1,
+     "end": 40.46
+    },
+    {
+     "word": "with",
+     "start": 40.46,
+     "end": 40.72
+    },
+    {
+     "word": "a",
+     "start": 40.72,
+     "end": 40.88
+    },
+    {
+     "word": "dragon",
+     "start": 40.88,
+     "end": 41.4
+    },
+    {
+     "word": "who",
+     "start": 41.4,
+     "end": 41.74
+    },
+    {
+     "word": "had",
+     "start": 41.74,
+     "end": 41.92
+    },
+    {
+     "word": "lost",
+     "start": 41.92,
+     "end": 42.24
+    },
+    {
+     "word": "its",
+     "start": 42.24,
+     "end": 42.52
+    },
+    {
+     "word": "roar.",
+     "start": 42.52,
+     "end": 42.92
+    },
+    {
+     "word": "His",
+     "start": 43.68,
+     "end": 43.88
+    },
+    {
+     "word": "sister",
+     "start": 43.88,
+     "end": 44.28
+    },
+    {
+     "word": "added",
+     "start": 44.28,
+     "end": 44.64
+    },
+    {
+     "word": "a",
+     "start": 44.64,
+     "end": 44.96
+    },
+    {
+     "word": "tiny",
+     "start": 44.96,
+     "end": 45.46
+    },
+    {
+     "word": "bird",
+     "start": 45.46,
+     "end": 45.94
+    },
+    {
+     "word": "that",
+     "start": 45.94,
+     "end": 46.28
+    },
+    {
+     "word": "could",
+     "start": 46.28,
+     "end": 46.78
+    },
+    {
+     "word": "hear",
+     "start": 46.78,
+     "end": 47.12
+    },
+    {
+     "word": "the",
+     "start": 47.12,
+     "end": 47.3
+    },
+    {
+     "word": "missing",
+     "start": 47.3,
+     "end": 47.66
+    },
+    {
+     "word": "sound",
+     "start": 47.66,
+     "end": 48.16
+    },
+    {
+     "word": "inside",
+     "start": 48.16,
+     "end": 48.64
+    },
+    {
+     "word": "a",
+     "start": 48.64,
+     "end": 48.9
+    },
+    {
+     "word": "shell.",
+     "start": 48.9,
+     "end": 49.2
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 50.16,
+   "end": 64.1,
+   "words": [
+    {
+     "word": "Everyone",
+     "start": 50.16,
+     "end": 50.72
+    },
+    {
+     "word": "took",
+     "start": 50.72,
+     "end": 51.06
+    },
+    {
+     "word": "a",
+     "start": 51.06,
+     "end": 51.26
+    },
+    {
+     "word": "turn.",
+     "start": 51.26,
+     "end": 51.54
+    },
+    {
+     "word": "When",
+     "start": 52.28,
+     "end": 52.48
+    },
+    {
+     "word": "the",
+     "start": 52.48,
+     "end": 52.6
+    },
+    {
+     "word": "lights",
+     "start": 52.6,
+     "end": 52.84
+    },
+    {
+     "word": "returned,",
+     "start": 52.84,
+     "end": 53.46
+    },
+    {
+     "word": "Dad",
+     "start": 53.92,
+     "end": 54.1
+    },
+    {
+     "word": "reached",
+     "start": 54.1,
+     "end": 54.48
+    },
+    {
+     "word": "for",
+     "start": 54.48,
+     "end": 54.72
+    },
+    {
+     "word": "the",
+     "start": 54.72,
+     "end": 54.84
+    },
+    {
+     "word": "switch.",
+     "start": 54.84,
+     "end": 55.2
+    },
+    {
+     "word": "\u201cOne",
+     "start": 55.86,
+     "end": 56.22
+    },
+    {
+     "word": "more",
+     "start": 56.22,
+     "end": 56.5
+    },
+    {
+     "word": "minute,\u201d",
+     "start": 56.5,
+     "end": 56.9
+    },
+    {
+     "word": "Arun",
+     "start": 57.24,
+     "end": 57.6
+    },
+    {
+     "word": "asked.",
+     "start": 57.6,
+     "end": 58.02
+    },
+    {
+     "word": "The",
+     "start": 58.68,
+     "end": 58.84
+    },
+    {
+     "word": "dragon",
+     "start": 58.84,
+     "end": 59.2
+    },
+    {
+     "word": "still",
+     "start": 59.2,
+     "end": 59.72
+    },
+    {
+     "word": "needed",
+     "start": 59.72,
+     "end": 60.1
+    },
+    {
+     "word": "to",
+     "start": 60.1,
+     "end": 60.34
+    },
+    {
+     "word": "open",
+     "start": 60.34,
+     "end": 60.64
+    },
+    {
+     "word": "the",
+     "start": 60.64,
+     "end": 60.86
+    },
+    {
+     "word": "shell,",
+     "start": 60.86,
+     "end": 61.2
+    },
+    {
+     "word": "and",
+     "start": 61.56,
+     "end": 61.92
+    },
+    {
+     "word": "nobody",
+     "start": 61.92,
+     "end": 62.52
+    },
+    {
+     "word": "wanted",
+     "start": 62.52,
+     "end": 62.94
+    },
+    {
+     "word": "to",
+     "start": 62.94,
+     "end": 63.22
+    },
+    {
+     "word": "miss",
+     "start": 63.22,
+     "end": 63.5
+    },
+    {
+     "word": "the",
+     "start": 63.5,
+     "end": 63.7
+    },
+    {
+     "word": "ending.",
+     "start": 63.7,
+     "end": 64.1
+    }
+   ]
+  }
+ ]
+}

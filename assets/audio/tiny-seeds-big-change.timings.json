@@ -1,0 +1,444 @@
+{
+ "storyId": "tiny-seeds-big-change",
+ "duration": 36.22,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 8.08,
+   "words": [
+    {
+     "word": "Imani",
+     "start": 0.0,
+     "end": 0.42
+    },
+    {
+     "word": "and",
+     "start": 0.42,
+     "end": 0.84
+    },
+    {
+     "word": "Gran",
+     "start": 0.84,
+     "end": 1.16
+    },
+    {
+     "word": "plant",
+     "start": 1.16,
+     "end": 1.82
+    },
+    {
+     "word": "bean",
+     "start": 1.82,
+     "end": 2.16
+    },
+    {
+     "word": "seeds",
+     "start": 2.16,
+     "end": 2.52
+    },
+    {
+     "word": "in",
+     "start": 2.52,
+     "end": 2.86
+    },
+    {
+     "word": "their",
+     "start": 2.86,
+     "end": 3.04
+    },
+    {
+     "word": "garden",
+     "start": 3.04,
+     "end": 3.46
+    },
+    {
+     "word": "in",
+     "start": 3.46,
+     "end": 3.7
+    },
+    {
+     "word": "Jamaica.",
+     "start": 3.7,
+     "end": 4.18
+    },
+    {
+     "word": "They",
+     "start": 4.88,
+     "end": 5.12
+    },
+    {
+     "word": "keep",
+     "start": 5.12,
+     "end": 5.36
+    },
+    {
+     "word": "the",
+     "start": 5.36,
+     "end": 5.56
+    },
+    {
+     "word": "soil",
+     "start": 5.56,
+     "end": 5.86
+    },
+    {
+     "word": "damp,",
+     "start": 5.86,
+     "end": 6.44
+    },
+    {
+     "word": "with",
+     "start": 6.44,
+     "end": 7.0
+    },
+    {
+     "word": "room",
+     "start": 7.0,
+     "end": 7.36
+    },
+    {
+     "word": "for",
+     "start": 7.36,
+     "end": 7.6
+    },
+    {
+     "word": "air.",
+     "start": 7.6,
+     "end": 8.08
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 8.76,
+   "end": 16.08,
+   "words": [
+    {
+     "word": "With",
+     "start": 8.76,
+     "end": 9.14
+    },
+    {
+     "word": "water,",
+     "start": 9.14,
+     "end": 9.7
+    },
+    {
+     "word": "air,",
+     "start": 10.14,
+     "end": 10.2
+    },
+    {
+     "word": "and",
+     "start": 10.42,
+     "end": 10.54
+    },
+    {
+     "word": "warmth,",
+     "start": 10.54,
+     "end": 11.0
+    },
+    {
+     "word": "a",
+     "start": 11.56,
+     "end": 11.66
+    },
+    {
+     "word": "bean",
+     "start": 11.66,
+     "end": 11.92
+    },
+    {
+     "word": "seed",
+     "start": 11.92,
+     "end": 12.24
+    },
+    {
+     "word": "can",
+     "start": 12.24,
+     "end": 12.54
+    },
+    {
+     "word": "begin",
+     "start": 12.54,
+     "end": 12.86
+    },
+    {
+     "word": "to",
+     "start": 12.86,
+     "end": 13.12
+    },
+    {
+     "word": "grow.",
+     "start": 13.12,
+     "end": 13.44
+    },
+    {
+     "word": "Its",
+     "start": 14.08,
+     "end": 14.3
+    },
+    {
+     "word": "outer",
+     "start": 14.3,
+     "end": 14.68
+    },
+    {
+     "word": "coat",
+     "start": 14.68,
+     "end": 15.1
+    },
+    {
+     "word": "splits",
+     "start": 15.1,
+     "end": 15.54
+    },
+    {
+     "word": "open.",
+     "start": 15.54,
+     "end": 16.08
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 16.94,
+   "end": 24.86,
+   "words": [
+    {
+     "word": "A",
+     "start": 16.94,
+     "end": 17.08
+    },
+    {
+     "word": "small",
+     "start": 17.08,
+     "end": 17.38
+    },
+    {
+     "word": "root",
+     "start": 17.38,
+     "end": 17.78
+    },
+    {
+     "word": "comes",
+     "start": 17.78,
+     "end": 18.14
+    },
+    {
+     "word": "out",
+     "start": 18.14,
+     "end": 18.38
+    },
+    {
+     "word": "first.",
+     "start": 18.38,
+     "end": 18.76
+    },
+    {
+     "word": "It",
+     "start": 19.38,
+     "end": 19.52
+    },
+    {
+     "word": "grows",
+     "start": 19.52,
+     "end": 19.8
+    },
+    {
+     "word": "down",
+     "start": 19.8,
+     "end": 20.22
+    },
+    {
+     "word": "into",
+     "start": 20.22,
+     "end": 20.52
+    },
+    {
+     "word": "the",
+     "start": 20.52,
+     "end": 20.72
+    },
+    {
+     "word": "soil.",
+     "start": 20.72,
+     "end": 21.14
+    },
+    {
+     "word": "A",
+     "start": 21.8,
+     "end": 21.96
+    },
+    {
+     "word": "shoot",
+     "start": 21.96,
+     "end": 22.34
+    },
+    {
+     "word": "grows",
+     "start": 22.34,
+     "end": 22.76
+    },
+    {
+     "word": "up",
+     "start": 22.76,
+     "end": 23.16
+    },
+    {
+     "word": "and",
+     "start": 23.16,
+     "end": 23.36
+    },
+    {
+     "word": "carries",
+     "start": 23.36,
+     "end": 23.82
+    },
+    {
+     "word": "the",
+     "start": 23.82,
+     "end": 24.08
+    },
+    {
+     "word": "first",
+     "start": 24.08,
+     "end": 24.36
+    },
+    {
+     "word": "leaves.",
+     "start": 24.36,
+     "end": 24.86
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 25.74,
+   "end": 36.22,
+   "words": [
+    {
+     "word": "Imani",
+     "start": 25.74,
+     "end": 26.24
+    },
+    {
+     "word": "returns",
+     "start": 26.24,
+     "end": 26.74
+    },
+    {
+     "word": "each",
+     "start": 26.74,
+     "end": 27.3
+    },
+    {
+     "word": "day",
+     "start": 27.3,
+     "end": 27.62
+    },
+    {
+     "word": "to",
+     "start": 27.62,
+     "end": 27.82
+    },
+    {
+     "word": "look",
+     "start": 27.82,
+     "end": 28.0
+    },
+    {
+     "word": "for",
+     "start": 28.0,
+     "end": 28.2
+    },
+    {
+     "word": "changes.",
+     "start": 28.2,
+     "end": 28.6
+    },
+    {
+     "word": "At",
+     "start": 29.24,
+     "end": 29.62
+    },
+    {
+     "word": "last,",
+     "start": 29.62,
+     "end": 30.12
+    },
+    {
+     "word": "green",
+     "start": 30.46,
+     "end": 30.82
+    },
+    {
+     "word": "leaves",
+     "start": 30.82,
+     "end": 31.3
+    },
+    {
+     "word": "rise",
+     "start": 31.3,
+     "end": 31.78
+    },
+    {
+     "word": "above",
+     "start": 31.78,
+     "end": 32.2
+    },
+    {
+     "word": "the",
+     "start": 32.2,
+     "end": 32.44
+    },
+    {
+     "word": "soil.",
+     "start": 32.44,
+     "end": 32.78
+    },
+    {
+     "word": "A",
+     "start": 33.4,
+     "end": 33.56
+    },
+    {
+     "word": "small",
+     "start": 33.56,
+     "end": 33.92
+    },
+    {
+     "word": "seed",
+     "start": 33.92,
+     "end": 34.44
+    },
+    {
+     "word": "has",
+     "start": 34.44,
+     "end": 34.68
+    },
+    {
+     "word": "started",
+     "start": 34.68,
+     "end": 35.22
+    },
+    {
+     "word": "a",
+     "start": 35.22,
+     "end": 35.46
+    },
+    {
+     "word": "new",
+     "start": 35.46,
+     "end": 35.82
+    },
+    {
+     "word": "plant.",
+     "start": 35.82,
+     "end": 36.22
+    }
+   ]
+  }
+ ]
+}
