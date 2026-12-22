@@ -1,13 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import type { AppData } from './types';
 import { copyAppData, createDefaultData, validateAppData } from './data-schema';
+import { BROWSER_WARNING, MAX_STORED_LENGTH, restoreProgress, STORAGE_KEY } from './progress-storage';
 
 export { createDefaultData, validateAppData } from './data-schema';
 
-const STORAGE_KEY = 'sprout-reading-v1';
-const MAX_STORED_LENGTH = 3_000_000;
+const web = Platform.OS === 'web';
 // Also serializes pending writes across a development remount of the app.
 let storageWriteChain: Promise<void> = Promise.resolve();
 
@@ -34,26 +35,16 @@ export function useAppData(): {
     let cancelled = false;
     const initialGeneration = generation.current;
     void (async () => {
-      try {
-        await storageWriteChain;
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        let restored = createDefaultData();
-        if (raw !== null) {
-          if (raw.length > MAX_STORED_LENGTH) throw new Error('Save exceeds limits');
-          const parsed: unknown = JSON.parse(raw);
-          if (!validateAppData(parsed)) throw new Error('Invalid saved data');
-          restored = copyAppData(parsed);
-        }
-        if (cancelled || generation.current !== initialGeneration) return;
-        lastQueued.current = { snapshot: JSON.stringify(restored), revision: writeNumber.current, saved: true };
+      await storageWriteChain;
+      const { data: restored, warning } = await restoreProgress(AsyncStorage, web);
+      if (cancelled || generation.current !== initialGeneration) return;
+      blocked.current = restored === null;
+      setSaveError(warning);
+      if (restored) {
+        lastQueued.current = { snapshot: JSON.stringify(restored), revision: writeNumber.current, saved: !warning };
         setData(restored);
-      } catch {
-        if (cancelled || generation.current !== initialGeneration) return;
-        blocked.current = true;
-        setSaveError('Saved progress could not be loaded. Changes are temporary until you reset device data in Grown-ups. Your existing saved copy has not been replaced.');
-      } finally {
-        if (!cancelled && generation.current === initialGeneration) setReady(true);
       }
+      setReady(true);
     })();
     return () => { cancelled = true; mounted.current = false; };
   }, []);
@@ -82,12 +73,13 @@ export function useAppData(): {
     storageWriteChain = storageWriteChain.then(async () => {
       try {
         await AsyncStorage.setItem(STORAGE_KEY, snapshot);
+        if (web && await AsyncStorage.getItem(STORAGE_KEY) !== snapshot) throw new Error('Write was not retained');
         attempt.saved = true;
         if (mounted.current && attempt.revision === writeNumber.current) setSaveError(null);
       } catch {
         if (lastQueued.current === attempt) lastQueued.current = null;
         if (mounted.current && attempt.revision === writeNumber.current) {
-          setSaveError('Progress could not be saved on this device. Free some storage or allow local storage, then try again.');
+          setSaveError(web ? BROWSER_WARNING : 'Progress could not be saved on this device. Free some storage or allow local storage, then try again.');
         }
       }
     });

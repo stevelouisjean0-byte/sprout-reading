@@ -32,7 +32,12 @@ export function TrioArt({size=96}:{size?:number}) {
 
 /** Milo, Luna & Bibi at the storybook park gate, full-bleed welcome art. */
 export function TrioWelcomeHero({width,height}:{width:number;height:number}) {
-  return <Image source={require('../assets/illustrations/trio-welcome-hero.jpg')} style={{width,height}} resizeMode="cover" {...decorative}/>;
+  if (width <= height) return <Image source={require('../assets/illustrations/trio-welcome-hero.jpg')} style={{width,height}} resizeMode="cover" {...decorative}/>;
+  // Crop more of the tree than the bird on the right. Limit the shift so
+  // Milo stays beside the controls when the viewport is almost square.
+  const overflow = Math.max(0, height * 1920 / 846 - width);
+  const left = -Math.min(overflow * .8, overflow / 2 + width * .09);
+  return <Image source={require('../assets/illustrations/trio-welcome-wide.webp')} style={{width: width + overflow, height, left}} resizeMode="cover" {...decorative}/>;
 }
 
 /** Milo, Luna & Bibi on the path by the reading tree, home banner art. */
