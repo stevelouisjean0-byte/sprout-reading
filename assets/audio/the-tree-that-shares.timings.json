@@ -1,0 +1,861 @@
+{
+ "storyId": "the-tree-that-shares",
+ "duration": 59.82,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 11.1,
+   "words": [
+    {
+     "word": "In",
+     "start": 0.0,
+     "end": 0.34
+    },
+    {
+     "word": "a",
+     "start": 0.34,
+     "end": 0.54
+    },
+    {
+     "word": "Nairobi",
+     "start": 0.54,
+     "end": 0.94
+    },
+    {
+     "word": "park,",
+     "start": 0.94,
+     "end": 1.4
+    },
+    {
+     "word": "Kamau",
+     "start": 1.8,
+     "end": 1.98
+    },
+    {
+     "word": "settles",
+     "start": 1.98,
+     "end": 2.4
+    },
+    {
+     "word": "on",
+     "start": 2.4,
+     "end": 2.56
+    },
+    {
+     "word": "a",
+     "start": 2.56,
+     "end": 2.7
+    },
+    {
+     "word": "bench",
+     "start": 2.7,
+     "end": 3.0
+    },
+    {
+     "word": "beneath",
+     "start": 3.0,
+     "end": 3.32
+    },
+    {
+     "word": "a",
+     "start": 3.32,
+     "end": 3.56
+    },
+    {
+     "word": "large",
+     "start": 3.56,
+     "end": 4.0
+    },
+    {
+     "word": "tree.",
+     "start": 4.0,
+     "end": 4.38
+    },
+    {
+     "word": "Its",
+     "start": 4.92,
+     "end": 5.02
+    },
+    {
+     "word": "branches",
+     "start": 5.02,
+     "end": 5.36
+    },
+    {
+     "word": "spread",
+     "start": 5.36,
+     "end": 5.82
+    },
+    {
+     "word": "above",
+     "start": 5.82,
+     "end": 6.1
+    },
+    {
+     "word": "the",
+     "start": 6.1,
+     "end": 6.3
+    },
+    {
+     "word": "path.",
+     "start": 6.3,
+     "end": 6.62
+    },
+    {
+     "word": "On",
+     "start": 7.2,
+     "end": 7.38
+    },
+    {
+     "word": "a",
+     "start": 7.38,
+     "end": 7.52
+    },
+    {
+     "word": "sunny",
+     "start": 7.52,
+     "end": 7.7
+    },
+    {
+     "word": "afternoon,",
+     "start": 7.7,
+     "end": 8.24
+    },
+    {
+     "word": "the",
+     "start": 8.68,
+     "end": 8.74
+    },
+    {
+     "word": "shade",
+     "start": 8.74,
+     "end": 9.06
+    },
+    {
+     "word": "makes",
+     "start": 9.06,
+     "end": 9.36
+    },
+    {
+     "word": "this",
+     "start": 9.36,
+     "end": 9.64
+    },
+    {
+     "word": "a",
+     "start": 9.64,
+     "end": 9.9
+    },
+    {
+     "word": "comfortable",
+     "start": 9.9,
+     "end": 10.32
+    },
+    {
+     "word": "place",
+     "start": 10.32,
+     "end": 10.7
+    },
+    {
+     "word": "to",
+     "start": 10.7,
+     "end": 10.84
+    },
+    {
+     "word": "pause.",
+     "start": 10.84,
+     "end": 11.1
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 11.96,
+   "end": 23.14,
+   "words": [
+    {
+     "word": "People",
+     "start": 11.96,
+     "end": 12.16
+    },
+    {
+     "word": "are",
+     "start": 12.16,
+     "end": 12.34
+    },
+    {
+     "word": "only",
+     "start": 12.34,
+     "end": 12.54
+    },
+    {
+     "word": "some",
+     "start": 12.54,
+     "end": 12.92
+    },
+    {
+     "word": "of",
+     "start": 12.92,
+     "end": 13.08
+    },
+    {
+     "word": "the",
+     "start": 13.08,
+     "end": 13.18
+    },
+    {
+     "word": "tree\u2019s",
+     "start": 13.18,
+     "end": 13.52
+    },
+    {
+     "word": "visitors.",
+     "start": 13.52,
+     "end": 13.86
+    },
+    {
+     "word": "A",
+     "start": 14.38,
+     "end": 14.46
+    },
+    {
+     "word": "bird",
+     "start": 14.46,
+     "end": 14.8
+    },
+    {
+     "word": "rests",
+     "start": 14.8,
+     "end": 15.2
+    },
+    {
+     "word": "on",
+     "start": 15.2,
+     "end": 15.4
+    },
+    {
+     "word": "a",
+     "start": 15.4,
+     "end": 15.52
+    },
+    {
+     "word": "branch",
+     "start": 15.52,
+     "end": 15.96
+    },
+    {
+     "word": "while",
+     "start": 15.96,
+     "end": 16.28
+    },
+    {
+     "word": "an",
+     "start": 16.28,
+     "end": 16.8
+    },
+    {
+     "word": "insect",
+     "start": 16.8,
+     "end": 17.18
+    },
+    {
+     "word": "moves",
+     "start": 17.18,
+     "end": 17.48
+    },
+    {
+     "word": "across",
+     "start": 17.48,
+     "end": 17.74
+    },
+    {
+     "word": "the",
+     "start": 17.74,
+     "end": 17.98
+    },
+    {
+     "word": "bark.",
+     "start": 17.98,
+     "end": 18.2
+    },
+    {
+     "word": "Trees",
+     "start": 18.94,
+     "end": 19.1
+    },
+    {
+     "word": "can",
+     "start": 19.1,
+     "end": 19.26
+    },
+    {
+     "word": "offer",
+     "start": 19.26,
+     "end": 19.44
+    },
+    {
+     "word": "animals",
+     "start": 19.44,
+     "end": 19.8
+    },
+    {
+     "word": "food,",
+     "start": 19.8,
+     "end": 20.4
+    },
+    {
+     "word": "shelter,",
+     "start": 20.76,
+     "end": 21.02
+    },
+    {
+     "word": "and",
+     "start": 21.52,
+     "end": 21.6
+    },
+    {
+     "word": "places",
+     "start": 21.6,
+     "end": 22.12
+    },
+    {
+     "word": "to",
+     "start": 22.12,
+     "end": 22.4
+    },
+    {
+     "word": "build",
+     "start": 22.4,
+     "end": 22.72
+    },
+    {
+     "word": "nests.",
+     "start": 22.72,
+     "end": 23.14
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 23.9,
+   "end": 35.02,
+   "words": [
+    {
+     "word": "The",
+     "start": 23.9,
+     "end": 24.02
+    },
+    {
+     "word": "leaves",
+     "start": 24.02,
+     "end": 24.32
+    },
+    {
+     "word": "form",
+     "start": 24.32,
+     "end": 24.66
+    },
+    {
+     "word": "a",
+     "start": 24.66,
+     "end": 24.86
+    },
+    {
+     "word": "leafy",
+     "start": 24.86,
+     "end": 25.36
+    },
+    {
+     "word": "roof",
+     "start": 25.36,
+     "end": 25.64
+    },
+    {
+     "word": "called",
+     "start": 25.64,
+     "end": 25.96
+    },
+    {
+     "word": "a",
+     "start": 25.96,
+     "end": 26.12
+    },
+    {
+     "word": "canopy.",
+     "start": 26.12,
+     "end": 26.52
+    },
+    {
+     "word": "They",
+     "start": 26.52,
+     "end": 27.28
+    },
+    {
+     "word": "block",
+     "start": 27.28,
+     "end": 27.6
+    },
+    {
+     "word": "some",
+     "start": 27.6,
+     "end": 27.84
+    },
+    {
+     "word": "sunlight",
+     "start": 27.84,
+     "end": 28.36
+    },
+    {
+     "word": "from",
+     "start": 28.36,
+     "end": 28.6
+    },
+    {
+     "word": "reaching",
+     "start": 28.6,
+     "end": 28.84
+    },
+    {
+     "word": "the",
+     "start": 28.84,
+     "end": 29.04
+    },
+    {
+     "word": "ground.",
+     "start": 29.04,
+     "end": 29.34
+    },
+    {
+     "word": "Trees",
+     "start": 29.92,
+     "end": 30.24
+    },
+    {
+     "word": "also",
+     "start": 30.24,
+     "end": 30.56
+    },
+    {
+     "word": "release",
+     "start": 30.56,
+     "end": 31.1
+    },
+    {
+     "word": "water",
+     "start": 31.1,
+     "end": 31.5
+    },
+    {
+     "word": "vapor",
+     "start": 31.5,
+     "end": 31.88
+    },
+    {
+     "word": "from",
+     "start": 31.88,
+     "end": 32.12
+    },
+    {
+     "word": "their",
+     "start": 32.12,
+     "end": 32.28
+    },
+    {
+     "word": "leaves,",
+     "start": 32.28,
+     "end": 32.66
+    },
+    {
+     "word": "which",
+     "start": 32.78,
+     "end": 33.0
+    },
+    {
+     "word": "can",
+     "start": 33.0,
+     "end": 33.46
+    },
+    {
+     "word": "help",
+     "start": 33.46,
+     "end": 33.64
+    },
+    {
+     "word": "cool",
+     "start": 33.64,
+     "end": 34.06
+    },
+    {
+     "word": "the",
+     "start": 34.06,
+     "end": 34.26
+    },
+    {
+     "word": "surrounding",
+     "start": 34.26,
+     "end": 34.6
+    },
+    {
+     "word": "air.",
+     "start": 34.6,
+     "end": 35.02
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 35.8,
+   "end": 47.2,
+   "words": [
+    {
+     "word": "Kamau\u2019s",
+     "start": 35.8,
+     "end": 36.28
+    },
+    {
+     "word": "sister",
+     "start": 36.28,
+     "end": 36.62
+    },
+    {
+     "word": "notices",
+     "start": 36.62,
+     "end": 37.08
+    },
+    {
+     "word": "that",
+     "start": 37.08,
+     "end": 37.5
+    },
+    {
+     "word": "the",
+     "start": 37.5,
+     "end": 37.74
+    },
+    {
+     "word": "birds",
+     "start": 37.74,
+     "end": 38.06
+    },
+    {
+     "word": "and",
+     "start": 38.06,
+     "end": 38.3
+    },
+    {
+     "word": "insects",
+     "start": 38.3,
+     "end": 38.64
+    },
+    {
+     "word": "use",
+     "start": 38.64,
+     "end": 38.98
+    },
+    {
+     "word": "different",
+     "start": 38.98,
+     "end": 39.52
+    },
+    {
+     "word": "parts",
+     "start": 39.52,
+     "end": 39.92
+    },
+    {
+     "word": "of",
+     "start": 39.92,
+     "end": 40.06
+    },
+    {
+     "word": "the",
+     "start": 40.06,
+     "end": 40.16
+    },
+    {
+     "word": "tree.",
+     "start": 40.16,
+     "end": 40.4
+    },
+    {
+     "word": "She",
+     "start": 40.98,
+     "end": 41.16
+    },
+    {
+     "word": "watches",
+     "start": 41.16,
+     "end": 41.44
+    },
+    {
+     "word": "a",
+     "start": 41.44,
+     "end": 41.66
+    },
+    {
+     "word": "bird",
+     "start": 41.66,
+     "end": 41.92
+    },
+    {
+     "word": "disappear",
+     "start": 41.92,
+     "end": 42.4
+    },
+    {
+     "word": "among",
+     "start": 42.4,
+     "end": 42.86
+    },
+    {
+     "word": "the",
+     "start": 42.86,
+     "end": 43.08
+    },
+    {
+     "word": "leaves.",
+     "start": 43.08,
+     "end": 43.42
+    },
+    {
+     "word": "Below",
+     "start": 43.9,
+     "end": 44.18
+    },
+    {
+     "word": "it,",
+     "start": 44.18,
+     "end": 44.52
+    },
+    {
+     "word": "a",
+     "start": 44.76,
+     "end": 44.92
+    },
+    {
+     "word": "line",
+     "start": 44.92,
+     "end": 45.1
+    },
+    {
+     "word": "of",
+     "start": 45.1,
+     "end": 45.24
+    },
+    {
+     "word": "ants",
+     "start": 45.24,
+     "end": 45.66
+    },
+    {
+     "word": "follows",
+     "start": 45.66,
+     "end": 46.0
+    },
+    {
+     "word": "a",
+     "start": 46.0,
+     "end": 46.34
+    },
+    {
+     "word": "crack",
+     "start": 46.34,
+     "end": 46.54
+    },
+    {
+     "word": "in",
+     "start": 46.54,
+     "end": 46.78
+    },
+    {
+     "word": "the",
+     "start": 46.78,
+     "end": 46.88
+    },
+    {
+     "word": "trunk.",
+     "start": 46.88,
+     "end": 47.2
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 47.76,
+   "end": 59.82,
+   "words": [
+    {
+     "word": "They",
+     "start": 47.76,
+     "end": 48.02
+    },
+    {
+     "word": "sketch",
+     "start": 48.02,
+     "end": 48.32
+    },
+    {
+     "word": "their",
+     "start": 48.32,
+     "end": 48.58
+    },
+    {
+     "word": "observations",
+     "start": 48.58,
+     "end": 49.1
+    },
+    {
+     "word": "from",
+     "start": 49.1,
+     "end": 49.46
+    },
+    {
+     "word": "the",
+     "start": 49.46,
+     "end": 49.58
+    },
+    {
+     "word": "bench.",
+     "start": 49.58,
+     "end": 49.86
+    },
+    {
+     "word": "A",
+     "start": 50.54,
+     "end": 50.7
+    },
+    {
+     "word": "single",
+     "start": 50.7,
+     "end": 51.04
+    },
+    {
+     "word": "tree",
+     "start": 51.04,
+     "end": 51.38
+    },
+    {
+     "word": "can",
+     "start": 51.38,
+     "end": 51.58
+    },
+    {
+     "word": "be",
+     "start": 51.58,
+     "end": 51.72
+    },
+    {
+     "word": "part",
+     "start": 51.72,
+     "end": 51.92
+    },
+    {
+     "word": "of",
+     "start": 51.92,
+     "end": 52.08
+    },
+    {
+     "word": "many",
+     "start": 52.08,
+     "end": 52.6
+    },
+    {
+     "word": "lives",
+     "start": 52.6,
+     "end": 53.02
+    },
+    {
+     "word": "at",
+     "start": 53.02,
+     "end": 53.16
+    },
+    {
+     "word": "once.",
+     "start": 53.16,
+     "end": 53.42
+    },
+    {
+     "word": "Caring",
+     "start": 53.42,
+     "end": 54.4
+    },
+    {
+     "word": "for",
+     "start": 54.4,
+     "end": 54.58
+    },
+    {
+     "word": "trees",
+     "start": 54.58,
+     "end": 54.84
+    },
+    {
+     "word": "in",
+     "start": 54.84,
+     "end": 55.04
+    },
+    {
+     "word": "a",
+     "start": 55.04,
+     "end": 55.16
+    },
+    {
+     "word": "city",
+     "start": 55.16,
+     "end": 55.44
+    },
+    {
+     "word": "helps",
+     "start": 55.44,
+     "end": 56.08
+    },
+    {
+     "word": "keep",
+     "start": 56.08,
+     "end": 56.44
+    },
+    {
+     "word": "these",
+     "start": 56.44,
+     "end": 56.68
+    },
+    {
+     "word": "living",
+     "start": 56.68,
+     "end": 57.12
+    },
+    {
+     "word": "spaces",
+     "start": 57.12,
+     "end": 57.54
+    },
+    {
+     "word": "available",
+     "start": 57.54,
+     "end": 58.02
+    },
+    {
+     "word": "for",
+     "start": 58.02,
+     "end": 58.46
+    },
+    {
+     "word": "people",
+     "start": 58.46,
+     "end": 58.88
+    },
+    {
+     "word": "and",
+     "start": 58.88,
+     "end": 59.36
+    },
+    {
+     "word": "wildlife.",
+     "start": 59.36,
+     "end": 59.82
+    }
+   ]
+  }
+ ]
+}

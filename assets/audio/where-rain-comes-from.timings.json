@@ -1,0 +1,841 @@
+{
+ "storyId": "where-rain-comes-from",
+ "duration": 74.88,
+ "paragraphs": [
+  {
+   "paragraph": 0,
+   "start": 0.0,
+   "end": 13.02,
+   "words": [
+    {
+     "word": "From",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "word": "a",
+     "start": 0.22,
+     "end": 0.36
+    },
+    {
+     "word": "covered",
+     "start": 0.36,
+     "end": 0.74
+    },
+    {
+     "word": "porch",
+     "start": 0.74,
+     "end": 1.14
+    },
+    {
+     "word": "in",
+     "start": 1.14,
+     "end": 1.36
+    },
+    {
+     "word": "Costa",
+     "start": 1.36,
+     "end": 1.6
+    },
+    {
+     "word": "Rica,",
+     "start": 1.6,
+     "end": 2.06
+    },
+    {
+     "word": "Luc\u00eda",
+     "start": 2.64,
+     "end": 3.04
+    },
+    {
+     "word": "watches",
+     "start": 3.04,
+     "end": 3.72
+    },
+    {
+     "word": "clouds",
+     "start": 3.72,
+     "end": 4.3
+    },
+    {
+     "word": "above",
+     "start": 4.3,
+     "end": 4.6
+    },
+    {
+     "word": "the",
+     "start": 4.6,
+     "end": 4.88
+    },
+    {
+     "word": "green",
+     "start": 4.88,
+     "end": 5.12
+    },
+    {
+     "word": "hills.",
+     "start": 5.12,
+     "end": 5.58
+    },
+    {
+     "word": "Soon,",
+     "start": 6.24,
+     "end": 6.62
+    },
+    {
+     "word": "drops",
+     "start": 6.92,
+     "end": 7.54
+    },
+    {
+     "word": "patter",
+     "start": 7.54,
+     "end": 8.02
+    },
+    {
+     "word": "on",
+     "start": 8.02,
+     "end": 8.28
+    },
+    {
+     "word": "the",
+     "start": 8.28,
+     "end": 8.4
+    },
+    {
+     "word": "roof.",
+     "start": 8.4,
+     "end": 8.62
+    },
+    {
+     "word": "The",
+     "start": 9.24,
+     "end": 9.4
+    },
+    {
+     "word": "rain",
+     "start": 9.4,
+     "end": 9.74
+    },
+    {
+     "word": "is",
+     "start": 9.74,
+     "end": 10.22
+    },
+    {
+     "word": "part",
+     "start": 10.22,
+     "end": 10.44
+    },
+    {
+     "word": "of",
+     "start": 10.44,
+     "end": 10.58
+    },
+    {
+     "word": "a",
+     "start": 10.58,
+     "end": 10.66
+    },
+    {
+     "word": "journey",
+     "start": 10.66,
+     "end": 11.12
+    },
+    {
+     "word": "that",
+     "start": 11.12,
+     "end": 11.48
+    },
+    {
+     "word": "water",
+     "start": 11.48,
+     "end": 11.88
+    },
+    {
+     "word": "takes",
+     "start": 11.88,
+     "end": 12.28
+    },
+    {
+     "word": "through",
+     "start": 12.28,
+     "end": 12.54
+    },
+    {
+     "word": "the",
+     "start": 12.54,
+     "end": 12.68
+    },
+    {
+     "word": "world.",
+     "start": 12.68,
+     "end": 13.02
+    }
+   ]
+  },
+  {
+   "paragraph": 1,
+   "start": 13.98,
+   "end": 29.3,
+   "words": [
+    {
+     "word": "The",
+     "start": 13.98,
+     "end": 14.2
+    },
+    {
+     "word": "sun",
+     "start": 14.2,
+     "end": 14.62
+    },
+    {
+     "word": "supplies",
+     "start": 14.62,
+     "end": 15.06
+    },
+    {
+     "word": "energy",
+     "start": 15.06,
+     "end": 15.6
+    },
+    {
+     "word": "that",
+     "start": 15.6,
+     "end": 16.12
+    },
+    {
+     "word": "helps",
+     "start": 16.12,
+     "end": 16.38
+    },
+    {
+     "word": "liquid",
+     "start": 16.38,
+     "end": 16.82
+    },
+    {
+     "word": "water",
+     "start": 16.82,
+     "end": 17.28
+    },
+    {
+     "word": "become",
+     "start": 17.28,
+     "end": 17.82
+    },
+    {
+     "word": "water",
+     "start": 17.82,
+     "end": 18.24
+    },
+    {
+     "word": "vapor,",
+     "start": 18.24,
+     "end": 18.7
+    },
+    {
+     "word": "an",
+     "start": 18.7,
+     "end": 19.28
+    },
+    {
+     "word": "invisible",
+     "start": 19.28,
+     "end": 19.9
+    },
+    {
+     "word": "gas.",
+     "start": 19.9,
+     "end": 20.4
+    },
+    {
+     "word": "This",
+     "start": 21.14,
+     "end": 21.44
+    },
+    {
+     "word": "change",
+     "start": 21.44,
+     "end": 21.86
+    },
+    {
+     "word": "is",
+     "start": 21.86,
+     "end": 22.06
+    },
+    {
+     "word": "called",
+     "start": 22.06,
+     "end": 22.32
+    },
+    {
+     "word": "evaporation.",
+     "start": 22.32,
+     "end": 23.42
+    },
+    {
+     "word": "Water",
+     "start": 23.98,
+     "end": 24.4
+    },
+    {
+     "word": "can",
+     "start": 24.4,
+     "end": 24.68
+    },
+    {
+     "word": "evaporate",
+     "start": 24.68,
+     "end": 25.4
+    },
+    {
+     "word": "from",
+     "start": 25.4,
+     "end": 25.56
+    },
+    {
+     "word": "oceans,",
+     "start": 25.56,
+     "end": 26.12
+    },
+    {
+     "word": "lakes,",
+     "start": 26.56,
+     "end": 26.78
+    },
+    {
+     "word": "puddles,",
+     "start": 27.34,
+     "end": 27.8
+    },
+    {
+     "word": "and",
+     "start": 27.94,
+     "end": 28.12
+    },
+    {
+     "word": "other",
+     "start": 28.12,
+     "end": 28.48
+    },
+    {
+     "word": "wet",
+     "start": 28.48,
+     "end": 28.78
+    },
+    {
+     "word": "surfaces.",
+     "start": 28.78,
+     "end": 29.3
+    }
+   ]
+  },
+  {
+   "paragraph": 2,
+   "start": 30.18,
+   "end": 46.08,
+   "words": [
+    {
+     "word": "When",
+     "start": 30.18,
+     "end": 30.6
+    },
+    {
+     "word": "moist",
+     "start": 30.6,
+     "end": 31.06
+    },
+    {
+     "word": "air",
+     "start": 31.06,
+     "end": 31.36
+    },
+    {
+     "word": "cools,",
+     "start": 31.36,
+     "end": 31.86
+    },
+    {
+     "word": "some",
+     "start": 32.46,
+     "end": 32.78
+    },
+    {
+     "word": "water",
+     "start": 32.78,
+     "end": 33.1
+    },
+    {
+     "word": "vapor",
+     "start": 33.1,
+     "end": 33.42
+    },
+    {
+     "word": "changes",
+     "start": 33.42,
+     "end": 33.84
+    },
+    {
+     "word": "into",
+     "start": 33.84,
+     "end": 34.2
+    },
+    {
+     "word": "tiny",
+     "start": 34.2,
+     "end": 34.72
+    },
+    {
+     "word": "liquid",
+     "start": 34.72,
+     "end": 35.32
+    },
+    {
+     "word": "droplets.",
+     "start": 35.32,
+     "end": 35.84
+    },
+    {
+     "word": "This",
+     "start": 36.58,
+     "end": 36.82
+    },
+    {
+     "word": "process",
+     "start": 36.82,
+     "end": 37.24
+    },
+    {
+     "word": "is",
+     "start": 37.24,
+     "end": 37.46
+    },
+    {
+     "word": "condensation.",
+     "start": 37.46,
+     "end": 38.18
+    },
+    {
+     "word": "Clouds",
+     "start": 39.02,
+     "end": 39.56
+    },
+    {
+     "word": "contain",
+     "start": 39.56,
+     "end": 39.84
+    },
+    {
+     "word": "tiny",
+     "start": 39.84,
+     "end": 40.42
+    },
+    {
+     "word": "water",
+     "start": 40.42,
+     "end": 40.8
+    },
+    {
+     "word": "droplets,",
+     "start": 40.8,
+     "end": 41.3
+    },
+    {
+     "word": "ice",
+     "start": 41.68,
+     "end": 41.98
+    },
+    {
+     "word": "crystals,",
+     "start": 41.98,
+     "end": 42.4
+    },
+    {
+     "word": "or",
+     "start": 42.7,
+     "end": 42.82
+    },
+    {
+     "word": "both.",
+     "start": 42.82,
+     "end": 43.2
+    },
+    {
+     "word": "The",
+     "start": 43.94,
+     "end": 44.14
+    },
+    {
+     "word": "water",
+     "start": 44.14,
+     "end": 44.52
+    },
+    {
+     "word": "has",
+     "start": 44.52,
+     "end": 44.8
+    },
+    {
+     "word": "changed",
+     "start": 44.8,
+     "end": 45.26
+    },
+    {
+     "word": "form",
+     "start": 45.26,
+     "end": 45.62
+    },
+    {
+     "word": "again.",
+     "start": 45.62,
+     "end": 46.08
+    }
+   ]
+  },
+  {
+   "paragraph": 3,
+   "start": 47.06,
+   "end": 57.74,
+   "words": [
+    {
+     "word": "In",
+     "start": 47.06,
+     "end": 47.28
+    },
+    {
+     "word": "some",
+     "start": 47.28,
+     "end": 47.56
+    },
+    {
+     "word": "clouds,",
+     "start": 47.56,
+     "end": 47.98
+    },
+    {
+     "word": "little",
+     "start": 48.36,
+     "end": 48.7
+    },
+    {
+     "word": "droplets",
+     "start": 48.7,
+     "end": 49.14
+    },
+    {
+     "word": "meet",
+     "start": 49.14,
+     "end": 49.64
+    },
+    {
+     "word": "and",
+     "start": 49.64,
+     "end": 49.96
+    },
+    {
+     "word": "join",
+     "start": 49.96,
+     "end": 50.44
+    },
+    {
+     "word": "to",
+     "start": 50.44,
+     "end": 50.74
+    },
+    {
+     "word": "make",
+     "start": 50.74,
+     "end": 50.94
+    },
+    {
+     "word": "larger",
+     "start": 50.94,
+     "end": 51.46
+    },
+    {
+     "word": "drops.",
+     "start": 51.46,
+     "end": 51.9
+    },
+    {
+     "word": "When",
+     "start": 52.5,
+     "end": 52.84
+    },
+    {
+     "word": "drops",
+     "start": 52.84,
+     "end": 53.2
+    },
+    {
+     "word": "grow",
+     "start": 53.2,
+     "end": 53.5
+    },
+    {
+     "word": "large",
+     "start": 53.5,
+     "end": 53.98
+    },
+    {
+     "word": "enough",
+     "start": 53.98,
+     "end": 54.24
+    },
+    {
+     "word": "to",
+     "start": 54.24,
+     "end": 54.44
+    },
+    {
+     "word": "fall",
+     "start": 54.44,
+     "end": 54.78
+    },
+    {
+     "word": "through",
+     "start": 54.78,
+     "end": 55.02
+    },
+    {
+     "word": "the",
+     "start": 55.02,
+     "end": 55.2
+    },
+    {
+     "word": "air,",
+     "start": 55.2,
+     "end": 55.48
+    },
+    {
+     "word": "they",
+     "start": 55.94,
+     "end": 56.04
+    },
+    {
+     "word": "can",
+     "start": 56.04,
+     "end": 56.22
+    },
+    {
+     "word": "reach",
+     "start": 56.22,
+     "end": 56.44
+    },
+    {
+     "word": "the",
+     "start": 56.44,
+     "end": 56.64
+    },
+    {
+     "word": "ground",
+     "start": 56.64,
+     "end": 57.06
+    },
+    {
+     "word": "as",
+     "start": 57.06,
+     "end": 57.36
+    },
+    {
+     "word": "rain.",
+     "start": 57.36,
+     "end": 57.74
+    }
+   ]
+  },
+  {
+   "paragraph": 4,
+   "start": 58.74,
+   "end": 74.88,
+   "words": [
+    {
+     "word": "Some",
+     "start": 58.74,
+     "end": 59.12
+    },
+    {
+     "word": "rain",
+     "start": 59.12,
+     "end": 59.46
+    },
+    {
+     "word": "soaks",
+     "start": 59.46,
+     "end": 60.04
+    },
+    {
+     "word": "into",
+     "start": 60.04,
+     "end": 60.24
+    },
+    {
+     "word": "soil.",
+     "start": 60.24,
+     "end": 60.64
+    },
+    {
+     "word": "Some",
+     "start": 61.24,
+     "end": 61.48
+    },
+    {
+     "word": "flows",
+     "start": 61.48,
+     "end": 62.0
+    },
+    {
+     "word": "into",
+     "start": 62.0,
+     "end": 62.32
+    },
+    {
+     "word": "streams",
+     "start": 62.32,
+     "end": 62.88
+    },
+    {
+     "word": "and",
+     "start": 62.88,
+     "end": 63.16
+    },
+    {
+     "word": "rivers.",
+     "start": 63.16,
+     "end": 63.46
+    },
+    {
+     "word": "Water",
+     "start": 64.38,
+     "end": 64.72
+    },
+    {
+     "word": "may",
+     "start": 64.72,
+     "end": 65.0
+    },
+    {
+     "word": "return",
+     "start": 65.0,
+     "end": 65.5
+    },
+    {
+     "word": "to",
+     "start": 65.5,
+     "end": 65.74
+    },
+    {
+     "word": "the",
+     "start": 65.74,
+     "end": 65.88
+    },
+    {
+     "word": "air",
+     "start": 65.88,
+     "end": 66.14
+    },
+    {
+     "word": "through",
+     "start": 66.14,
+     "end": 66.42
+    },
+    {
+     "word": "evaporation",
+     "start": 66.42,
+     "end": 67.32
+    },
+    {
+     "word": "later.",
+     "start": 67.32,
+     "end": 67.7
+    },
+    {
+     "word": "This",
+     "start": 68.58,
+     "end": 68.86
+    },
+    {
+     "word": "movement",
+     "start": 68.86,
+     "end": 69.2
+    },
+    {
+     "word": "is",
+     "start": 69.2,
+     "end": 69.66
+    },
+    {
+     "word": "part",
+     "start": 69.66,
+     "end": 69.88
+    },
+    {
+     "word": "of",
+     "start": 69.88,
+     "end": 70.0
+    },
+    {
+     "word": "the",
+     "start": 70.0,
+     "end": 70.1
+    },
+    {
+     "word": "water",
+     "start": 70.1,
+     "end": 70.44
+    },
+    {
+     "word": "cycle,",
+     "start": 70.44,
+     "end": 70.92
+    },
+    {
+     "word": "with",
+     "start": 71.24,
+     "end": 71.44
+    },
+    {
+     "word": "many",
+     "start": 71.44,
+     "end": 71.94
+    },
+    {
+     "word": "paths",
+     "start": 71.94,
+     "end": 72.46
+    },
+    {
+     "word": "rather",
+     "start": 72.46,
+     "end": 72.8
+    },
+    {
+     "word": "than",
+     "start": 72.8,
+     "end": 73.1
+    },
+    {
+     "word": "one",
+     "start": 73.1,
+     "end": 73.48
+    },
+    {
+     "word": "single",
+     "start": 73.48,
+     "end": 74.1
+    },
+    {
+     "word": "starting",
+     "start": 74.1,
+     "end": 74.48
+    },
+    {
+     "word": "place.",
+     "start": 74.48,
+     "end": 74.88
+    }
+   ]
+  }
+ ]
+}
