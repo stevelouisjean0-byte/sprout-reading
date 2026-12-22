@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Platform, Pressable, ScrollView, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+import { AppState, Platform, Pressable, ScrollView, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 import type { Story, Settings, Session, Vocabulary, ReadingComfort } from './types';
 import { alignReading, normalize } from './reading-engine';
 import { useReadingVoice } from './useReadingVoice';
-import { Icon, StoryArt, SproutBuddy } from './Artwork';
+import { Icon, StoryArt } from './Artwork';
 import { readingSentences, readingStep, pagePosition, sentenceAt } from './reading-flow';
-import { F } from './ui';
+import { C, F, R, BuddyBadge, Text } from './ui';
 import { ReadingComfortSheet, readerFontFamily, readerPalette } from './ReadingComfortSheet';
 
 type Props = {
@@ -25,12 +25,15 @@ type ControlProps = {
 
 function ReaderControl({ label, accessibilityLabel, icon, trailingIcon, onPress, disabled = false, palette, variant = 'plain', small = false, style, testID }: ControlProps) {
   const primary = variant === 'primary';
+  const raised = variant !== 'plain';
   const color = primary ? palette.surface : palette.accent;
   return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} accessibilityState={{ disabled }} onPress={onPress} disabled={disabled}
-    style={({ pressed }) => [{ minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: variant === 'plain' ? 10 : 18, paddingVertical: 9, borderRadius: 12, borderWidth: variant === 'secondary' ? 1 : 0, borderColor: palette.line, backgroundColor: primary ? palette.accent : 'transparent', opacity: disabled ? .35 : pressed ? .65 : 1 }, style]}>
-    {icon && <Icon name={icon} size={small ? 19 : 21} color={color}/>}
-    {label && <Text style={{ fontFamily: F.ui, fontSize: small ? 14 : 16, lineHeight: small ? 20 : 23, fontWeight: '600', textAlign: 'center', flexShrink: 1, color }}>{label}</Text>}
-    {trailingIcon && <Icon name={trailingIcon} size={small ? 18 : 20} color={color}/>}
+    style={({ pressed }) => [{ minHeight: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: raised ? 18 : 10, paddingVertical: 8, borderRadius: R.md,
+      borderWidth: variant === 'secondary' ? 1.5 : 0, borderColor: palette.line, borderBottomWidth: raised ? 4 : 0, borderBottomColor: primary ? palette.lip : palette.line,
+      backgroundColor: primary ? palette.accent : variant === 'secondary' ? palette.surface : 'transparent', transform: [{ translateY: pressed && raised ? 2 : 0 }], opacity: disabled ? .38 : pressed ? (raised ? .92 : .6) : 1 }, style]}>
+    {icon && <Icon name={icon} size={small ? 19 : 21} color={color} weight={2.3}/>}
+    {label && <Text style={{ fontFamily: F.display, fontSize: small ? 15 : 17, lineHeight: small ? 20 : 23, fontWeight: '600', textAlign: 'center', flexShrink: 1, color }}>{label}</Text>}
+    {trailingIcon && <Icon name={trailingIcon} size={small ? 18 : 20} color={color} weight={2.3}/>}
   </Pressable>;
 }
 
@@ -154,45 +157,45 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
 
   return <View style={{ flex: 1, backgroundColor: palette.canvas }}>
     <View style={{ backgroundColor: palette.surface, paddingHorizontal: compact ? 12 : 30 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: compact ? 2 : 10, maxWidth: 1100, width: '100%', alignSelf: 'center', paddingVertical: compact ? 5 : 10 }}>
-        <ReaderControl icon="chevron-left" accessibilityLabel={mode === 'result' ? 'Close results' : saveError ? 'Close story' : 'Save my place and close'} disabled={busy} palette={palette} onPress={() => void exit()} style={{ width: 44, minHeight: 44, paddingHorizontal: 0 }}/>
-        <View style={{ flex: 1, paddingHorizontal: 5, gap: 4 }}>
-          <Text numberOfLines={1} style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 22, fontWeight: '600', color: palette.ink }}>{story.title}</Text>
-          <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 18, color: palette.muted }}>{mode === 'reading' ? `Page ${page + 1} of ${story.paragraphs.length}` : mode === 'quiz' ? `Story question ${questionIndex + 1} of ${story.questions.length}` : 'Story complete'}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: compact ? 4 : 10, maxWidth: 1100, width: '100%', alignSelf: 'center', paddingVertical: compact ? 7 : 10 }}>
+        <ReaderControl icon="chevron-left" accessibilityLabel={mode === 'result' ? 'Close results' : saveError ? 'Close story' : 'Save my place and close'} disabled={busy} palette={palette} onPress={() => void exit()} style={{ width: 44, minHeight: 44, paddingHorizontal: 0, borderRadius: 22, backgroundColor: palette.soft }}/>
+        <View style={{ flex: 1, paddingHorizontal: 8, gap: 1 }}>
+          <Text numberOfLines={1} style={{ fontFamily: F.display, fontSize: 18, lineHeight: 24, color: palette.ink }}>{story.title}</Text>
+          <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 18, fontWeight: '700', color: palette.muted }}>{mode === 'reading' ? `Page ${page + 1} of ${story.paragraphs.length}` : mode === 'quiz' ? `Story question ${questionIndex + 1} of ${story.questions.length}` : 'Story complete'}</Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Make reading comfortable" accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { setComfortOpen(true); void voice.stop(); }} style={({ pressed }) => ({ width: 44, minHeight: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center', opacity: busy ? .35 : pressed ? .65 : 1 })}>
-          <Text style={{ fontFamily: F.display, fontSize: 24, color: palette.accent }}>Aa</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Make reading comfortable" accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { setComfortOpen(true); void voice.stop(); }} style={({ pressed }) => ({ width: 52, minHeight: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.soft, opacity: busy ? .35 : pressed ? .65 : 1 })}>
+          <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 21, lineHeight: 27, color: palette.accent }}>Aa</Text>
         </Pressable>
         <ReaderControl icon="parent" accessibilityLabel="Open parent area" palette={palette} onPress={onParent} style={{ width: 44, minHeight: 44, paddingHorizontal: 0 }}/>
       </View>
     </View>
-    {saveError && <Text accessibilityRole="alert" style={{ backgroundColor: palette.notice, color: palette.noticeInk, padding: 10, textAlign: 'center' }}>Progress may not save. Ask a grown-up for help.</Text>}
-    <View accessibilityRole="progressbar" accessibilityLabel={mode === 'quiz' ? 'Story question progress' : 'Story page progress'} accessibilityValue={{ min: 0, max: 100, now: Math.round(stageProgress * 100), text: mode === 'reading' ? `Page ${page + 1} of ${story.paragraphs.length}` + (focus ? `, sentence ${focusedIndex + 1} of ${sentences.length}` : '') : mode === 'quiz' ? `${questionIndex + (selected !== null ? 1 : 0)} of ${story.questions.length} questions answered` : 'Story complete' }} style={{ height: 3, backgroundColor: palette.line }}>
-      <View style={{ height: 3, width: `${stageProgress * 100}%`, backgroundColor: palette.accent }}/>
+    {saveError && <Text accessibilityRole="alert" style={{ backgroundColor: palette.notice, color: palette.noticeInk, fontWeight: '700', padding: 10, textAlign: 'center' }}>Progress may not save. Ask a grown-up for help.</Text>}
+    <View accessibilityRole="progressbar" accessibilityLabel={mode === 'quiz' ? 'Story question progress' : 'Story page progress'} accessibilityValue={{ min: 0, max: 100, now: Math.round(stageProgress * 100), text: mode === 'reading' ? `Page ${page + 1} of ${story.paragraphs.length}` + (focus ? `, sentence ${focusedIndex + 1} of ${sentences.length}` : '') : mode === 'quiz' ? `${questionIndex + (selected !== null ? 1 : 0)} of ${story.questions.length} questions answered` : 'Story complete' }} style={{ height: 6, backgroundColor: palette.line }}>
+      <View style={{ height: 6, width: `${stageProgress * 100}%`, backgroundColor: palette.accent, borderTopRightRadius: 3, borderBottomRightRadius: 3 }}/>
     </View>
 
     <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: gutter, paddingTop: compact ? 14 : 32, paddingBottom: compact ? 22 : 36 }}>
       <View style={{ width: '100%', maxWidth: 1040, alignSelf: 'center', flexGrow: 1 }}>
         {mode === 'reading' && <>
           {takingBreak ? <View style={{ flex: 1, minHeight: 340, justifyContent: 'center', alignItems: 'center', paddingVertical: 26, gap: 20 }}>
-            <SproutBuddy size={140}/>
-            <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: compact ? 32 : 40, lineHeight: compact ? 41 : 50, letterSpacing: -.6, color: palette.ink, textAlign: 'center' }}>A little pause is welcome.</Text>
+            <BuddyBadge size={150} tint={palette.soft}/>
+            <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: compact ? 30 : 38, lineHeight: compact ? 38 : 47, color: palette.ink, textAlign: 'center' }}>A little pause is welcome.</Text>
             <Text style={{ fontFamily: F.ui, fontSize: 18, lineHeight: 28, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>Take a breath, stretch, or come back when you’re ready.</Text>
             <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>The practice timer is paused. Listening stays off until you choose it.</Text>
           </View> : <>
             <View style={{ flexDirection: showSpread ? 'row' : 'column', gap: showSpread ? 48 : compact ? 12 : 18, width: '100%', maxWidth: showSpread ? 1040 : 680, alignSelf: 'center' }}>
               {showArt && <View style={{ width: spread ? artWidth : '100%', gap: compact ? 10 : 18 }}>
-                <View style={{ width: '100%', height: artHeight, borderRadius: 16, overflow: 'hidden', backgroundColor: story.themeColor }}>
+                <View style={{ width: '100%', height: artHeight, borderRadius: R.lg, overflow: 'hidden', backgroundColor: story.themeColor }}>
                   <StoryArt id={story.id} width={artWidth} height={artHeight}/>
                 </View>
                 {!compact && <View style={{ gap: 10 }}>
-                  <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, letterSpacing: 1.1, color: palette.muted }}>{story.category.toUpperCase()}</Text>
-                  <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: 40, lineHeight: 48, letterSpacing: -.7, color: palette.ink }}>{story.title}</Text>
+                  <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>{story.category.toUpperCase()}</Text>
+                  <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: 36, lineHeight: 43, color: palette.ink }}>{story.title}</Text>
                   <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted }}>{story.subtitle}</Text>
                 </View>}
               </View>}
               <View style={{ flex: showSpread ? 1 : undefined, paddingTop: showSpread ? 8 : 0 }}>
-                {focus && <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, fontWeight: '600', color: palette.accent, marginBottom: 10 }}>
+                {focus && <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '800', color: palette.accent, alignSelf: 'flex-start', backgroundColor: palette.soft, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 15, overflow: 'hidden', marginBottom: 12 }}>
                   Sentence {focusedIndex + 1} of {sentences.length}
                 </Text>}
                 <Text style={{ fontSize: settings.textSize, lineHeight: settings.textSize * (settings.lineSpacing ?? 1.7), color: palette.ink, fontFamily, letterSpacing: settings.letterSpacing ?? .2 }}>
@@ -204,18 +207,18 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
                       style={{ backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink }}>{word.text}{i === words.length - 1 ? '' : ' '}</Text>;
                   })}
                 </Text>
-                <View style={{ marginTop: 20, paddingTop: 14, borderTopWidth: 1, borderColor: palette.line, gap: 13 }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9 }}>
-                    <Icon name={voice.status === 'listening' ? 'mic' : voice.speaking ? 'volume' : 'book'} color={palette.accent} size={18}/>
-                    <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: palette.muted, flex: 1 }}>{voice.status === 'listening' ? 'I’m listening. Take your time.' : voice.speaking ? 'Listen, then give it a try.' : 'Tap any word for a little help.'}</Text>
-                    <Text accessibilityLabel={`${Math.floor(seconds / 60)} minutes ${seconds % 60} seconds of reading practice`} style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, color: palette.muted }}>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</Text>
+                <View style={{ marginTop: 22, gap: 12 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.soft, borderRadius: R.md, paddingVertical: 9, paddingLeft: 12, paddingRight: 14 }}>
+                    <Icon name={voice.status === 'listening' ? 'mic' : voice.speaking ? 'volume' : 'book'} color={palette.accent} size={18} weight={2.3}/>
+                    <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 21, fontWeight: '700', color: palette.ink, flex: 1 }}>{voice.status === 'listening' ? 'I’m listening. Take your time.' : voice.speaking ? 'Listen, then give it a try.' : 'Tap any word for a little help.'}</Text>
+                    <Text accessibilityLabel={`${Math.floor(seconds / 60)} minutes ${seconds % 60} seconds of reading practice`} style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', color: palette.accent }}>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</Text>
                   </View>
-                  {!settings.voiceEnabled && <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted }}>Read on your own, or ask a grown-up to turn on listening.</Text>}
+                  {!settings.voiceEnabled && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>Read on your own, or ask a grown-up to turn on listening.</Text>}
                 </View>
               </View>
             </View>
             {(showError || voice.transcript !== '') && <View style={{ width: '100%', maxWidth: 680, alignSelf: 'center', marginTop: 28, gap: 26 }}>
-              {showError && <View style={{ padding: 22, borderRadius: 14, backgroundColor: palette.notice, gap: 14 }}>
+              {showError && <View style={{ padding: 20, borderRadius: R.lg, backgroundColor: palette.notice, gap: 12 }}>
                 <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.noticeInk }}>{voice.error}</Text>
                 <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, fontWeight: '600', color: palette.noticeInk }}>You can try again, hear the words, or keep reading at your own pace.</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5 }}>
@@ -225,7 +228,7 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
                 </View>
               </View>}
               {voice.transcript !== '' && <View style={{ paddingTop: 23, borderTopWidth: 1, borderColor: palette.line, gap: 11 }}>
-                <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, fontWeight: '600', color: palette.accent }}>What the listener heard</Text>
+                <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, fontWeight: '800', color: palette.accent }}>What the listener heard</Text>
                 <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 27, color: palette.ink }}>{voice.transcript}</Text>
                 <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted }}>Word tracking can miss words or hear them differently. Keep practicing at your own pace.</Text>
               </View>}
@@ -235,34 +238,34 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
 
         {mode === 'quiz' && <View style={{ width: '100%', maxWidth: 720, alignSelf: 'center' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 17 }}>
-            <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, letterSpacing: 1.1, color: palette.muted }}>LET’S THINK ABOUT IT</Text>
-            <ReaderControl icon="volume" accessibilityLabel="Hear this question and choices" palette={palette} onPress={() => void voice.speak([story.questions[questionIndex].question, ...story.questions[questionIndex].options.map((option, i) => `${String.fromCharCode(65 + i)}. ${option}`)].join(' '), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48 }}/>
+            <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>LET’S THINK ABOUT IT</Text>
+            <ReaderControl icon="volume" accessibilityLabel="Hear this question and choices" palette={palette} onPress={() => void voice.speak([story.questions[questionIndex].question, ...story.questions[questionIndex].options.map((option, i) => `${String.fromCharCode(65 + i)}. ${option}`)].join(' '), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>
           </View>
           <Text accessibilityRole="header" style={{ fontFamily, fontSize: compact ? Math.max(24, quizSize) : 32, lineHeight: compact ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{story.questions[questionIndex].question}</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, marginTop: 8, marginBottom: 16 }}>Choose the answer that fits the story.</Text>
-          <View style={{ borderWidth: 1, borderColor: palette.line, borderRadius: 16, overflow: 'hidden', backgroundColor: palette.surface }}>
+          <View style={{ gap: 10 }}>
             {story.questions[questionIndex].options.map((option, i) => {
               const correctChoice = story.questions[questionIndex].correctIndex === i;
               const chosen = selected === i;
               return <Pressable key={i} accessibilityRole="radio" accessibilityLabel={option + (selected !== null && correctChoice ? ", correct answer" : chosen ? ", your answer" : "")} accessibilityState={{ checked: chosen, disabled: selected !== null || busy }} disabled={selected !== null || busy} onPress={() => setSelected(i)}
-                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 62, paddingHorizontal: compact ? 14 : 21, paddingVertical: 14, borderTopWidth: i === 0 ? 0 : 1, borderColor: palette.line, backgroundColor: selected !== null && correctChoice ? palette.soft : pressed ? palette.canvas : palette.surface })}>
-                <View style={{ height: 31, width: 31, borderRadius: 16, borderWidth: 1, borderColor: chosen ? palette.accent : palette.line, backgroundColor: selected !== null && correctChoice ? palette.accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
-                  {selected !== null && correctChoice ? <Icon name="check" size={17} color={palette.surface}/> : <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, color: palette.muted }}>{String.fromCharCode(65 + i)}</Text>}
+                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 64, paddingHorizontal: compact ? 14 : 20, paddingVertical: 12, borderRadius: 18, borderWidth: 2, borderBottomWidth: selected === null ? 4 : 2, borderColor: selected !== null && correctChoice ? palette.accent : chosen ? C.sunDark : palette.line, backgroundColor: selected !== null && correctChoice ? palette.soft : pressed ? palette.soft : palette.surface, transform: [{ translateY: pressed ? 2 : 0 }] })}>
+                <View style={{ height: 36, width: 36, borderRadius: 18, backgroundColor: selected !== null && correctChoice ? palette.accent : palette.soft, alignItems: 'center', justifyContent: 'center' }}>
+                  {selected !== null && correctChoice ? <Icon name="check" size={18} color={palette.surface} weight={3}/> : <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 16, lineHeight: 21, color: palette.accent }}>{String.fromCharCode(65 + i)}</Text>}
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{option}</Text>
-                  {selected !== null && (chosen || correctChoice) && <Text style={{ fontSize: 14, fontWeight: '600', color: palette.accent }}>{correctChoice ? 'Correct answer' : 'Your answer'}</Text>}
+                  {selected !== null && (chosen || correctChoice) && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '800', color: correctChoice ? palette.accent : palette.muted }}>{correctChoice ? 'Correct answer' : 'Your answer'}</Text>}
                 </View>
               </Pressable>;
             })}
           </View>
           {selected !== null && <View accessibilityLiveRegion="polite"
             onLayout={event => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 12), animated: false })}
-            style={{ marginTop: 20, gap: 12, padding: 16, borderRadius: 16, backgroundColor: palette.soft }}>
+            style={{ marginTop: 18, gap: 12, padding: 18, borderRadius: R.lg, backgroundColor: palette.soft }}>
             <Text style={{ fontFamily: F.display, fontSize: 25, lineHeight: 33, color: palette.ink }}>{selected === story.questions[questionIndex].correctIndex ? 'You found it.' : 'Let’s look back together.'}</Text>
             {selected !== story.questions[questionIndex].correctIndex && <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>The answer is {story.questions[questionIndex].options[story.questions[questionIndex].correctIndex]}</Text>}
             <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{story.questions[questionIndex].explanation}</Text>
-            <View style={{ borderLeftWidth: 2, borderColor: palette.accent, paddingLeft: 22, marginTop: 3, gap: 9 }}>
+            <View style={{ borderLeftWidth: 4, borderColor: palette.accent, borderRadius: 2, paddingLeft: 18, marginTop: 3, gap: 6 }}>
               <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{story.questions[questionIndex].evidence}”</Text>
               <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} onPress={() => void voice.speak(story.questions[questionIndex].evidence, settings.speechRate)} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>
             </View>
@@ -271,30 +274,35 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
         </View>}
 
         {mode === 'result' && <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', alignItems: 'center', paddingTop: 8 }}>
-          <SproutBuddy size={140}/>
-          <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, letterSpacing: 1.2, color: palette.muted, marginTop: 18 }}>ONE STORY. ONE NEW LEAF.</Text>
-          <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: compact ? 35 : 43, lineHeight: compact ? 45 : 54, letterSpacing: -.6, color: palette.ink, textAlign: 'center', marginTop: 13 }}>A story well read.</Text>
-          <Text style={{ fontFamily: F.ui, fontSize: 18, lineHeight: 28, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: 16 }}>You finished {story.title} and answered {correct} of {story.questions.length} questions correctly.</Text>
-          <View style={{ flexDirection: 'row', width: '100%', maxWidth: 440, marginTop: 30, paddingVertical: 22, borderTopWidth: 1, borderBottomWidth: 1, borderColor: palette.line }}>
-            <View style={{ flex: 1, alignItems: 'center', gap: 7, borderRightWidth: 1, borderColor: palette.line }}><Text style={{ fontFamily: F.display, fontSize: 32, lineHeight: 39, color: palette.accent }}>1</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: palette.muted }}>Story finished</Text></View>
-            <View style={{ flex: 1, alignItems: 'center', gap: 7 }}><Text style={{ fontFamily: F.display, fontSize: 32, lineHeight: 39, color: palette.accent }}>{correct}/{story.questions.length}</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: palette.muted }}>Story questions</Text></View>
+          <BuddyBadge size={150} tint={palette.soft}/>
+          <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent, marginTop: 18 }}>ONE STORY. ONE NEW LEAF.</Text>
+          <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: compact ? 34 : 42, lineHeight: compact ? 42 : 51, color: palette.ink, textAlign: 'center', marginTop: 6 }}>A story well read.</Text>
+          <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 26, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: 10 }}>You finished {story.title} and answered {correct} of {story.questions.length} questions correctly.</Text>
+          <View accessible accessibilityLabel={`${correct} of ${story.questions.length} stars`} style={{ flexDirection: 'row', gap: 10, marginTop: 22 }}>
+            {story.questions.map((_, i) => <View key={i} style={{ width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: i < correct ? C.sun : palette.soft, borderBottomWidth: i < correct ? 4 : 0, borderBottomColor: C.sunDark }}>
+              <Icon name="star" size={26} color={i < correct ? C.sunInk : palette.muted} fill={i < correct ? C.sunInk : 'none'}/>
+            </View>)}
           </View>
-          <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 26, textAlign: 'center', color: palette.muted, marginTop: 24 }}>A little practice is something to be proud of.</Text>
-          {story.vocabulary.length > 0 && <View style={{ width: '100%', marginTop: 38 }}>
-            <Text style={{ fontFamily: F.display, fontSize: 25, lineHeight: 33, color: palette.ink, marginBottom: 16 }}>Words to take with you</Text>
-            {story.vocabulary.map(word => <Pressable key={word.word} accessibilityRole="button" accessibilityLabel={`Hear and explore ${word.word}`} onPress={() => onWord(word, story, true)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 60, paddingVertical: 16, borderTopWidth: 1, borderColor: palette.line, opacity: pressed ? .65 : 1 })}>
-              <Text style={{ fontFamily: F.display, fontSize: 22, lineHeight: 29, color: palette.ink }}>{word.word}</Text><Icon name="chevron-right" size={18} color={palette.accent}/>
+          <View style={{ flexDirection: 'row', width: '100%', maxWidth: 440, gap: 12, marginTop: 24 }}>
+            <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>1</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story finished</Text></View>
+            <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>{correct}/{story.questions.length}</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story questions</Text></View>
+          </View>
+          <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, textAlign: 'center', color: palette.muted, marginTop: 20 }}>A little practice is something to be proud of.</Text>
+          {story.vocabulary.length > 0 && <View style={{ width: '100%', marginTop: 32, gap: 10 }}>
+            <Text style={{ fontFamily: F.display, fontSize: 23, lineHeight: 30, color: palette.ink, marginBottom: 4 }}>Words to take with you</Text>
+            {story.vocabulary.map(word => <Pressable key={word.word} accessibilityRole="button" accessibilityLabel={`Hear and explore ${word.word}`} onPress={() => onWord(word, story, true)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 58, paddingVertical: 12, paddingLeft: 18, paddingRight: 14, borderRadius: R.md, borderWidth: 1.5, borderColor: palette.line, backgroundColor: palette.surface, opacity: pressed ? .65 : 1 })}>
+              <Text style={{ fontFamily: F.display, fontSize: 21, lineHeight: 28, color: palette.ink, flex: 1 }}>{word.word}</Text><Icon name="volume" size={20} color={palette.accent} weight={2.3}/>
             </Pressable>)}
           </View>}
         </View>}
       </View>
     </ScrollView>
 
-    <View style={{ backgroundColor: palette.surface, borderTopWidth: 1, borderColor: palette.line, paddingHorizontal: compact ? 12 : 28, paddingTop: 9, paddingBottom: 9 }}>
+    <View style={{ backgroundColor: palette.surface, borderTopWidth: 1, borderColor: palette.line, paddingHorizontal: compact ? 12 : 28, paddingTop: 10, paddingBottom: 10 }}>
       <View style={{ width: '100%', maxWidth: 1040, alignSelf: 'center' }}>
         {mode === 'reading' && (takingBreak
           ? <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
-            <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: palette.muted, flex: 1 }}>{saveError ? 'Reading paused.' : 'Your place is saved.'}</Text>
+            <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{saveError ? 'Reading paused.' : 'Your place is saved.'}</Text>
             <ReaderControl label="Resume reading" icon="play" variant="primary" disabled={busy} palette={palette} onPress={() => setTakingBreak(false)}/>
           </View>
           : <View style={{ flexDirection: wideToolbar ? 'row' : 'column', alignItems: wideToolbar ? 'center' : 'stretch', gap: wideToolbar ? 22 : 8 }}>
@@ -309,7 +317,7 @@ export function ReaderScreen({ story, readerId, settings, saveError, initialPage
             </View>
           </View>)}
         {mode === 'quiz' && <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 18, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
-          <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: palette.muted, flex: 1 }}>{selected === null ? 'Choose one answer.' : selected === story.questions[questionIndex].correctIndex ? 'That’s right!' : 'Read the clue.'}</Text>
+          <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{selected === null ? 'Choose one answer.' : selected === story.questions[questionIndex].correctIndex ? 'That’s right!' : 'Read the clue.'}</Text>
           <ReaderControl label={questionIndex === story.questions.length - 1 ? 'Finish my story' : 'Next question'} variant="primary" palette={palette} onPress={() => void nextQuestion()} disabled={selected === null || busy} style={{ flexShrink: 1, maxWidth: compact ? 180 : 240, paddingHorizontal: 12 }}/>
         </View>}
         {mode === 'result' && <ReaderControl label="Close story" icon="leaf" variant="primary" palette={palette} onPress={() => void exit()} style={{ alignSelf: 'center', width: '100%', maxWidth: 440 }}/>}

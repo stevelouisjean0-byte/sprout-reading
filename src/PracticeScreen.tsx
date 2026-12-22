@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { Level, PracticeResult as SavedResult } from './types';
 import { GameShelf, LearningGame } from './LearningGames';
 import type { Game } from './games';
 import { Icon } from './Artwork';
-import { Body, Button, F, Heading, IconButton, Label, styles } from './ui';
+import { Body, BuddyBadge, Button, C, F, Heading, IconButton, Label, R, shadow, styles, Text } from './ui';
 import { useReadingVoice } from './useReadingVoice';
 import {
   getPracticeQuestions, practiceActivities, practiceModel, sentenceAnswerMatches,
@@ -25,22 +25,28 @@ export type PracticeScreenProps = {
   onActivityChange?: (active: boolean) => void;
 };
 type Phase = 'picker' | 'intro' | 'questions' | 'complete';
-const P = { green: '#173F35', ink: '#182E29', paper: '#F6F7F5', white: '#FFFFFF', muted: '#4B6058', line: '#DCE3DC', gold: '#D8B76A', warm: '#F2ECDD', sage: '#E9EFE9' };
+const P = { green: C.greenDark, ink: C.ink, paper: C.paper, white: C.white, muted: C.muted, line: C.line, gold: C.sun, warm: C.sunTint, sage: C.mint };
+const markTone = {
+  phonics: { bg: C.mint, ink: C.greenDark, bar: C.green },
+  sentences: { bg: C.sunTint, ink: C.sunInk, bar: C.sunDark },
+  vocabulary: { bg: C.skyTint, ink: C.skyInk, bar: C.sky },
+};
 
 function ActivityMark({ activity, compact = false }: { activity: PracticeActivity; compact?: boolean }) {
+  const tone = markTone[activity];
   return <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-    style={[s.activityMark, { width: compact ? 76 : 112, height: compact ? 84 : 116 }]}>
+    style={[s.activityMark, { width: compact ? 76 : 112, height: compact ? 84 : 116, backgroundColor: tone.bg }]}>
     {activity === 'phonics' ? <>
-      <Text style={[s.markLetters, { fontSize: compact ? 37 : 55 }]}>at</Text>
-      <View style={{ width: compact ? 35 : 49, height: 3, backgroundColor: P.gold, marginTop: -2 }}/>
-      <Text style={{ fontSize: compact ? 13 : 14, letterSpacing: 2, marginTop: 7, color: P.muted }}>c · m · h</Text>
+      <Text style={[s.markLetters, { fontSize: compact ? 36 : 54, lineHeight: compact ? 42 : 62, color: tone.ink }]}>at</Text>
+      <View style={{ width: compact ? 35 : 49, height: 4, borderRadius: 2, backgroundColor: tone.bar }}/>
+      <Text style={{ fontSize: compact ? 13 : 14, fontWeight: '700', letterSpacing: 1, marginTop: 5, color: tone.ink }}>c · m · h</Text>
     </> : activity === 'sentences' ? <>
-      <Text style={[s.markLetters, { fontSize: compact ? 22 : 30 }]}>I can</Text>
-      <Text style={[s.markLetters, { fontSize: compact ? 22 : 30, marginTop: -3 }]}>read.</Text>
-      <View style={{ width: compact ? 40 : 60, height: 2, backgroundColor: P.gold, marginTop: 7 }}/>
+      <Text style={[s.markLetters, { fontSize: compact ? 21 : 29, lineHeight: compact ? 25 : 34, color: tone.ink }]}>I can</Text>
+      <Text style={[s.markLetters, { fontSize: compact ? 21 : 29, lineHeight: compact ? 25 : 34, color: tone.ink }]}>read.</Text>
+      <View style={{ width: compact ? 40 : 60, height: 4, borderRadius: 2, backgroundColor: tone.bar, marginTop: 6 }}/>
     </> : <>
-      <Text style={[s.markLetters, { fontSize: compact ? 34 : 50 }]}>Aa</Text>
-      <View style={{ position: 'absolute', bottom: compact ? 12 : 17, right: compact ? 10 : 15, backgroundColor: P.white, borderRadius: 20 }}><Icon name="search" size={compact ? 21 : 28} color={P.green}/></View>
+      <Text style={[s.markLetters, { fontSize: compact ? 33 : 49, lineHeight: compact ? 40 : 58, color: tone.ink }]}>Aa</Text>
+      <View style={{ position: 'absolute', bottom: compact ? 8 : 12, right: compact ? 7 : 11, backgroundColor: P.white, borderRadius: 20, padding: 4 }}><Icon name="search" size={compact ? 17 : 24} color={tone.ink} weight={2.6}/></View>
     </>}
   </View>;
 }
@@ -168,58 +174,55 @@ export function PracticeScreen({ history = [], level, onClose, onComplete, speec
   };
 
   const collection = onWords ? <View style={[s.collection, { width: wide ? 274 : '100%', alignSelf: 'flex-start' }]}>
-    <View style={[styles.between, { gap: 12 }]}><Label style={{ color: '#CDDAD0', fontSize: 13 }}>YOUR COLLECTION</Label><Icon name="book" size={23} color={P.gold}/></View>
-    <Text style={{ fontFamily: F.display, fontSize: 64, lineHeight: 74, color: P.gold, marginTop: 7 }}>{wordCount}</Text>
-    <Heading style={{ color: P.white, fontFamily: F.display, fontWeight: '400', fontSize: 31, lineHeight: 38 }}>Saved words</Heading>
-    <Body style={{ color: '#E0E8E2', fontSize: 17, lineHeight: 27 }}>{wordCount > 0 ? 'Return to the words you found in your stories. Listen, remember, and try them again.' : 'Good words are worth keeping. Save one while you read, then revisit it here.'}</Body>
-    <Button label="Open saved words" secondary icon="chevron-right" onPress={onWords} style={{ backgroundColor: P.white, borderColor: P.white, marginTop: 8, minHeight: 52 }}/>
+    <View style={[styles.between, { gap: 12 }]}><Label style={{ color: C.mintDeep }}>YOUR COLLECTION</Label><Icon name="leaf" size={23} color={P.gold} weight={2.4}/></View>
+    <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 60, lineHeight: 66, color: P.gold, marginTop: 4 }}>{wordCount}</Text>
+    <Heading style={{ color: P.white, fontSize: 26, lineHeight: 32 }}>Saved words</Heading>
+    <Body style={{ color: '#E3F2E8', fontSize: 16, lineHeight: 24 }}>{wordCount > 0 ? 'Return to the words you found in your stories. Listen, remember, and try them again.' : 'Good words are worth keeping. Save one while you read, then revisit it here.'}</Body>
+    <Button label="Open saved words" sunny trailingIcon="chevron-right" onPress={onWords} style={{ marginTop: 8 }}/>
   </View> : null;
 
   if (game) return <LearningGame game={game} history={history} speechRate={speechRate} level={level} close={() => setGame(null)} onComplete={onComplete}/>;
   return <View onLayout={(event) => setLayoutWidth(event.nativeEvent.layout.width)} style={{ flex: 1, backgroundColor: P.paper }}>
     {(!embedded || phase !== 'picker') && <View style={s.header}>
       <View style={[styles.between, { width: '100%', maxWidth: 1100, alignSelf: 'center', gap: 14 }]}>
-        <IconButton name={phase === 'picker' ? 'close' : 'chevron-left'} label={phase === 'picker' ? 'Close practice' : 'Back to practice activities'} onPress={() => void leave(phase !== 'picker')} disabled={busy} style={{ width: 48, height: 48, backgroundColor: 'transparent', borderColor: P.line, borderRadius: 12 }}/>
-        <View style={{ flex: 1, gap: 3 }}><Label style={{ color: P.muted, fontSize: 13 }}>PRACTICE</Label><Text style={{ fontSize: 17, color: P.ink, fontWeight: '600' }}>{metadata?.title ?? 'Choose an activity'}</Text></View>
-        {!narrow && <Text style={{ fontSize: 14, color: P.muted }}>{level} group</Text>}
+        <IconButton name={phase === 'picker' ? 'close' : 'chevron-left'} label={phase === 'picker' ? 'Close practice' : 'Back to practice activities'} onPress={() => void leave(phase !== 'picker')} disabled={busy} style={{ width: 48, height: 48 }}/>
+        <View style={{ flex: 1, gap: 1 }}><Label style={{ color: P.muted }}>PRACTICE</Label><Text style={{ fontFamily: F.display, fontSize: 19, lineHeight: 25, color: P.ink }}>{metadata?.title ?? 'Choose an activity'}</Text></View>
+        {!narrow && <Text style={{ fontSize: 14, fontWeight: '700', color: P.muted }}>{level} group</Text>}
       </View>
     </View>}
 
     <ScrollView ref={scroll} contentContainerStyle={{ paddingHorizontal: narrow ? 16 : 38, paddingTop: narrow ? 12 : 32, paddingBottom: 46 }}>
       <View style={{ width: '100%', maxWidth: phase === 'picker' ? 1120 : 740, alignSelf: 'center', gap: narrow ? 18 : 26 }}>
         {phase === 'picker' && <>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 30 }}>
-            <View style={{ flex: 1, gap: 15 }}>
-              <Label style={{ color: P.green, fontSize: 13, letterSpacing: 2 }}>THE PRACTICE ROOM</Label>
-              <Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 34 : 46, lineHeight: narrow ? 42 : 54 }]}>Choose an activity</Text>
-              <Body style={{ fontSize: 18, lineHeight: 29, maxWidth: 560, color: P.muted }}>Learn a little, then play for stars.</Body>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 20 }}>
+            <View style={{ flex: 1, gap: 5 }}>
+              <Label>THE PRACTICE ROOM</Label>
+              <Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 32 : 44, lineHeight: narrow ? 39 : 52 }]}>Choose an activity</Text>
+              <Body style={{ maxWidth: 560 }}>Learn a little, then play for stars.</Body>
             </View>
-            {availableWidth >= 760 && <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 170, alignItems: 'center', justifyContent: 'center' }}>
-              <View style={{ transform: [{ rotate: '-7deg' }], padding: 12, backgroundColor: P.white, borderWidth: 1, borderColor: P.line, borderRadius: 4 }}><Text style={{ fontFamily: F.display, fontSize: 70, lineHeight: 82, color: P.green }}>Aa</Text><View style={{ backgroundColor: P.gold, height: 3, width: 82 }}/></View>
-              <Text style={{ color: P.muted, letterSpacing: 3, fontSize: 13, marginTop: 17 }}>SOUND · SENSE · STORY</Text>
-            </View>}
+            {availableWidth >= 760 && <BuddyBadge size={96} tint={C.mint}/>}
           </View>
           <GameShelf history={history} open={id=>{voice.reset();setGame(id)}}/>
           <View style={{ flexDirection: wide ? 'row' : 'column', alignItems: 'flex-start', gap: wide ? 38 : 30 }}>
             <View style={{ flex: wide ? 1 : undefined, width: wide ? undefined : '100%' }}>
-              <View style={[styles.between, { gap: 12, paddingBottom: 18, flexWrap: 'wrap' }]}><Text style={{ fontSize: 18, color: P.ink, fontWeight: '600' }}>Reading skills</Text><Text style={{ color: P.muted, fontSize: 14 }}>{level} group</Text></View>
-              <View style={{ borderTopWidth: 1, borderColor: P.line }}>
+              <View style={[styles.between, { gap: 12, paddingBottom: 14, flexWrap: 'wrap' }]}><Text accessibilityRole="header" style={[s.display, { fontSize: 24, lineHeight: 31 }]}>Reading skills</Text><Text style={{ color: P.muted, fontSize: 14, fontWeight: '700' }}>{level} group</Text></View>
+              <View style={{ gap: 12 }}>
                 {practiceActivities.map((item) => {
                   const count = getPracticeQuestions(item.id, level).length;
                   return <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={`${item.title}. ${item.subtitle} ${count} questions. Begin activity.`}
-                    onPress={() => chooseActivity(item.id)} style={({ pressed }) => [s.activityRow, { gap: narrow ? 16 : 22, backgroundColor: pressed ? P.sage : 'transparent' }]}>
+                    onPress={() => chooseActivity(item.id)} style={({ pressed }) => [s.activityRow, { gap: narrow ? 14 : 20, backgroundColor: pressed ? P.sage : P.white, transform: [{ scale: pressed ? .99 : 1 }] }]}>
                     <ActivityMark activity={item.id} compact={narrow || wide}/>
-                    <View style={{ flex: 1, gap: 7 }}>
-                      <Text style={{ fontSize: 13, letterSpacing: 1.5, color: P.muted }}>{item.id === 'phonics' ? 'SOUNDS' : item.id === 'sentences' ? 'SENTENCES' : 'MEANING'}</Text>
-                      <Text style={[s.display, { fontSize: narrow ? 24 : 28, lineHeight: narrow ? 30 : 35 }]}>{item.title}</Text>
-                      <Body style={{ fontSize: 16, lineHeight: 25, color: P.muted }}>{item.subtitle}</Body>
-                      <Text style={{ fontSize: 14, lineHeight: 22, color: P.green, marginTop: 2 }}>{count} questions</Text>
+                    <View style={{ flex: 1, gap: 3 }}>
+                      <Text style={{ fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 1.1, color: markTone[item.id].ink }}>{item.id === 'phonics' ? 'SOUNDS' : item.id === 'sentences' ? 'SENTENCES' : 'MEANING'}</Text>
+                      <Text style={[s.display, { fontSize: narrow ? 21 : 24, lineHeight: narrow ? 27 : 30 }]}>{item.title}</Text>
+                      <Body style={{ fontSize: 15, lineHeight: 22 }}>{item.subtitle}</Body>
+                      <Text style={{ fontSize: 13, lineHeight: 19, fontWeight: '700', color: P.green, marginTop: 2 }}>{count} questions</Text>
                     </View>
-                    {!narrow && <View style={s.rowArrow}><Icon name="chevron-right" size={23} color={P.green}/></View>}
+                    <View style={s.rowArrow}><Icon name="chevron-right" size={20} color={P.green} weight={2.6}/></View>
                   </Pressable>;
                 })}
               </View>
-              <Text style={{ fontSize: 16, lineHeight: 26, color: P.muted, paddingTop: 20 }}>Each activity begins with an example. Take your time; you can hear the words whenever you need them.</Text>
+              <Text style={{ fontSize: 15, lineHeight: 23, color: P.muted, paddingTop: 16 }}>Each activity begins with an example. Take your time; you can hear the words whenever you need them.</Text>
             </View>
             {collection}
           </View>
@@ -238,20 +241,20 @@ export function PracticeScreen({ history = [], level, onClose, onComplete, speec
           <View style={{ gap: 10 }}><Text style={{ fontSize: 17, fontWeight: '600', color: P.ink }}>Now it’s your turn.</Text>
             <Body style={s.instructions}>{activity === 'sentences' ? 'Tap words to build a sentence that matches the clue. There is one extra word. Tap a word in your sentence to put it back.' : activity === 'phonics' ? 'Read or listen to the word. Choose the group with the same ending sounds and letters. You can hear each group before you choose.' : 'Read or listen to the whole sentence. Find the clues, then choose the meaning that fits.'}</Body>
           </View>
-          <Button label={`Start ${questions.length} questions`} icon="chevron-right" disabled={busy} onPress={() => { voice.reset(); setPhase('questions'); }} style={{ minHeight: 54 }}/>
+          <Button label={`Start ${questions.length} questions`} trailingIcon="chevron-right" disabled={busy} onPress={() => { voice.reset(); setPhase('questions'); }} style={{ minHeight: 54 }}/>
         </>}
 
         {phase === 'questions' && question && metadata && <>
           <View style={{ gap: 14 }}>
             <View style={[styles.between, { gap: 10 }]}><Text style={{ fontSize: 17, color: P.ink, fontWeight: '600' }}>Question {questionIndex + 1} <Text style={{ fontWeight: '400', color: P.muted }}>of {questions.length}</Text></Text><Text style={{ fontSize: 14, color: P.muted }}>{completedQuestions} answered</Text></View>
-            <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: questions.length, now: completedQuestions }} accessibilityLabel="Questions answered" style={{ height: 4, backgroundColor: P.line, overflow: 'hidden' }}><View style={{ height: 4, backgroundColor: P.green, width: `${questions.length ? completedQuestions / questions.length * 100 : 0}%` }}/></View>
+            <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: questions.length, now: completedQuestions }} accessibilityLabel="Questions answered" style={{ height: 12, borderRadius: 6, backgroundColor: C.sand, overflow: 'hidden' }}><View style={{ height: 12, borderRadius: 6, backgroundColor: C.green, width: `${questions.length ? completedQuestions / questions.length * 100 : 0}%` }}/></View>
           </View>
 
           {question.kind === 'phonics' && <>
             <View style={s.focusWord}>
               <Label style={{ color: P.muted, fontSize: 13 }}>FIND THIS WORD’S FAMILY</Label>
               <Text style={[s.display, { fontSize: narrow ? 74 : 90, lineHeight: narrow ? 88 : 104, textAlign: 'center' }]}>{question.word}</Text>
-              <View style={{ width: 48, height: 3, backgroundColor: P.gold }}/>
+              <View style={{ width: 56, height: 5, borderRadius: 3, backgroundColor: P.gold }}/>
               <Button label="Hear the word" quiet icon="volume" disabled={busy} onPress={() => say(question.word)}/>
             </View>
             <Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 36 }]}>{question.prompt}</Text>
@@ -275,8 +278,8 @@ export function PracticeScreen({ history = [], level, onClose, onComplete, speec
             <View style={s.example}><View style={[styles.between, { gap: 12 }]}><Label style={{ color: P.green, fontSize: 13 }}>YOUR SENTENCE CLUE</Label><IconButton name="volume" label="Hear the sentence clue" disabled={busy} onPress={() => say(question.prompt)} style={s.audioButton}/></View><Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 27 : 33, lineHeight: narrow ? 38 : 44 }]}>{question.prompt}</Text></View>
             <View style={{ gap: 13 }}>
               <View style={[styles.between, { gap: 10 }]}><Text style={{ fontSize: 17, fontWeight: '600', color: P.ink }}>Your sentence</Text><Text style={{ fontSize: 14, color: P.muted }}>{selectedWords.length} of {question.wordCount} words</Text></View>
-              <View style={{ minHeight: 126, borderRadius: 12, padding: 17, borderWidth: 1, borderColor: feedback === null ? '#AEBDB1' : feedback ? P.green : P.gold, borderStyle: feedback === null ? 'dashed' : 'solid', backgroundColor: P.white, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'center', gap: 9 }}>
-                {selectedWords.length === 0 ? <Text style={{ fontSize: 18, lineHeight: 28, color: P.muted, alignSelf: 'center' }}>Tap a word below to begin.</Text> : selectedWords.map((index, position) => <Pressable key={`${question.id}-${index}`} accessibilityRole="button" accessibilityLabel={`${question.words[index]}, word ${position + 1}. Tap to put it back.`} accessibilityState={{ disabled: feedback !== null }} disabled={feedback !== null} onPress={() => setSelectedWords((current) => current.filter((item) => item !== index))} style={({ pressed }) => [s.wordToken, { backgroundColor: P.sage, borderColor: '#C2D0C3', opacity: pressed ? .7 : 1 }]}><Text style={s.tokenText}>{question.words[index]}</Text></Pressable>)}
+              <View style={{ minHeight: 126, borderRadius: R.lg, padding: 16, borderWidth: 2, borderColor: feedback === null ? C.lineDark : feedback ? C.green : C.sunDark, borderStyle: feedback === null ? 'dashed' : 'solid', backgroundColor: P.white, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'center', gap: 9 }}>
+                {selectedWords.length === 0 ? <Text style={{ fontSize: 18, lineHeight: 28, color: P.muted, alignSelf: 'center' }}>Tap a word below to begin.</Text> : selectedWords.map((index, position) => <Pressable key={`${question.id}-${index}`} accessibilityRole="button" accessibilityLabel={`${question.words[index]}, word ${position + 1}. Tap to put it back.`} accessibilityState={{ disabled: feedback !== null }} disabled={feedback !== null} onPress={() => setSelectedWords((current) => current.filter((item) => item !== index))} style={({ pressed }) => [s.wordToken, { backgroundColor: P.sage, borderColor: C.mintDeep, opacity: pressed ? .7 : 1 }]}><Text style={s.tokenText}>{question.words[index]}</Text></Pressable>)}
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 5 }}>
                 <Button quiet label="Hear my sentence" icon="volume" disabled={selectedWords.length === 0 || busy} onPress={() => say(selectedWords.map((index) => question.words[index]).join(' '))} style={{ paddingHorizontal: 4 }}/>
@@ -288,7 +291,7 @@ export function PracticeScreen({ history = [], level, onClose, onComplete, speec
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>{question.words.map((word, index) => {
                 const used = selectedWords.includes(index);
                 const disabled = used || feedback !== null || selectedWords.length >= question.wordCount || busy;
-                return <Pressable key={`${question.id}-bank-${index}`} accessibilityRole="button" accessibilityLabel={`${word}${used ? ', already in your sentence' : ', add to your sentence'}`} accessibilityState={{ disabled }} disabled={disabled} onPress={() => addWord(index)} style={({ pressed }) => [s.wordToken, { opacity: used ? .35 : pressed ? .7 : 1, backgroundColor: P.white, borderColor: P.line }]}><Text style={s.tokenText}>{word}</Text></Pressable>;
+                return <Pressable key={`${question.id}-bank-${index}`} accessibilityRole="button" accessibilityLabel={`${word}${used ? ', already in your sentence' : ', add to your sentence'}`} accessibilityState={{ disabled }} disabled={disabled} onPress={() => addWord(index)} style={({ pressed }) => [s.wordToken, { opacity: used ? .35 : pressed ? .7 : 1, backgroundColor: P.white, borderColor: C.lineDark }]}><Text style={s.tokenText}>{word}</Text></Pressable>;
               })}</View>
               <Text style={{ fontSize: 16, lineHeight: 25, color: P.muted }}>One word is extra. You will not need it.</Text>
             </View>
@@ -305,54 +308,54 @@ export function PracticeScreen({ history = [], level, onClose, onComplete, speec
               const chosen = selectedOption === index;
               const right = feedback !== null && index === question.correctIndex;
               return <Pressable key={option} accessibilityRole="radio" accessibilityState={{ checked: chosen, disabled: feedback !== null || busy }} accessibilityLabel={option} disabled={feedback !== null || busy} onPress={() => chooseAnswer(index)} style={({ pressed }) => [s.choice, { padding: 20, minHeight: 78, gap: 16, borderColor: right ? P.green : chosen ? P.gold : P.line, backgroundColor: right ? P.sage : chosen ? P.warm : P.white, opacity: pressed ? .8 : 1 }]}>
-                <View style={{ width: 30, height: 30, borderRadius: 16, borderWidth: 1, borderColor: right ? P.green : '#AEBDB1', alignItems: 'center', justifyContent: 'center' }}>{right ? <Icon name="check" size={18} color={P.green}/> : <Text style={{ color: P.muted, fontWeight: '600', fontSize: 14 }}>{String.fromCharCode(65 + index)}</Text>}</View>
+                <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: right ? C.green : C.sand, alignItems: 'center', justifyContent: 'center' }}>{right ? <Icon name="check" size={18} color={C.white} weight={3}/> : <Text style={{ color: P.ink, fontWeight: '800', fontSize: 15 }}>{String.fromCharCode(65 + index)}</Text>}</View>
                 <Text style={{ flex: 1, fontSize: 19, lineHeight: 28, color: P.ink }}>{option}</Text>
               </Pressable>;
             })}</View>
           </>}
 
-          {feedback !== null && <View onLayout={(event) => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 18), animated: false })} style={s.feedback}>
-            <View accessibilityLiveRegion="polite" style={[styles.row, { gap: 12 }]}><View style={s.feedbackIcon}><Icon name={feedback ? 'check' : 'book'} color={P.green} size={23}/></View><Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 35, flex: 1 }]}>{feedback ? 'You worked it out.' : 'Let’s look at the clue.'}</Text></View>
-            {(question.kind === 'sentences' || !feedback) && <View style={{ gap: 8, paddingVertical: 12, borderBottomWidth: 1, borderColor: P.line }}><Label style={{ color: P.muted, fontSize: 13 }}>{question.kind === 'sentences' ? 'A SENTENCE THAT MATCHES' : 'CORRECT ANSWER'}</Label><Text style={{ fontSize: 22, lineHeight: 33, color: P.ink }}>{answerText(question)}</Text></View>}
+          {feedback !== null && <View onLayout={(event) => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 18), animated: false })} style={[s.feedback, { backgroundColor: feedback ? C.mint : C.sunTint }]}>
+            <View accessibilityLiveRegion="polite" style={[styles.row, { gap: 12 }]}><View style={s.feedbackIcon}><Icon name={feedback ? 'star' : 'book'} color={feedback ? C.green : C.sunInk} fill={feedback ? C.green : 'none'} size={23}/></View><Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 35, flex: 1 }]}>{feedback ? 'You worked it out.' : 'Let’s look at the clue.'}</Text></View>
+            {(question.kind === 'sentences' || !feedback) && <View style={{ gap: 6, padding: 14, borderRadius: R.md, backgroundColor: C.white }}><Label style={{ color: P.muted }}>{question.kind === 'sentences' ? 'A SENTENCE THAT MATCHES' : 'CORRECT ANSWER'}</Label><Text style={{ fontSize: 22, lineHeight: 33, color: P.ink }}>{answerText(question)}</Text></View>}
             <Body style={{ color: P.ink, fontSize: 18, lineHeight: 29 }}>{question.explanation}</Body>
             <Button label="Hear the explanation" quiet icon="volume" disabled={busy} onPress={() => say(`${answerText(question)}. ${question.explanation}`)} style={{ alignSelf: 'flex-start', paddingLeft: 0 }}/>
-            <Button label={questionIndex + 1 === questions.length ? 'See my practice' : 'Next question'} icon="chevron-right" onPress={() => void nextQuestion()} disabled={busy} style={{ minHeight: 54 }}/>
+            <Button label={questionIndex + 1 === questions.length ? 'See my practice' : 'Next question'} trailingIcon="chevron-right" onPress={() => void nextQuestion()} disabled={busy} style={{ minHeight: 54 }}/>
           </View>}
         </>}
 
         {phase === 'complete' && activity && metadata && <>
-          <View style={{ gap: 14, paddingTop: 8 }}><Label style={{ color: P.green, fontSize: 13, letterSpacing: 2 }}>PRACTICE COMPLETE</Label><Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 40 : 52, lineHeight: narrow ? 48 : 60 }]}>Another good{`\n`}moment of practice.</Text><Body style={{ fontSize: 18, lineHeight: 29, color: P.muted }}>You finished {metadata.title.toLowerCase()} and explored every explanation.</Body></View>
-          <View style={{ backgroundColor: P.green, borderRadius: 16, padding: narrow ? 25 : 32, gap: 24 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 22, flexWrap: 'wrap' }}><Text style={{ fontFamily: F.display, color: P.gold, fontSize: 70, lineHeight: 82 }}>{completedCorrect}<Text style={{ color: '#CBDAD0', fontSize: 34 }}> / {questions.length}</Text></Text><View style={{ paddingBottom: 12, flex: 1, minWidth: 150 }}><Text style={{ fontSize: 19, lineHeight: 29, color: P.white }}>Correct on{`\n`}your first try</Text></View></View>
-            <View style={{ height: 1, backgroundColor: '#416256' }}/>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>{answers.map((correct, index) => <View key={index} accessible accessibilityLabel={`Question ${index + 1}: ${correct ? 'correct on first try' : 'answer reviewed'}`} style={{ minWidth: 47, alignItems: 'center', gap: 9 }}><Text style={{ color: '#D4E1D7', fontSize: 13 }}>{index + 1}</Text><View style={{ height: 42, width: 42, borderRadius: 21, backgroundColor: correct ? P.white : '#36594C', alignItems: 'center', justifyContent: 'center' }}><Icon name={correct ? 'check' : 'book'} size={20} color={correct ? P.green : P.gold}/></View></View>)}</View>
-            <Text style={{ fontSize: 16, lineHeight: 26, color: '#E0E8E2' }}>Learning from a clue is part of practice, too.</Text>
+          <View style={{ gap: 14, paddingTop: 8 }}><Label>PRACTICE COMPLETE</Label><Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 40 : 52, lineHeight: narrow ? 48 : 60 }]}>Another good{`\n`}moment of practice.</Text><Body style={{ fontSize: 18, lineHeight: 29, color: P.muted }}>You finished {metadata.title.toLowerCase()} and explored every explanation.</Body></View>
+          <View style={{ backgroundColor: P.green, borderRadius: R.xl, padding: narrow ? 22 : 30, gap: 20 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 22, flexWrap: 'wrap' }}><Text style={{ fontFamily: F.display, fontWeight: '600', color: P.gold, fontSize: 66, lineHeight: 76 }}>{completedCorrect}<Text style={{ color: C.mintDeep, fontSize: 32 }}> / {questions.length}</Text></Text><View style={{ paddingBottom: 12, flex: 1, minWidth: 150 }}><Text style={{ fontSize: 19, lineHeight: 29, color: P.white }}>Correct on{`\n`}your first try</Text></View></View>
+            <View style={{ height: 1, backgroundColor: '#2F7556' }}/>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>{answers.map((correct, index) => <View key={index} accessible accessibilityLabel={`Question ${index + 1}: ${correct ? 'correct on first try' : 'answer reviewed'}`} style={{ minWidth: 47, alignItems: 'center', gap: 9 }}><Text style={{ color: '#E3F2E8', fontSize: 13, fontWeight: '700' }}>{index + 1}</Text><View style={{ height: 42, width: 42, borderRadius: 21, backgroundColor: correct ? P.gold : '#2A7455', alignItems: 'center', justifyContent: 'center' }}><Icon name={correct ? 'star' : 'book'} size={20} color={correct ? C.sunInk : P.white} fill={correct ? C.sunInk : 'none'}/></View></View>)}</View>
+            <Text style={{ fontSize: 15, lineHeight: 23, color: '#E3F2E8' }}>Learning from a clue is part of practice, too.</Text>
           </View>
-          <Button label="Choose another activity" icon="chevron-right" onPress={() => void leave(true)} disabled={busy} style={{ minHeight: 54 }}/>
+          <Button label="Choose another activity" trailingIcon="chevron-right" onPress={() => void leave(true)} disabled={busy} style={{ minHeight: 54 }}/>
           <View style={{ flexDirection: narrow ? 'column' : 'row', gap: 12 }}><Button secondary label="Try these questions again" icon="refresh" onPress={() => chooseActivity(activity)} disabled={busy} style={{ flex: 1 }}/><Button quiet label="Back to reading" onPress={() => void leave(false)} disabled={busy} style={{ flex: 1 }}/></View>
         </>}
         {playbackError !== '' && <Text accessibilityLiveRegion="polite" style={{ fontSize: 16, lineHeight: 26, color: P.ink }}>{playbackError} You can keep practicing without audio.</Text>}
       </View>
     </ScrollView>
-    {voice.speaking && <View style={{ backgroundColor: P.white, borderTopWidth: 1, borderColor: P.line, paddingHorizontal: narrow ? 16 : 38, paddingVertical: 11 }}><View accessibilityLiveRegion="polite" style={[styles.between, { maxWidth: 740, width: '100%', alignSelf: 'center', gap: 14 }]}><View style={[styles.row, { gap: 11, flex: 1 }]}><Icon name="volume" color={P.green} size={21}/><Text style={{ fontSize: 16, lineHeight: 25, color: P.green, flex: 1 }}>Voice help is playing</Text></View><Button quiet label="Stop" icon="pause" onPress={() => void voice.stop()} style={{ minHeight: 48, paddingHorizontal: 13 }}/></View></View>}
+    {voice.speaking && <View style={{ backgroundColor: P.white, borderTopWidth: 1, borderColor: P.line, paddingHorizontal: narrow ? 16 : 38, paddingVertical: 8 }}><View accessibilityLiveRegion="polite" style={[styles.between, { maxWidth: 740, width: '100%', alignSelf: 'center', gap: 14 }]}><View style={[styles.row, { gap: 11, flex: 1 }]}><Icon name="volume" color={P.green} size={21}/><Text style={{ fontSize: 16, lineHeight: 25, color: P.green, flex: 1 }}>Voice help is playing</Text></View><Button quiet label="Stop" icon="pause" onPress={() => void voice.stop()} style={{ minHeight: 48, paddingHorizontal: 13 }}/></View></View>}
   </View>;
 }
 
 const s = StyleSheet.create({
-  display: { fontFamily: F.display, fontWeight: '400', color: P.ink, letterSpacing: -.5 },
-  header: { backgroundColor: P.paper, borderBottomWidth: 1, borderColor: P.line, paddingHorizontal: 22, paddingVertical: 13 },
-  activityMark: { backgroundColor: P.white, borderWidth: 1, borderColor: P.line, borderRadius: 6, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  markLetters: { fontFamily: F.display, color: P.green, letterSpacing: -1 },
-  activityRow: { minHeight: 124, paddingVertical: 16, borderBottomWidth: 1, borderColor: P.line, flexDirection: 'row', alignItems: 'center' },
-  rowArrow: { width: 46, height: 46, borderRadius: 23, borderWidth: 1, borderColor: P.line, alignItems: 'center', justifyContent: 'center' },
-  collection: { backgroundColor: P.green, borderRadius: 16, padding: 26, gap: 14 },
-  example: { padding: 25, backgroundColor: P.white, borderTopWidth: 1, borderBottomWidth: 1, borderColor: P.line, gap: 19 },
-  audioButton: { borderRadius: 24, backgroundColor: P.white, borderColor: P.line, width: 48, height: 48 },
-  instructions: { fontSize: 18, lineHeight: 29, color: P.muted },
-  focusWord: { paddingHorizontal: 22, paddingVertical: 23, alignItems: 'center', backgroundColor: P.white, borderTopWidth: 1, borderBottomWidth: 1, borderColor: P.line, gap: 10 },
-  choice: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 12, overflow: 'hidden' },
-  wordToken: { paddingHorizontal: 17, paddingVertical: 13, minHeight: 54, borderRadius: 8, borderWidth: 1, borderBottomWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  tokenText: { fontSize: 21, lineHeight: 28, color: P.ink },
-  feedback: { paddingTop: 25, borderTopWidth: 2, borderColor: P.gold, gap: 18, marginTop: 8 },
-  feedbackIcon: { width: 43, height: 43, borderRadius: 22, backgroundColor: P.sage, alignItems: 'center', justifyContent: 'center' },
+  display: { fontFamily: F.display, fontWeight: '400', color: P.ink },
+  header: { backgroundColor: P.paper, borderBottomWidth: 1, borderColor: P.line, paddingHorizontal: 18, paddingVertical: 10 },
+  activityMark: { borderRadius: 18, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  markLetters: { fontFamily: F.display, fontWeight: '600' },
+  activityRow: { padding: 12, paddingRight: 14, borderRadius: R.lg, borderWidth: 1, borderColor: P.line, flexDirection: 'row', alignItems: 'center', boxShadow: shadow.card },
+  rowArrow: { width: 40, height: 40, borderRadius: 20, backgroundColor: P.sage, alignItems: 'center', justifyContent: 'center' },
+  collection: { backgroundColor: P.green, borderRadius: R.xl, padding: 24, gap: 10 },
+  example: { padding: 22, backgroundColor: P.white, borderRadius: R.lg, borderWidth: 1, borderColor: P.line, gap: 16, boxShadow: shadow.card },
+  audioButton: { borderRadius: 24, backgroundColor: P.sage, borderWidth: 0, width: 48, height: 48 },
+  instructions: { fontSize: 17, lineHeight: 27, color: P.muted },
+  focusWord: { paddingHorizontal: 22, paddingVertical: 22, alignItems: 'center', backgroundColor: P.white, borderRadius: R.xl, borderWidth: 1, borderColor: P.line, gap: 8, boxShadow: shadow.card },
+  choice: { flexDirection: 'row', alignItems: 'center', borderWidth: 2, borderRadius: 18, overflow: 'hidden' },
+  wordToken: { paddingHorizontal: 17, paddingVertical: 11, minHeight: 54, borderRadius: 14, borderWidth: 1.5, borderBottomWidth: 4, alignItems: 'center', justifyContent: 'center' },
+  tokenText: { fontSize: 21, lineHeight: 28, fontWeight: '700', color: P.ink },
+  feedback: { padding: 20, borderRadius: R.lg, gap: 14, marginTop: 4 },
+  feedbackIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: P.white, alignItems: 'center', justifyContent: 'center' },
 });

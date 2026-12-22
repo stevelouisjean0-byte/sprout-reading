@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Crypto from 'expo-crypto';
 import { Icon } from './Artwork';
-import { Button, C, F, IconButton } from './ui';
+import { Button, C, F, R, IconButton, Text } from './ui';
 
 type Lock = { salt: string; hash: string };
 type Props = { lock?: Lock; onSetup: (lock: Lock) => void; onUnlock: () => void; onCancel: () => void };
@@ -127,7 +127,7 @@ export function ParentGate({ lock, onSetup, onUnlock, onCancel }: Props) {
               </View>}
               {(error !== '' || remaining > 0) && <View style={g.notice}><Text accessibilityLiveRegion="polite" style={g.noticeText}>{remaining > 0 ? 'Please wait ' + remaining + ' seconds before trying again.' : error}</Text></View>}
               <View style={{ gap: 5 }}><Button label={busy ? (setup ? 'Setting PIN…' : 'Checking PIN…') : setup ? 'Set PIN and continue' : 'Open parent area'} icon="lock"
-                disabled={disabled || !validPin(pin) || (setup && !validPin(confirmation))} onPress={() => void submit()} style={{ borderRadius: 9 }}/>
+                disabled={disabled || !validPin(pin) || (setup && !validPin(confirmation))} onPress={() => void submit()}/>
                 <Button quiet label="Back to reading" onPress={cancel}/></View>
               <Text style={g.footer}>This device PIN is not a parent account.</Text>
             </View>
@@ -140,19 +140,19 @@ export function ParentGate({ lock, onSetup, onUnlock, onCancel }: Props) {
 const g = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(11,30,24,.42)' },
   scroll: { flexGrow: 1, justifyContent: 'center', padding: 20 },
-  panel: { width: '100%', maxWidth: 440, alignSelf: 'center', borderRadius: 18, backgroundColor: C.white, overflow: 'hidden', borderWidth: 1, borderColor: C.line },
+  panel: { width: '100%', maxWidth: 440, alignSelf: 'center', borderRadius: R.xl, backgroundColor: C.white, overflow: 'hidden', borderWidth: 1, borderColor: C.line },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 26, paddingRight: 14, paddingVertical: 12, borderBottomWidth: 1, borderColor: C.line },
   headerLabel: { flexDirection: 'row', alignItems: 'center', gap: 9 },
-  overline: { fontFamily: F.ui, fontSize: 14, lineHeight: 21, color: C.muted, fontWeight: '500' },
-  close: { width: 44, height: 44, borderWidth: 0, borderRadius: 8, backgroundColor: 'transparent' },
+  overline: { fontFamily: F.ui, fontSize: 14, lineHeight: 21, color: C.green, fontWeight: '800' },
+  close: { width: 44, height: 44, borderWidth: 0, borderRadius: 22, backgroundColor: C.sand },
   content: { paddingHorizontal: 26, paddingTop: 29, paddingBottom: 23, gap: 25 },
-  title: { fontFamily: F.display, fontSize: 33, lineHeight: 40, fontWeight: '400', letterSpacing: -0.65, color: C.ink },
+  title: { fontFamily: F.display, fontSize: 28, lineHeight: 35, fontWeight: '400', color: C.ink },
   description: { fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: C.muted },
   field: { gap: 10 },
-  label: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, fontWeight: '600', color: C.ink },
-  input: { minHeight: 64, borderRadius: 8, borderWidth: 1, borderColor: C.line, backgroundColor: C.paper, paddingHorizontal: 18, paddingVertical: 14, fontFamily: F.ui, fontSize: 25, letterSpacing: 12, textAlign: 'center', color: C.ink },
+  label: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, fontWeight: '800', color: C.ink },
+  input: { minHeight: 64, borderRadius: R.md, borderWidth: 1.5, borderColor: C.line, backgroundColor: C.paper, paddingHorizontal: 18, paddingVertical: 14, fontFamily: F.ui, fontSize: 25, letterSpacing: 12, textAlign: 'center', color: C.ink },
   caption: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted },
-  notice: { borderLeftWidth: 3, borderLeftColor: '#B9734D', backgroundColor: C.peach, padding: 13, borderRadius: 5 },
-  noticeText: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: '#86472D' },
+  notice: { backgroundColor: C.coralTint, padding: 14, borderRadius: R.md },
+  noticeText: { fontFamily: F.ui, fontSize: 15, lineHeight: 23, fontWeight: '700', color: C.coralInk },
   footer: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted, paddingTop: 17, borderTopWidth: 1, borderColor: C.line },
 });
