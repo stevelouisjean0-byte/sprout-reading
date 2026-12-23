@@ -27,6 +27,7 @@ import {Garden} from './src/Garden';
 import {garden,type Topic} from './src/growth';
 import {PracticeScreen} from './src/PracticeScreen';
 import {CustomStoryEditor} from './src/CustomStoryEditor';
+import {emptyShelf,shelfStories,shelves,type Shelf} from './src/shelves';
 import {buildLearningPlan,getWeeklySummary} from './src/learning-plan';
 import {practiceActivities,type PracticeActivity,type PracticeResult as ActivityResult} from './src/phonics-content';
 
@@ -60,7 +61,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const [initialActivity,setInitialActivity]=useState<PracticeActivity|undefined>();
   const [workshop,setWorkshop]=useState<Topic|undefined>();
   const [practiceActive,setPracticeActive]=useState(false);
-  const [shelf,setShelf]=useState<'All'|'Unread'|'Favorites'>('All');
+  const [shelf,setShelf]=useState<Shelf>('All');
   const [genre,setGenre]=useState<'All'|'Fiction'|'Nonfiction'>('All');
   const [region,setRegion]=useState('Everywhere');
   const [shortOnly,setShortOnly]=useState(false);
@@ -136,7 +137,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   };
   const updateReader=(id:string,change:(r:Reader)=>Partial<Reader>)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===id?{...r,...change(r)}:r)}));
   const saveBookmark=(page:number,seconds:number,sentence:number)=>setData(d=>({...d,bookmarks:[...d.bookmarks.filter(b=>b.readerId!==reader.id),{readerId:reader.id,storyId:story!.id,page,seconds,sentence}]}));
-  const visibleStories=stories.filter(s=>(!shortOnly||s.wordCount<=100)&&(filter==='All'||s.level===filter)&&(shelf==='All'||(shelf==='Unread'?!completed.has(s.id):favorites.has(s.id)))&&(genre==='All'||s.genre===genre)&&(region==='Everywhere'||s.region===region)&&storyMatches(s,search));
+  const visibleStories=shelfStories(stories,shelf,sessions,favorites).filter(s=>(!shortOnly||s.wordCount<=100)&&(filter==='All'||s.level===filter)&&(genre==='All'||s.genre===genre)&&(region==='Everywhere'||s.region===region)&&storyMatches(s,search));
   const filtering=shortOnly||!!search.trim()||filter!=='All'||region!=='Everywhere'||genre!=='All';
   const pageCount=Math.max(1,Math.ceil(visibleStories.length/12));
   const safePage=Math.min(libraryPage,pageCount-1);
@@ -315,7 +316,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                   {search!==''&&<IconButton name="close" label="Clear story search" onPress={()=>setSearch('')} style={{width:44,height:44,borderWidth:0,backgroundColor:'transparent'}}/>}
                   <Pressable accessibilityRole="button" accessibilityLabel="Filter stories" accessibilityState={{expanded:filtersOpen}} onPress={()=>setFiltersOpen(x=>!x)} style={({pressed})=>({width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:14,backgroundColor:filtersOpen?C.green:C.mint,opacity:pressed?.7:1})}><Icon name="filter" size={21} color={filtersOpen?C.white:C.greenDark} weight={2.3}/></Pressable>
                 </View>
-                <ShelfTabs items={[{id:'All',label:'All stories'},{id:'Favorites',label:'Favorites'},{id:'Unread',label:'Unread'}]} value={shelf} onChange={setShelf}/>
+                <ShelfTabs items={shelves.map(id=>({id,label:id}))} value={shelf} onChange={setShelf}/>
                 <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['All','Starting','Growing','Stretching'] as const).map(l=><Chip key={l} label={l==='All'?'All levels':l} dot={l==='All'?undefined:LEVEL[l].dot} selected={filter===l} onPress={()=>setFilter(l)}/>)}</View>
                 <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
                   <Chip label="100 words or fewer" selected={shortOnly} onPress={()=>setShortOnly(v=>!v)}/>
@@ -327,7 +328,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                 </View>}
                 <View style={[styles.between,{gap:12}]}><Text accessibilityLiveRegion="polite" style={[styles.small,{flex:1,fontWeight:'700'}]}>{visibleStories.length} {visibleStories.length===1?'story':'stories'}{region!=='Everywhere'?' · '+region:''}{genre!=='All'?' · '+genre:''}</Text>{(filtering||shelf!=='All')&&<TextLink label="Reset filters" onPress={()=>resetLibrary(true)}/>}</View>
               </View>
-              {visibleStories.length===0?<Empty title={filtering?'No stories match.':'No stories on this shelf yet.'} text={shelf==='Favorites'&&!filtering?'Save a story with the heart to keep it here.':'Try a different search or clear a filter.'}><Button secondary label="Show all stories" onPress={()=>resetLibrary(true)}/></Empty>
+              {visibleStories.length===0?<Empty {...emptyShelf[filtering?'All':shelf]}><Button secondary label="Show all stories" onPress={()=>resetLibrary(true)}/></Empty>
                 :<View style={{flexDirection:'row',flexWrap:'wrap',columnGap:gap,rowGap:26}}>{pageStories.map(s=>renderBook(s,bookWidth))}</View>}
               {visibleStories.length>12&&<View style={{gap:12,paddingTop:8}}>
                 <Text style={[styles.small,{textAlign:'center',fontWeight:'700'}]}>Page {safePage+1} of {pageCount}</Text>
