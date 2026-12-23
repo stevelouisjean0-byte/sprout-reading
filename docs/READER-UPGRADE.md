@@ -147,6 +147,7 @@ The word lists are in `src/sight-sets.ts` and the listening rule is in `src/sigh
 - Weeks start on Sunday. A week or month still in progress is compared with the matching days before it, never with a whole one.
 - One day shows a goal meter, because a chart with one bar says less. Up to 31 days show daily bars. Longer spans show weeks, then months.
 - Sprout keeps only the newest worksheet note for each pattern, and the report says so.
+- With large text the chart makes room for its labels, and the report's tables become short lists.
 
 The old summary also counted practice rounds and saved words. Those stay in **Skills to practice** and in the reader's own collection.
 
