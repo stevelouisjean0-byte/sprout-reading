@@ -66,6 +66,7 @@ export function Icon({ name, size = 22, color = '#145A3D', fill = 'none', weight
     case 'star': paths = <Path d="M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.3L6.4 20.2L7.5 14L3 9.6L9.2 8.7Z" />; break;
     case 'mic': paths = <><Rect x="9" y="2" width="6" height="13" rx="3" /><Path d="M5 10V12A7 7 0 0 0 19 12V10M12 19V22M8 22H16" /></>; break;
     case 'volume': paths = <><Path d="M3 9H7L12 5V19L7 15H3ZM16 8A6 6 0 0 1 16 16M19 5A10 10 0 0 1 19 19" /></>; break;
+    case 'mute': paths = <><Path d="M3 9H7L12 5V19L7 15H3ZM16 8A6 6 0 0 1 16 16M4 3L21 21" /></>; break;
     case 'chevron-left': paths = <Path d="M15 5L8 12L15 19" />; break;
     case 'chevron-right': paths = <Path d="M9 5L16 12L9 19" />; break;
     case 'close': paths = <Path d="M6 6L18 18M18 6L6 18" />; break;
