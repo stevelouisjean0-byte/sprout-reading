@@ -20,9 +20,11 @@ export function recordedWord(word: string, storyId?: string): Clip | undefined {
   const key = plain(word);
   if (!key) return;
   const single = words.get(key) ?? (word.length > 1 ? index.get(compact(word)) : undefined);
-  if (single) return single;
   const asset = storyId && STORY_NARRATION[storyId];
-  if (asset) return findRange(asset, word);
+  if (single && !asset) return single;
+  const inStory = asset ? findRange(asset, word) : undefined;
+  // A downloaded story can still say its own words without internet.
+  return single ? { ...single, ...(inStory ? { fallback: { ...inStory, cues: undefined } } : {}) } : inStory;
 }
 
 export function recordedPrompt(text: string | string[]): Clip[] {

@@ -175,7 +175,10 @@ export function playClips(clips: Clip[], rate: number, events: SoundEvents, play
         if (!res.ok || res.headers.get('content-type')?.includes('text/html')) throw Error('audio');
         buffer = await audio.decodeAudioData(await res.arrayBuffer());
       } catch {
-        if (!delayed && !stopped) media(clip);
+        if (delayed || stopped) return;
+        clearTimeout(timeout);
+        if (clip.fallback) void start(clip.fallback).catch(fail);
+        else media(clip);
         return;
       }
       if (stopped || delayed) return;
