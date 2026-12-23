@@ -26,7 +26,7 @@ One download holds the cover, the narration and the recorded questions, about 2 
 - When a new version starts, the older saved copy is deleted before anything else, so an old version never meets a newer save. A copy that was cut short is never opened.
 - Publishing the two lines at the top of `sw.js` switches it off for everyone.
 
-**Before release:** the website's support page says the web version needs the internet. It needs new wording if this ships. Test on the real Cloudflare address, a managed Chromebook and Safari. Safari can clear a site's saved files after seven days without a visit.
+**Before release:** the website's home page says the browser version needs an internet connection. [Website wording](#website-wording-to-change-before-release) lists this and the other lines. Test on the real Cloudflare address, a managed Chromebook and Safari. Safari can clear a site's saved files after seven days without a visit.
 
 **For the social-emotional story pack:** its 385 MB is too large to build into a phone app. Phone downloads would need a place to host those files, which does not exist yet.
 
@@ -185,3 +185,17 @@ The two saved fields, `sentence` and `own`, went through types, `validateAppData
 The labels are in `src/reader-profile.ts`. A test checks that they match the labels on stories.
 
 [Cards](screenshots/profile-cards-390.jpg) · [Dashboard](screenshots/profile-parent-390.jpg) · [Desktop size](screenshots/profile-cards-1366.jpg)
+
+## Website wording to change before release
+
+These pull requests do not touch the website. Its pages describe earlier builds, so these lines need new wording when this work ships.
+
+| Page | What it says now | What will be true |
+| --- | --- | --- |
+| Home | The browser version needs an internet connection | Stories a family downloads open without one |
+| Home, Privacy, Support | One listening switch covers every reader on the device, and speech may be processed online | That is still true for **Listening practice**. **Reading out loud** is a second switch, set for each reader. It listens only on devices that recognize speech without sending audio away |
+| Privacy | The app records only that listening was used | Read With Me also keeps words to visit again, each with its page and a reason. It keeps no audio and no record of what was said |
+| Privacy | The list of what the app stores | Add the grade a grown-up chose, stars, finished sight-word sets, words to visit again, the sentence with a saved word, and downloaded stories in a browser |
+| Support | Family settings shows the reading week | It shows any dates a grown-up picks, with a report to print or share |
+
+The privacy page is a draft that still needs a legal review. This table is a list of facts for that review, not legal wording.
