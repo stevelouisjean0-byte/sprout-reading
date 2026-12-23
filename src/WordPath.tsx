@@ -3,7 +3,8 @@ import { AppState, View, ScrollView, Pressable, Platform } from 'react-native';
 import { Body, Button, C, F, Heading, IconButton, Label, Text, R } from './ui';
 import { coachFor } from './coach';
 import { CoachBubble } from './CoachBubble';
-import { useReadingVoice } from './useReadingVoice';
+import { useOpeningLine, useReadingVoice } from './useReadingVoice';
+import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import { paperLink } from './daily-reading';
 import { createWordClock } from './word-clock';
 import type { PracticeResult, Reader } from './types';
@@ -237,6 +238,7 @@ export function WordPath({
   const [built, build] = useState(false);
   const [show, showWord] = useState(false);
   const [es, spanish] = useState(!!reader.spanish);
+  const [tries, setTries] = useState(noTries<number>);
   const answered = useRef(false);
   const d = finished?.draft ?? reader.path ?? beginLesson(plan.next.lesson.id, plan.next.form);
   const l = lessons.find((x) => x.id === d.unit)!;
@@ -263,6 +265,7 @@ export function WordPath({
     setHint('');
     showWord(false);
     build(false);
+    setTries(noTries<number>());
   }
   function advance(newDraft: Draft) {
     restart();
@@ -294,8 +297,12 @@ export function WordPath({
       showWord(true);
     }
   }
-  function complete(choice: number) {
-    if (answered.current) return;
+  /** The first choice is the one that is saved. The lesson ends once the clue is found. */
+  function complete(tapped: number) {
+    const next = tryAnswer(tries, tapped, 0);
+    if (answered.current || next === tries) return;
+    if (!next.found) { setTries(next); return; }
+    const choice = next.first ?? 0;
     answered.current = true;
     clock?.({ finished: true });
     restart();
@@ -317,6 +324,8 @@ export function WordPath({
   }
   const index = ['model', 'build', 'spell', 'read'].indexOf(step);
   const directions = es ? esp[step] : instructions[step];
+  const help = helpFor(tries);
+  useOpeningLine(voice, key + tries.missed.length, tries.missed.length ? scene.passage : step === 'read' || es ? instructions[step] : [instructions[step], word], rate, !finished && !browse && !(daily?.paused ?? false));
   return (
     <View style={{ flex: 1, backgroundColor: C.paper }}>
       <View
@@ -547,9 +556,24 @@ export function WordPath({
                       label="Hear the question"
                       onPress={() => void voice.speak([scene.question, ...order.map((i) => scene.choices[i])], rate)}
                     />
-                    {order.map((i) => (
-                      <Button key={i} secondary label={scene.choices[i]} onPress={() => complete(i)} />
-                    ))}
+                    {(help === 'clue' || help === 'show') && (
+                      <Text accessibilityLiveRegion="polite" style={{ fontSize: 18, lineHeight: 26, fontWeight: '700', color: C.greenDark }}>
+                        {help === 'clue' ? 'Try again. Listen to the story once more.' : againLines.tap(scene.choices[0])}
+                      </Text>
+                    )}
+                    {order.map((i) => {
+                      const tried = tries.missed.includes(i);
+                      return (
+                        <Button
+                          key={i}
+                          secondary={help !== 'show' || i !== 0}
+                          disabled={tried}
+                          label={scene.choices[i]}
+                          accessibilityLabel={scene.choices[i] + (tried ? ', ' + againLines.tried.toLowerCase() : '')}
+                          onPress={() => complete(i)}
+                        />
+                      );
+                    })}
                   </>
                 ) : (
                   <>

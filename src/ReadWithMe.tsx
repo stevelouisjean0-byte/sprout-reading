@@ -8,10 +8,15 @@ import { F, R, Text } from './ui';
 type Palette = ReturnType<typeof readerPalette>;
 export type Turn = 'sprout' | 'reader';
 
-/** Who reads now. Choosing "I read" mutes Sprout, and choosing "Sprout reads" closes the microphone. */
-export function TurnSwitch({ turn, change, palette, disabled }: { turn: Turn; change: (turn: Turn) => void; palette: Palette; disabled: boolean }) {
+/**
+ * Who reads now. It moves by itself: Sprout reads the page, then it is the reader's turn. "I read" skips to the reader's
+ * turn on every page. "Sprout reads" plays the page again.
+ */
+export function TurnSwitch({ turn, change, palette, disabled, listens }: { turn: Turn; change: (turn: Turn) => void; palette: Palette; disabled: boolean;
+  /** The microphone follows along. Without it, "I read" is quiet reading. */
+  listens: boolean }) {
   return <View accessibilityRole="radiogroup" accessibilityLabel="Who reads" style={{ flexDirection: 'row', gap: 3, padding: 3, borderRadius: R.md + 3, backgroundColor: palette.soft }}>
-    {([['sprout', 'Sprout reads', turn === 'sprout' ? 'volume' : 'mute'], ['reader', 'I read', 'mic']] as const).map(([value, label, icon]) => {
+    {([['sprout', 'Sprout reads', turn === 'sprout' ? 'volume' : 'mute'], ['reader', 'I read', listens ? 'mic' : 'book']] as const).map(([value, label, icon]) => {
       const chosen = turn === value;
       return <Pressable key={value} accessibilityRole="radio" accessibilityLabel={label} aria-checked={chosen} accessibilityState={{ checked: chosen, disabled }} disabled={disabled} onPress={() => { if (!chosen) change(value); }}
         style={({ pressed }) => ({ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, minHeight: 44, paddingHorizontal: 8, borderRadius: R.md, borderWidth: 1.5, borderColor: chosen ? palette.accent : 'transparent', backgroundColor: chosen ? palette.surface : 'transparent', opacity: pressed ? .7 : 1 })}>

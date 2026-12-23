@@ -62,7 +62,7 @@ test('round starts, sentence clues and word lessons can be heard', () => {
 test('the owner’s list holds exactly the directions that have no recording', () => {
   const list = [...read('docs/COACH-LINES.md').matchAll(/^\| ([^|]+) \| (?:Milo|Luna|Bibi) \|/gm)].map(match => match[1]);
   assert.deepEqual(list.sort(), Object.values(coachLines).filter(line => !recorded(line)).sort());
-  assert.match(read('src/CoachBubble.tsx'), /voice && recorded && <Pressable/);
+  assert.match(read('src/CoachBubble.tsx'), /voice && recorded\.length > 0 && <Pressable/);
 });
 
 test('the plant stays in the garden and never coaches', () => {

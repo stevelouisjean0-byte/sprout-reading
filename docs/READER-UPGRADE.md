@@ -106,7 +106,7 @@ The speaker plays only recordings with the same words as the bubble. Every quest
 ## 7. Say sight words
 
 **Already here:** the Sight words game, where a child finds the missing word in a sentence. It has no microphone and is unchanged.
-**Enhanced:** the grown-up switch from Read With Me is now **Reading out loud**, one choice for both. It works in the browser too, where the microphone stays off.
+**Enhanced:** the grown-up switch from Read With Me is now **Reading out loud**, one choice for both. It starts on. It works in the browser too, where the microphone stays off.
 **New:** **Say sight words** on Practice. It shows five large words, one at a time, with a matches counter and a progress bar.
 
 | Moment | What the child sees |
@@ -202,7 +202,7 @@ These pull requests do not touch the website. Its pages describe earlier builds,
 | Page | What it says now | What will be true |
 | --- | --- | --- |
 | Home | The browser version needs an internet connection | Stories a family downloads open without one |
-| Home, Privacy, Support | One listening switch covers every reader on the device, and speech may be processed online | **Reading out loud** is a choice for each reader, approved with the PIN. Where a device can recognize speech by itself, nothing is sent away. Only a device that cannot do that keeps **Listening practice** for every reader, where speech may be processed online |
+| Home, Privacy, Support | One listening switch covers every reader on the device, and speech may be processed online | **Reading out loud** is on for every reader from the first story, with no PIN. The device asks its own microphone question once, and a grown-up can turn it off for one reader. Where a device can recognize speech by itself, nothing is sent away. Only a device that cannot do that keeps **Listen to me**, where speech may be processed online after a grown-up agrees |
 | Privacy | The app records only that listening was used | Read With Me also keeps words to visit again, each with its page and a reason. It keeps no audio and no record of what was said |
 | Privacy | The list of what the app stores | Add the grade a grown-up chose, stars, finished sight-word sets, words to visit again, the sentence with a saved word, and downloaded stories in a browser |
 | Support | Family settings shows the reading week | It shows any dates a grown-up picks, with a report to print or share |

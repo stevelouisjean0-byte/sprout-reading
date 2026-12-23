@@ -1,4 +1,4 @@
-import { coachLines } from './coach.ts';
+import { coachLines, roundLines } from './coach.ts';
 import { quizLine } from './word-bank.ts';
 import type { Level, PracticeResult, SavedWord, Session, Story } from './types';
 
@@ -266,6 +266,13 @@ export function activities(topic: Topic, saved: SavedWord[] = [], random = Math.
       count: topic === 'tens' ? answer : undefined,
     };
   });
+}
+
+/** Help after one miss. It leaves the answer for the child to find. */
+export function firstClue({ book, own, clue, display, prompt }: Challenge) {
+  if (book) return display.startsWith('_') ? 'Listen for the first sound.' : 'Listen for the sound in the middle.';
+  if (own || prompt === roundLines.review) return 'Read the line again. Try each word in the blank.';
+  return clue.replace(/ to (?:make|reach) \d+\.$/u, '.').replace(/ The next number is \d+\.$/u, '');
 }
 
 export function selectRound(pool: Challenge[], history: PracticeResult[], topic: Topic, start?: string) {

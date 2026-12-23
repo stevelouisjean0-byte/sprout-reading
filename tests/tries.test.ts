@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { againLines, helpFor, noTries, tryAnswer } from '../src/tries.ts';
+
+const read = (file: string) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+
+test('a question opens the way forward only when its right answer is chosen', () => {
+  let tries = noTries<number>();
+  assert.equal(helpFor(tries), 'ask');
+  tries = tryAnswer(tries, 2, 0);
+  assert.equal(helpFor(tries), 'clue', 'one miss brings a clue, not the answer');
+  assert.deepEqual(tryAnswer(tries, 2, 0), tries, 'the same choice again changes nothing');
+  tries = tryAnswer(tries, 1, 0);
+  assert.equal(helpFor(tries), 'show');
+  assert.equal(tries.found, false, 'seeing the answer is not enough');
+  for (let i = 3; i < 12; i++) tries = tryAnswer(tries, i, 0);
+  assert.equal(tries.found, false, 'tries never run out');
+  tries = tryAnswer(tries, 0, 0);
+  assert.equal(helpFor(tries), 'found');
+  assert.equal(tries.first, 2, 'the first try is the one that is kept');
+  assert.equal(tryAnswer(tries, 1, 0), tries, 'nothing after the answer changes it');
+  assert.equal(tryAnswer(noTries<number>(), 0, 0).first, 0);
+  assert.equal(tryAnswer(tryAnswer(noTries<string>(), '', 'a'), 'a', 'a').first, '', 'an empty first try still counts as the first');
+});
+
+test('trying again is said kindly', () => {
+  const words = [againLines.clue, againLines.show, againLines.tried, againLines.tap('A hard piece of stone.')].join(' ');
+  assert.doesNotMatch(words, /wrong|incorrect|fail|mistake|missed|oops|sorry|bad/i);
+  assert.equal(againLines.tap('A hard piece of stone.'), 'Here is the answer: A hard piece of stone. Tap it to keep going.');
+});

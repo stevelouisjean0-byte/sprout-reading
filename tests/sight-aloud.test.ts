@@ -113,7 +113,7 @@ test('sight sets change no plan, week, garden or question score', () => {
 test('the game offers equal choices, opens no microphone by itself and shows no score', () => {
   const screen = read('src/SightAloud.tsx'), app = read('App.tsx');
   assert.match(app, /aloud&&<SightAloudCard/);
-  assert.match(app, /const aloud=readsAloud\(reader,data\.settings\);/);
+  assert.match(app, /const aloud=readsAloud\(reader\);/);
   assert.equal(screen.match(/voice\.start\(/g)?.length, 1);
   assert.match(screen, /listeningAllowed\(Platform\.OS\) && listensOnDevice\(\)/);
   const visible = [...screen.matchAll(/>([^<>{}]+)<|'([^'\n]{8,})'|"([^"\n]{8,})"/g)].map(match => match[1] ?? match[2] ?? match[3]).join(' ');

@@ -44,3 +44,17 @@ export function gameLine(game: 'alphabet' | 'counting' | 'sight' | 'builder', { 
   if (game === 'sight') return { text: example, spoken: word + '. ' + example, mark: word };
   return { text: hint, spoken: [word, hint, example] };
 }
+
+/**
+ * After one miss the coach helps without giving the answer away. `spoken` is always a line that already has a
+ * recording, so a card never goes quiet when a child needs help.
+ */
+export function clueLine(game: 'alphabet' | 'counting' | 'sight' | 'builder', { word, hint, example }: Card, harder = false):
+{ text: string; spoken: string | string[] } {
+  if (game === 'counting') return { text: 'Try again. Tap each star once.', spoken: 'How many stars? Tap each star once.' };
+  if (game === 'alphabet') return { text: 'Try again. ' + hint, spoken: hint };
+  if (game === 'sight') return { text: 'Try again. Listen for the missing word.', spoken: example };
+  if (!harder) return { text: 'Try again. Listen to the word in its story.', spoken: [word, example] };
+  const blank = example.replace(new RegExp('\\b' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'iu'), '____');
+  return { text: blank === example ? 'Try again. Listen to the meaning.' : 'Try again. ' + blank, spoken: hint };
+}

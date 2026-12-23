@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Icon } from './Artwork';
+import type { Clip } from './audio-plan';
 import type { Coach } from './coach';
 import { recordedPrompt } from './spoken-library';
 import { C, F, R, Text } from './ui';
@@ -16,7 +17,7 @@ export function CoachFace({ coach, size = 72 }: { coach: Coach; size?: number })
     style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 3, borderColor: C.white, backgroundColor: C.skyTint }}/>;
 }
 
-type Voice = { speaking: boolean; speak: (text: string | string[], rate?: number, language?: string) => unknown; stop: () => unknown };
+type Voice = { speaking: boolean; now?: Clip; speak: (text: string | string[], rate?: number, language?: string) => unknown; stop: () => unknown };
 type Props = {
   coach: Coach; text: string; voice?: Voice; rate?: number;
   /** What the speaker plays. It is the text itself unless a word or sentence is added to it. */
@@ -30,11 +31,9 @@ export function CoachBubble({ coach, text, voice, rate, spoken = text, mark, lan
   const { width, fontScale } = useWindowDimensions();
   const small = width < 360 || fontScale > 1.3;
   const line = JSON.stringify(spoken);
-  const recorded = useMemo(() => recordedPrompt(JSON.parse(line)).length > 0, [line]);
-  const [mine, setMine] = useState(false);
-  const speaking = !!voice?.speaking;
-  useEffect(() => { if (!speaking) setMine(false); }, [speaking]);
-  const playing = mine && speaking;
+  const recorded = useMemo(() => recordedPrompt(JSON.parse(line)), [line]);
+  // The line may have started by itself when the card opened.
+  const playing = !!voice?.speaking && recorded.length > 0 && voice.now === recorded[0];
   const parts = mark ? text.split(new RegExp('\\b(' + mark.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'iu')) : [text];
   return <View style={b.row}>
     <CoachFace coach={coach} size={small ? 56 : 74}/>
@@ -42,8 +41,8 @@ export function CoachBubble({ coach, text, voice, rate, spoken = text, mark, lan
       <View style={b.tail}/>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
         <Text style={b.name}>{coach}</Text>
-        {voice && recorded && <Pressable accessibilityRole="button" accessibilityLabel={(playing ? 'Stop ' : 'Hear ') + coach + (playing ? '' : ': ' + text)}
-          onPress={() => { if (playing) voice.stop(); else { setMine(true); voice.speak(spoken, rate, language); } }}
+        {voice && recorded.length > 0 && <Pressable accessibilityRole="button" accessibilityLabel={(playing ? 'Stop ' : 'Hear ') + coach + (playing ? '' : ': ' + text)}
+          onPress={() => { if (playing) voice.stop(); else voice.speak(spoken, rate, language); }}
           style={({ pressed }) => [b.speaker, { opacity: pressed ? .75 : 1 }]}>
           <Icon name={playing ? 'pause' : 'volume'} size={22} color={C.white} weight={2.4}/>
         </Pressable>}

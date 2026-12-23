@@ -3,18 +3,20 @@ import { AppState, Platform, Pressable, ScrollView, View, useWindowDimensions, t
 import type { Story, Settings, Session, Vocabulary, ReadingComfort } from './types';
 import { helpWord, listeningAllowed, listeningMessage } from './listening-state';
 import { normalize } from './reading-engine';
-import { useReadingVoice } from './useReadingVoice';
+import { askForMicrophone, microphoneAccess, useReadingVoice, type MicrophoneAccess, type PlayOptions } from './useReadingVoice';
+import { useKeepInView } from './useKeepInView';
 import { readWithMe, storyNames, type Follow } from './read-with-me';
 import { followStyle, readerHint, TurnSwitch, type Turn } from './ReadWithMe';
 import type { Why } from './practice-words';
 import { STORY_NARRATION } from './story-audio';
 import { findRange, storyRange, type Clip } from './audio-plan';
-import { recordedWord } from './spoken-library';
+import { recordedPrompt, recordedWord } from './spoken-library';
 import { spokenQuestion } from './story-questions';
+import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import { HappyBuddy } from './Garden';
 import { holdStyle, KeptWord, useHold, type Kept } from './WordBank';
 import { Icon, StoryArt } from './Artwork';
-import { readingSentences, readingStep, pagePosition, sentenceAt, readingClockRuns, currentWordIndex, storyScore } from './reading-flow';
+import { pictureSize, readingSentences, readingStep, pagePosition, sentenceAt, readingClockRuns, currentWordIndex, storyScore } from './reading-flow';
 import { C, F, R, Text, TrioBadge } from './ui';
 import { ReadingComfortSheet, readerFontFamily, readerPalette } from './ReadingComfortSheet';
 
@@ -27,10 +29,10 @@ type Props = {
   /** Press and hold keeps a printed word with its sentence. */
   onKeep: (token: string, sentence: string) => Kept | undefined; onUnkeep: (word: string) => void; onParent: () => void; onAskToListen: () => void; star?: React.ReactNode;
   onComfortChange: (patch: ReadingComfort) => void;
-  /** Read With Me is on for this reader. onPracticeWords receives printed words from one page. */
+  /** Reading out loud is on for this reader, and this device listens by itself. onPracticeWords receives printed words from one page. */
   withMe?: boolean;
-  /** Read With Me works here but is still off, so "I read" asks a grown-up. */
-  canAsk?: boolean; onPracticeWords: (page: number, words: { word: string; why: Why }[]) => void;
+  /** This device can only recognize speech online, so listening waits for a grown-up. */
+  online?: boolean; onPracticeWords: (page: number, words: { word: string; why: Why }[]) => void;
 };
 
 type Palette = ReturnType<typeof readerPalette>;
@@ -55,10 +57,10 @@ function ReaderControl({ label, accessibilityLabel, icon, trailingIcon, onPress,
   </Pressable>;
 }
 
-/** Each reader comes back to the turn they chose last, until the app closes. */
-const lastTurn = new Map<string, Turn>();
+/** Readers who chose "I read" start every page themselves, until the app closes. For everyone else Sprout reads first. */
+const readingAlone = new Set<string>();
 
-export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onKeep, onUnkeep, onParent, onAskToListen, onComfortChange, withMe = false, canAsk = false, onPracticeWords, star }: Props) {
+export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onKeep, onUnkeep, onParent, onAskToListen, onComfortChange, withMe = false, online = false, onPracticeWords, star }: Props) {
   const { width, height, fontScale } = useWindowDimensions();
   const palette = readerPalette(settings.theme);
   const fontFamily = readerFontFamily(settings.font);
@@ -67,7 +69,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const [lookBack, setLookBack] = useState(false);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [tries, setTries] = useState(noTries<number>);
   const [seconds, setSeconds] = useState(Math.max(0, Math.min(86400, initialSeconds)));
   const [active, setActive] = useState(() => Platform.OS === 'web' && typeof document !== 'undefined' ? !document.hidden : AppState.currentState !== 'background' && AppState.currentState !== 'inactive');
   const windowFocused = useRef(true);
@@ -78,15 +80,25 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const showListening = listeningAllowed(Platform.OS);
   const recording = STORY_NARRATION[story.id];
   const together = withMe && showListening;
-  // Every page offers the microphone, before and after a grown-up turns it on.
-  const offer = canAsk && !together && showListening;
-  const [chosenTurn, setTurn] = useState<Turn>(() => lastTurn.get(readerId) ?? 'sprout');
+  const older = online && showListening && !together;
+  // The device asks about the microphone once, before the first page starts.
+  const [mic, setMic] = useState<MicrophoneAccess | 'asking'>(together ? 'asking' : 'none');
+  useEffect(() => {
+    if (!together) return;
+    let here = true;
+    void microphoneAccess().then(now => now === 'ask' ? askForMicrophone() : now).then(now => { if (here) setMic(now); });
+    return () => { here = false; };
+  }, [together]);
+  const hears = together && mic !== 'blocked' && mic !== 'ask';
+  const [alone, setAlone] = useState(() => readingAlone.has(readerId));
   // A family story has no recording, so the reader has every turn.
-  const readerTurn = together && (chosenTurn === 'reader' || !recording);
-  const canListen = showListening && settings.voiceEnabled;
+  const [chosenTurn, setTurn] = useState<Turn>(() => alone || !recording ? 'reader' : 'sprout');
+  const readerTurn = hears && (chosenTurn === 'reader' || !recording);
+  const canListen = older && settings.voiceEnabled;
   const voice = useReadingVoice(`${readerId}:${story.id}:${page}:${mode}:${questionIndex}:${settings.sentenceFocus ? sentenceIndex : 'page'}:${canListen}`);
   const busyRef = useRef(false);
   const mounted = useRef(true);
+  // True once the device has heard the reader, not only when the microphone was open.
   const usedListening = useRef(false);
   const saved = useRef(false);
   const scroll = useRef<React.ElementRef<typeof ScrollView>>(null);
@@ -103,12 +115,13 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const words = useMemo(() => [...readingText.matchAll(/\S+/gu)].map(word => ({ text: word[0], start: word.index ?? 0, end: (word.index ?? 0) + word[0].length })), [readingText]);
   const names = useMemo(() => storyNames(story.paragraphs), [story.paragraphs]);
   const [reading, setReading] = useState(0);
-  const follow = useMemo(() => together && mode === 'reading' ? readWithMe(readingText, names) : null,
-    [together, mode, story.id, page, focusedIndex, focus, readingText, names, reading]);
+  const follow = useMemo(() => hears && mode === 'reading' ? readWithMe(readingText, names) : null,
+    [hears, mode, story.id, page, focusedIndex, focus, readingText, names, reading]);
   const place = readerTurn ? follow?.view() : undefined;
   const listening = readerTurn && voice.status === 'listening';
-  // The reader opened the microphone and has not closed it. Turning a page keeps it going.
   const [readingOn, setReadingOn] = useState(false);
+  // The microphone opens by itself on every page. A reader who taps Stop keeps it closed until they start again.
+  const [micWanted, setMicWanted] = useState(true);
   // Keep the page steady while a word plays or the microphone opens again.
   const live = listening || (readerTurn && readingOn && (voice.speaking || (voice.status === 'requesting' && !!place?.started)));
   const [unrecorded, setUnrecorded] = useState(false);
@@ -120,6 +133,13 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const carryOn = React.useEffectEvent(() => {
     if (readerTurn && readingOn && follow && follow.view().at >= 0 && !suspended) void voice.start(readingText, follow);
   });
+  /** The reader's turn, with the microphone open. It keeps their place unless Sprout has just read the page or it is finished. */
+  const listenNow = (fromTheTop = false) => {
+    setTurn('reader');
+    setReadingOn(true);
+    if (fromTheTop || !follow || follow.view().at < 0) setReading(count => count + 1);
+    else void voice.start(readingText, follow);
+  };
   useEffect(() => { setUnrecorded(false); carryOn(); }, [follow]);
   // After a word is played, listening picks up at the same place.
   const wasSpeaking = useRef(false);
@@ -140,7 +160,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const cue = !anySpeaking && following ? finger : -1;
   const matched = new Set(voice.highlights);
   const feedback = readerTurn ? 'following' : canListen ? voice.feedback : 'off';
-  const hint = readerTurn ? readerHint(place, voice.speaking ? 'speaking' : voice.status, voice.feedback === 'stopped', unrecorded) : listeningMessage[feedback] || (voice.status === 'listening' ? 'Read at your own pace.' : readingAloud ? 'Tap a word to hear it from there.'
+  const hint = chosenTurn === 'reader' && !hears && !canListen && !anySpeaking ? 'Your turn. Tap a word for help.' : readerTurn ? readerHint(place, voice.speaking ? 'speaking' : voice.status, voice.feedback === 'stopped', unrecorded) : listeningMessage[feedback] || (voice.status === 'listening' ? 'Read at your own pace.' : readingAloud ? 'Tap a word to hear it from there.'
     : voice.speaking ? 'Listen, then give it a try.' : 'Tap a word for help. Hold it to save it.');
   const narratedWord = currentWordIndex(words, anySpeaking ? voice.spokenCharIndex : null);
   const correct = storyScore(story.questions, answers);
@@ -150,16 +170,20 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const compact = width < 600;
   const spread = width >= 980;
   const wideToolbar = width >= 920 && fontScale < 1.25;
-  const short = height < 650;
-  const showArt = page === 0 && (!focus || focusedIndex === 0);
-  const showSpread = spread && showArt;
+  const showSpread = spread;
+  const opening = page === 0 && (!focus || focusedIndex === 0);
   const quizSize = Math.max(18, Math.min(28, settings.textSize - 5));
   const quizLine = Math.round(quizSize * Math.min(1.85, settings.lineSpacing ?? 1.7));
   const gutter = compact ? 18 : 36;
   const contentWidth = Math.min(width - gutter * 2, 1040);
-  const artWidth = spread ? 340 : Math.min(contentWidth, 680);
-  const artHeight = spread ? Math.round(artWidth * .66) : compact ? Math.min(short ? 104 : 155, Math.round(artWidth * .45)) : 215;
-  const stageProgress = mode === 'quiz' ? (questionIndex + (selected !== null ? 1 : 0)) / story.questions.length : progress;
+  // The whole story shares one picture size, chosen so its longest page still has room for the words.
+  const picture = spread ? { width: 340, height: Math.round(340 / 1.5) } : pictureSize({ width: Math.min(contentWidth, 680), height,
+    lines: Math.max(...pages.map(lines => (focus ? Math.max(...lines.map(line => line.length)) : lines.join(' ').length))) * settings.textSize * .5 / Math.min(contentWidth, 680),
+    lineHeight: settings.textSize * (settings.lineSpacing ?? 1.7) });
+  const question = story.questions[questionIndex];
+  const help = helpFor(tries);
+  const stageProgress = mode === 'quiz' ? (questionIndex + Number(tries.found)) / story.questions.length : progress;
+  const inView = useKeepInView(scroll, `${page} ${focusedIndex} ${mode}`, readingAloud ? narratedWord : listening ? place?.at ?? -1 : -1, words[readingAloud ? narratedWord : place?.at ?? -1]?.start);
 
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   useEffect(() => { if (mode === 'reading') onBookmark(page, seconds, focusedIndex); }, [page, focusedIndex, Math.floor(seconds / 5), mode, suspended]);
@@ -203,7 +227,29 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   // The voice hook handles backgrounding. An iOS permission dialog alone
   // can make the app inactive while a child's first request is pending.
   useEffect(() => { if (paused || comfortOpen || takingBreak) { setReadingOn(false); void voice.stop(); } }, [paused, comfortOpen, takingBreak, voice.stop]);
-  useEffect(() => { if (voice.status === 'listening') usedListening.current = true; }, [voice.status]);
+  const heardReader = readerTurn ? !!place?.started : voice.highlights.length > 0;
+  useEffect(() => { if (heardReader) usedListening.current = true; }, [heardReader]);
+
+  // Every page and every question starts by itself, once. Sprout reads the page, then the microphone opens for the reader.
+  const here = mode === 'quiz' ? 'question ' + questionIndex : mode === 'reading' ? `page ${page} ${focus ? focusedIndex : ''}` : '';
+  const waiting = suspended || busy || mic === 'asking';
+  const arrived = useRef('');
+  const arrive = React.useEffectEvent(() => {
+    if (mode === 'quiz') return void (recording && voice.playRecording(recordedPrompt(spokenQuestion(question)), settings.speechRate, { auto: true }));
+    if (recording && !alone) { setTurn('sprout'); readFrom(0, true); }
+    else if (hears && micWanted) listenNow();
+  });
+  useEffect(() => {
+    if (!here || waiting || arrived.current === here) return;
+    arrived.current = here;
+    arrive();
+  }, [here, waiting]);
+  const [heard, setHeard] = useState(0);
+  const handOver = React.useEffectEvent(() => {
+    if (!hears || mode !== 'reading' || suspended) return;
+    if (micWanted) listenNow(true); else setTurn('reader');
+  });
+  useEffect(() => { if (heard) handOver(); }, [heard]);
 
   const transition = async (action: () => void) => {
     if (busyRef.current || !mounted.current) return;
@@ -217,6 +263,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const move = (step: ReturnType<typeof readingStep>) => transition(() => {
     if (step.disabled) return;
     voice.reset();
+    setReadingOn(false);
     if (step.endsPage && daily?.timeUp()) {
       // The next unread page, or the final page when the quiz still lies ahead.
       onBookmark(step.page, seconds, step.sentence);
@@ -231,7 +278,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
       setSentenceIndex(step.sentence);
     }
   });
-  const exit = () => transition(() => { voice.reset(); if (mode !== 'result') onBookmark(page, seconds, focusedIndex); onExit(); });
+  const exit = () => transition(() => { voice.reset(); if (!saved.current) onBookmark(page, seconds, focusedIndex); onExit(); });
   const [kept, setKept] = useState<Kept>();
   const sentenceFor = (start: number) => focus ? readingText : sentenceAt(pageText, sentences, start);
   // Saving never stops the narration or the microphone.
@@ -241,55 +288,61 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
     const found = story.vocabulary.find(value => normalize(value.word) === word);
     onWord(found ?? { word: token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), definition: 'Listen to the word, then try saying it in the sentence.', hint: sentence }, story, !!found, sentence);
   });
+  /** The story counts as finished the moment its last question is answered, not at a later tap. */
+  const finishStory = (firstTries: number[]) => {
+    if (saved.current) return;
+    saved.current = true;
+    onFinish({ id: `lesson-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, readerId, storyId: story.id, completedAt: new Date().toISOString(), seconds,
+      correct: storyScore(story.questions, firstTries), total: story.questions.length, answers: firstTries, usedListening: usedListening.current });
+  };
+  const hearClue = (auto = false) => play(recording && findRange(recording, question.evidence, cluePage), { auto });
+  const chooseAnswer = (choice: number) => {
+    const next = tryAnswer(tries, choice, question.correctIndex);
+    if (busy || next === tries) return;
+    setTries(next);
+    if (!next.found) { hearClue(true); return; }
+    void voice.stop();
+    setLookBack(false);
+    const firstTries = [...answers, next.first ?? choice];
+    setAnswers(firstTries);
+    if (questionIndex === story.questions.length - 1) finishStory(firstTries);
+  };
   const nextQuestion = () => {
-    if (selected === null) return;
+    if (!tries.found) return;
     return transition(() => {
-      const next = [...answers, selected]; setAnswers(next); setSelected(null); setLookBack(false);
-      if (questionIndex < story.questions.length - 1) setQuestionIndex(value => value + 1);
-      else {
-        setMode('result');
-        if (!saved.current) {
-          saved.current = true;
-          onFinish({ id: `lesson-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, readerId, storyId: story.id, completedAt: new Date().toISOString(), seconds,
-            correct: storyScore(story.questions, next), total: story.questions.length, answers: next, usedListening: usedListening.current });
-        }
-      }
+      if (questionIndex === story.questions.length - 1) { setMode('result'); return; }
+      setTries(noTries<number>()); setLookBack(false); setQuestionIndex(value => value + 1);
     });
   };
-  const play = (clip?: Clip) => {
+  const play = (clip?: Clip, options?: PlayOptions) => {
     if (suspended || busy || voice.status === 'requesting') return;
-    void voice.playRecording(clip ? [clip] : [], settings.speechRate);
+    void voice.playRecording(clip ? [clip] : [], settings.speechRate, options);
   };
-  const readFrom = (char = 0) => {
+  const readFrom = (char = 0, auto = false) => {
     setFinger(null);
     const first = focus ? sentences.slice(0, focusedIndex).reduce((n, line) => n + line.split(/\s+/u).length, 0) : 0;
-    play(recording && storyRange(recording, page, readingText, first, char));
+    play(recording && storyRange(recording, page, readingText, first, char), { auto, ended: () => setHeard(count => count + 1) });
   };
   const hearText = () => {
     if (voice.speaking) void voice.stop();
     else readFrom();
   };
   const changeTurn = (turn: Turn) => {
-    if (busy) return;
-    setReadingOn(false);
-    lastTurn.set(readerId, turn);
-    setFinger(null);
-    setTurn(turn);
-    void voice.stop();
-  };
-  /** The turn is remembered, so reading out loud is ready as soon as a grown-up says yes. */
-  const askToRead = () => {
     if (busy || suspended) return;
-    void voice.stop();
-    lastTurn.set(readerId, 'reader');
+    setFinger(null);
+    setAlone(turn === 'reader');
+    if (turn === 'sprout') { readingAlone.delete(readerId); setReadingOn(false); setTurn('sprout'); readFrom(); return; }
+    readingAlone.add(readerId);
+    if (hears) { setMicWanted(true); listenNow(); return; }
     setTurn('reader');
-    onAskToListen();
+    void voice.stop();
   };
   const readAloud = () => {
     if (suspended || busy || !follow) return;
     setFinger(null);
     setUnrecorded(false);
-    if (listening) { setReadingOn(false); void voice.stop(); return; }
+    if (listening) { setMicWanted(false); setReadingOn(false); void voice.stop(); return; }
+    setMicWanted(true);
     setReadingOn(true);
     // Reading a finished page again starts it from the top.
     if (follow.view().at < 0) setReading(count => count + 1);
@@ -319,7 +372,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   // Keep recovery within reach on long pages. With very large text or a
   // short landscape screen, the panel scrolls with the story instead.
   const stackHelp = width < 360 || fontScale > 1.3;
-  const pinHint = feedback !== 'off' && height >= 600 && fontScale <= 1.3;
+  const pinHint = (hears || feedback !== 'off') && height >= 600 && fontScale <= 1.3;
   const readingHint = <>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.soft, borderRadius: R.md, paddingVertical: 9, paddingLeft: 12, paddingRight: 14 }}>
       <Icon name={voice.status === 'listening' ? 'mic' : anySpeaking ? 'volume' : 'book'} color={palette.accent} size={18} weight={2.3}/>
@@ -342,7 +395,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: compact ? 4 : 10, maxWidth: 1100, width: '100%', alignSelf: 'center', paddingVertical: compact ? 7 : 10 }}>
         <ReaderControl icon="chevron-left" accessibilityLabel={mode === 'result' ? 'Close results' : saveError ? 'Close story' : 'Save my place and close'} disabled={busy} palette={palette} onPress={() => void exit()} style={{ width: 44, minHeight: 44, paddingHorizontal: 0, borderRadius: 22, backgroundColor: palette.soft }}/>
         <View style={{ flex: 1, paddingHorizontal: 8, gap: 1 }}>
-          <Text numberOfLines={1} style={{ fontFamily: F.display, fontSize: 18, lineHeight: 24, color: palette.ink }}>{story.title}</Text>
+          <Text maxFontSizeMultiplier={1.5} style={{ fontFamily: F.display, fontSize: compact ? 17 : 18, lineHeight: compact ? 21 : 24, color: palette.ink }}>{story.title}</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 18, fontWeight: '700', color: palette.muted }}>{mode === 'reading' ? `${daily ? 'Story · ' : ''}Page ${page + 1} of ${story.paragraphs.length}` : mode === 'quiz' ? `Story question ${questionIndex + 1} of ${story.questions.length}` : 'Story complete'}</Text>
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel="Make reading comfortable" accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { setComfortOpen(true); void voice.stop(); }} style={({ pressed }) => ({ width: 52, minHeight: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.soft, opacity: busy ? .35 : pressed ? .65 : 1 })}>
@@ -352,12 +405,12 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
       </View>
     </View>
     {saveError && <Text accessibilityRole="alert" style={{ backgroundColor: palette.notice, color: palette.noticeInk, fontWeight: '700', padding: 10, textAlign: 'center' }}>Progress may not save. Ask a grown-up for help.</Text>}
-    <View accessibilityRole="progressbar" accessibilityLabel={mode === 'quiz' ? 'Story question progress' : 'Story page progress'} accessibilityValue={{ min: 0, max: 100, now: Math.round(stageProgress * 100), text: mode === 'reading' ? `Page ${page + 1} of ${story.paragraphs.length}` + (focus ? `, sentence ${focusedIndex + 1} of ${sentences.length}` : '') : mode === 'quiz' ? `${questionIndex + (selected !== null ? 1 : 0)} of ${story.questions.length} questions answered` : 'Story complete' }} style={{ height: 6, backgroundColor: palette.line }}>
+    <View accessibilityRole="progressbar" accessibilityLabel={mode === 'quiz' ? 'Story question progress' : 'Story page progress'} accessibilityValue={{ min: 0, max: 100, now: Math.round(stageProgress * 100), text: mode === 'reading' ? `Page ${page + 1} of ${story.paragraphs.length}` + (focus ? `, sentence ${focusedIndex + 1} of ${sentences.length}` : '') : mode === 'quiz' ? `${questionIndex + Number(tries.found)} of ${story.questions.length} questions answered` : 'Story complete' }} style={{ height: 6, backgroundColor: palette.line }}>
       <View style={{ height: 6, width: `${stageProgress * 100}%`, backgroundColor: palette.accent, borderTopRightRadius: 3, borderBottomRightRadius: 3 }}/>
     </View>
 
-    <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: gutter, paddingTop: compact ? 14 : 32, paddingBottom: compact ? 22 : 36 }}>
-      <View style={{ width: '100%', maxWidth: 1040, alignSelf: 'center', flexGrow: 1 }}>
+    <ScrollView ref={scroll} style={{ flex: 1 }} {...inView.scrollProps} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: gutter, paddingTop: compact ? 14 : 32, paddingBottom: compact ? 22 : 36 }}>
+      <View ref={inView.body} onLayout={inView.onBody} style={{ width: '100%', maxWidth: 1040, alignSelf: 'center', flexGrow: 1 }}>
         {mode === 'reading' && <>
           {takingBreak ? <View style={{ flex: 1, minHeight: 340, justifyContent: 'center', alignItems: 'center', paddingVertical: 26, gap: 20 }}>
             <HappyBuddy still={quiet}><TrioBadge size={126}/></HappyBuddy>
@@ -365,7 +418,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             <Text style={{ fontFamily: F.ui, fontSize: 18, lineHeight: 28, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>Take a breath, stretch, or come back when you’re ready.</Text>
             <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>The practice timer is paused.{showListening && ' Listening stays off until you choose it.'}</Text>
           </View> : <>
-            {(story.narrator || story.gradeLevel || story.benchmarks?.length) ? (
+            {opening && (story.narrator || story.gradeLevel || story.benchmarks?.length) ? (
               <View style={{ width: '100%', maxWidth: showSpread ? 1040 : 680, alignSelf: 'center', marginBottom: 12, gap: 3 }}>
                 {story.narrator && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: palette.accent }}>Narrated by {story.narrator}</Text>}
                 {story.gradeLevel && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, color: palette.muted }}>{story.level} · {story.gradeLevel}</Text>}
@@ -373,30 +426,30 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
               </View>
             ) : null}
             <View style={{ flexDirection: showSpread ? 'row' : 'column', gap: showSpread ? 48 : compact ? 12 : 18, width: '100%', maxWidth: showSpread ? 1040 : 680, alignSelf: 'center' }}>
-              {showArt && <View style={{ width: spread ? artWidth : '100%', gap: compact ? 10 : 18 }}>
-                <View style={{ width: '100%', height: artHeight, borderRadius: R.lg, overflow: 'hidden', backgroundColor: story.themeColor }}>
-                  <StoryArt id={story.id} width={artWidth} height={artHeight}/>
+              <View style={{ width: spread ? picture.width : '100%', gap: compact ? 10 : 18 }}>
+                <View testID="page-picture" style={{ ...picture, alignSelf: 'center', borderRadius: R.lg, overflow: 'hidden', backgroundColor: story.themeColor }}>
+                  <StoryArt id={story.id} page={page} {...picture}/>
                 </View>
-                {!compact && <View style={{ gap: 10 }}>
+                {!compact && opening && <View style={{ gap: 10 }}>
                   <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>{story.category.toUpperCase()}</Text>
                   <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: 36, lineHeight: 43, color: palette.ink }}>{story.title}</Text>
                   <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted }}>{story.subtitle}</Text>
                 </View>}
-              </View>}
+              </View>
               <View style={{ flex: showSpread ? 1 : undefined, paddingTop: showSpread ? 8 : 0 }}>
                 {focus && <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '800', color: palette.accent, alignSelf: 'flex-start', backgroundColor: palette.soft, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 15, overflow: 'hidden', marginBottom: 12 }}>
                   Sentence {focusedIndex + 1} of {sentences.length}
                 </Text>}
-                <Text style={{ fontSize: settings.textSize, lineHeight: settings.textSize * (settings.lineSpacing ?? 1.7), color: palette.ink, fontFamily, letterSpacing: settings.letterSpacing ?? .2 }}>
+                <View ref={inView.passage}><Text onTextLayout={inView.onTextLayout} style={{ fontSize: settings.textSize, lineHeight: settings.textSize * (settings.lineSpacing ?? 1.7), color: palette.ink, fontFamily, letterSpacing: settings.letterSpacing ?? .2 }}>
                   {words.map((word, i) => {
                     if (!normalize(word.text)) return <Text key={i}>{word.text}{i === words.length - 1 ? '' : ' '}</Text>;
                     const narrated = i === narratedWord;
                     const recognized = !anySpeaking && matched.has(i);
                     const following = place && !narrated ? followStyle(i, place, live, palette) : undefined;
-                    return <React.Fragment key={`${page}:${focusedIndex}:${i}`}><Text accessibilityRole="button" accessibilityLabel={(readingAloud ? 'Read from ' : place ? 'Hear ' : 'Word help for ') + word.text} {...hold.props(i)} onPress={() => { if (busy || hold.justHeld()) return; if (place) hearInPlace(i); else if (readingAloud) readFrom(word.start); else void wordHelp(word.text, word.start); }}
+                    return <React.Fragment key={`${page}:${focusedIndex}:${i}`}><Text id={'word-' + i} accessibilityRole="button" accessibilityLabel={(readingAloud ? 'Read from ' : place ? 'Hear ' : 'Word help for ') + word.text} {...hold.props(i)} onPress={() => { if (busy || hold.justHeld()) return; if (place) hearInPlace(i); else if (readingAloud) readFrom(word.start); else void wordHelp(word.text, word.start); }}
                       style={{ ...holdStyle, textDecorationLine:cue===i?'underline':'none', textDecorationColor:palette.accent, backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink, ...following }}>{word.text}</Text>{i === words.length - 1 ? '' : ' '}</React.Fragment>;
                   })}
-                </Text>
+                </Text></View>
                 <View style={{ marginTop: 22, gap: 12 }}>
                   {!pinHint && readingHint}
                   {cue>=0&&<ReaderControl label={'Help with “'+words[cue].text+'”'} icon="volume" palette={palette} small disabled={busy}
@@ -406,7 +459,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
                     <ReaderControl label="Stop guide" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(null); }}/>
                   </View> : nextWord >= 0 && feedback !== 'unsure' && !anySpeaking && voice.status !== 'listening' && voice.status !== 'requesting' &&
                     <ReaderControl label="Guide me" icon="book" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(nextWord); }}/>}
-                  {!canListen && !readerTurn && !following && !anySpeaking && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>{recording ? (offer || together ? `Tap I read to read out loud, or ${focus ? 'Hear sentence' : 'Read to me'} to listen.` : focus ? 'Tap Hear sentence to listen. No microphone needed.' : 'Tap Read to me to hear the story. No microphone needed.') : 'This is a family story. Try reading it together.'}</Text>}
+                  {!canListen && chosenTurn === 'sprout' && !following && !anySpeaking && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>{!recording ? 'This is a family story. Try reading it together.' : hears ? `Tap I read to read out loud, or ${focus ? 'Hear sentence' : 'Read to me'} to listen.` : `Tap ${focus ? 'Hear sentence' : 'Read to me'} to hear it again.`}</Text>}
                 </View>
               </View>
             </View>
@@ -416,11 +469,21 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
         {mode === 'quiz' && <View style={{ width: '100%', maxWidth: 720, alignSelf: 'center' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 17 }}>
             <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>LET’S THINK ABOUT IT</Text>
-            {recording && <ReaderControl icon={voice.speaking ? "pause" : "volume"} accessibilityLabel={voice.speaking ? 'Stop audio' : 'Hear this question and choices'} palette={palette} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(spokenQuestion(story.questions[questionIndex]), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>}
+            {recording && <ReaderControl icon={voice.speaking ? "pause" : "volume"} accessibilityLabel={voice.speaking ? 'Stop audio' : 'Hear this question and choices'} palette={palette} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(spokenQuestion(question), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>}
           </View>
-          <Text accessibilityRole="header" style={{ fontFamily, fontSize: compact ? Math.max(24, quizSize) : 32, lineHeight: compact ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{story.questions[questionIndex].question}</Text>
+          <Text accessibilityRole="header" style={{ fontFamily, fontSize: compact ? Math.max(24, quizSize) : 32, lineHeight: compact ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{question.question}</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, marginTop: 8, marginBottom: 16 }}>Choose the answer that fits the story.</Text>
-          {cluePage>=0&&selected===null&&<View style={{gap:12,marginBottom:15}}>
+          {(help === 'clue' || help === 'show') && <View key={help} accessibilityLiveRegion="polite"
+            onLayout={event => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 12), animated: false })}
+            style={{ marginBottom: 15, gap: 10, padding: 16, borderRadius: R.lg, backgroundColor: palette.soft }}>
+            <Text style={{ fontFamily: F.display, fontSize: 23, lineHeight: 30, color: palette.ink }}>{againLines[help]}</Text>
+            {help === 'show' && <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{againLines.tap(question.options[question.correctIndex])}</Text>}
+            <View style={{ borderLeftWidth: 4, borderColor: palette.accent, borderRadius: 2, paddingLeft: 16, gap: 4 }}>
+              <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{question.evidence}”</Text>
+              {recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} disabled={busy} onPress={() => hearClue()} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
+            </View>
+          </View>}
+          {cluePage>=0&&!tries.found&&<View style={{gap:12,marginBottom:15}}>
             <ReaderControl label={lookBack?'Hide story page':'Look back in the story'} small icon="book" palette={palette} variant="secondary" onPress={()=>{void voice.stop();setLookBack(!lookBack)}}/>
             {lookBack&&<View style={{backgroundColor:palette.soft,padding:16,borderRadius:R.md,gap:10}}>
               <Text style={{color:palette.accent,fontFamily:F.display,fontSize:17}}>Page {cluePage+1} · Which words are your clue?</Text>
@@ -429,30 +492,32 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             </View>}
           </View>}
           <View style={{ gap: 10 }}>
-            {story.questions[questionIndex].options.map((option, i) => {
-              const correctChoice = story.questions[questionIndex].correctIndex === i;
-              const chosen = selected === i;
-              return <Pressable key={i} accessibilityRole="radio" accessibilityLabel={option + (selected !== null && correctChoice ? ", correct answer" : chosen ? ", your answer" : "")} accessibilityState={{ checked: chosen, disabled: selected !== null || busy }} disabled={selected !== null || busy} onPress={() => setSelected(i)}
-                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 64, paddingHorizontal: compact ? 14 : 20, paddingVertical: 12, borderRadius: 18, borderWidth: 2, borderBottomWidth: selected === null ? 4 : 2, borderColor: selected !== null && correctChoice ? palette.accent : chosen ? C.sunDark : palette.line, backgroundColor: selected !== null && correctChoice ? palette.soft : pressed ? palette.soft : palette.surface, transform: [{ translateY: pressed ? 2 : 0 }] })}>
-                <View style={{ height: 36, width: 36, borderRadius: 18, backgroundColor: selected !== null && correctChoice ? palette.accent : palette.soft, alignItems: 'center', justifyContent: 'center' }}>
-                  {selected !== null && correctChoice ? <Icon name="check" size={18} color={palette.surface} weight={3}/> : <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 16, lineHeight: 21, color: palette.accent }}>{String.fromCharCode(65 + i)}</Text>}
+            {question.options.map((option, i) => {
+              const right = question.correctIndex === i, tried = tries.missed.includes(i);
+              // The answer stands out once it is found, or once a second try has shown it.
+              const shown = right && (tries.found || help === 'show');
+              const note = right && tries.found ? 'You found it' : shown ? 'Tap this one' : tried ? againLines.tried : '';
+              const off = tries.found || tried || busy;
+              return <Pressable key={i} accessibilityRole="radio" accessibilityLabel={option + (note && ', ' + note.toLowerCase())} aria-checked={right && tries.found} accessibilityState={{ checked: right && tries.found, disabled: off }} disabled={off} onPress={() => chooseAnswer(i)}
+                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 64, paddingHorizontal: compact ? 14 : 20, paddingVertical: 12, borderRadius: 18, borderWidth: 2, borderBottomWidth: off ? 2 : 4, borderColor: shown ? palette.accent : palette.line, backgroundColor: shown || pressed ? palette.soft : tried ? palette.canvas : palette.surface, transform: [{ translateY: pressed ? 2 : 0 }] })}>
+                <View style={{ height: 36, width: 36, borderRadius: 18, backgroundColor: right && tries.found ? palette.accent : palette.soft, alignItems: 'center', justifyContent: 'center' }}>
+                  {right && tries.found ? <Icon name="check" size={18} color={palette.surface} weight={3}/> : <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 16, lineHeight: 21, color: tried ? palette.muted : palette.accent }}>{String.fromCharCode(65 + i)}</Text>}
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{option}</Text>
-                  {selected !== null && (chosen || correctChoice) && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '800', color: correctChoice ? palette.accent : palette.muted }}>{correctChoice ? 'Correct answer' : 'Your answer'}</Text>}
+                  <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: tried ? palette.muted : palette.ink }}>{option}</Text>
+                  {!!note && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '800', color: shown ? palette.accent : palette.muted }}>{note}</Text>}
                 </View>
               </Pressable>;
             })}
           </View>
-          {selected !== null && <View accessibilityLiveRegion="polite"
+          {tries.found && <View accessibilityLiveRegion="polite"
             onLayout={event => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 12), animated: false })}
             style={{ marginTop: 18, gap: 12, padding: 18, borderRadius: R.lg, backgroundColor: palette.soft }}>
-            <Text style={{ fontFamily: F.display, fontSize: 25, lineHeight: 33, color: palette.ink }}>{selected === story.questions[questionIndex].correctIndex ? 'You found it.' : 'Let’s look back together.'}</Text>
-            {selected !== story.questions[questionIndex].correctIndex && <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>The answer is {story.questions[questionIndex].options[story.questions[questionIndex].correctIndex]}</Text>}
-            <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{story.questions[questionIndex].explanation}</Text>
+            <Text style={{ fontFamily: F.display, fontSize: 25, lineHeight: 33, color: palette.ink }}>You found it.</Text>
+            <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{question.explanation}</Text>
             <View style={{ borderLeftWidth: 4, borderColor: palette.accent, borderRadius: 2, paddingLeft: 18, marginTop: 3, gap: 6 }}>
-              <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{story.questions[questionIndex].evidence}”</Text>
-              {recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} onPress={() => play(recording && findRange(recording, story.questions[questionIndex].evidence, cluePage))} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
+              <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{question.evidence}”</Text>
+              {recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} disabled={busy} onPress={() => hearClue()} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
             </View>
           </View>}
         </View>}
@@ -461,11 +526,11 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
           <TrioBadge size={150} tint={palette.soft}/>
           <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent, marginTop: 18 }}>{quiet || daily ? 'STORY COMPLETE' : 'ONE STEP FOR YOUR GARDEN'}</Text>
           <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: compact ? 34 : 42, lineHeight: compact ? 42 : 51, color: palette.ink, textAlign: 'center', marginTop: 6 }}>A story well read.</Text>
-          <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 26, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: 10 }}>You finished {story.title} and answered {correct} of {story.questions.length} questions correctly.</Text>
+          <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 26, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: 10 }}>You finished {story.title} and found every answer.</Text>
           {star && <View style={{ marginTop: 22 }}>{star}</View>}
           <View style={{ flexDirection: 'row', width: '100%', maxWidth: 440, gap: 12, marginTop: 24 }}>
             <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>1</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story finished</Text></View>
-            <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>{correct}/{story.questions.length}</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story questions</Text></View>
+            <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>{correct}/{story.questions.length}</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink, textAlign: 'center' }}>Right on the first try</Text></View>
           </View>
           <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, textAlign: 'center', color: palette.muted, marginTop: 20 }}>A little practice is something to be proud of.</Text>
           {!daily && story.vocabulary.length > 0 && <View style={{ width: '100%', marginTop: 32, gap: 10 }}>
@@ -489,12 +554,11 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             <ReaderControl label="Resume reading" icon="play" variant="primary" disabled={busy} palette={palette} onPress={() => setTakingBreak(false)}/>
           </View>
           : <View style={{ flexDirection: wideToolbar ? 'row' : 'column', alignItems: wideToolbar ? 'center' : 'stretch', gap: wideToolbar ? 22 : 8 }}>
-            {(together || offer) && !!recording && <View style={{ width: wideToolbar ? 280 : undefined }}><TurnSwitch turn={together ? chosenTurn : 'sprout'} change={offer ? askToRead : changeTurn} palette={palette} disabled={busy}/></View>}
-            {(showListening || !!recording) && <View style={{ flexDirection: 'row', gap: 10, flex: wideToolbar ? 1 : undefined }}>
+            {!!recording && <View style={{ width: wideToolbar ? 280 : undefined }}><TurnSwitch turn={chosenTurn} listens={together && mic !== 'blocked' && mic !== 'ask'} change={changeTurn} palette={palette} disabled={busy}/></View>}
+            {(readerTurn || older || !!recording) && <View style={{ flexDirection: 'row', gap: 10, flex: wideToolbar ? 1 : undefined }}>
               {readerTurn && <ReaderControl label={voice.status === 'requesting' ? 'Getting ready…' : listening ? 'Stop listening' : (place?.at ?? 0) < 0 ? 'Read it again' : place?.started ? 'Keep reading' : 'Start reading'}
                 icon={listening ? 'pause' : 'mic'} variant={listening ? 'secondary' : 'primary'} small={compact} palette={palette} disabled={voice.status === 'requesting' || busy} onPress={readAloud} style={{ flex: 1, paddingHorizontal: 5 }}/>}
-              {offer && !recording && <ReaderControl label="I read" icon="mic" variant="primary" small={compact} palette={palette} disabled={busy} onPress={askToRead} style={{ flex: 1, paddingHorizontal: 5 }}/>}
-              {showListening && !together && !offer && <ReaderControl label={voice.status === 'requesting' ? 'Getting ready…' : voice.status === 'listening' ? 'Stop listening' : 'Listen to me'} accessibilityLabel={voice.status === 'requesting' ? 'Getting ready' : voice.status === 'listening' ? 'Stop listening' : canListen ? 'Listen as I read' : 'Ask a grown-up to turn on listening'} icon={voice.status === 'listening' ? 'pause' : 'mic'} variant="secondary" small={compact} palette={palette} disabled={voice.status === 'requesting' || busy} onPress={listen} style={{ flex: 1, paddingHorizontal: 5 }}/>}
+              {older && <ReaderControl label={voice.status === 'requesting' ? 'Getting ready…' : voice.status === 'listening' ? 'Stop listening' : 'Listen to me'} accessibilityLabel={voice.status === 'requesting' ? 'Getting ready' : voice.status === 'listening' ? 'Stop listening' : canListen ? 'Listen as I read' : 'Ask a grown-up to turn on listening'} icon={voice.status === 'listening' ? 'pause' : 'mic'} variant="secondary" small={compact} palette={palette} disabled={voice.status === 'requesting' || busy} onPress={listen} style={{ flex: 1, paddingHorizontal: 5 }}/>}
               {recording && !readerTurn && <ReaderControl label={anySpeaking ? 'Stop reading' : settings.sentenceFocus ? 'Hear sentence' : 'Read to me'} accessibilityLabel={anySpeaking ? 'Stop reading to me' : settings.sentenceFocus ? 'Hear this sentence' : 'Hear this page'} icon={anySpeaking ? 'pause' : 'volume'} variant="primary" small={compact} palette={palette} disabled={busy || voice.status === 'requesting'} onPress={hearText} style={{ flex: 1, paddingHorizontal: 5 }}/>}
             </View>}
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9, justifyContent: 'space-between' }}>
@@ -504,8 +568,8 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             </View>
           </View>)}
         {mode === 'quiz' && <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 18, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
-          <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{selected === null ? 'Choose one answer.' : selected === story.questions[questionIndex].correctIndex ? 'That’s right!' : 'Read the clue.'}</Text>
-          <ReaderControl label={questionIndex === story.questions.length - 1 ? 'Finish my story' : 'Next question'} variant="primary" palette={palette} onPress={() => void nextQuestion()} disabled={selected === null || busy} style={{ flexShrink: 1, maxWidth: compact ? 180 : 240, paddingHorizontal: 12 }}/>
+          <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{{ ask: 'Choose one answer.', clue: 'Try again with the clue.', show: 'Tap the answer to keep going.', found: 'That’s right!' }[help]}</Text>
+          <ReaderControl label={questionIndex === story.questions.length - 1 ? 'Finish my story' : 'Next question'} variant="primary" palette={palette} onPress={() => void nextQuestion()} disabled={!tries.found || busy} style={{ flexShrink: 1, maxWidth: compact ? 180 : 240, paddingHorizontal: 12 }}/>
         </View>}
         {mode === 'result' && <ReaderControl label={daily ? 'Go to paper' : 'Close story'} icon="leaf" variant="primary" palette={palette} disabled={busy}
           onPress={() => daily ? void transition(daily.onPaper) : void exit()} style={{ alignSelf: 'center', width: '100%', maxWidth: 440 }}/>}

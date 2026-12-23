@@ -18,6 +18,17 @@ Milo, Luna and Bibi show these directions, but they cannot say them yet. No reco
 
 The word or example on each of these screens already has its own speaker.
 
+## Lines the games show without a voice
+
+These come after an answer. Sprout says the clue, the question or the word instead, because those have recordings. Recording these would let the coaches say them too.
+
+- Try again. Here is a clue.
+- Let’s find it together.
+- You found it!
+- You earned a star!
+- A story well read.
+- Round complete!
+
 ## Adding a recording
 
 1. Record the line exactly as written. The current cues were rendered offline with Supertonic 2 and Kokoro. See [recorded audio](RECORDED-AUDIO.md).

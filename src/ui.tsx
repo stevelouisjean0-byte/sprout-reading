@@ -169,3 +169,6 @@ export function Empty({title,text,children}:{title:string;text:string;children?:
     <Body style={{maxWidth:430,textAlign:'center'}}>{text}</Body>{children}
   </View>;
 }
+
+/** How far large print may grow with the device's text size before its longest word would no longer fit on one line. */
+export const wholeWords=(text:string,width:number,size:number)=>Math.max(1,width/(Math.max(...text.split(/[\s-]+/u).map(word=>word.length))*size*.62));

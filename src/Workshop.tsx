@@ -4,9 +4,10 @@ import { Body, Button, C, Chip, F, Heading, IconButton, Label, R, Text, styles }
 import { HappyBuddy } from './Garden';
 import { coachFor, roundLines, coachLines } from './coach';
 import { CoachBubble, CoachFace } from './CoachBubble';
-import { activities, littleBooks, selectRound, topics, type Topic, type Challenge } from './growth';
+import { activities, littleBooks, selectRound, topics, type Topic, type Challenge, firstClue } from './growth';
 import type { PracticeResult, SavedWord } from './types';
-import { useReadingVoice } from './useReadingVoice';
+import { useOpeningLine, useReadingVoice } from './useReadingVoice';
+import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import { Icon } from './Artwork';
 import { wordClips } from './spoken-library';
 
@@ -147,7 +148,7 @@ type Props = {
 export function Workshop({ topic, history, words, close, rate, quiet, spanish, onComplete }: Props) {
   const [round, setRound] = useState<Challenge[]>([]);
   const [index, setIndex] = useState(0),
-    [chosen, pick] = useState('');
+    [tries, setTries] = useState(noTries<string>);
   const [log, setLog] = useState<{ key: string; right: boolean }[]>([]);
   const [es, setEs] = useState(!!spanish);
   const [showList, browse] = useState(false);
@@ -160,6 +161,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
   const q = round[index],
     book = q?.book;
   const right = log.filter((a) => a.right).length;
+  const found = tries.found, help = helpFor(tries);
   const blend = topic === 'blend';
   const known = new Set(
     history.filter((p) => p.activity === 'blend').flatMap((p) => p.attempts?.map((a) => a.key) ?? []),
@@ -171,7 +173,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
     setRound(key ? batch.slice(0, 1) : batch);
     setIndex(0);
     setLog([]);
-    pick('');
+    setTries(noTries<string>());
     browse(false);
     finish(false);
     selectWord(-1);
@@ -180,15 +182,15 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
   useEffect(() => {
     locked.current = false;
     scroller.current?.scrollTo({ y: 0, animated: false });
-  }, [index, done, round, showList, chosen]);
+  }, [index, done, round, showList, tries]);
   function advance() {
-    if (locked.current || !chosen) return;
+    if (locked.current || !found) return;
     locked.current = true;
     voice.reset();
     selectWord(-1);
     if (index + 1 < round.length) {
       setIndex(index + 1);
-      pick('');
+      setTries(noTries<string>());
       return;
     }
     onComplete({
@@ -208,6 +210,12 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
   const question = !q ? '' : q.own ? q.prompt : topic === 'review' ? [q.prompt, q.display]
     : q.prompt + ' ' + q.display.replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/   /g, ', ');
   const title = topics[topic], coach = coachFor[topic];
+  const again = !q || (help !== 'clue' && help !== 'show') ? undefined
+    : help === 'clue' ? (es ? 'Inténtalo otra vez. Aquí tienes una pista.' : 'Try again. ' + firstClue(q))
+      : es ? 'La respuesta es ' + q.answer + '. Tócala para seguir.' : againLines.tap(q.answer);
+  // A little book is heard as its word and its story, so the sound is there to find.
+  const opening = book ? book.word + '. ' + book.text : question;
+  useOpeningLine(voice, [index, tries.missed.length, done, !!q].join(), opening, rate, !!q && !done && !found && !es);
   // The word, then its sentence from the story's own narration.
   const ownClips = q?.own ? wordClips(q.answer, q.own.storyId, q.own.sentence) : [];
   return (
@@ -339,9 +347,9 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                   ))}
                 </View>
               </View>
-              {!chosen && <CoachBubble coach={coach} text={prompt} spoken={es || book ? prompt : question} voice={voice} rate={rate} language={es ? 'es-US' : undefined} />}
+              {!found && <CoachBubble coach={coach} text={again ?? prompt} spoken={es || book ? prompt : question} voice={voice} rate={rate} language={es ? 'es-US' : undefined} />}
               <View style={[styles.card, { padding: 18, gap: 14 }]}>
-                {!chosen ? (
+                {!found ? (
                   <>
                     {!!q.display && (
                       <Text
@@ -380,13 +388,17 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                         <Button
                           key={o}
                           label={o}
+                          secondary={help === 'show' && o !== q.answer}
+                          disabled={tries.missed.includes(o)}
+                          accessibilityLabel={o + (tries.missed.includes(o) ? ', ' + againLines.tried.toLowerCase() : help === 'show' && o === q.answer ? ', tap this one' : '')}
                           style={topic === 'review' ? {} : { flex: 1, minWidth: 62, paddingHorizontal: 8 }}
                           onPress={() => {
                             if (locked.current) return;
-                            locked.current = true;
+                            const next = tryAnswer(tries, o, q.answer);
+                            if (next === tries) return;
                             voice.reset();
-                            pick(o);
-                            setLog([...log, { key: q.key, right: o === q.answer }]);
+                            setTries(next);
+                            if (next.found) setLog([...log, { key: q.key, right: next.first === q.answer }]);
                           }}
                         />
                       ))}
@@ -398,13 +410,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                       accessibilityLiveRegion="polite"
                       style={{ color: C.forest, fontSize: 20, fontFamily: F.display, fontWeight: '600' }}
                     >
-                      {chosen === q.answer
-                        ? es
-                          ? '¡Muy bien!'
-                          : 'You got it!'
-                        : es
-                          ? 'Vamos a practicar.'
-                          : 'Let’s try it together.'}
+                      {es ? '¡Muy bien!' : tries.first === q.answer ? 'You got it!' : 'You found it!'}
                     </Text>
                     {book ? (
                       <>
