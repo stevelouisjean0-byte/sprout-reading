@@ -38,3 +38,10 @@ export function recordedPrompt(text: string | string[]): Clip[] {
   }
   return clips;
 }
+
+/** A saved word and the sentence it came from. A family story has neither, and gets an empty list. */
+export function wordClips(word: string, storyId: string, sentence?: string): Clip[] {
+  const asset = STORY_NARRATION[storyId], said = recordedWord(word, storyId);
+  const line = asset && sentence ? findRange(asset, sentence) : undefined;
+  return [said, line].filter(clip => clip !== undefined);
+}

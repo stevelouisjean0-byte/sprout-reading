@@ -57,7 +57,7 @@ export function WordSheet({ storyId, settings, saveError, word, curated, saved, 
         </ScrollView>
         <SafeAreaView edges={compact ? ['bottom'] : []} style={{ paddingHorizontal: compact ? 20 : 30, paddingTop: 18, paddingBottom: compact ? 22 : 26, borderTopWidth: 1, borderColor: palette.line, backgroundColor: palette.canvas }}>
           {saved && <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 24, fontWeight: '700', textAlign: 'center', color: palette.accent, marginBottom: 10 }}>{saveError ? 'This word may only stay until you close the app.' : 'Added to Saved words'}</Text>}
-          {curated && !saved
+          {!saved
             ? <Button label="Save word" secondary={settings.theme === 'night'} icon="leaf" onPress={onSave}/>
             : <Button label="Done" secondary={settings.theme === 'night'} icon="check" onPress={close}/>}
         </SafeAreaView>

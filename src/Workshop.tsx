@@ -8,6 +8,7 @@ import { activities, littleBooks, selectRound, topics, type Topic, type Challeng
 import type { PracticeResult, SavedWord } from './types';
 import { useReadingVoice } from './useReadingVoice';
 import { Icon } from './Artwork';
+import { wordClips } from './spoken-library';
 
 const cards = [
   ['blend', 'Aa', 'Read 20 tiny tales and build words.', C.mint, C.greenDark],
@@ -163,15 +164,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
   const known = new Set(
     history.filter((p) => p.activity === 'blend').flatMap((p) => p.attempts?.map((a) => a.key) ?? []),
   );
-  const eligible =
-    topic !== 'review' ||
-    words.some(
-      (w) =>
-        !w.mastered &&
-        words.some(
-          (other) => other.definition !== w.definition && other.word.toLowerCase() !== w.word.toLowerCase(),
-        ),
-    );
+  const eligible = topic !== 'review' || activities(topic, words).length > 0;
   function start(key?: string) {
     const batch = selectRound(activities(topic, words), history, topic, key);
     if (!batch.length) return;
@@ -212,9 +205,11 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
       ? '¿Con qué letra empieza la palabra?'
       : ayuda[topic]
     : q?.prompt;
-  const question = !q ? '' : topic === 'review' ? [q.prompt, q.display]
+  const question = !q ? '' : q.own ? q.prompt : topic === 'review' ? [q.prompt, q.display]
     : q.prompt + ' ' + q.display.replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/   /g, ', ');
   const title = topics[topic], coach = coachFor[topic];
+  // The word, then its sentence from the story's own narration.
+  const ownClips = q?.own ? wordClips(q.answer, q.own.storyId, q.own.sentence) : [];
   return (
     <View style={{ flex: 1, backgroundColor: C.paper }}>
       <View
@@ -474,15 +469,16 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                     ) : (
                       <Body>{q.clue}</Body>
                     )}
-                    <Button
+                    {(!q.own || ownClips.length > 0) && <Button
                       secondary
                       icon="volume"
                       label={book ? 'Read together' : 'Hear the answer'}
                       onPress={() => {
                         selectWord(-1);
-                        say(book ? book.word + '. ' + book.text : topic === 'review' ? [q.answer, q.clue.slice(q.answer.length + 3)] : q.clue);
+                        if (q.own) void voice.playRecording(ownClips, rate);
+                        else say(book ? book.word + '. ' + book.text : topic === 'review' ? [q.answer, q.clue.slice(q.answer.length + 3)] : q.clue);
                       }}
-                    />
+                    />}
                     <Button label={index + 1 === round.length ? 'Finish round' : 'Next card'} onPress={advance} />
                   </>
                 )}

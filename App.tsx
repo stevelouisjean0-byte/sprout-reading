@@ -16,7 +16,7 @@ import {useAppData} from './src/useAppData';
 import {BROWSER_WARNING} from './src/progress-storage';
 import {computeStreak,localDateKey,normalize,storyMatches} from './src/reading-engine';
 import {Icon,SproutLogo,StoryArt} from './src/Artwork';
-import {Body,BuddyBadge,Button,C,F,R,LEVEL,Chip,Empty,Heading,IconButton,Label,Pill,Stat,Text,TrioBadge,fontFiles,fontState,shadow,styles} from './src/ui';
+import {Body,BuddyBadge,Button,C,F,R,LEVEL,Chip,Empty,Heading,IconButton,Label,Stat,Text,TrioBadge,fontFiles,fontState,shadow,styles} from './src/ui';
 import {BookCard,FeaturedStory,RecommendedBook,LevelLandCard,LevelMeta,ProgressRing,ReadingWeek,SectionHeading,ShelfTabs,TextLink} from './src/Premium';
 import {WelcomeScreen} from './src/WelcomeScreen';
 import {ReaderScreen} from './src/ReaderScreen';
@@ -32,6 +32,8 @@ import {useOfflineBooks} from './src/useOfflineBooks';
 import {recommendBook} from './src/recommend';
 import {canSwitch} from './src/grown-up-session';
 import {collectStars} from './src/stars';
+import {bankEntry,dropWord,everydayWords,keepWord} from './src/word-bank';
+import {WordCard} from './src/WordBank';
 import {StarBalance,StarCard,StarEarned} from './src/StarCards';
 import {useGrownUpSession} from './src/useGrownUpSession';
 import {ViewSwitch} from './src/ViewSwitch';
@@ -88,7 +90,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const [filter,setFilter]=useState<'All'|Level>('All');
   const [search,setSearch]=useState('');
   const [wordFilter,setWordFilter]=useState<'All'|'Learning'|'Known'>('All');
-  const [wordModal,setWordModal]=useState<{word:Vocabulary;story:Story;curated:boolean}|null>(null);
+  const [wordModal,setWordModal]=useState<{word:Vocabulary;story:Story;curated:boolean;sentence?:string}|null>(null);
   const stories=useMemo(()=>[...storyCatalog,...(data.customStories??[])],[data.customStories]);
   const reader=data.readers.find(r=>r.id===data.activeReaderId)??data.readers[0];
   const offline=useOfflineBooks(stories);
@@ -144,10 +146,17 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     document.head.appendChild(sheet);return()=>sheet.remove();
   },[]);
   const startStory=(id:string)=>{setReaderReturnTab(tab);setStoryReaderId(reader.id);setStoryId(id);};
-  const saveWord=()=>{if(!wordModal||!wordModal.curated)return;const w=wordModal;setData(d=>{
-    if(d.words.some(x=>x.readerId===reader.id&&normalize(x.word)===normalize(w.word.word)))return d;
-    return {...d,words:[...d.words,{...w.word,readerId:reader.id,storyId:w.story.id,mastered:false}].slice(-5000)};
-  });};
+  // Built on the first save, not at startup.
+  const everyday=useRef<{from:Story[];words:ReadonlySet<string>}|null>(null);
+  /** Adds a word with its sentence. Says whether it was new, so the page can offer Undo only then. */
+  const bankWord=(token:string,sentence:string|undefined,from:Story)=>{
+    if(everyday.current?.from!==stories)everyday.current={from:stories,words:everydayWords(stories)};
+    const entry=bankEntry(token,sentence,from,everyday.current.words);
+    if(!entry)return;
+    setData(d=>{const words=keepWord(d.words,entry,reader.id,from.id);return words===d.words?d:{...d,words};});
+    return {word:entry.word,added:!savedWords.some(w=>normalize(w.word)===normalize(entry.word))};
+  };
+  const forgetWord=(word:string)=>setData(d=>({...d,words:dropWord(d.words,reader.id,word)}));
   const onFinish=(session:Session)=>{
     if(dailyStory)daily.completed('story');
     setData(d=>({...d,sessions:[session,...d.sessions].slice(0,5000),bookmarks:d.bookmarks.filter(b=>!(b.readerId===session.readerId&&b.storyId===session.storyId))}));
@@ -251,7 +260,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       initialSeconds={bookmark?.storyId===story.id?bookmark.seconds??0:0}
       paused={covered} daily={dailyStory?daily.controls:undefined}
       onExit={dailyStory?daily.pause:()=>{setStoryId(null);setTab(readerReturnTab);}}
-      onBookmark={saveBookmark} onFinish={onFinish} onWord={(word,s,curated)=>setWordModal({word,story:s,curated})} onParent={openParent} onAskToListen={()=>setParentGate('listening')} star={<StarEarned stars={reader.stars}/>}/>
+      onBookmark={saveBookmark} onFinish={onFinish} onWord={(word,s,curated,sentence)=>setWordModal({word,story:s,curated,sentence})} onKeep={(token,sentence)=>bankWord(token,sentence,story)} onUnkeep={forgetWord} onParent={openParent} onAskToListen={()=>setParentGate('listening')} star={<StarEarned stars={reader.stars}/>}/>
     :!welcomed?<WelcomeScreen quiet={reader.quiet} storageWarning={saveError === BROWSER_WARNING} onStart={()=>setWelcomed(true)} onParent={openParent}/>
     :<View style={{flex:1,flexDirection:'row',backgroundColor:C.paper}}>
       {desktop&&!immersive&&<View style={{width:224,backgroundColor:C.white,borderRightWidth:1,borderColor:C.line}}><ScrollView contentContainerStyle={{flexGrow:1,paddingTop:30}} showsVerticalScrollIndicator={false}>
@@ -359,18 +368,17 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
             {tab==='words'&&<>
               <View style={{gap:6}}>
                 <Pressable accessibilityRole="button" accessibilityLabel="Back to Practice" onPress={()=>navigate('practice')} style={({pressed})=>({flexDirection:'row',alignItems:'center',alignSelf:'flex-start',gap:5,minHeight:44,paddingRight:10,opacity:pressed?.6:1})}><Icon name="chevron-left" size={16} color={C.green} weight={2.8}/><Text style={{fontFamily:F.ui,fontSize:15,lineHeight:21,fontWeight:'700',color:C.green}}>Back to Practice</Text></Pressable>
-                <Heading style={pageTitle}>Saved words</Heading><Body>Listen, practice, and make each word your own.</Body>
+                <Heading style={pageTitle}>Saved words</Heading><Body>Hold any word in a story to keep it here with its sentence.</Body>
               </View>
               <View style={{flexDirection:'row',gap:12}}><Stat tone="mint" value={savedWords.length} label="Words collected" icon="leaf"/><Stat tone="sun" value={savedWords.filter(w=>w.mastered).length} label="Words you know" icon="check"/></View>
               {savedWords.length>1&&savedWords.some(w=>!w.mastered)&&<Button label="Quiz me on my words" onPress={()=>openWorkshop('review')}/>}
               {savedWords.length>0&&<><ShelfTabs items={[{id:'All',label:'All words'},{id:'Learning',label:'Learning'},{id:'Known',label:'Known'}]} value={wordFilter} onChange={setWordFilter}/>
-                <View style={{flexDirection:'row',flexWrap:'wrap',gap:contentWidth>=750?24:14}}>{filteredWords.map(w=><View key={w.word} style={[styles.card,{width:wordWidth,padding:20,gap:10}]}>
-                  <View style={[styles.between,{gap:12}]}><View style={{flex:1,gap:6}}><Heading style={{fontSize:28,lineHeight:35,fontWeight:'600',flexShrink:1}}>{w.word}</Heading>{w.mastered&&<Pill label="You know this" icon="star" tint={C.sunTint} ink={C.sunInk}/>}</View><IconButton name="volume" label={'Hear the word '+w.word} onPress={()=>setWordModal({word:w,story:stories.find(s=>s.id===w.storyId)??stories[0],curated:true})} style={{flexShrink:0,backgroundColor:C.mint,borderWidth:0}}/></View>
-                  <Body style={{color:C.ink}}>{w.definition}</Body><Button secondary small style={{alignSelf:'flex-start',marginTop:4}} label={w.mastered?'Keep practicing':'I know this word'} icon={w.mastered?'refresh':'check'} onPress={()=>setData(d=>({...d,words:d.words.map(x=>x.readerId===reader.id&&x.word===w.word?{...x,mastered:!x.mastered}:x)}))}/>
-                </View>)}</View>
+                <View style={{flexDirection:'row',flexWrap:'wrap',gap:contentWidth>=750?24:14}}>{filteredWords.map(w=>{const from=stories.find(x=>x.id===w.storyId);
+                  return <WordCard key={w.word} item={w} title={from?.title??'A family story'} style={{width:wordWidth}} hear={()=>setWordModal({word:w,story:from??stories[0],curated:!w.own,sentence:w.sentence})} remove={()=>forgetWord(w.word)}
+                    known={()=>setData(d=>({...d,words:d.words.map(x=>x.readerId===reader.id&&x.word===w.word?{...x,mastered:!x.mastered}:x)}))}/>;})}</View>
                 {filteredWords.length===0&&<Empty title={wordFilter==='Known'?'A little practice goes a long way.':'You know your saved words.'} text={wordFilter==='Known'?'When a word feels familiar, mark it as a word you know.':'Find more words in a story, or revisit a favorite.'}/>}
               </>}
-              {savedWords.length===0&&<Empty title="Your collection begins with a word." text="Tap a word while reading and save it here. You can also start with one below."/>}
+              {savedWords.length===0&&<Empty title="Your collection begins with a word." text="Press and hold any word while reading to save it here. You can also start with one below."/>}
               <View style={{gap:14}}><SectionHeading title="A few words to discover"/><View style={{flexDirection:'row',gap:10,flexWrap:'wrap'}}>{recommended.vocabulary.map(w=><Button key={w.word} secondary label={w.word} icon="volume" onPress={()=>setWordModal({word:w,story:recommended,curated:true})}/>)}</View></View>
             </>}
 
@@ -448,7 +456,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     {parentOpen&&<ParentPanel edge={horizontalPadding} askPin={!grownUp.pin} toReader={()=>sendGrownUp('to-reader')} offline={offline} data={data} setData={setData} close={()=>sendGrownUp('lock')} reset={()=>{void offline.removeAll();wiped.current=true;daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>setCustomEditorOpen(true)}/>}
     {parentGate&&<ParentGate explainListening={parentGate==='listening'} open={canSwitch(grownUp,Date.now())} lock={data.parentLock} onCancel={()=>setParentGate(null)} onSwitch={()=>{setParentGate(null);openParent();}} onUnlock={()=>{setParentGate(null);sendGrownUp('pin');}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);sendGrownUp('pin');}}/>}
     {customEditorOpen&&<CustomStoryEditor onClose={()=>setCustomEditorOpen(false)} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
-    {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={saveWord} onClose={()=>setWordModal(null)}/>}
+    {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={()=>bankWord(wordModal.word.word,wordModal.sentence,wordModal.story)} onClose={()=>setWordModal(null)}/>}
   </>;
 }
 export default function App(){

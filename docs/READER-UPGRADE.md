@@ -154,3 +154,20 @@ The old summary also counted practice rounds and saved words. Those stay in **Sk
 The date rules and the report text are in `src/reading-report.ts`.
 
 [Summary](screenshots/dashboard-390.jpg) · [Chart](screenshots/dashboard-chart-390.jpg) · [Custom days](screenshots/dashboard-custom-390.jpg) · [Report](screenshots/dashboard-report-390.jpg) · [Desktop size](screenshots/dashboard-1366.jpg)
+
+## 9. The reader's own words
+
+**Already here:** Saved words, the "I know this word" button and My word quiz. Only the four words a story explains could be saved, and the sentence was not kept.
+**Enhanced:** word help has a **Save word** button for every word. The quiz now covers words the reader chose.
+**New:** press and hold any word while reading. It joins Saved words with its story sentence, and a small line offers **Undo**. Each saved word can also be taken out.
+
+- Holding never stops the narration, the microphone or the page. A short tap still opens word help.
+- A word the story explains keeps its reviewed meaning. Any other word shows its sentence instead, because Sprout has no reviewed meaning for it and does not invent one.
+- My word quiz asks for the reader's own word with its sentence and a blank. Two words that fit the same sentence are never offered together.
+- **Hear the answer** plays the word and its sentence from the story's narration. A family story has no recording, so that button is hidden.
+- The first word of a sentence is saved in lowercase, and names keep their capital.
+- Taking a word out leaves its star alone.
+
+The two saved fields, `sentence` and `own`, went through types, `validateAppData` and `copyAppData` in the first pull request, before anything wrote to them. The rules are in `src/word-bank.ts`. A test saves and reopens every word in all 61 stories.
+
+[Hold a word](screenshots/words-hold-390.jpg) · [Saved words](screenshots/words-saved-390.jpg) · [Quiz](screenshots/words-quiz-390.jpg) · [Desktop size](screenshots/words-saved-1366.jpg)
