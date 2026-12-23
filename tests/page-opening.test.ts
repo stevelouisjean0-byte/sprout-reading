@@ -21,7 +21,7 @@ const levels: Level[] = ['Starting', 'Growing', 'Stretching'];
 test('every page, question and card starts its own sound, once', () => {
   const page = read('src/ReaderScreen.tsx');
   assert.match(page, /if \(!here \|\| waiting \|\| arrived\.current === here\) return;\s+arrived\.current = here;\s+arrive\(\);/);
-  assert.match(page, /if \(recording && !readerTurn\) readFrom\(0, true\);/);
+  assert.match(page, /if \(recording && !alone\) \{ setTurn\('sprout'\); readFrom\(0, true\); \}\s+else if \(hears && micWanted\) listenNow\(\);/);
   assert.match(page, /recordedPrompt\(spokenQuestion\(question\)\), settings\.speechRate, \{ auto: true \}/);
   for (const file of ['LearningGames', 'Workshop', 'PracticeScreen', 'WordPath']) assert.equal(read(`src/${file}.tsx`).match(/useOpeningLine\(voice,/g)?.length, 1, file);
   assert.match(read('src/WordSheet.tsx'), /useEffect\(\(\) => \{ sayWord\(\); \}, \[word\.word\]\);/);
@@ -32,6 +32,7 @@ test('a screen that starts its own sound never shows an audio problem to a child
   assert.match(play, /const problem = \(text: string\) => options\?\.auto \? '' : text;/);
   assert.equal(play.match(/still stopping/g)?.length, play.match(/problem\('Audio is still stopping/g)?.length);
   assert.match(play, /done\(problem\('Audio couldn’t play/);
+  assert.match(play, /if \(whole\) options\?\.ended\?\.\(\);/, 'the reader’s turn follows only a page heard to its end');
 });
 
 test('a clue never gives the answer away and always has a recording', () => {

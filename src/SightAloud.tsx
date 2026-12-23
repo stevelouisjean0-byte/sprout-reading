@@ -10,7 +10,7 @@ import { printed, SET_SIZE, type SightSet } from './sight-sets';
 import { Body, Button, C, F, Heading, IconButton, Label, R, Text, styles } from './ui';
 import { listensOnDevice, useReadingVoice } from './useReadingVoice';
 
-/** On the Practice tab once a grown-up turns reading out loud on for this reader. */
+/** On the Practice tab unless a grown-up has turned reading out loud off for this reader. */
 export function SightAloudCard({ sets, open }: { sets: SightSet[] | undefined; open: () => void }) {
   const count = sets?.length ?? 0;
   const detail = count ? `${count} ${count === 1 ? 'set' : 'sets'} finished` : `Read ${SET_SIZE} words out loud.`;

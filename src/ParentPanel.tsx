@@ -240,7 +240,7 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
           </View>
 
           <View style={s.section}>
-            <ReadWithMeSetting key={reader.id} reader={reader} on={readsAloud(reader, data.settings)} available={listeningAllowed(Platform.OS)} change={on => updateReader({ readWithMe: on })}/>
+            <ReadWithMeSetting key={reader.id} reader={reader} on={readsAloud(reader)} available={listeningAllowed(Platform.OS)} change={on => updateReader({ readWithMe: on })}/>
           </View>
 
           {/* Where speech stays on the device, the switch above covers every kind of listening. */}

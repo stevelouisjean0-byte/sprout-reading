@@ -7,7 +7,7 @@ import { lessons, spelling } from './word-path.ts';
 /**
  * The grown-up summary for any span of days. It counts finished work that is already saved:
  * minutes in finished stories, stories, first answers, sight words and worksheet notes.
- * One line says which stories a reader read out loud with the microphone on. Nothing else comes from listening.
+ * One line says which stories Sprout heard a reader read out loud. Nothing else comes from listening.
  */
 export const ranges = ['Today', 'Yesterday', 'This week', 'Last week', 'This month', 'Last month', 'Custom'] as const;
 export type RangeName = typeof ranges[number];
@@ -131,11 +131,11 @@ export function readingReport(reader: Reader, sessions: readonly Session[], prac
 }
 
 /** What the numbers are, in the words a grown-up needs before sharing them. */
-export const reportLimits = 'Minutes are active time in finished stories. They leave out Read to me, questions, word lessons and time away. Question results are first tries. Read out loud means the microphone was on during part of the story. Sprout keeps the newest worksheet note for each pattern. These counts are not a grade, a reading level or a test.';
+export const reportLimits = 'Minutes are active time in finished stories. They leave out Read to me, questions, word lessons and time away. Question results are first tries. Read out loud means Sprout heard the reader during part of the story. Sprout keeps the newest worksheet note for each pattern. These counts are not a grade, a reading level or a test.';
 
 /** A shared page must not look as if Sprout measured the grade. */
 export const reportProfile = (reader: Reader) => profileLine(reader) + (reader.grade ? ', chosen by a grown-up' : '');
-/** A story keeps its title, with a note when the microphone was on. */
+/** A story keeps its title, with a note when Sprout heard the reader. */
 export const storyName = (item: { title: string; aloud: boolean }) => item.title + (item.aloud ? ' (read out loud)' : '');
 const dayRows = (report: ReadingReport) => report.bars.filter(bar => bar.stories > 0).map(bar => ({ label: bar.label, time: readingTime(bar.seconds), stories: plural(bar.stories, 'story', 'stories') }));
 

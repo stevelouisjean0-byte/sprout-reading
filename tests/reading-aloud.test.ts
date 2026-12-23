@@ -3,43 +3,40 @@ import test from 'node:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { answers, APP_VERSION, grownUpQuestion, pages } from '../src/about.ts';
 import { createDefaultData } from '../src/data-schema.ts';
-import { approval, readsAloud } from '../src/reading-aloud.ts';
+import { onlineApproval, readsAloud } from '../src/reading-aloud.ts';
 
 const source = (file: string) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 
-test('reading out loud waits for a grown-up, and the choice for one reader comes first', () => {
+test('reading out loud is on from the first story, and a grown-up can turn it off for one reader', () => {
   const fresh = createDefaultData();
-  assert.equal(readsAloud(fresh.readers[0], fresh.settings), false, 'a new family starts with the microphone off');
-  const on = { voiceEnabled: true }, off = { voiceEnabled: false };
-  assert.equal(readsAloud({}, on), true, 'listening was already turned on for the whole device');
-  assert.equal(readsAloud({ readWithMe: false }, on), false);
-  assert.equal(readsAloud({ readWithMe: true }, off), true);
+  assert.equal(readsAloud(fresh.readers[0]), true, 'a new family starts with the microphone on');
+  assert.equal(readsAloud({ readWithMe: true }), true);
+  assert.equal(readsAloud({ readWithMe: false }), false);
 });
 
-test('every story page has a microphone button in every state a phone can be in', () => {
-  const page = source('src/ReaderScreen.tsx');
-  // On, or waiting for a grown-up: the turn switch, or one button when a family story has no recording.
-  assert.match(page, /const offer = canAsk && !together && showListening;/);
-  assert.match(page, /\{\(together \|\| offer\) && !!recording && <View[^>]*><TurnSwitch /);
-  assert.match(page, /\{offer && !recording && <ReaderControl label="I read" icon="mic"/);
-  assert.match(page, /\{readerTurn && <ReaderControl label=/);
-  // A phone that cannot listen by itself keeps the earlier button.
-  assert.match(page, /\{showListening && !together && !offer && <ReaderControl label=/);
-  assert.match(source('App.tsx'), /withMe=\{aloud&&listensOnDevice\(\)\} canAsk=\{!aloud&&listensOnDevice\(\)\}/);
+test('no PIN stands between a child and a microphone that keeps speech on the device', () => {
+  const app = source('App.tsx'), page = source('src/ReaderScreen.tsx');
+  assert.match(app, /withMe=\{aloud&&listensOnDevice\(\)\} online=\{aloud&&!listensOnDevice\(\)\}/);
+  // The page can reach a grown-up's approval in one place only: a device that sends speech online.
+  assert.match(page, /const older = online && showListening && !together;/);
+  assert.match(page, /const canListen = older && settings\.voiceEnabled;/);
+  assert.equal(page.match(/onAskToListen\(\)/g)?.length, 1);
+  assert.match(page, /if \(!canListen\) onAskToListen\(\);/);
+  assert.match(page, /\{older && <ReaderControl label=/);
+  assert.doesNotMatch(page + source('src/SightAloud.tsx'), /ParentGate|parentLock|\bPIN\b/);
+  // The device's own question comes before the first page, not over it.
+  assert.match(page, /microphoneAccess\(\)\.then\(now => now === 'ask' \? askForMicrophone\(\) : now\)/);
+  assert.match(page, /const waiting = suspended \|\| busy \|\| mic === 'asking';/);
 });
 
-test('turning the microphone on always asks for the PIN and says where speech goes', () => {
+test('a device that can only recognize speech online still waits for a grown-up and says so', () => {
   const app = source('App.tsx');
   const gate = app.slice(app.indexOf("{parentGate==='listening'&&<ParentGate"), app.indexOf("{parentGate==='settings'&&<ParentGate"));
-  assert.match(gate, /explainListening confirm=\{approval\(/);
+  assert.match(gate, /explainListening confirm=\{onlineApproval\}/);
   assert.doesNotMatch(gate, /open=|onSwitch|sendGrownUp/, 'the ten-minute switch never turns on a microphone or opens settings');
   assert.match(app, /setParentGate\(null\);\s+void askForMicrophone\(\);/, 'the device asks while the grown-up is there');
-  const here = approval('Sunny', true), away = approval('Sunny', false);
-  assert.match(here.title, /Sunny/);
-  assert.match(here.description, /on this device only/);
-  assert.match(here.description, /never records, saves or sends/);
-  assert.match(away.description, /may process speech online/);
-  assert.doesNotMatch(away.description, /only|never/);
+  assert.match(onlineApproval.description, /may process speech online/);
+  assert.doesNotMatch(onlineApproval.description, /only|never/);
 });
 
 test('the privacy policy and help are in the app, behind a question for grown-ups', () => {

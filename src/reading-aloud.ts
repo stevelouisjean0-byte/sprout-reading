@@ -1,18 +1,18 @@
-import type { Reader, Settings } from './types';
+import type { Reader } from './types';
 
 /**
- * Reading out loud stays off until a grown-up turns it on. The choice made for one reader comes first.
- * A family that already turned on listening for the whole device has said yes for readers without a choice of their own.
+ * Reading out loud is on from a reader's first story, and no PIN is asked. A grown-up can turn it off for one
+ * reader in Family settings. The phone or tablet still asks its own question about the microphone once.
  */
-export const readsAloud = (reader: Pick<Reader, 'readWithMe'>, settings: Pick<Settings, 'voiceEnabled'>): boolean =>
-  reader.readWithMe ?? settings.voiceEnabled;
+export const readsAloud = (reader: Pick<Reader, 'readWithMe'>): boolean => reader.readWithMe !== false;
 
-/** What a grown-up reads before turning the microphone on. A device that sends speech online says so. */
-export const approval = (name: string, onDevice: boolean) => ({
-  title: `Turn on the microphone for ${onDevice ? name : 'reading'}?`,
-  description: onDevice
-    ? `Sprout follows along while ${name} reads out loud and lights up each word. Speech is recognized on this device only. Sprout never records, saves or sends it. You can turn it off any time in Family settings.`
-    : 'Sprout can light up words as your child reads out loud. This device’s speech service may process speech online. Sprout saves no recordings or speech text. You can turn it off any time in Family settings.',
+/**
+ * A few older devices can only recognize speech by sending it to the internet. That is the one case that waits
+ * for a grown-up, because a child's voice would leave the device.
+ */
+export const onlineApproval = {
+  title: 'Turn on the microphone for reading?',
+  description: 'Sprout can light up words as your child reads out loud. This device’s speech service may process speech online. Sprout saves no recordings or speech text. You can turn it off any time in Family settings.',
   label: 'Turn on the microphone',
   cancel: 'Back to reading',
-});
+};

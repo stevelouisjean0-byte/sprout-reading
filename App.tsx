@@ -39,7 +39,7 @@ import {useGrownUpSession} from './src/useGrownUpSession';
 import {ViewSwitch} from './src/ViewSwitch';
 import {SightAloud,SightAloudCard} from './src/SightAloud';
 import {addSightSet,nextSightSet} from './src/sight-sets';
-import {approval,readsAloud} from './src/reading-aloud';
+import {onlineApproval,readsAloud} from './src/reading-aloud';
 import {askForMicrophone,listensOnDevice} from './src/useReadingVoice';
 import {emptyShelf,shelfStories,shelves,type Shelf} from './src/shelves';
 import {buildLearningPlan,getWeeklySummary} from './src/learning-plan';
@@ -171,11 +171,10 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const pageStories=visibleStories.slice(safePage*12,safePage*12+12);
   useEffect(()=>setLibraryPage(0),[filter,search,genre,region,shelf,shortOnly,reader.id]);
   const navigate=(id:Tab)=>{if(id==='library'&&tab!=='library'&&reader.groupShelf)setFilter(reader.level);setWorkshop(undefined);setInitialActivity(undefined);setPracticeActive(false);setTab(id);};
-  const aloud=readsAloud(reader,data.settings);
-  /** One yes from a grown-up turns on the microphone button for this reader's stories and sight words. */
-  const allowReadingAloud=(lock?:AppData['parentLock'])=>{
-    const here=listensOnDevice();
-    setData(d=>({...d,...(lock?{parentLock:lock}:{}),...(here?{readers:d.readers.map(r=>r.id===reader.id?{...r,readWithMe:true}:r)}:{settings:{...d.settings,voiceEnabled:true}})}));
+  const aloud=readsAloud(reader);
+  /** Only for a device that recognizes speech online. Everywhere else the microphone is already on. */
+  const allowOnlineListening=(lock?:AppData['parentLock'])=>{
+    setData(d=>({...d,...(lock?{parentLock:lock}:{}),settings:{...d.settings,voiceEnabled:true}}));
     setParentGate(null);
     void askForMicrophone();
   };
@@ -262,7 +261,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       finish={()=>updateReader(reader.id,r=>({sightSets:addSightSet(r.sightSets,sightSet.words)}))}/>
     :wordsReader===reader.id?<PracticeWordsScreen key={reader.id} words={reader.practiceWords} stories={stories} rate={settings.speechRate} saveError={!!saveError}
       mark={(word,known)=>updateReader(reader.id,r=>({practiceWords:markWord(r.practiceWords,word,known)}))} close={()=>setWordsReader(null)}/>
-    :story?<ReaderScreen quiet={reader.quiet} withMe={aloud&&listensOnDevice()} canAsk={!aloud&&listensOnDevice()}
+    :story?<ReaderScreen quiet={reader.quiet} withMe={aloud&&listensOnDevice()} online={aloud&&!listensOnDevice()}
       onPracticeWords={(page,words)=>{if(!wiped.current)updateReader(reader.id,r=>({practiceWords:collectWords(r.practiceWords,words,{storyId:story.id,page})}));}} key={story.id+':'+reader.id} story={story} readerId={reader.id} settings={settings} saveError={!!saveError} onComfortChange={updateComfort}
       initialPage={bookmark?.storyId===story.id?bookmark.page:0}
       initialSentence={bookmark?.storyId===story.id?bookmark.sentence:0}
@@ -463,7 +462,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       </View>
     </View>}
     {parentOpen&&<ParentPanel edge={horizontalPadding} askPin={!grownUp.pin} toReader={()=>sendGrownUp('to-reader')} offline={offline} data={data} setData={setData} close={()=>sendGrownUp('lock')} reset={()=>{void offline.removeAll();wiped.current=true;daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>setCustomEditorOpen(true)}/>}
-    {parentGate==='listening'&&<ParentGate explainListening confirm={approval(reader.name,listensOnDevice())} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>allowReadingAloud()} onSetup={allowReadingAloud}/>}
+    {parentGate==='listening'&&<ParentGate explainListening confirm={onlineApproval} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>allowOnlineListening()} onSetup={allowOnlineListening}/>}
     {parentGate==='settings'&&<ParentGate open={canSwitch(grownUp,Date.now())} lock={data.parentLock} onCancel={()=>setParentGate(null)} onSwitch={()=>{setParentGate(null);openParent();}} onUnlock={()=>{setParentGate(null);sendGrownUp('pin');}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);sendGrownUp('pin');}}/>}
     {customEditorOpen&&<CustomStoryEditor onClose={()=>setCustomEditorOpen(false)} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
     {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={()=>bankWord(wordModal.word.word,wordModal.sentence,wordModal.story)} onClose={()=>setWordModal(null)}/>}

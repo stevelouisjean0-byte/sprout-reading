@@ -116,7 +116,7 @@ test('a grown-up can see which stories were read out loud, and nothing about how
   assert.match(reportText(reader(), value), /The Red Kite: .* of 3 questions, read out loud/);
   assert.match(reportHtml(reader(), value), /The Red Kite \(read out loud\)/);
   assert.doesNotMatch(fact(report([session('b', when)], { start: '2026-12-20', end: '2026-12-23' }), 'stories').detail, /out loud/);
-  // The microphone being on is the only thing listening adds. Matches and words to practice stay out.
+  // Having heard the reader is the only thing listening adds. Matches and words to practice stay out.
   assert.equal(read('src/reading-report.ts').match(/usedListening/g)!.length, 2);
   for (const file of ['src/reading-report.ts', 'src/ReadingDashboard.tsx']) assert.doesNotMatch(read(file).replaceAll('usedListening', '').replace('Nothing else comes from listening', ''), /practiceWords|matches|listening|useReadingVoice/i, file);
 });

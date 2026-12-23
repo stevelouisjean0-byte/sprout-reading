@@ -88,7 +88,7 @@ const caption = { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted
 const description = { fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: C.muted } as const;
 const title = { fontFamily: F.display, fontSize: 23, lineHeight: 30, fontWeight: '400' } as const;
 
-/** One grown-up switch for both kinds of reading out loud. Off until someone turns it on for this reader. */
+/** One grown-up switch for both kinds of reading out loud. On until someone turns it off for this reader. */
 export function ReadWithMeSetting({ reader, on, available, change }: { reader: Reader; on: boolean; available: boolean; change: (on: boolean) => void }) {
   const [listens] = useState(() => available && listensOnDevice());
   const [access, setAccess] = useState<MicrophoneAccess>('none');
@@ -103,7 +103,7 @@ export function ReadWithMeSetting({ reader, on, available, change }: { reader: R
   const strong = { fontWeight: '800' } as const;
   return <>
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
-      <View style={{ flex: 1, gap: 6 }}><Heading style={title}>Reading out loud</Heading><Text style={caption}>For {reader.name}. Off until you turn it on.</Text></View>
+      <View style={{ flex: 1, gap: 6 }}><Heading style={title}>Reading out loud</Heading><Text style={caption}>For {reader.name}. {on ? 'On, with no PIN needed.' : 'Turned off for this reader.'}</Text></View>
       <Switch accessibilityLabel={'Reading out loud for ' + reader.name} hitSlop={10} value={on}
         trackColor={{ false: C.lineDark, true: C.green }} thumbColor={C.white} onValueChange={turn}/>
     </View>
@@ -112,9 +112,9 @@ export function ReadWithMeSetting({ reader, on, available, change }: { reader: R
       <Text style={{ ...caption, color: C.ink }}>This device’s settings block the microphone or speech recognition for Sprout. Turn on both, and {reader.name} can read out loud.</Text>
       <Button secondary label="Open device settings" icon="settings" onPress={() => void Linking.openSettings().catch(() => {})} style={{ alignSelf: 'flex-start' }}/>
     </View>}
-    {listens && <Text style={description}><Text style={strong}>Read With Me, in stories:</Text> Every page has a microphone button called <Text style={strong}>I read</Text>. Words light up as they are read aloud. Words that were not heard, sounded like another word or came after a long pause turn soft blue and join a practice list.</Text>}
+    {listens && <Text style={description}><Text style={strong}>Read With Me, in stories:</Text> Sprout reads each page first. Then the microphone opens for {reader.name}, and words light up as they are read aloud. <Text style={strong}>I read</Text> skips straight to {reader.name}’s turn. Words that were not heard, sounded like another word or came after a long pause turn soft blue and join a practice list.</Text>}
     <Text style={description}><Text style={strong}>Say sight words, on Practice:</Text> five words, one at a time. {listens ? 'Sprout says when it hears a match. ' : `${reader.name} reads each word out loud and moves on. `}Every word in a finished set earns its star{listens ? ' either way' : ''}.</Text>
-    <Text style={caption}>{listens ? 'Both work with the microphone off. Speech is recognized on this device only. Sprout never records, saves or sends it. Listening makes mistakes, so it never changes a score, a star or the next page.'
+    <Text style={caption}>{listens ? 'Speech is recognized on this device only. Sprout never records, saves or sends it. Both still work if you turn off the microphone. Listening makes mistakes, so it never changes a score, a star or the next page.'
       : available ? 'This device cannot recognize speech without sending it to the internet, so the microphone stays off here.'
       : 'The microphone stays off in the browser. Read With Me, where the words in a story light up, needs the iPhone or Android app.'}</Text>
     <Pressable accessibilityRole="button" accessibilityState={{ expanded: notice }} onPress={() => showNotice(!notice)} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>

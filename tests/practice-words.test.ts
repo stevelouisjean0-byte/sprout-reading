@@ -97,8 +97,8 @@ test('no words on the page, in the list or in the report call a reading wrong', 
   assert.match(visible, /It is not a score/);
 });
 
-test('Read With Me is off until chosen, keeps speech on the device and never opens in a browser', () => {
-  assert.equal(createDefaultData().readers[0].readWithMe, undefined);
+test('Read With Me keeps speech on the device and never opens in a browser', () => {
+  assert.equal(createDefaultData().readers[0].readWithMe, undefined, 'a grown-up has not turned it off');
   const hook = source('src/useReadingVoice.ts');
   const start = hook.slice(hook.indexOf('const start = useCallback'));
   assert.ok(start.indexOf('if (follow && !listensOnDevice()) return stopped();') < start.indexOf('makeSession('), 'checked before the microphone opens');
