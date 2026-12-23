@@ -13,6 +13,8 @@ import { Icon } from './Artwork';
 import { buildLearningPlan, getWeeklySummary } from './learning-plan';
 import { familyActivity } from './family-activity';
 import { listeningAllowed } from './listening-state';
+import { PracticeWordsReport, ReadWithMeSetting } from './PracticeWords';
+import { removeWord } from './practice-words';
 import { localDateKey } from './reading-engine';
 
 type Props = { data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
@@ -185,6 +187,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
               <Text style={s.caption}>{weekly.wordsCount} {weekly.wordsCount === 1 ? 'word saved' : 'words saved'} overall.</Text>
             </View>
             <SkillReport history={readerPractices.filter(p=>p.activity!=='path')} stories={stories}/>
+            <PracticeWordsReport key={reader.id} reader={reader} stories={stories} remove={word => updateReader({ practiceWords: removeWord(reader.practiceWords, word) })}/>
             <View style={s.nextStep}>
               <Text style={s.fieldLabel}>A next step for {reader.name}</Text>
               <Text style={s.planTitle}>{plan.headline}</Text>
@@ -245,6 +248,10 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
           </View>
 
           <View style={s.section}>
+            <ReadWithMeSetting reader={reader} available={listeningAllowed(Platform.OS)} change={on => updateReader({ readWithMe: on })}/>
+          </View>
+
+          <View style={s.section}>
             {listeningAllowed(Platform.OS) ? <>
               <View style={s.switchRow}>
                 <View style={{ flex: 1, gap: 6 }}><Heading style={s.sectionTitle}>Listening practice</Heading><Text style={s.caption}>Optional for all readers on this device.</Text></View>
@@ -260,7 +267,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
 
           <View style={s.section}>
             <Heading style={s.sectionTitle}>Data &amp; reports</Heading>
-            <View style={s.field}><Text style={s.fieldLabel}>On this device</Text><Text style={s.description}>Reader profiles, comfort settings, worksheet notes, saved words, added stories, and results stay on this device or browser. They do not sync between devices. Clearing app or browser storage removes them.</Text></View>
+            <View style={s.field}><Text style={s.fieldLabel}>On this device</Text><Text style={s.description}>Reader profiles, comfort settings, worksheet notes, saved words, words to practice, added stories, and results stay on this device or browser. They do not sync between devices. Clearing app or browser storage removes them.</Text></View>
             <View style={s.field}><Text style={s.fieldLabel}>Progress report</Text><Text style={s.caption}>Reading time includes active time in the story, across resumed visits. It excludes read-to-me playback, question time, and time in the background. Completed lesson time is grouped by the lesson’s completion date in your device’s local calendar. Skill practice activities have no recorded duration.</Text>
               <Text style={s.caption}>The CSV includes completed story lessons and skill practice for every reader, with first-attempt scores (word lessons count independent first tries and exclude paper notes), UTC completion times, and local completion dates. It contains results only.{Platform.OS !== 'web' ? ' On mobile, the share sheet receives the report as CSV text.' : ''}</Text>
               <Button secondary label={exporting ? 'Preparing progress…' : Platform.OS === 'web' ? 'Export all progress CSV' : 'Share all progress CSV'} icon="download" disabled={exporting || (data.sessions.length === 0 && (data.practices?.length ?? 0) === 0)} onPress={() => void exportProgress()} style={s.actionButton} />

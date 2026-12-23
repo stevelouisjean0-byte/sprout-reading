@@ -5,6 +5,7 @@ import { prepareSound } from './play-clip';
 import { recordedPrompt } from './spoken-library';
 import { listeningAllowed, listeningAttempt, SILENCE_MS, type ListeningState } from './listening-state';
 import type { Clip } from './audio-plan';
+import type { Follow } from './read-with-me';
 
 type NativeRecognizer = typeof import('expo-speech-recognition').ExpoSpeechRecognitionModule;
 type VoiceStatus = 'idle' | 'requesting' | 'listening';
@@ -17,7 +18,8 @@ type VoiceState = CaptureState & {
 };
 
 export type ReadingVoice = VoiceState & {
-  start: (passage: string) => Promise<void>;
+  /** With follow, words are recognized on this device only and the page keeps the reader's place. */
+  start: (passage: string, follow?: Follow | null) => Promise<void>;
   /** False while the microphone or another recording still owns the audio session. */
   stop: () => Promise<boolean>;
   reset: () => void;
@@ -25,7 +27,7 @@ export type ReadingVoice = VoiceState & {
   playRecording: (clips: Clip[], rate?: number) => Promise<void>;
 };
 
-type BrowserResult = { isFinal: boolean; 0?: { transcript: string } };
+type BrowserResult = ArrayLike<{ transcript: string }> & { isFinal: boolean };
 type BrowserRecognizer = {
   lang: string;
   continuous: boolean;
@@ -81,6 +83,11 @@ function nativeRecognizer(): NativeRecognizer | null {
   }
 }
 
+/** Whether this phone or tablet can recognize speech without sending sound anywhere. */
+export function listensOnDevice(): boolean {
+  try { return !!nativeRecognizer()?.supportsOnDeviceRecognition(); } catch { return false; }
+}
+
 function within(promise: Promise<unknown>, milliseconds: number): Promise<boolean> {
   return new Promise((resolve) => {
     const timer = setTimeout(() => resolve(false), milliseconds);
@@ -115,10 +122,11 @@ function makeSession(
   native: NativeRecognizer | null,
   callbacks: {
     started: () => void;
-    result: (speech: string, final: boolean) => void;
+    result: (guesses: string[], final: boolean) => void;
     error: () => void;
     ended: () => void;
   },
+  follow?: Follow | null,
 ): { session: ListeningSession; begin: () => void } {
   let resolveEnd!: () => void;
   let cleanUp = () => {};
@@ -143,9 +151,10 @@ function makeSession(
       native.addListener('start', () => { if (mayDeliver()) callbacks.started(); }),
       native.addListener('end', session.close),
       native.addListener('error', () => { if (mayDeliver()) callbacks.error(); }),
-      native.addListener('nomatch', () => { if (mayDeliver()) callbacks.error(); }),
+      // A quiet stretch is part of reading along. The page decides when it has been long enough.
+      native.addListener('nomatch', () => { if (!follow && mayDeliver()) callbacks.error(); }),
       native.addListener('result', event => {
-        if (mayDeliver()) callbacks.result(event.results[0]?.transcript ?? '', event.isFinal);
+        if (mayDeliver()) callbacks.result(event.results.map(result => result.transcript), event.isFinal);
       }),
     ];
     cleanUp = () => listeners.forEach((listener) => listener.remove());
@@ -153,7 +162,8 @@ function makeSession(
     return {
       session,
       begin: () => native.start({
-        lang: 'en-US', interimResults: true, maxAlternatives: 1,
+        lang: 'en-US', interimResults: true, maxAlternatives: follow ? 5 : 1,
+        ...(follow ? { requiresOnDeviceRecognition: true, contextualStrings: follow.hints } : {}),
         continuous: Platform.OS !== 'android' || Number(Platform.Version) >= 33,
         addsPunctuation: false,
         recordingOptions: { persist: false },
@@ -167,14 +177,16 @@ function makeSession(
   recognition.lang = 'en-US';
   recognition.interimResults = true;
   recognition.continuous = true;
-  recognition.maxAlternatives = 1;
+  recognition.maxAlternatives = follow ? 5 : 1;
   recognition.onstart = () => { if (mayDeliver()) callbacks.started(); };
   recognition.onerror = () => { if (mayDeliver()) callbacks.error(); };
   recognition.onend = session.close;
   recognition.onresult = event => {
     if (!mayDeliver()) return;
     const results = Array.from(event.results);
-    callbacks.result(results.map(result => result[0]?.transcript ?? '').join(' '), results.every(r => r.isFinal));
+    const guess = (choice: number) => results.map(result => (result[choice] ?? result[0])?.transcript ?? '').join(' ');
+    const choices = follow ? Math.max(1, ...results.map(result => result.length)) : 1;
+    callbacks.result(Array.from({ length: choices }, (_, i) => guess(i)), results.every(r => r.isFinal));
   };
   cleanUp = () => {
     recognition.onstart = recognition.onend = recognition.onerror = recognition.onresult = null;
@@ -248,7 +260,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
 
   useEffect(() => { reset(); }, [contextKey, reset]);
 
-  const start = useCallback(async (passage: string) => {
+  const start = useCallback(async (passage: string, follow?: Follow | null) => {
     if (!listeningAllowed(Platform.OS) || backgrounded.current || !mounted.current) return;
     if (stateRef.current.status !== 'idle' && stateRef.current.feedback !== 'unsure') return;
     // Retry invalidates the old attempt before awaiting permission or the audio lock.
@@ -264,6 +276,8 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
       update({ ...quiet, feedback: 'stopped' });
     };
     const native = nativeRecognizer();
+    // Read With Me never falls back to a service that sends sound away.
+    if (follow && !listensOnDevice()) return stopped();
     try {
       if (previous && !(await serialized(() => finishListening(previous)))) return stopped();
       if (!current()) return;
@@ -289,6 +303,21 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
         const refresh = () => {
           if (!current() || !session.accepting) return;
           const now = Date.now();
+          if (follow) {
+            const next = follow.look(now);
+            const { at, started } = follow.view();
+            if (at >= 0 && !next) return interrupt();
+            clearTimeout(timer.current);
+            if (at < 0) {
+              // The page is finished. Close the microphone without a message.
+              update({ ...quiet });
+              void finishListening(session);
+              return;
+            }
+            update({ status: 'listening', feedback: started ? 'following' : 'off', highlights: [] });
+            timer.current = setTimeout(refresh, Math.max(50, next - now));
+            return;
+          }
           const { state, indices, next } = attempt.snapshot(now);
           if (state === 'stopped') return interrupt();
           update({ status: 'listening', feedback: state, highlights: indices });
@@ -296,10 +325,11 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
           timer.current = setTimeout(refresh, next - now);
         };
         const { session, begin } = makeSession(native, {
-          started: refresh,
-          result: (speech, final) => {
+          started: () => { follow?.resume(Date.now()); refresh(); },
+          result: (guesses, final) => {
             if (!current()) return;
-            attempt.receive(speech, final, Date.now());
+            if (follow) follow.hear(guesses, final, Date.now());
+            else attempt.receive(guesses[0] ?? '', final, Date.now());
             refresh();
           },
           error: interrupt,
@@ -308,11 +338,12 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
             sessionRef.current = null;
             if (!current()) return;
             clearTimeout(timer.current);
+            if (follow && follow.view().at < 0) return;
             if (stateRef.current.feedback === 'unsure' && attempt.snapshot(Date.now(), 'ended').state === 'unsure') {
               update({ status: 'idle' });
             } else stopped();
           },
-        });
+        }, follow);
         sessionRef.current = session;
         activeSession = session;
         // A failed start can also arrive without any event at all.

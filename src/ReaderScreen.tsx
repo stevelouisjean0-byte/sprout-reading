@@ -4,6 +4,9 @@ import type { Story, Settings, Session, Vocabulary, ReadingComfort } from './typ
 import { helpWord, listeningAllowed, listeningMessage } from './listening-state';
 import { normalize } from './reading-engine';
 import { useReadingVoice } from './useReadingVoice';
+import { readWithMe, storyNames, type Follow } from './read-with-me';
+import { followStyle, readerHint, TurnSwitch, type Turn } from './ReadWithMe';
+import type { Why } from './practice-words';
 import { STORY_NARRATION } from './story-audio';
 import { findRange, storyRange, type Clip } from './audio-plan';
 import { recordedWord } from './spoken-library';
@@ -20,6 +23,8 @@ type Props = {
   onExit: () => void; onBookmark: (page: number, seconds: number, sentence: number) => void; onFinish: (session: Session) => void;
   onWord: (word: Vocabulary, story: Story, curated: boolean) => void; onParent: () => void; onAskToListen: () => void;
   onComfortChange: (patch: ReadingComfort) => void;
+  /** Read With Me is on for this reader. onPracticeWords receives printed words from one page. */
+  withMe?: boolean; onPracticeWords: (page: number, words: { word: string; why: Why }[]) => void;
 };
 
 type Palette = ReturnType<typeof readerPalette>;
@@ -44,7 +49,10 @@ function ReaderControl({ label, accessibilityLabel, icon, trailingIcon, onPress,
   </Pressable>;
 }
 
-export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onParent, onAskToListen, onComfortChange }: Props) {
+/** Each reader comes back to the turn they chose last, until the app closes. */
+const lastTurn = new Map<string, Turn>();
+
+export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onParent, onAskToListen, onComfortChange, withMe = false, onPracticeWords }: Props) {
   const { width, height, fontScale } = useWindowDimensions();
   const palette = readerPalette(settings.theme);
   const fontFamily = readerFontFamily(settings.font);
@@ -62,9 +70,13 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const [comfortOpen, setComfortOpen] = useState(false);
   const [sentenceIndex, setSentenceIndex] = useState(initialSentence);
   const showListening = listeningAllowed(Platform.OS);
+  const recording = STORY_NARRATION[story.id];
+  const together = withMe && showListening;
+  const [chosenTurn, setTurn] = useState<Turn>(() => lastTurn.get(readerId) ?? 'sprout');
+  // A family story has no recording, so the reader has every turn.
+  const readerTurn = together && (chosenTurn === 'reader' || !recording);
   const canListen = showListening && settings.voiceEnabled;
   const voice = useReadingVoice(`${readerId}:${story.id}:${page}:${mode}:${questionIndex}:${settings.sentenceFocus ? sentenceIndex : 'page'}:${canListen}`);
-  const recording = STORY_NARRATION[story.id];
   const busyRef = useRef(false);
   const mounted = useRef(true);
   const usedListening = useRef(false);
@@ -81,6 +93,35 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const nextLabel = nextStep.endsPage && daily?.timeUp() ? 'Go to paper' : nextStep.label;
   const readingText = settings.sentenceFocus ? sentences[focusedIndex] : pageText;
   const words = useMemo(() => [...readingText.matchAll(/\S+/gu)].map(word => ({ text: word[0], start: word.index ?? 0, end: (word.index ?? 0) + word[0].length })), [readingText]);
+  const names = useMemo(() => storyNames(story.paragraphs), [story.paragraphs]);
+  const [reading, setReading] = useState(0);
+  const follow = useMemo(() => together && mode === 'reading' ? readWithMe(readingText, names) : null,
+    [together, mode, story.id, page, focusedIndex, focus, readingText, names, reading]);
+  const place = readerTurn ? follow?.view() : undefined;
+  const listening = readerTurn && voice.status === 'listening';
+  // The reader opened the microphone and has not closed it. Turning a page keeps it going.
+  const [readingOn, setReadingOn] = useState(false);
+  // Keep the page steady while a word plays or the microphone opens again.
+  const live = listening || (readerTurn && readingOn && (voice.speaking || (voice.status === 'requesting' && !!place?.started)));
+  const [unrecorded, setUnrecorded] = useState(false);
+  const collect = React.useEffectEvent((read: Follow, from: number) => {
+    const words = read.practice();
+    if (words.length) onPracticeWords(from, words);
+  });
+  useEffect(() => { if (follow) return () => collect(follow, page); }, [follow]);
+  const carryOn = React.useEffectEvent(() => {
+    if (readerTurn && readingOn && follow && follow.view().at >= 0 && !suspended) void voice.start(readingText, follow);
+  });
+  useEffect(() => { setUnrecorded(false); carryOn(); }, [follow]);
+  // After a word is played, listening picks up at the same place.
+  const wasSpeaking = useRef(false);
+  useEffect(() => {
+    if (wasSpeaking.current && !voice.speaking) carryOn();
+    wasSpeaking.current = voice.speaking;
+  }, [voice.speaking]);
+  useEffect(() => { if (voice.feedback === 'stopped') setReadingOn(false); }, [voice.feedback]);
+  // Leaving the app closes the microphone for good. A permission question does not.
+  useEffect(() => { if (!active && voice.status !== 'requesting') setReadingOn(false); }, [active]);
   const [finger, setFinger] = useState<number | null>(null);
   useEffect(() => { setFinger(null); }, [story.id, page, focusedIndex, mode, focus]);
   useEffect(() => { if (voice.status === 'listening') setFinger(null); }, [voice.status]);
@@ -90,8 +131,8 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const following = finger !== null && !!words[finger] && voice.status === 'idle';
   const cue = !anySpeaking && following ? finger : -1;
   const matched = new Set(voice.highlights);
-  const feedback = canListen ? voice.feedback : 'off';
-  const hint = listeningMessage[feedback] || (voice.status === 'listening' ? 'Read at your own pace.' : readingAloud ? 'Tap a word to hear it from there.'
+  const feedback = readerTurn ? 'following' : canListen ? voice.feedback : 'off';
+  const hint = readerTurn ? readerHint(place, voice.speaking ? 'speaking' : voice.status, voice.feedback === 'stopped', unrecorded) : listeningMessage[feedback] || (voice.status === 'listening' ? 'Read at your own pace.' : readingAloud ? 'Tap a word to hear it from there.'
     : voice.speaking ? 'Listen, then give it a try.' : 'Tap any word for a little help.');
   const narratedWord = currentWordIndex(words, anySpeaking ? voice.spokenCharIndex : null);
   const correct = storyScore(story.questions, answers);
@@ -153,7 +194,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   }, [clockRunning]);
   // The voice hook handles backgrounding. An iOS permission dialog alone
   // can make the app inactive while a child's first request is pending.
-  useEffect(() => { if (paused || comfortOpen || takingBreak) void voice.stop(); }, [paused, comfortOpen, takingBreak, voice.stop]);
+  useEffect(() => { if (paused || comfortOpen || takingBreak) { setReadingOn(false); void voice.stop(); } }, [paused, comfortOpen, takingBreak, voice.stop]);
   useEffect(() => { if (voice.status === 'listening') usedListening.current = true; }, [voice.status]);
 
   const transition = async (action: () => void) => {
@@ -215,6 +256,33 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const hearText = () => {
     if (voice.speaking) void voice.stop();
     else readFrom();
+  };
+  const changeTurn = (turn: Turn) => {
+    if (busy) return;
+    setReadingOn(false);
+    lastTurn.set(readerId, turn);
+    setFinger(null);
+    setTurn(turn);
+    void voice.stop();
+  };
+  const readAloud = () => {
+    if (suspended || busy || !follow) return;
+    setFinger(null);
+    setUnrecorded(false);
+    if (listening) { setReadingOn(false); void voice.stop(); return; }
+    setReadingOn(true);
+    // Reading a finished page again starts it from the top.
+    if (follow.view().at < 0) setReading(count => count + 1);
+    else void voice.start(readingText, follow);
+  };
+  /** Hear one word in place. Listening closes for the word and opens again after it. */
+  const hearInPlace = (index: number) => {
+    const clip = recordedWord(words[index].text, story.id);
+    setUnrecorded(!clip);
+    if (!clip) return;
+    follow?.helped(index);
+    // Its timing marks belong to the whole page, so play only the sound.
+    play({ ...clip, cues: undefined });
   };
   const listen = () => {
     if (!showListening || suspended || busy) return;
@@ -304,8 +372,9 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
                     if (!normalize(word.text)) return <Text key={i}>{word.text}{i === words.length - 1 ? '' : ' '}</Text>;
                     const narrated = i === narratedWord;
                     const recognized = !anySpeaking && matched.has(i);
-                    return <React.Fragment key={`${page}:${focusedIndex}:${i}`}><Text accessibilityRole="button" accessibilityLabel={(readingAloud ? 'Read from ' : 'Word help for ') + word.text} onPress={() => { if (busy) return; if (readingAloud) readFrom(word.start); else void wordHelp(word.text, word.start); }}
-                      style={{ textDecorationLine:cue===i?'underline':'none', textDecorationColor:palette.accent, backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink }}>{word.text}</Text>{i === words.length - 1 ? '' : ' '}</React.Fragment>;
+                    const following = place && !narrated ? followStyle(i, place, live, palette) : undefined;
+                    return <React.Fragment key={`${page}:${focusedIndex}:${i}`}><Text accessibilityRole="button" accessibilityLabel={(readingAloud ? 'Read from ' : place ? 'Hear ' : 'Word help for ') + word.text} onPress={() => { if (busy) return; if (place) hearInPlace(i); else if (readingAloud) readFrom(word.start); else void wordHelp(word.text, word.start); }}
+                      style={{ textDecorationLine:cue===i?'underline':'none', textDecorationColor:palette.accent, backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink, ...following }}>{word.text}</Text>{i === words.length - 1 ? '' : ' '}</React.Fragment>;
                   })}
                 </Text>
                 <View style={{ marginTop: 22, gap: 12 }}>
@@ -317,7 +386,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
                     <ReaderControl label="Stop guide" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(null); }}/>
                   </View> : nextWord >= 0 && feedback !== 'unsure' && !anySpeaking && voice.status !== 'listening' && voice.status !== 'requesting' &&
                     <ReaderControl label="Guide me" icon="book" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(nextWord); }}/>}
-                  {!canListen && !following && !anySpeaking && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>{recording ? (focus ? 'Tap Hear sentence to listen. No microphone needed.' : 'Tap Read to me to hear the story. No microphone needed.') : 'This is a family story. Try reading it together.'}</Text>}
+                  {!canListen && !readerTurn && !following && !anySpeaking && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>{recording ? (focus ? 'Tap Hear sentence to listen. No microphone needed.' : 'Tap Read to me to hear the story. No microphone needed.') : 'This is a family story. Try reading it together.'}</Text>}
                 </View>
               </View>
             </View>
@@ -403,9 +472,12 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             <ReaderControl label="Resume reading" icon="play" variant="primary" disabled={busy} palette={palette} onPress={() => setTakingBreak(false)}/>
           </View>
           : <View style={{ flexDirection: wideToolbar ? 'row' : 'column', alignItems: wideToolbar ? 'center' : 'stretch', gap: wideToolbar ? 22 : 8 }}>
+            {together && !!recording && <View style={{ width: wideToolbar ? 280 : undefined }}><TurnSwitch turn={chosenTurn} change={changeTurn} palette={palette} disabled={busy}/></View>}
             {(showListening || !!recording) && <View style={{ flexDirection: 'row', gap: 10, flex: wideToolbar ? 1 : undefined }}>
-              {showListening && <ReaderControl label={voice.status === 'requesting' ? 'Getting ready…' : voice.status === 'listening' ? 'Stop listening' : canListen ? 'Listen to me' : 'Ask a grown-up'} accessibilityLabel={voice.status === 'requesting' ? 'Getting ready' : voice.status === 'listening' ? 'Stop listening' : canListen ? 'Listen as I read' : 'Ask a grown-up to turn on listening'} icon={voice.status === 'listening' ? 'pause' : 'mic'} variant="secondary" small={compact} palette={palette} disabled={voice.status === 'requesting' || busy} onPress={listen} style={{ flex: 1, paddingHorizontal: 5 }}/>}
-              {recording && <ReaderControl label={anySpeaking ? 'Stop reading' : settings.sentenceFocus ? 'Hear sentence' : 'Read to me'} accessibilityLabel={anySpeaking ? 'Stop reading to me' : settings.sentenceFocus ? 'Hear this sentence' : 'Hear this page'} icon={anySpeaking ? 'pause' : 'volume'} variant="primary" small={compact} palette={palette} disabled={busy || voice.status === 'requesting'} onPress={hearText} style={{ flex: 1, paddingHorizontal: 5 }}/>}
+              {readerTurn && <ReaderControl label={voice.status === 'requesting' ? 'Getting ready…' : listening ? 'Stop listening' : (place?.at ?? 0) < 0 ? 'Read it again' : place?.started ? 'Keep reading' : 'Start reading'}
+                icon={listening ? 'pause' : 'mic'} variant={listening ? 'secondary' : 'primary'} small={compact} palette={palette} disabled={voice.status === 'requesting' || busy} onPress={readAloud} style={{ flex: 1, paddingHorizontal: 5 }}/>}
+              {showListening && !together && <ReaderControl label={voice.status === 'requesting' ? 'Getting ready…' : voice.status === 'listening' ? 'Stop listening' : canListen ? 'Listen to me' : 'Ask a grown-up'} accessibilityLabel={voice.status === 'requesting' ? 'Getting ready' : voice.status === 'listening' ? 'Stop listening' : canListen ? 'Listen as I read' : 'Ask a grown-up to turn on listening'} icon={voice.status === 'listening' ? 'pause' : 'mic'} variant="secondary" small={compact} palette={palette} disabled={voice.status === 'requesting' || busy} onPress={listen} style={{ flex: 1, paddingHorizontal: 5 }}/>}
+              {recording && !readerTurn && <ReaderControl label={anySpeaking ? 'Stop reading' : settings.sentenceFocus ? 'Hear sentence' : 'Read to me'} accessibilityLabel={anySpeaking ? 'Stop reading to me' : settings.sentenceFocus ? 'Hear this sentence' : 'Hear this page'} icon={anySpeaking ? 'pause' : 'volume'} variant="primary" small={compact} palette={palette} disabled={busy || voice.status === 'requesting'} onPress={hearText} style={{ flex: 1, paddingHorizontal: 5 }}/>}
             </View>}
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9, justifyContent: 'space-between' }}>
               <ReaderControl label={wideToolbar ? previous.label : undefined} accessibilityLabel={previous.label} icon="chevron-left" palette={palette} disabled={previous.disabled || busy} onPress={() => void move(previous)} style={{ minWidth: 44, paddingHorizontal: wideToolbar ? 10 : 0 }}/>

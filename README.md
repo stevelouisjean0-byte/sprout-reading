@@ -28,6 +28,7 @@ See the [complete story catalog](docs/STORY-CATALOG.md) for all 61 titles, setti
 - Local progress, seven-day summaries, goals, streaks, milestones, and a saved-word collection.
 - Library search, unread and favorite shelves, and adult-authored passages of 40–500 words with three authored questions.
 - Up to eight local nickname profiles, reader-specific comfort preferences, and a device PIN for the parent area.
+- [Read With Me](docs/READ-WITH-ME.md), an optional mode where the words follow a child's voice, recognized on the device only, and hard words collect into a practice list.
 - [Groups for today](docs/SMALL-GROUPS.md) for two or more readers on one device, with the reason beside each name, a three-step plan, and print or copy.
 - Paper, cream, and night reading themes; font, size, spacing, sentence focus, pause controls, and word highlighting synced to the recordings.
 - Browser CSV download or native sharing of a progress summary.

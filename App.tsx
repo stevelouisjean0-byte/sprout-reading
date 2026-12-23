@@ -1,6 +1,8 @@
 import {RoutineCard, PaperActivity, RoutineDone} from './src/DailyRoutine';
 import {useDailyReading} from './src/useDailyReading';
 import {addPaperStep} from './src/daily-reading';
+import {collectWords,markWord} from './src/practice-words';
+import {PracticeWordsCard,PracticeWordsScreen} from './src/PracticeWords';
 import {WordPath, PathCard} from './src/WordPath';
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {ActivityIndicator,Platform,Pressable,ScrollView,TextInput,View,useWindowDimensions} from 'react-native';
@@ -9,7 +11,7 @@ import {StatusBar} from 'expo-status-bar';
 import {useFonts} from 'expo-font';
 import {formatMinutes as minutesLabel,readingTime} from './src/reading-flow';
 import {storyCatalog} from './src/catalog';
-import {Level,Session,Story,Vocabulary,ReadingComfort} from './src/types';
+import {Level,Reader,Session,Story,Vocabulary,ReadingComfort} from './src/types';
 import {useAppData} from './src/useAppData';
 import {BROWSER_WARNING} from './src/progress-storage';
 import {computeStreak,localDateKey,normalize,storyMatches} from './src/reading-engine';
@@ -48,6 +50,10 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const [welcomed,setWelcomed]=useState(false);
   const [tab,setTab]=useState<Tab>('home');
   const [pathReader,setPathReader]=useState<string|null>(null);
+  const [wordsReader,setWordsReader]=useState<string|null>(null);
+  // Leaving a story after a device reset must not bring any of its words back.
+  const wiped=useRef(false);
+  useEffect(()=>{wiped.current=false;},[data]);
   const [parentOpen,setParentOpen]=useState(false);
   const [parentGate,setParentGate]=useState<'settings'|'listening'|null>(null);
   const [customEditorOpen,setCustomEditorOpen]=useState(false);
@@ -108,7 +114,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const wordWidth=contentWidth>=750?(contentWidth-24)/2:contentWidth;
   const story=dailyStory?routineStory:storyReaderId===reader.id?stories.find(s=>s.id===storyId):undefined;
   const immersive=tab==='practice'&&practiceActive;
-  useEffect(()=>{setPathReader(null);setStoryId(null);setStoryReaderId(null);setPlanOpen(false);setInitialActivity(undefined);setWorkshop(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
+  useEffect(()=>{setPathReader(null);setWordsReader(null);setStoryId(null);setStoryReaderId(null);setPlanOpen(false);setInitialActivity(undefined);setWorkshop(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
   useEffect(()=>{setFilter(reader.groupShelf?reader.level:'All');setLibraryPage(0)},[reader.id,reader.level,reader.groupShelf]);
   const handlePracticeActivityChange=useCallback((active:boolean)=>{setPracticeActive(active);if(!active){setInitialActivity(undefined);setWorkshop(undefined)}},[]);
   useEffect(()=>{
@@ -128,6 +134,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     if(dailyStory)daily.completed('story');
     setData(d=>({...d,sessions:[session,...d.sessions].slice(0,5000),bookmarks:d.bookmarks.filter(b=>!(b.readerId===session.readerId&&b.storyId===session.storyId))}));
   };
+  const updateReader=(id:string,change:(r:Reader)=>Partial<Reader>)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===id?{...r,...change(r)}:r)}));
   const saveBookmark=(page:number,seconds:number,sentence:number)=>setData(d=>({...d,bookmarks:[...d.bookmarks.filter(b=>b.readerId!==reader.id),{readerId:reader.id,storyId:story!.id,page,seconds,sentence}]}));
   const visibleStories=stories.filter(s=>(!shortOnly||s.wordCount<=100)&&(filter==='All'||s.level===filter)&&(shelf==='All'||(shelf==='Unread'?!completed.has(s.id):favorites.has(s.id)))&&(genre==='All'||s.genre===genre)&&(region==='Everywhere'||s.region===region)&&storyMatches(s,search));
   const filtering=shortOnly||!!search.trim()||filter!=='All'||region!=='Everywhere'||genre!=='All';
@@ -215,7 +222,10 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
         setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,path:draft}:r),
           ...(entry?{practices:[entry,...(d.practices??[])].slice(0,5000)}:{})}));
       }}/>
-    :story?<ReaderScreen quiet={reader.quiet} key={story.id+':'+reader.id} story={story} readerId={reader.id} settings={settings} saveError={!!saveError} onComfortChange={updateComfort}
+    :wordsReader===reader.id?<PracticeWordsScreen key={reader.id} words={reader.practiceWords} stories={stories} rate={settings.speechRate} saveError={!!saveError}
+      mark={(word,known)=>updateReader(reader.id,r=>({practiceWords:markWord(r.practiceWords,word,known)}))} close={()=>setWordsReader(null)}/>
+    :story?<ReaderScreen quiet={reader.quiet} withMe={reader.readWithMe}
+      onPracticeWords={(page,words)=>{if(!wiped.current)updateReader(reader.id,r=>({practiceWords:collectWords(r.practiceWords,words,{storyId:story.id,page})}));}} key={story.id+':'+reader.id} story={story} readerId={reader.id} settings={settings} saveError={!!saveError} onComfortChange={updateComfort}
       initialPage={bookmark?.storyId===story.id?bookmark.page:0}
       initialSentence={bookmark?.storyId===story.id?bookmark.sentence:0}
       initialSeconds={bookmark?.storyId===story.id?bookmark.seconds??0:0}
@@ -250,7 +260,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
             <Text numberOfLines={1} style={{fontFamily:F.ui,fontSize:15,fontWeight:'700',color:C.ink,maxWidth:100,flexShrink:1,minWidth:0}}>{reader.name}</Text><Icon name="chevron-down" size={14} color={C.muted} weight={2.6}/>
           </Pressable>
         </View>}
-        {tab==='practice'?<PracticeScreen pathCard={<PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/>} initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
+        {tab==='practice'?<PracticeScreen pathCard={<View style={{gap:12}}><PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/><PracticeWordsCard words={reader.practiceWords} open={()=>setWordsReader(reader.id)}/></View>} initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
         :<ScrollView key={tab+':'+reader.id+':'+(tab==='library'?safePage:0)} contentContainerStyle={{paddingHorizontal:horizontalPadding,paddingTop:compact?6:14,paddingBottom:40}} keyboardShouldPersistTaps="handled">
           <View onLayout={e=>setMeasuredWidth(e.nativeEvent.layout.width)} style={{width:'100%',maxWidth:1240,alignSelf:'center',gap:compact?22:30}}>
             {saveError&&<Pressable accessibilityRole="button" onPress={openParent} style={{backgroundColor:C.coralTint,padding:16,borderRadius:R.md}}><Text style={{fontFamily:F.ui,fontSize:14,lineHeight:22,fontWeight:'700',color:C.coralInk}}>{saveError} Open the grown-up area for details.</Text></Pressable>}
@@ -413,7 +423,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
         {!desktop&&!immersive&&nav(true)}
       </View>
     </View>}
-    {parentOpen&&<ParentPanel data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
+    {parentOpen&&<ParentPanel data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{wiped.current=true;daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
     {parentGate&&<ParentGate explainListening={parentGate==='listening'} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>{setParentGate(null);setParentOpen(true);}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);setParentOpen(true);}}/>}
     {customEditorOpen&&<CustomStoryEditor onClose={()=>{setCustomEditorOpen(false);setParentOpen(true);}} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
     {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={saveWord} onClose={()=>setWordModal(null)}/>}

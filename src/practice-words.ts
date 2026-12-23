@@ -1,3 +1,6 @@
+import { localDateKey, normalize, tokenize } from './reading-engine.ts';
+import { readingSentences } from './reading-flow.ts';
+
 /**
  * Printed words a reader may want to visit again. Each one names a word on a page and why
  * it was offered. What the device heard is never part of this record.
@@ -29,3 +32,40 @@ export function validPracticeWords(value: unknown): value is PracticeWord[] {
 }
 export const copyPracticeWords = (words: PracticeWord[]): PracticeWord[] =>
   words.map(({ word, storyId, page, why, date, times, known }) => ({ word, storyId, page, why, date, times, ...(known !== undefined ? { known } : {}) }));
+
+const same = (a: string, b: string) => normalize(a) === normalize(b);
+
+/**
+ * Add the words from one page, newest first. A word is listed once, with a count.
+ * A word the reader had marked as known comes back when it is offered again.
+ */
+export function collectWords(list: PracticeWord[] | undefined, found: readonly { word: string; why: Why }[],
+  place: { storyId: string; page: number }, now = new Date()): PracticeWord[] {
+  let words = list ?? [];
+  for (const { word, why } of found) {
+    const earlier = words.find(item => same(item.word, word));
+    words = [{ word, ...place, why, date: localDateKey(now), times: Math.min(10_000, (earlier?.times ?? 0) + 1) }, ...words.filter(item => item !== earlier)];
+  }
+  return words.slice(0, MAX_PRACTICE_WORDS);
+}
+export const markWord = (list: PracticeWord[] | undefined, word: string, known: boolean): PracticeWord[] =>
+  (list ?? []).map(item => same(item.word, word) ? { ...item, known } : item);
+export const removeWord = (list: PracticeWord[] | undefined, word: string): PracticeWord[] =>
+  (list ?? []).filter(item => !same(item.word, word));
+
+/** Words still to practice. */
+export const toPractice = (list: PracticeWord[] | undefined) => (list ?? []).filter(item => !item.known);
+
+/** The line in the story that holds the word, so it is practiced in context. */
+export function lineFor({ word, page }: PracticeWord, paragraphs: readonly string[] | undefined): string | undefined {
+  const holds = (text: string) => tokenize(text.replace(/[-–—]/gu, ' ')).concat(tokenize(text)).some(token => same(token, word));
+  const text = [paragraphs?.[page], ...(paragraphs ?? [])].find(paragraph => paragraph && holds(paragraph));
+  return text && readingSentences(text).find(holds);
+}
+
+/** For the grown-up report. It says what the device noticed and claims nothing about the reader. */
+export const reasonText: Record<Why, string> = {
+  skipped: 'Not heard',
+  changed: 'Heard as another word',
+  paused: 'A long pause here',
+};
