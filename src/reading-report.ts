@@ -1,4 +1,5 @@
 import { localDateKey } from './reading-engine.ts';
+import { profileLine } from './reader-profile.ts';
 import { formatMinutes, readingTime } from './reading-flow.ts';
 import type { PracticeResult, Reader, Session, Story } from './types';
 import { lessons, spelling } from './word-path.ts';
@@ -132,14 +133,15 @@ export function readingReport(reader: Reader, sessions: readonly Session[], prac
 /** What the numbers are, in the words a grown-up needs before sharing them. */
 export const reportLimits = 'Minutes are active time in finished stories. They leave out Read to me, questions, word lessons and time away. Question results are first tries. Sprout keeps the newest worksheet note for each pattern. These counts are not a grade, a reading level or a test.';
 
-const place = (reader: Reader) => reader.level + ' group';
+/** A shared page must not look as if Sprout measured the grade. */
+export const reportProfile = (reader: Reader) => profileLine(reader) + (reader.grade ? ', chosen by a grown-up' : '');
 const dayRows = (report: ReadingReport) => report.bars.filter(bar => bar.stories > 0).map(bar => ({ label: bar.label, time: readingTime(bar.seconds), stories: plural(bar.stories, 'story', 'stories') }));
 
 /** Plain text for a message or a document. */
 export function reportText(reader: Reader, report: ReadingReport): string {
   const rows = dayRows(report);
   return [
-    `Reading report for ${reader.name}`, daysLabel(report.days), place(reader),
+    `Reading report for ${reader.name}`, daysLabel(report.days), reportProfile(reader),
     '', ...report.facts.map(fact => `${fact.label}: ${fact.value}. ${fact.detail}`),
     ...(rows.length ? ['', report.unit === 'day' ? 'Day by day' : report.unit === 'week' ? 'Week by week' : 'Month by month', ...rows.map(row => `• ${row.label}: ${row.time}, ${row.stories}`)] : []),
     ...(report.finished.length ? ['', 'Stories', ...report.finished.map(item => `• ${item.title}: ${say(item.day, { month: 'short', day: 'numeric' })}, ${readingTime(item.seconds)}, ${item.correct} of ${item.total} questions`)] : []),
@@ -156,7 +158,7 @@ const table = (head: string[], rows: string[][]) => `<table><thead><tr>${head.ma
 export function reportHtml(reader: Reader, report: ReadingReport): string {
   const rows = dayRows(report);
   return [
-    `<header><p>Sprout Reading · For grown-ups</p><h1>Reading report for ${safe(reader.name)}</h1><p>${safe(daysLabel(report.days))} · ${safe(place(reader))}</p></header>`,
+    `<header><p>Sprout Reading · For grown-ups</p><h1>Reading report for ${safe(reader.name)}</h1><p>${safe(daysLabel(report.days))} · ${safe(reportProfile(reader))}</p></header>`,
     `<section><h2>Summary</h2>${table(['What was finished', 'Count', 'Details'], report.facts.map(fact => [fact.label, fact.value, fact.detail]))}</section>`,
     // Long lists sit outside a box, so they can continue on the next sheet.
     rows.length ? `<h2>${report.unit === 'day' ? 'Day by day' : report.unit === 'week' ? 'Week by week' : 'Month by month'}</h2>${table(['When', 'Reading time', 'Stories'], rows.map(row => [row.label, row.time, row.stories]))}` : '',

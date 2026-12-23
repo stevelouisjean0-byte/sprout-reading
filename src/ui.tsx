@@ -120,8 +120,8 @@ export function IconButton({name,label,onPress,style,disabled=false,color=C.gree
     backgroundColor:C.white,borderWidth:1.5,borderColor:C.line,opacity:disabled?.4:pressed?.65:1,transform:[{scale:pressed?.94:1}],
   },style]}><Icon name={name} size={21} color={color} weight={2.3}/></Pressable>;
 }
-export function Chip({label,selected=false,onPress,dot}:{label:string;selected?:boolean;onPress?:()=>void;dot?:string}) {
-  return onPress?<Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{selected}} onPress={onPress} style={({pressed})=>({
+export function Chip({label,selected=false,onPress,dot,accessibilityLabel=label}:{label:string;selected?:boolean;onPress?:()=>void;dot?:string;accessibilityLabel?:string}) {
+  return onPress?<Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} accessibilityState={{selected}} onPress={onPress} style={({pressed})=>({
     flexDirection:'row',alignItems:'center',gap:8,borderRadius:R.pill,paddingHorizontal:17,paddingVertical:10,minHeight:44,
     borderWidth:1.5,borderColor:selected?C.green:C.line,backgroundColor:selected?C.green:C.white,opacity:pressed?.75:1,
   })}>

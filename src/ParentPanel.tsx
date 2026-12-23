@@ -12,6 +12,7 @@ import {topics} from './growth';
 import { Icon } from './Artwork';
 import { buildLearningPlan } from './learning-plan';
 import { ReadingDashboard, ReportPage, type RangeChoice } from './ReadingDashboard';
+import { GradePicker, ReaderCards } from './ReaderCards';
 import { familyActivity } from './family-activity';
 import { listeningAllowed } from './listening-state';
 import { OfflineManager } from './OfflineBooks';
@@ -147,14 +148,7 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
 
           <View style={s.firstSection}>
             <View style={s.sectionHeading}><Heading style={s.sectionTitle}>Your readers</Heading><Text style={s.caption}>{data.readers.length} of 8 profiles</Text></View>
-            <View style={s.readerList}>{data.readers.map((item) => {
-              const selected = item.id === reader.id;
-              return <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={'Select reader ' + item.name} accessibilityState={{ selected }} onPress={() => setData((current) => ({ ...current, activeReaderId: item.id }))} style={({ pressed }) => [s.readerItem, selected && s.readerSelected, { opacity: pressed ? 0.7 : 1 }]}>
-                <View style={[s.readerInitial, selected && { backgroundColor: C.green }]}><Text style={[s.readerLetter, selected && { color: C.white }]}>{Array.from(item.name.trim())[0]?.toUpperCase() ?? 'R'}</Text></View>
-                <Text numberOfLines={1} style={[s.readerName, selected && { fontWeight: '600' }]}>{item.name}</Text>
-                {selected && <Icon name="check" size={17} color={C.green} />}
-              </Pressable>;
-            })}</View>
+            <ReaderCards readers={data.readers} active={reader.id} select={id => setData((current) => ({ ...current, activeReaderId: id }))}/>
             <View style={s.field}>
               <Text style={s.fieldLabel}>Reader nickname</Text>
               <View style={s.inputRow}>
@@ -162,6 +156,8 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
                 <Button secondary label={saved && !saveError ? 'Saved' : 'Save'} icon={saved ? 'check' : undefined} disabled={!name.trim()} onPress={() => { updateReader({ name: cleanName(name).trim() }); setSaved(true); }} style={s.compactButton} />
               </View>
             </View>
+            <GradePicker reader={reader} change={grade => updateReader({ grade })}/>
+            <View style={s.field}><Text style={s.fieldLabel}>Reading group for {reader.name}</Text><View style={s.chips}>{(['Starting', 'Growing', 'Stretching'] as Level[]).map((level) => <Chip key={level} label={level} selected={reader.level === level} onPress={() => updateReader({ level })} />)}</View><Text style={s.caption}>Starting has short sentences. Growing adds longer stories. Stretching includes more complex ideas. These are practice groups, not grade levels or reading assessments.</Text></View>
             {data.readers.length < 8 ? <View style={s.field}><Text style={s.fieldLabel}>Add another reader</Text><View style={s.inputRow}><TextInput accessibilityLabel="New reader nickname" value={newName} maxLength={30} onChangeText={(value) => setNewName(cleanName(value))} placeholder="New nickname" placeholderTextColor={C.muted} style={[s.input, { flex: 1 }]} onSubmitEditing={addReader} /><Button label="Add" disabled={!newName.trim()} onPress={addReader} style={s.compactButton} /></View></View> : <Text style={s.caption}>All eight local reader profiles are in use.</Text>}
           </View>
 
@@ -196,7 +192,6 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
 
           <View style={s.section}>
             <Heading style={s.sectionTitle}>Practice preferences</Heading>
-            <View style={s.field}><Text style={s.fieldLabel}>Reading group</Text><View style={s.chips}>{(['Starting', 'Growing', 'Stretching'] as Level[]).map((level) => <Chip key={level} label={level} selected={reader.level === level} onPress={() => updateReader({ level })} />)}</View><Text style={s.caption}>Starting has short sentences. Growing adds longer stories. Stretching includes more complex ideas. These are practice groups, not grade levels or reading assessments.</Text></View>
             {([
               ['groupShelf','Start the library at this group','Opens Library on this reading group. Readers can still explore other levels.'],
               ['quiet','Calmer practice','Hide the garden and mascot motion. No change to scores or saved work.'],
@@ -294,12 +289,6 @@ const s = StyleSheet.create({
   caption: { fontFamily: F.ui, fontSize: 14, lineHeight: 22, color: C.muted },
   description: { fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: C.muted },
   chips: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
-  readerList: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 10, rowGap: 10 },
-  readerItem: { flexBasis: '45%', flexGrow: 1, minWidth: 130, minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1.5, borderRadius: R.md, borderColor: C.line, paddingHorizontal: 10, paddingVertical: 9 },
-  readerSelected: { backgroundColor: C.mint, borderColor: C.green },
-  readerInitial: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.sand, alignItems: 'center', justifyContent: 'center' },
-  readerLetter: { fontFamily: F.display, fontWeight: '600', fontSize: 17, lineHeight: 22, color: C.ink },
-  readerName: { flex: 1, fontFamily: F.ui, fontSize: 15, lineHeight: 22, color: C.ink },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   input: { minHeight: 52, minWidth: 0, backgroundColor: C.white, borderWidth: 1.5, borderColor: C.line, paddingHorizontal: 15, paddingVertical: 13, borderRadius: 14, fontFamily: F.ui, fontSize: 16, color: C.ink },
   compactButton: { minWidth: 76, paddingHorizontal: 17 },
