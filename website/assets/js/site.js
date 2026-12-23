@@ -9,6 +9,22 @@
   function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
 
+  // Settle the first fragment after local fonts change line wraps.
+  var firstHash = location.hash;
+  var moved = false;
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(kind){
+    window.addEventListener(kind,function(){ moved=true; },{once:true,passive:true});
+  });
+  function ready() {
+    if (!moved && firstHash && location.hash===firstHash) {
+      var target=doc.getElementById(firstHash.slice(1));
+      if (target) target.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    root.classList.add('ready');
+  }
+  window.addEventListener('load',function(){
+    if(doc.fonts) doc.fonts.ready.then(ready); else ready();
+  },{once:true});
   /* ---------- Header ---------- */
   var header = $('.site-header');
   if (header) {
@@ -29,24 +45,30 @@
         toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       });
       $$('.nav a', header).forEach(function (a) { a.addEventListener('click', closeMenu); });
-      doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+      doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) { closeMenu(); toggle.focus(); } });
     }
   }
 
   /* ---------- Settings from assets/js/config.js ---------- */
-  var live = typeof cfg.appStoreUrl === 'string' && /^https:\/\//.test(cfg.appStoreUrl);
-  $$('[data-store-link]').forEach(function (a) {
-    if (!live) return;
-    a.href = cfg.appStoreUrl;
-    a.removeAttribute('aria-disabled');
-    var label = a.getAttribute('data-live-label');
-    var target = $('[data-label]', a) || a;
-    if (label) target.textContent = label;
+  function httpsUrl(value,host) {
+    if (!value) return '';
+    try {
+      var url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password && (!host || url.hostname===host) ? url.href : '';
+    } catch(e) { return ''; }
+  }
+  var store = httpsUrl(cfg.appStoreUrl,'apps.apple.com');
+  var live = !!store;
+  var webUrl = httpsUrl(cfg.webAppUrl), web = !!webUrl;
+  if (web && !live && !$('.hero')) {
+    var navAction = $('.nav [data-store-link]');
+    navAction.href = webUrl;
+    $('[data-label]',navAction).textContent = 'Read online';
+  }
+  $$('[data-store-link]').forEach(function(a) {
+    if (live) { a.href = store; ($('[data-label]',a)||a).textContent = a.dataset.liveLabel; }
   });
-  var isUrl = function (v) { return typeof v === 'string' && /^https:\/\//.test(v); };
-  var web = isUrl(cfg.webAppUrl);
-  $$('[data-web-link]').forEach(function (a) { if (web) a.href = cfg.webAppUrl; });
-  $$('[data-plans-link]').forEach(function (a) { a.hidden = !isUrl(cfg.plansUrl); if (!a.hidden) a.href = cfg.plansUrl; });
+  $$('[data-web-link]').forEach(function(a) { if(web) a.href = webUrl; });
   // data-when follows the App Store, data-web follows the web version, data-any is live when either is.
   // An element with more than one of these shows only when all of them match.
   $$('[data-when], [data-web], [data-any]').forEach(function (el) {
@@ -54,7 +76,7 @@
     el.hidden = !(ok('data-when', live) && ok('data-web', web) && ok('data-any', live || web));
   });
   $$('[data-hide-if-web-only]').forEach(function (el) { el.hidden = web && !live; });
-  var email = typeof cfg.supportEmail === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cfg.supportEmail) ? cfg.supportEmail : '';
+  var email = typeof cfg.supportEmail === 'string' && /^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(cfg.supportEmail) ? cfg.supportEmail : '';
   $$('[data-support-email]').forEach(function (el) {
     if (!email) return;
     el.textContent = '';
@@ -77,7 +99,7 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '80px 0px', threshold: 0.01 });
     reveals.forEach(function (el) { io.observe(el); });
   }
 
@@ -160,7 +182,7 @@
         filmWanted = true;
         getFilm().then(function () {
           if (!filmWanted) return;
-          var p = video.play(); if (p && p.catch) p.catch(function () {});
+          var p = video.play(); if (p && p.catch) p.catch(function () { filmWanted = false; setFilm(false); });
         });
       };
       var stopFilm = function () { filmWanted = false; video.pause(); };
@@ -181,158 +203,305 @@
     }
   }
 
-  /* ---------- Read-along demo ---------- */
+  /* The site plays the app's recorded story, with no microphone or generated voice. */
   var reader = $('[data-reader]');
   var demo = window.SPROUT_DEMO;
-  if (reader && demo && demo.pages && demo.pages.length) {
-    var textEl = $('.reader__text', reader);
-    var playBtn = $('.reader__play', reader);
-    var playLabel = $('[data-label]', playBtn);
-    var prevBtn = $('[data-prev]', reader);
-    var nextBtn = $('[data-next]', reader);
-    var pageLabel = $('[data-page]', reader);
-    var bar = $('.reader__progress i', reader);
-    var clock = $('time', reader);
-    var status = $('[data-status]', reader);
-    var audio = new Audio();
-    audio.preload = 'auto';
-    var audioUrl = reader.getAttribute('data-audio');
-    var audioJob = null, audioSet = false, wantPlay = false;
-    var page = 0, spans = [], current = -1, raf = 0, stopAt = null, rate = 1, pendingSeek = null;
-
-    var renderPage = function (focus) {
-      var words = demo.pages[page].words;
-      textEl.textContent = '';
-      spans = words.map(function (w, i) {
-        var s = doc.createElement('span');
-        s.className = 'w';
-        s.textContent = w[0];
-        s.setAttribute('data-i', String(i));
-        textEl.appendChild(s);
-        if (i < words.length - 1) textEl.appendChild(doc.createTextNode(' '));
-        return s;
-      });
+  if (reader && demo && demo.pages.length) {
+    var audio = new Audio(), src = reader.dataset.audio, loaded, pendingTime, request = 0;
+    var rate = 1, page = 0, words = [], current = -1, frame = 0, playing = false;
+    var excerpt = null, remembered = null, intent = false;
+    var textEl = $('.reader__text', reader), prev = $('[data-prev]'), next = $('[data-next]');
+    var play = $('.reader__play'), playLabel = $('[data-label]', play);
+    var status = $('[data-status]'), clock = $('.reader time'), jump = $('.quiz-jump');
+    var hear = $('[data-hear]'), note = $('[data-hear-note]');
+    var message = 'Press Read to me. No microphone needed.';
+    var format = function(t) { return Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0'); };
+    var stamp = function() { return pendingTime == null ? audio.currentTime : pendingTime; };
+    function seek(t) {
+      pendingTime = t;
+      if (audio.readyState >= 1) {
+        try { audio.currentTime = t; pendingTime = null; } catch (e) { /* wait for metadata */ }
+      }
+    }
+    function marked(i) {
+      if (current === i) return;
+      if (words[current]) words[current].classList.remove('is-spoken');
+      current = i;
+      if (words[i]) words[i].classList.add('is-spoken');
+    }
+    function showPage(index) {
+      var refocus = textEl.contains(doc.activeElement);
+      page = index;
       current = -1;
-      pageLabel.textContent = 'Page ' + (page + 1) + ' of ' + demo.pages.length;
-      bar.style.width = ((page + 1) / demo.pages.length * 100) + '%';
-      prevBtn.disabled = page === 0;
-      nextBtn.disabled = page === demo.pages.length - 1;
-      if (focus) textEl.focus({ preventScroll: true });
-    };
-    var mark = function (index) {
-      if (index === current) return;
-      if (current >= 0 && spans[current]) spans[current].classList.remove('is-spoken');
-      if (index >= 0 && spans[index]) spans[index].classList.add('is-spoken');
-      current = index;
-    };
-    var fmt = function (t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); };
-    var tick = function () {
-      var t = pendingSeek !== null ? pendingSeek : audio.currentTime;
-      var p = demo.pages[page];
-      if (pendingSeek === null && t >= p.end + 0.25 && page < demo.pages.length - 1 && stopAt === null) { page += 1; renderPage(false); p = demo.pages[page]; }
-      var words = p.words, found = -1;
-      for (var i = 0; i < words.length; i++) { if (t >= words[i][1] - 0.03 && t < words[i][2] + 0.06) { found = i; break; } }
-      if (found >= 0) mark(found);
-      clock.textContent = fmt(t);
-      if (stopAt !== null && t >= stopAt) { audio.pause(); stopAt = null; return; }
-      if (!audio.paused && !audio.ended) raf = window.requestAnimationFrame(tick);
-    };
-    var setPlaying = function (playing) {
-      reader.classList.toggle('is-playing', playing);
-      playLabel.textContent = playing ? 'Pause' : (audio.currentTime > 0.2 && !audio.ended ? 'Keep reading' : 'Read to me');
-      playBtn.setAttribute('aria-label', playing ? 'Pause the narration' : 'Read this story to me');
-      if (status) status.textContent = playing ? 'Tap a word to hear the story from there.' : (audio.currentTime > 0.2 && !audio.ended ? 'Paused. Press Keep reading to go on.' : 'Press Read to me. No microphone needed.');
-    };
-    var seek = function (to) {
-      // Before the sound file has loaded, remember the position and apply it once the browser is ready.
-      if (audio.readyState >= 1) { try { audio.currentTime = to; } catch (e) {} } else pendingSeek = to;
-    };
-    audio.addEventListener('loadedmetadata', function () {
-      if (pendingSeek !== null) { try { audio.currentTime = pendingSeek; } catch (e) {} pendingSeek = null; }
+      textEl.textContent = '';
+      words = demo.pages[page].words.map(function(word,i) {
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'w';
+        b.textContent = word[0];
+        b.dataset.i = i;
+        b.tabIndex = i ? -1 : 0;
+        if (i) textEl.appendChild(doc.createTextNode(' '));
+        textEl.appendChild(b);
+        return b;
+      });
+      if (refocus) words[0].focus({preventScroll:true});
+      $('[data-page]').textContent = 'Page ' + (page + 1) + ' of ' + demo.pages.length;
+      $('.reader__progress i').style.width = ((page + 1)/demo.pages.length*100) + '%';
+      prev.disabled = !page;
+      next.disabled = page === demo.pages.length-1;
+    }
+    function label() {
+      var full = !excerpt && intent;
+      var end = stamp() >= demo.duration - .04;
+      var name = full ? (playing ? 'Pause' : 'Cancel') : end ? 'Read it again' : stamp() > demo.pages[page].start+.1 ? 'Keep reading' : 'Read to me';
+      reader.classList.toggle('is-playing',full);
+      playLabel.textContent = name;
+      play.setAttribute('aria-label',name);
+      status.textContent = message;
+      clock.textContent = format(stamp());
+      $('[data-hear] span').textContent = excerpt && intent ? 'Stop word audio' : 'Hear this word';
+    }
+    function halt() {
+      request++;
+      intent = playing = false;
+      audio.pause();
+      window.cancelAnimationFrame(frame);
+      if (remembered !== null) seek(remembered);
+      remembered = excerpt = null;
+      note.textContent = '';
+      marked(-1);
+    }
+    function tick() {
+      if (!intent) return;
+      var t = stamp();
+      if (excerpt) {
+        if (t >= excerpt.end) { halt(); label(); return; }
+      } else {
+        var index = 0;
+        while (index+1 < demo.pages.length && t >= demo.pages[index+1].start-.04) index++;
+        if (page !== index) showPage(index);
+        var p = demo.pages[page];
+        marked(p.words.findIndex(function(w) { return t >= w[1]-.03 && t < w[2]-.03; }));
+        clock.textContent = format(t);
+      }
+      frame = window.requestAnimationFrame(tick);
+    }
+    function failure() {
+      var isWord = !!excerpt;
+      halt();
+      message = 'Sound could not start. Try again or open the recording below.';
+      if (isWord) note.textContent = 'Try again or open the full recording in the story player.';
+      $('[data-fallback]').hidden = false;
+      label();
+    }
+    function loadAudio() {
+      if (!loaded) {
+        loaded = holdWhole(src,'audio/mpeg').then(function(url) {
+          audio.src = url;
+          audio.preload = 'auto';
+          audio.load();
+          return url;
+        });
+      }
+      return loaded;
+    }
+    audio.addEventListener('loadedmetadata',function() {
+      if (pendingTime != null) seek(pendingTime);
       audio.playbackRate = rate;
     });
-    /* The narration is fetched once, when the demo comes near the screen (see holdWhole above). */
-    var getAudio = function () {
-      if (!audioJob) audioJob = holdWhole(audioUrl, 'audio/mpeg').then(function (src) {
-        if (src !== audioUrl) {
-          // If the copy held in memory will not play, go back to the plain file.
-          var back = function () {
-            audio.removeEventListener('error', back);
-            audio.src = audioUrl;
-            setPlaying(false);
-            if (status) status.textContent = 'Press Read to me again.';
-          };
-          audio.addEventListener('error', back);
-        }
+    audio.addEventListener('error',function() {
+      var bad = audio.src;
+      if (bad.indexOf('blob:') === 0) {
         audio.src = src;
-        audioSet = true;
-      });
-      return audioJob;
-    };
-    var playNow = function (waited) {
-      audio.playbackRate = rate;
-      var p = audio.play();
-      if (p && p.catch) p.catch(function () {
-        setPlaying(false);
-        if (status) status.textContent = waited ? 'The story is ready. Press Read to me.' : 'Sound could not start here. Try again, or open the site in your browser.';
-      });
-    };
-    var start = function (from) {
-      if (typeof from === 'number') seek(from);
-      if (audioSet) { playNow(false); return; }
-      // Rare: the button was pressed before the narration finished loading.
-      wantPlay = true;
-      if (status) status.textContent = 'Getting the story ready.';
-      getAudio().then(function () { if (wantPlay) { wantPlay = false; playNow(true); } });
-    };
-    audio.addEventListener('play', function () { setPlaying(true); window.cancelAnimationFrame(raf); raf = window.requestAnimationFrame(tick); });
-    audio.addEventListener('pause', function () { setPlaying(false); });
-    audio.addEventListener('ended', function () { mark(-1); setPlaying(false); playLabel.textContent = 'Read it again'; if (status) status.textContent = 'The end. Every story in the app reads along like this.'; });
-    playBtn.addEventListener('click', function () {
-      if (wantPlay) { wantPlay = false; setPlaying(false); return; }
-      if (!audio.paused) { audio.pause(); return; }
-      stopAt = null;
-      if (audio.ended || audio.currentTime >= demo.duration - 0.2) { page = 0; renderPage(false); start(0); return; }
-      var p = demo.pages[page];
-      var at = pendingSeek !== null ? pendingSeek : audio.currentTime;
-      var inPage = at >= p.start - 0.1 && at < p.end && (at > 0.05 || page === 0);
-      start(inPage ? undefined : p.start);
+        loaded = Promise.resolve(src);
+        URL.revokeObjectURL(bad);
+      } else {
+        loaded = null;
+        audio.removeAttribute('src');
+      }
+      if (intent) failure();
     });
-    textEl.addEventListener('click', function (e) {
-      var target = e.target;
-      if (!target || !target.classList || !target.classList.contains('w')) return;
-      var w = demo.pages[page].words[Number(target.getAttribute('data-i'))];
-      stopAt = null;
-      mark(Number(target.getAttribute('data-i')));
-      start(Math.max(0, w[1] - 0.02));
+    function start(t,clip) {
+      var resume = remembered !== null ? remembered : stamp();
+      halt();
+      var seq = request;
+      intent = true;
+      if (clip) { remembered = resume; excerpt = clip; note.textContent = 'Playing the English recording…'; }
+      else message = 'Getting the story ready…';
+      seek(t);
+      label();
+      function go() {
+        if (request !== seq || !intent) return;
+        audio.playbackRate = rate;
+        try {
+          var promise = audio.play();
+          if (promise) promise.catch(function() { if (request === seq && intent) failure(); });
+        } catch (e) { failure(); }
+      }
+      if (audio.getAttribute('src')) go();
+      else loadAudio().then(go, function() { if (seq === request) failure(); });
+    }
+    audio.addEventListener('playing',function() {
+      if (!intent) { audio.pause(); return; }
+      playing = true;
+      $('[data-fallback]').hidden = true;
+      if (!excerpt) message = 'Tap a word to hear the story from there.';
+      label();
+      window.cancelAnimationFrame(frame);
+      tick();
     });
-    var turn = function (delta) {
-      var next = Math.min(demo.pages.length - 1, Math.max(0, page + delta));
-      if (next === page) return;
-      var wasPlaying = !audio.paused;
-      page = next; renderPage(false);
-      if (wasPlaying) start(demo.pages[page].start);
-      else { seek(demo.pages[page].start); clock.textContent = fmt(demo.pages[page].start); }
-    };
-    prevBtn.addEventListener('click', function () { turn(-1); });
-    nextBtn.addEventListener('click', function () { turn(1); });
-    $$('[data-set]', reader).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var key = btn.getAttribute('data-set'), value = btn.getAttribute('data-value');
-        $$('[data-set="' + key + '"]', reader).forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-        if (key === 'theme') reader.setAttribute('data-theme', value);
-        if (key === 'letters') reader.setAttribute('data-letters', value);
-        if (key === 'size') reader.style.setProperty('--reader-size', value);
-        if (key === 'speed') { rate = Number(value); audio.playbackRate = rate; }
+    audio.addEventListener('pause',function() {
+      if (!intent || !audio.paused || !playing || audio.ended) return;
+      halt(); message = 'Paused. Tap play to continue.'; label();
+    });
+    audio.addEventListener('ended',function() {
+      if (!audio.ended || !intent) return;
+      var finished = !excerpt;
+      halt();
+      if (finished) { message = 'The end! Try the story questions below.'; jump.classList.add('ready'); }
+      label();
+    });
+    play.addEventListener('click',function() {
+      if (intent && !excerpt) { halt(); message = 'Paused. Tap play to continue.'; label(); return; }
+      if (excerpt) halt();
+      var t = stamp();
+      if (t >= demo.duration-.04) { showPage(0); t = 0; }
+      start(t);
+    });
+    function turn(delta) {
+      var target = page + delta;
+      if (!demo.pages[target]) return;
+      var resume = intent && !excerpt;
+      halt();
+      showPage(target);
+      var t = demo.pages[page].start;
+      if (resume) start(t);
+      else { seek(t); message = 'Press Read to me to start this page.'; label(); }
+    }
+    prev.addEventListener('click',function() { turn(-1); });
+    next.addEventListener('click',function() { turn(1); });
+    textEl.setAttribute('aria-label','Story text. Use arrow keys to select a word, then Enter to play from there.');
+    textEl.setAttribute('role','group');
+    function focusWord(i) {
+      words.forEach(function(w,j) { w.tabIndex = i === j ? 0 : -1; });
+      words[i].focus({preventScroll:true});
+    }
+    textEl.addEventListener('keydown',function(e) {
+      if (!e.target.matches('.w')) return;
+      var i = Number(e.target.dataset.i);
+      var map = { ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:words.length-1 };
+      if (typeof map[e.key] === 'number') { e.preventDefault(); focusWord(Math.max(0,Math.min(words.length-1,map[e.key]))); }
+    });
+    textEl.addEventListener('click',function(e) {
+      if (!e.target.matches('.w')) return;
+      var i = Number(e.target.dataset.i);
+      focusWord(i);
+      start(demo.pages[page].words[i][1]);
+      marked(i);
+    });
+    $$('[data-set]',reader).forEach(function(btn) {
+      btn.addEventListener('click',function() {
+        var key = btn.dataset.set, val = btn.dataset.value;
+        $$('[data-set="'+key+'"]',reader).forEach(function(b) { b.setAttribute('aria-pressed',String(b===btn)); });
+        if (key === 'theme' || key === 'letters') reader.dataset[key] = val;
+        if (key === 'size') reader.style.setProperty('--reader-size',val);
+        if (key === 'speed') { rate = Number(val); audio.playbackRate = rate; }
       });
     });
-    renderPage(false);
-    setPlaying(false);
+    if (window.matchMedia('(max-width: 979px)').matches) $('.reading-prefs').open = false;
+    showPage(0);
+    label();
     reader.classList.add('is-ready');
-    whenNear(reader, getAudio);
-    $$('a[href="#read-along"]').forEach(function (a) { a.addEventListener('click', getAudio); });
-  }
+    whenNear(reader,loadAudio);
+    $$('a[href="#read-along"], a[href="#player"]').forEach(function(a) { a.addEventListener('click',loadAudio); });
+    function pauseStory() {
+      if (intent) { halt(); message = 'Paused. Tap play to continue.'; label(); }
+    }
+    doc.addEventListener('visibilitychange',function() { if (doc.hidden) pauseStory(); });
+    window.addEventListener('pagehide',pauseStory);
 
+    /* Word help and questions use the story's own data. Nothing is saved. */
+    var companion = $('[data-companion]');
+    var dictionary = demo.vocabulary.map(function(v) {
+      return {word:v.word, definition:v.definition};
+    });
+    var vocabIndex = 0;
+    function showTerm(i) {
+      if (excerpt) { halt(); label(); }
+      vocabIndex = i;
+      var term = dictionary[i];
+      $$('.word-choices button').forEach(function(b,k){ b.setAttribute('aria-pressed',String(i===k)); });
+      $('[data-original]').textContent = term.word;
+      $('[data-definition]').textContent = term.definition;
+    }
+    dictionary.forEach(function(entry,i) {
+      var b = doc.createElement('button');
+      b.textContent = entry.word;
+      b.addEventListener('click',function(){ showTerm(i); });
+      $('.word-choices').appendChild(b);
+    });
+    hear.addEventListener('click',function() {
+      if (excerpt) { halt(); label(); return; }
+      var term = dictionary[vocabIndex].word.toLowerCase().split(' ');
+      var all = demo.pages.reduce(function(acc,p){return acc.concat(p.words);},[]);
+      var i = all.findIndex(function(w,j) {
+        return term.every(function(t,k) { return all[j+k] && all[j+k][0].toLowerCase().replace(/[^a-z]/g,'')===t; });
+      });
+      if (i < 0) { note.textContent = 'Read this word together.'; return; }
+      start(Math.max(0,all[i][1]-.055),{end:all[i+term.length-1][2]+.045});
+    });
+    showTerm(0);
+    var q = 0, retry = false;
+    var qTitle = $('.question'), answers = $('.answers'), feedback = $('.feedback'), advance = $('[data-advance]');
+    function question(focus) {
+      var item = demo.questions[q];
+      retry = false;
+      advance.hidden = true;
+      feedback.textContent = '';
+      answers.textContent = '';
+      $('.quiz-step').textContent = 'Question ' + (q+1) + ' of ' + demo.questions.length;
+      qTitle.textContent = item.question;
+      item.options.forEach(function(opt,i) {
+        var b = doc.createElement('button');
+        b.textContent = opt;
+        b.addEventListener('click',function() {
+          if (!advance.hidden) return;
+          if (i!==item.correctIndex && !retry) {
+            retry = true;
+            feedback.textContent = 'Try again with this clue. “' + item.evidence + '”';
+            return;
+          }
+          Array.from(answers.children).forEach(function(el,j) {
+            el.disabled = true;
+            if (j===item.correctIndex) { el.classList.add('correct'); el.textContent = '✓ ' + item.options[j]; }
+          });
+          feedback.textContent = (i===item.correctIndex ? 'You got it! ' : 'The answer is “'+item.options[item.correctIndex]+'”. ') + item.explanation;
+          advance.hidden = false;
+          advance.textContent = q===demo.questions.length-1 ? 'Try again' : 'Next question';
+          advance.focus({preventScroll:true});
+        });
+        answers.appendChild(b);
+      });
+      if (focus) qTitle.focus({preventScroll:true});
+    }
+    advance.addEventListener('click',function() { q = (q+1)%demo.questions.length; question(true); });
+    function tool(id) {
+      pauseStory();
+      $$('[data-tool]').forEach(function(el) { el.setAttribute('aria-pressed',String(el.dataset.tool===id)); });
+      $('#words').hidden = id!=='words';
+      $('#questions').hidden = id!=='questions';
+    }
+    $$('[data-tool]').forEach(function(el){ el.addEventListener('click',function(){tool(el.dataset.tool);}); });
+    jump.addEventListener('click',function(){
+      tool('questions');
+      qTitle.focus({preventScroll:true});
+      companion.scrollIntoView({block:'start'});
+    });
+    question(false);
+    jump.hidden = false;
+    companion.hidden = false;
+  }
   /* ---------- Garden ---------- */
   var plot = $('[data-garden]');
   if (plot) {
@@ -353,7 +522,7 @@
       count.textContent = grown + (grown === 1 ? ' flower' : ' flowers') + ' · ' + steps + (steps === 1 ? ' step' : ' steps');
       title.textContent = full ? 'What a garden!' : into === 2 ? 'One more step to a flower!' : into === 1 ? 'Two more steps to a flower.' : grown === 0 ? 'Plant your first seed.' : 'A new flower just bloomed!';
       stepBtn.disabled = full;
-      $('[data-label]', stepBtn).textContent = full ? 'The garden is full' : 'Take a step: ' + kinds[steps % kinds.length];
+      $('[data-label]', stepBtn).textContent = full ? 'The garden is full' : 'Take a step · ' + kinds[steps % kinds.length];
       resetBtn.hidden = steps === 0;
       if (announce) count.setAttribute('aria-live', 'polite');
     };

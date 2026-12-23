@@ -1,2 +1,669 @@
-/* Narration timings for the read-along demo. Generated from the app's assets/audio/water-for-the-little-plant.timings.json. */
-window.SPROUT_DEMO = {"id":"water-for-the-little-plant","title":"Water for the Little Plant","narrator":"Warm & Friendly","duration":38.12,"pages":[{"start":0.0,"end":5.5,"words":[["Milo",0.0,0.36],["and",0.36,0.5],["Luna",0.5,0.68],["walk",0.68,0.98],["to",0.98,1.16],["the",1.16,1.24],["park.",1.24,1.48],["Bibi",1.96,2.14],["flies",2.14,2.46],["over",2.46,2.68],["their",2.68,2.86],["heads.",2.86,3.16],["The",3.76,3.86],["sun",3.86,4.2],["is",4.2,4.48],["warm",4.48,4.94],["and",4.94,5.2],["bright.",5.2,5.5]]},{"start":6.16,"end":10.56,"words":[["Luna",6.16,6.44],["sees",6.44,6.7],["a",6.7,6.9],["small",6.9,7.18],["plant",7.18,7.5],["by",7.5,7.66],["the",7.66,7.76],["path.",7.76,8.06],["Its",8.4,8.52],["leaves",8.52,8.82],["droop",8.82,9.18],["down.",9.18,9.5],["The",9.82,9.88],["dirt",9.88,10.1],["is",10.1,10.28],["dry.",10.28,10.56]]},{"start":11.26,"end":16.98,"words":[["“It",11.26,11.44],["needs",11.44,11.66],["water,”",11.66,12.06],["Luna",12.3,12.48],["says.",12.48,12.76],["Milo",13.62,13.88],["looks",13.88,14.04],["for",14.04,14.22],["a",14.22,14.34],["cup.",14.34,14.54],["Bibi",15.1,15.28],["sees",15.28,15.54],["a",15.54,15.74],["blue",15.74,16.04],["cup",16.04,16.28],["by",16.28,16.54],["the",16.54,16.64],["bench.",16.64,16.98]]},{"start":17.62,"end":24.32,"words":[["Milo",17.62,17.96],["fills",17.96,18.2],["the",18.2,18.42],["cup",18.42,18.6],["at",18.6,18.74],["the",18.74,18.82],["tap.",18.82,19.06],["He",19.46,19.56],["walks",19.56,19.8],["slowly",19.8,20.42],["so",20.42,20.76],["he",20.76,20.92],["does",20.92,21.18],["not",21.18,21.4],["spill.",21.4,21.66],["Luna",22.36,22.72],["holds",22.72,23.22],["the",23.22,23.44],["leaves",23.44,23.68],["up",23.68,23.88],["with",23.88,24.04],["care.",24.04,24.32]]},{"start":24.98,"end":31.96,"words":[["Milo",24.98,25.46],["pours",25.46,25.92],["the",25.92,26.04],["water",26.04,26.24],["on",26.24,26.44],["the",26.44,26.54],["dirt.",26.54,26.84],["The",27.34,27.42],["dirt",27.42,27.62],["turns",27.62,27.92],["dark.",27.92,28.34],["Luna",28.93,29.16],["smiles.",29.16,29.52],["“Now",30.32,30.56],["it",30.56,30.78],["can",30.78,30.96],["grow,”",30.96,31.32],["she",31.52,31.66],["says.",31.66,31.96]]},{"start":32.7,"end":38.12,"words":[["Bibi",32.7,32.94],["chirps",32.94,33.34],["a",33.34,33.42],["happy",33.42,33.62],["song.",33.62,34.0],["The",34.54,34.7],["three",34.7,34.88],["friends",34.88,35.24],["sit",35.24,35.58],["by",35.58,35.78],["the",35.78,35.88],["plant.",35.88,36.16],["They",36.54,36.7],["will",36.7,36.84],["come",36.84,37.1],["back",37.1,37.34],["to",37.34,37.56],["check",37.56,37.76],["on",37.76,37.96],["it.",37.96,38.12]]}]};
+// English narration timings and practice content from Sprout Reading e52c93b.
+window.SPROUT_DEMO = {
+  "id": "water-for-the-little-plant",
+  "title": "Water for the Little Plant",
+  "duration": 38.12,
+  "pages": [
+    {
+      "start": 0.0,
+      "end": 5.5,
+      "words": [
+        [
+          "Milo",
+          0.0,
+          0.36
+        ],
+        [
+          "and",
+          0.36,
+          0.5
+        ],
+        [
+          "Luna",
+          0.5,
+          0.68
+        ],
+        [
+          "walk",
+          0.68,
+          0.98
+        ],
+        [
+          "to",
+          0.98,
+          1.16
+        ],
+        [
+          "the",
+          1.16,
+          1.24
+        ],
+        [
+          "park.",
+          1.24,
+          1.48
+        ],
+        [
+          "Bibi",
+          1.96,
+          2.14
+        ],
+        [
+          "flies",
+          2.14,
+          2.46
+        ],
+        [
+          "over",
+          2.46,
+          2.68
+        ],
+        [
+          "their",
+          2.68,
+          2.86
+        ],
+        [
+          "heads.",
+          2.86,
+          3.16
+        ],
+        [
+          "The",
+          3.76,
+          3.86
+        ],
+        [
+          "sun",
+          3.86,
+          4.2
+        ],
+        [
+          "is",
+          4.2,
+          4.48
+        ],
+        [
+          "warm",
+          4.48,
+          4.94
+        ],
+        [
+          "and",
+          4.94,
+          5.2
+        ],
+        [
+          "bright.",
+          5.2,
+          5.5
+        ]
+      ]
+    },
+    {
+      "start": 6.16,
+      "end": 10.56,
+      "words": [
+        [
+          "Luna",
+          6.16,
+          6.44
+        ],
+        [
+          "sees",
+          6.44,
+          6.7
+        ],
+        [
+          "a",
+          6.7,
+          6.9
+        ],
+        [
+          "small",
+          6.9,
+          7.18
+        ],
+        [
+          "plant",
+          7.18,
+          7.5
+        ],
+        [
+          "by",
+          7.5,
+          7.66
+        ],
+        [
+          "the",
+          7.66,
+          7.76
+        ],
+        [
+          "path.",
+          7.76,
+          8.06
+        ],
+        [
+          "Its",
+          8.4,
+          8.52
+        ],
+        [
+          "leaves",
+          8.52,
+          8.82
+        ],
+        [
+          "droop",
+          8.82,
+          9.18
+        ],
+        [
+          "down.",
+          9.18,
+          9.5
+        ],
+        [
+          "The",
+          9.82,
+          9.88
+        ],
+        [
+          "dirt",
+          9.88,
+          10.1
+        ],
+        [
+          "is",
+          10.1,
+          10.28
+        ],
+        [
+          "dry.",
+          10.28,
+          10.56
+        ]
+      ]
+    },
+    {
+      "start": 11.26,
+      "end": 16.98,
+      "words": [
+        [
+          "“It",
+          11.26,
+          11.44
+        ],
+        [
+          "needs",
+          11.44,
+          11.66
+        ],
+        [
+          "water,”",
+          11.66,
+          12.06
+        ],
+        [
+          "Luna",
+          12.3,
+          12.48
+        ],
+        [
+          "says.",
+          12.48,
+          12.76
+        ],
+        [
+          "Milo",
+          13.62,
+          13.88
+        ],
+        [
+          "looks",
+          13.88,
+          14.04
+        ],
+        [
+          "for",
+          14.04,
+          14.22
+        ],
+        [
+          "a",
+          14.22,
+          14.34
+        ],
+        [
+          "cup.",
+          14.34,
+          14.54
+        ],
+        [
+          "Bibi",
+          15.1,
+          15.28
+        ],
+        [
+          "sees",
+          15.28,
+          15.54
+        ],
+        [
+          "a",
+          15.54,
+          15.74
+        ],
+        [
+          "blue",
+          15.74,
+          16.04
+        ],
+        [
+          "cup",
+          16.04,
+          16.28
+        ],
+        [
+          "by",
+          16.28,
+          16.54
+        ],
+        [
+          "the",
+          16.54,
+          16.64
+        ],
+        [
+          "bench.",
+          16.64,
+          16.98
+        ]
+      ]
+    },
+    {
+      "start": 17.62,
+      "end": 24.32,
+      "words": [
+        [
+          "Milo",
+          17.62,
+          17.96
+        ],
+        [
+          "fills",
+          17.96,
+          18.2
+        ],
+        [
+          "the",
+          18.2,
+          18.42
+        ],
+        [
+          "cup",
+          18.42,
+          18.6
+        ],
+        [
+          "at",
+          18.6,
+          18.74
+        ],
+        [
+          "the",
+          18.74,
+          18.82
+        ],
+        [
+          "tap.",
+          18.82,
+          19.06
+        ],
+        [
+          "He",
+          19.46,
+          19.56
+        ],
+        [
+          "walks",
+          19.56,
+          19.8
+        ],
+        [
+          "slowly",
+          19.8,
+          20.42
+        ],
+        [
+          "so",
+          20.42,
+          20.76
+        ],
+        [
+          "he",
+          20.76,
+          20.92
+        ],
+        [
+          "does",
+          20.92,
+          21.18
+        ],
+        [
+          "not",
+          21.18,
+          21.4
+        ],
+        [
+          "spill.",
+          21.4,
+          21.66
+        ],
+        [
+          "Luna",
+          22.36,
+          22.72
+        ],
+        [
+          "holds",
+          22.72,
+          23.22
+        ],
+        [
+          "the",
+          23.22,
+          23.44
+        ],
+        [
+          "leaves",
+          23.44,
+          23.68
+        ],
+        [
+          "up",
+          23.68,
+          23.88
+        ],
+        [
+          "with",
+          23.88,
+          24.04
+        ],
+        [
+          "care.",
+          24.04,
+          24.32
+        ]
+      ]
+    },
+    {
+      "start": 24.98,
+      "end": 31.96,
+      "words": [
+        [
+          "Milo",
+          24.98,
+          25.46
+        ],
+        [
+          "pours",
+          25.46,
+          25.92
+        ],
+        [
+          "the",
+          25.92,
+          26.04
+        ],
+        [
+          "water",
+          26.04,
+          26.24
+        ],
+        [
+          "on",
+          26.24,
+          26.44
+        ],
+        [
+          "the",
+          26.44,
+          26.54
+        ],
+        [
+          "dirt.",
+          26.54,
+          26.84
+        ],
+        [
+          "The",
+          27.34,
+          27.42
+        ],
+        [
+          "dirt",
+          27.42,
+          27.62
+        ],
+        [
+          "turns",
+          27.62,
+          27.92
+        ],
+        [
+          "dark.",
+          27.92,
+          28.34
+        ],
+        [
+          "Luna",
+          28.93,
+          29.16
+        ],
+        [
+          "smiles.",
+          29.16,
+          29.52
+        ],
+        [
+          "“Now",
+          30.32,
+          30.56
+        ],
+        [
+          "it",
+          30.56,
+          30.78
+        ],
+        [
+          "can",
+          30.78,
+          30.96
+        ],
+        [
+          "grow,”",
+          30.96,
+          31.32
+        ],
+        [
+          "she",
+          31.52,
+          31.66
+        ],
+        [
+          "says.",
+          31.66,
+          31.96
+        ]
+      ]
+    },
+    {
+      "start": 32.7,
+      "end": 38.12,
+      "words": [
+        [
+          "Bibi",
+          32.7,
+          32.94
+        ],
+        [
+          "chirps",
+          32.94,
+          33.34
+        ],
+        [
+          "a",
+          33.34,
+          33.42
+        ],
+        [
+          "happy",
+          33.42,
+          33.62
+        ],
+        [
+          "song.",
+          33.62,
+          34.0
+        ],
+        [
+          "The",
+          34.54,
+          34.7
+        ],
+        [
+          "three",
+          34.7,
+          34.88
+        ],
+        [
+          "friends",
+          34.88,
+          35.24
+        ],
+        [
+          "sit",
+          35.24,
+          35.58
+        ],
+        [
+          "by",
+          35.58,
+          35.78
+        ],
+        [
+          "the",
+          35.78,
+          35.88
+        ],
+        [
+          "plant.",
+          35.88,
+          36.16
+        ],
+        [
+          "They",
+          36.54,
+          36.7
+        ],
+        [
+          "will",
+          36.7,
+          36.84
+        ],
+        [
+          "come",
+          36.84,
+          37.1
+        ],
+        [
+          "back",
+          37.1,
+          37.34
+        ],
+        [
+          "to",
+          37.34,
+          37.56
+        ],
+        [
+          "check",
+          37.56,
+          37.76
+        ],
+        [
+          "on",
+          37.76,
+          37.96
+        ],
+        [
+          "it.",
+          37.96,
+          38.12
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Where does this story happen?",
+      "options": [
+        "At school",
+        "At the park",
+        "At the beach",
+        "In a store"
+      ],
+      "correctIndex": 1,
+      "evidence": "Milo and Luna walk to the park.",
+      "explanation": "Milo and Luna walk to the park, and everything in the story happens there."
+    },
+    {
+      "question": "What is this story mostly about?",
+      "options": [
+        "Flying over the park",
+        "Singing a happy song",
+        "Giving water to a dry plant",
+        "Sitting on a bench"
+      ],
+      "correctIndex": 2,
+      "evidence": "Milo pours the water on the dirt.",
+      "explanation": "The friends find a dry plant, carry water to it, and pour the water on the dirt so it can grow."
+    },
+    {
+      "question": "In the story, what does “droop” mean?",
+      "options": [
+        "To hang down low",
+        "To grow very tall",
+        "To turn dark",
+        "To fly away"
+      ],
+      "correctIndex": 0,
+      "evidence": "Its leaves droop down. The dirt is dry.",
+      "explanation": "The leaves hang down low because the plant is dry and needs water."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "droop",
+      "definition": "To hang down low.",
+      "hint": "Look at the leaves in the picture."
+    },
+    {
+      "word": "spill",
+      "definition": "To let water fall out by mistake.",
+      "hint": "Milo walks slowly so this does not happen."
+    },
+    {
+      "word": "pours",
+      "definition": "Makes water flow out of a cup.",
+      "hint": "Milo does this over the dirt."
+    },
+    {
+      "word": "care",
+      "definition": "Gentle, kind help.",
+      "hint": "Luna holds the leaves up this way."
+    }
+  ]
+};
