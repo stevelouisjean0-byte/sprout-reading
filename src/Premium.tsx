@@ -74,9 +74,9 @@ export function FeaturedStory({story,width,resumePage,onRead,favorite,onFavorite
     </Svg>
     <View style={{minHeight:height,padding:pad,paddingTop:pad,justifyContent:'space-between',gap:wide?120:74}}>
       <View style={[styles.between,{gap:10}]}>
-        <View style={{flexDirection:'row',alignItems:'center',gap:7,backgroundColor:C.sun,paddingLeft:10,paddingRight:13,height:32,borderRadius:16}}>
+        <View style={{flexDirection:'row',alignItems:'center',flexShrink:1,gap:7,backgroundColor:C.sun,paddingLeft:10,paddingRight:13,paddingVertical:4,minHeight:32,borderRadius:16}}>
           <Icon name={resuming?'flag':'star'} size={15} color={C.sunInk} weight={2.6} fill={resuming?'none':C.sunInk}/>
-          <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',color:C.sunInk}}>{resuming?'Keep going':'Recommended for you'}</Text>
+          <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',color:C.sunInk,flexShrink:1}}>{resuming?'Keep going':'Recommended for you'}</Text>
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel={(favorite?'Remove ':'Save ')+story.title+(favorite?' from favorites':' to favorites')} accessibilityState={{selected:favorite}} onPress={onFavorite}
           style={({pressed})=>({width:44,height:44,borderRadius:22,backgroundColor:favorite?C.coral:'#FFFFFFF2',alignItems:'center',justifyContent:'center',transform:[{scale:pressed?.88:1}]})}>
