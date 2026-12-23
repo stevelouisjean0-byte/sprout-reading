@@ -4,7 +4,7 @@ An older version of Sprout opens a save that has these fields, but drops them th
 
 | Field | Where | Written later by |
 | --- | --- | --- |
-| `readWithMe` | Reader | The grown-up switch for Read With Me and sight words read aloud. Absent means off |
+| `readWithMe` | Reader | The grown-up switch for Read With Me and sight words read aloud. Absent means on, and `false` means a grown-up turned it off |
 | `practiceWords` | Reader | Read With Me. Printed words to visit again, with the story, page, reason, day and count. 200 at most |
 | `sightSets` | Reader | Sight words read aloud. The words in a finished set and when. No score. 400 at most |
 | `stars` | Reader | The star balance. Finished stories, finished sessions and learned words. 2,500 words at most |
