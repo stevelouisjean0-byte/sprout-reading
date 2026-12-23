@@ -31,3 +31,15 @@ One download holds the cover, the narration and the recorded questions, about 2 
 **For the social-emotional story pack:** its 385 MB is too large to build into a phone app. Phone downloads would need a place to host those files, which does not exist yet.
 
 [Library](screenshots/offline-library-390.jpg) · [Manage list](screenshots/offline-manage-390.jpg) · [Offline](screenshots/offline-notice-390.jpg) · [Desktop size](screenshots/offline-library-1366.jpg)
+
+## 3. Recommended for you
+
+**Already here:** Today showed one suggested story with a hidden "Why this story?" link. A low quiz score could send a child back to the same story.
+**Enhanced:** the card now says **Recommended for you**, and the reason is always visible. One tap opens the book.
+**New:** a reader with a story still open keeps **Keep going** and sees the recommendation in its own card below.
+
+The choice uses three facts, in this order: the reading group a grown-up selected, books the reader has not finished, and hearts. When a group is finished, the book read longest ago returns for another reading. Quiz scores never decide it. "A next step" in the grown-up area still suggests looking back together after missed questions.
+
+The rule is in `src/recommend.ts`.
+
+[Phone](screenshots/recommended-390.jpg) · [With an open story](screenshots/recommended-open-390.jpg) · [Desktop size](screenshots/recommended-1366.jpg)

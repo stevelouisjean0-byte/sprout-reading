@@ -17,7 +17,7 @@ import {BROWSER_WARNING} from './src/progress-storage';
 import {computeStreak,localDateKey,normalize,storyMatches} from './src/reading-engine';
 import {Icon,SproutLogo,StoryArt} from './src/Artwork';
 import {Body,BuddyBadge,Button,C,F,R,LEVEL,Chip,Empty,Heading,IconButton,Label,Pill,Stat,Text,TrioBadge,fontFiles,fontState,shadow,styles} from './src/ui';
-import {BookCard,FeaturedStory,LevelLandCard,LevelMeta,ProgressRing,ReadingWeek,SectionHeading,ShelfTabs,TextLink} from './src/Premium';
+import {BookCard,FeaturedStory,RecommendedBook,LevelLandCard,LevelMeta,ProgressRing,ReadingWeek,SectionHeading,ShelfTabs,TextLink} from './src/Premium';
 import {WelcomeScreen} from './src/WelcomeScreen';
 import {ReaderScreen} from './src/ReaderScreen';
 import {ParentPanel} from './src/ParentPanel';
@@ -29,6 +29,7 @@ import {PracticeScreen} from './src/PracticeScreen';
 import {CustomStoryEditor} from './src/CustomStoryEditor';
 import {OfflineBadge,OfflineNotice} from './src/OfflineBooks';
 import {useOfflineBooks} from './src/useOfflineBooks';
+import {recommendBook} from './src/recommend';
 import {emptyShelf,shelfStories,shelves,type Shelf} from './src/shelves';
 import {buildLearningPlan,getWeeklySummary} from './src/learning-plan';
 import {practiceActivities,type PracticeActivity,type PracticeResult as ActivityResult} from './src/phonics-content';
@@ -68,7 +69,6 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const [region,setRegion]=useState('Everywhere');
   const [shortOnly,setShortOnly]=useState(false);
   const [filtersOpen,setFiltersOpen]=useState(false);
-  const [planOpen,setPlanOpen]=useState(false);
   const [libraryPage,setLibraryPage]=useState(0);
   const [storyId,setStoryId]=useState<string|null>(null);
   const [storyReaderId,setStoryReaderId]=useState<string|null>(null);
@@ -90,9 +90,11 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const stats=garden(sessions,practices,savedWords,reader.paperSteps);
   const plan=buildLearningPlan(stories,reader.level,sessions,practices);
   const weekly=getWeeklySummary(sessions,savedWords.length);
-  const recommended=stories.find(s=>s.id===plan.storyId)??stories[0];
   const bookmark=data.bookmarks.find(b=>b.readerId===reader.id);
-  const continueStory=stories.find(s=>s.id===bookmark?.storyId)??recommended;
+  const openStory=stories.find(s=>s.id===bookmark?.storyId);
+  const nextBook=recommendBook(stories,reader.level,sessions,favorites,openStory?.id);
+  const recommended=nextBook?.story??stories[0];
+  const continueStory=openStory??recommended;
   const daily=useDailyReading(reader,practices,continueStory.id);
   const routineStory=stories.find(s=>s.id===daily.run.storyId)??continueStory;
   const dailyWord=daily.screen==='word';
@@ -111,14 +113,14 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const bookWidth=(contentWidth-(columns-1)*gap)/columns;
   const homeColumns=contentWidth>=950?4:contentWidth>=650?3:2;
   const homeBookWidth=(contentWidth-(homeColumns-1)*gap)/homeColumns;
-  const homeStories=stories.filter(s=>s.level===reader.level&&s.id!==continueStory.id)
+  const homeStories=stories.filter(s=>s.level===reader.level&&s.id!==continueStory.id&&s.id!==recommended.id)
     .sort((a,b)=>Number(completed.has(a.id))-Number(completed.has(b.id))).slice(0,homeColumns);
   const splitHero=contentWidth>=850;
   const heroWidth=splitHero?contentWidth-310-28:contentWidth;
   const wordWidth=contentWidth>=750?(contentWidth-24)/2:contentWidth;
   const story=dailyStory?routineStory:storyReaderId===reader.id?stories.find(s=>s.id===storyId):undefined;
   const immersive=tab==='practice'&&practiceActive;
-  useEffect(()=>{setPathReader(null);setWordsReader(null);setStoryId(null);setStoryReaderId(null);setPlanOpen(false);setInitialActivity(undefined);setWorkshop(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
+  useEffect(()=>{setPathReader(null);setWordsReader(null);setStoryId(null);setStoryReaderId(null);setInitialActivity(undefined);setWorkshop(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
   useEffect(()=>{setFilter(reader.groupShelf?reader.level:'All');setLibraryPage(0)},[reader.id,reader.level,reader.groupShelf]);
   const handlePracticeActivityChange=useCallback((active:boolean)=>{setPracticeActive(active);if(!active){setInitialActivity(undefined);setWorkshop(undefined)}},[]);
   useEffect(()=>{
@@ -275,11 +277,15 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
               <View style={{flexDirection:splitHero?'row':'column',gap:splitHero?28:18,alignItems:'stretch'}}>
                 <View style={{width:heroWidth,gap:6}}>
                   <FeaturedStory story={continueStory} width={heroWidth} resumePage={hasBookmark?Math.min(bookmark!.page+1,continueStory.paragraphs.length):undefined} onRead={()=>startStory(continueStory.id)} favorite={favorites.has(continueStory.id)} onFavorite={()=>toggleFavorite(continueStory.id)}/>
-                  <View style={[styles.between,{gap:12,paddingHorizontal:4}]}><View style={{flex:1}}><LevelMeta story={continueStory}/></View><TextLink label={planOpen?'Hide suggestion':'Why this story?'} onPress={()=>setPlanOpen(v=>!v)}/></View>
-                  {planOpen&&<View style={{padding:18,backgroundColor:C.mint,borderRadius:R.lg,gap:8}}><Text style={{fontFamily:F.display,fontSize:18,lineHeight:24,color:C.greenDark}}>{hasBookmark?'Your bookmark is waiting':plan.headline}</Text><Body style={{color:C.ink}}>{hasBookmark?'This is the story you last left open. Finish at your own pace, or choose another story from the library.':plan.reason}</Body>{plan.readyToExploreNextBand&&<TextLink arrow label="Explore reading groups with a grown-up" onPress={openParent}/>}</View>}
+                  <View style={{paddingHorizontal:4,gap:4}}>
+                    <LevelMeta story={continueStory}/>
+                    <Text style={{fontFamily:F.ui,fontSize:15,lineHeight:22,color:C.ink}}>{hasBookmark?'This is the story you last left open.':nextBook?.reason}</Text>
+                    {plan.readyToExploreNextBand&&<TextLink arrow label="Explore reading groups with a grown-up" onPress={openParent}/>}
+                  </View>
                 </View>
                 {splitHero&&<View style={{width:310,gap:20}}>{dailyRhythm}</View>}
               </View>
+              {hasBookmark&&nextBook&&<RecommendedBook story={nextBook.story} reason={nextBook.reason} onStart={()=>startStory(nextBook.story.id)}/>}
               {reader.level==='Starting'&&<View style={{...styles.between,backgroundColor:C.mint,gap:12,padding:16,borderRadius:R.lg,flexWrap:'wrap'}}>
                 <View style={{flex:1,minWidth:146,gap:4}}><Label>FIRST STEPS</Label><Heading style={{fontSize:21,lineHeight:26}}>Little books</Heading><Body style={{color:C.greenDark}}>Build a word and read a tiny tale.</Body></View>
                 <Button small label="Try a word" onPress={()=>openWorkshop('blend')}/>

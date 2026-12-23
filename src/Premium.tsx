@@ -2,7 +2,7 @@ import React,{useState} from 'react';
 import {Pressable,View,StyleSheet} from 'react-native';
 import Svg,{Circle,Defs,LinearGradient,Rect,Stop} from 'react-native-svg';
 import {Icon,StoryArt,TrioHomeBanner} from './Artwork';
-import {C,F,R,LEVEL,Heading,Text,shadow,styles} from './ui';
+import {Button,C,F,R,LEVEL,Heading,Text,shadow,styles} from './ui';
 import type {Level,Story,Session} from './types';
 import {localDateKey} from './reading-engine';
 
@@ -74,9 +74,9 @@ export function FeaturedStory({story,width,resumePage,onRead,favorite,onFavorite
     </Svg>
     <View style={{minHeight:height,padding:pad,paddingTop:pad,justifyContent:'space-between',gap:wide?120:74}}>
       <View style={[styles.between,{gap:10}]}>
-        <View style={{flexDirection:'row',alignItems:'center',gap:7,backgroundColor:C.sun,paddingLeft:10,paddingRight:13,height:32,borderRadius:16}}>
+        <View style={{flexDirection:'row',alignItems:'center',flexShrink:1,gap:7,backgroundColor:C.sun,paddingLeft:10,paddingRight:13,paddingVertical:4,minHeight:32,borderRadius:16}}>
           <Icon name={resuming?'flag':'star'} size={15} color={C.sunInk} weight={2.6} fill={resuming?'none':C.sunInk}/>
-          <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',color:C.sunInk}}>{resuming?'Keep going':'Today’s story'}</Text>
+          <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',color:C.sunInk,flexShrink:1}}>{resuming?'Keep going':'Recommended for you'}</Text>
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel={(favorite?'Remove ':'Save ')+story.title+(favorite?' from favorites':' to favorites')} accessibilityState={{selected:favorite}} onPress={onFavorite}
           style={({pressed})=>({width:44,height:44,borderRadius:22,backgroundColor:favorite?C.coral:'#FFFFFFF2',alignItems:'center',justifyContent:'center',transform:[{scale:pressed?.88:1}]})}>
@@ -94,6 +94,19 @@ export function FeaturedStory({story,width,resumePage,onRead,favorite,onFavorite
           </Pressable>
         </View>
       </View>
+    </View>
+  </View>;
+}
+
+/** The next book, beside a story the reader already has open. */
+export function RecommendedBook({story,reason,onStart}:{story:Story;reason:string;onStart:()=>void}) {
+  return <View style={[styles.card,{flexDirection:'row',gap:16,padding:14,alignItems:'center'}]}>
+    <View style={{width:96,height:124,borderRadius:R.md,overflow:'hidden',backgroundColor:story.themeColor}}><StoryArt id={story.id} width={96} height={124}/></View>
+    <View style={{flex:1,gap:5}}>
+      <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',color:C.green}}>Recommended for you</Text>
+      <Text accessibilityRole="header" style={{fontFamily:F.display,fontSize:21,lineHeight:26,fontWeight:'600',color:C.ink}}>{story.title}</Text>
+      <Text style={{fontFamily:F.ui,fontSize:15,lineHeight:21,color:C.muted}}>{reason}</Text>
+      <Button small label="Start reading" accessibilityLabel={'Start reading '+story.title} onPress={onStart} style={{alignSelf:'flex-start',marginTop:4}}/>
     </View>
   </View>;
 }
