@@ -1,6 +1,6 @@
 # New saved fields, released before anything writes them
 
-An older version of Sprout refuses a save it does not understand, and a family would see "Saved progress could not be loaded." Merge and release this change first. Release the screens that write these fields after it.
+An older version of Sprout opens a save that has these fields, but drops them the next time it saves. After a rollback, a reader's stars, practice words or grade would be gone. Build 1.0 (6) and `main` were both checked this way. Merge and release this change first, so every later version keeps the fields. Release the screens that write them after it.
 
 | Field | Where | Written later by |
 | --- | --- | --- |
