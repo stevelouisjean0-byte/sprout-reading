@@ -20,6 +20,9 @@ import type { OfflineBooks } from './useOfflineBooks';
 import { PracticeWordsReport, ReadWithMeSetting } from './PracticeWords';
 import { removeWord } from './practice-words';
 import { readsAloud } from './reading-aloud';
+import { FAMILY_PLAN } from './family-plan';
+import { FamilyPlanLink, FamilyPlanPage } from './FamilyPlanPage';
+import type { FamilyPlan } from './useFamilyPlan';
 import { listensOnDevice } from './useReadingVoice';
 import { APP_VERSION } from './about';
 import { AboutSprout } from './AboutSprout';
@@ -28,7 +31,11 @@ import { SWITCH_MINUTES } from './grown-up-session';
 import { ParentGate } from './ParentGate';
 import { ViewSwitch } from './ViewSwitch';
 
-type Props = { askPin: boolean; toReader: () => void; edge: number; offline: OfflineBooks; data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
+type Props = { askPin: boolean; toReader: () => void; edge: number; offline: OfflineBooks; family: FamilyPlan;
+  /** Stories a reader can start now. `stories` is the whole library. */
+  open: Story[];
+  /** A child asked for a story that waits for the plan, so its page comes first. */
+  planFirst: boolean; data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
 const activityNames: Record<string, string> = { ...topics, path:'Word lessons', phonics: 'Word families', sentences: 'Sentence studio', vocabulary: 'Word detective', alphabet:'ABCs', counting:'Counting', sight:'Sight words', builder:'Vocabulary builder' };
 const cleanName = (value: string) => value.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').slice(0, 30);
 const csvCell = (value: unknown) => {
@@ -65,7 +72,7 @@ export function createProgressCsv(data: AppData, stories: Story[]): string {
   ], ...records.map((record) => record.row)];
   return rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
 }
-export function ParentPanel({ askPin, toReader, edge, offline, data, setData, close, reset, saveError, stories, onAddStory }: Props) {
+export function ParentPanel({ askPin, toReader, edge, offline, data, setData, close, reset, saveError, stories, open, family, planFirst, onAddStory }: Props) {
   const { width } = useWindowDimensions();
   const reader = data.readers.find((item) => item.id === data.activeReaderId) ?? data.readers[0];
   const [name, setName] = useState(reader.name);
@@ -82,7 +89,9 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
   const exportBusy = useRef(false);
   const readerSessions = useMemo(() => data.sessions.filter((session) => session.readerId === reader.id), [data.sessions, reader.id]);
   const readerPractices = useMemo(() => (data.practices ?? []).filter((practice) => practice.readerId === reader.id), [data.practices, reader.id]);
-  const plan = buildLearningPlan(stories, reader.level, readerSessions, readerPractices);
+  const [planPage, setPlanPage] = useState<'closed' | 'open' | 'returned'>(planFirst && family.selling ? 'open' : 'closed');
+  const library = stories.length - (data.customStories?.length ?? 0);
+  const plan = buildLearningPlan(open, reader.level, readerSessions, readerPractices);
   const plannedStory = stories.find((story) => story.id === plan.storyId);
   const together = plannedStory && familyActivity(plannedStory, plan.focus);
   const comfort = {
@@ -107,13 +116,14 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
     setData((current) => current.readers.length >= 8 ? current : ({ ...current, activeReaderId: id, readers: [...current.readers, { id, name: nickname, level: 'Starting', goal: 10, avatar: 'sprout' }] }));
     setNewName('');
   };
-  // Shown in place of the settings, inside the already unlocked parent modal. Both only read saved work.
-  if (report === 'open' || (groups === 'open' && data.readers.length > 1)) {
-    const back = () => { setReport(report === 'open' ? 'returned' : 'closed'); setGroups(report === 'open' ? 'closed' : 'returned'); };
-    return <Modal visible animationType="slide" transparent accessibilityLabel={report === 'open' ? 'Reading report' : 'Groups for today'} onRequestClose={back}>
+  // Shown in place of the settings, inside the already unlocked parent modal. None of them changes saved work.
+  if (planPage === 'open' || report === 'open' || (groups === 'open' && data.readers.length > 1)) {
+    const back = () => { setPlanPage(planPage === 'open' ? 'returned' : 'closed'); setReport(report === 'open' ? 'returned' : 'closed'); setGroups(groups === 'open' ? 'returned' : 'closed'); };
+    return <Modal visible animationType="slide" transparent accessibilityLabel={planPage === 'open' ? FAMILY_PLAN.name : report === 'open' ? 'Reading report' : 'Groups for today'} onRequestClose={back}>
       <View style={s.backdrop}>
         <SafeAreaView edges={['top', 'bottom']} style={[s.sheet, { width: width > 650 ? 600 : '100%' }]} accessibilityViewIsModal>
-          {report === 'open' ? <ReportPage reader={reader} sessions={data.sessions} practices={data.practices ?? []} stories={stories} range={range} close={back}/>
+          {planPage === 'open' ? <FamilyPlanPage plan={family} total={library} close={back}/>
+            : report === 'open' ? <ReportPage reader={reader} sessions={data.sessions} practices={data.practices ?? []} stories={stories} range={range} close={back}/>
             : <GroupsToday readers={data.readers} practices={data.practices ?? []} close={back}/>}
         </SafeAreaView>
       </View>
@@ -148,6 +158,7 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
         <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
           <View style={{ gap: 6 }}><Heading style={s.title}>Family settings</Heading><Text style={s.caption}>Switch views without the PIN for {SWITCH_MINUTES} minutes, or lock this area when you are done.</Text></View>
           {saveError && <View style={s.notice}><Text accessibilityLiveRegion="polite" style={s.noticeText}>{saveError}</Text></View>}
+          {family.selling && <FamilyPlanLink plan={family} total={library} open={() => setPlanPage('open')} returning={planPage === 'returned'}/>}
           {data.readers.length > 1 && <GroupsLink open={() => setGroups('open')} returning={groups === 'returned'}/>}
 
           <View style={s.firstSection}>

@@ -28,12 +28,14 @@ export function LevelMeta({story,light=false}:{story:Story;light?:boolean}) {
   </View>;
 }
 
-export function BookCard({story,width,onPress,completed,favorite,onFavorite,badge}:{story:Story;width:number;onPress:()=>void;completed:boolean;favorite:boolean;onFavorite:()=>void;badge?:React.ReactNode}) {
+export function BookCard({story,width,onPress,completed,favorite,onFavorite,badge,waits}:{story:Story;width:number;onPress:()=>void;completed:boolean;favorite:boolean;onFavorite:()=>void;badge?:React.ReactNode;
+  /** A grown-up can open this story with the family plan. */
+  waits?:boolean}) {
   const height=Math.round(width*.86);
   const small=width<190;
   return <View style={{width,gap:10}}>
     <View style={{height,borderRadius:R.lg,backgroundColor:story.themeColor,boxShadow:shadow.card}}>
-      <Pressable accessibilityRole="button" accessibilityLabel={'Read '+story.title+', '+story.level+', '+story.wordCount+' words'+(completed?', completed before':'')} onPress={onPress}
+      <Pressable accessibilityRole="button" accessibilityLabel={'Read '+story.title+', '+story.level+', '+story.wordCount+' words'+(completed?', completed before':'')+(waits?', a grown-up can open this one':'')} onPress={onPress}
         style={({pressed})=>({height,borderRadius:R.lg,overflow:'hidden',opacity:pressed?.86:1,transform:[{scale:pressed?.98:1}]})}>
         <StoryArt id={story.id} width={width} height={height}/>
       </Pressable>

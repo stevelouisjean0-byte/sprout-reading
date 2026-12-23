@@ -6,9 +6,11 @@ import { Icon } from './Artwork';
 import { Button, C, F, R, IconButton, Text } from './ui';
 
 type Lock = { salt: string; hash: string };
-type Props = { explainListening?: boolean; lock?: Lock; onSetup?: (lock: Lock) => void; onUnlock: () => void; onCancel: () => void;
+type Props = { lock?: Lock; onSetup?: (lock: Lock) => void; onUnlock: () => void; onCancel: () => void;
   /** The PIN was entered a moment ago, so a grown-up can go straight in. */
   open?: boolean; onSwitch?: () => void;
+  /** What a child reads before the device goes to a grown-up. The first button is always the way back to reading. */
+  intro?: { title: string; text: string; stay: string; picture?: React.ReactNode };
   /** Asks for the PIN before one named step, such as deleting data or turning on the microphone. */
   confirm?: { title?: string; description: string; label: string; cancel: string } };
 const validPin = (pin: string) => /^\d{4,6}$/.test(pin);
@@ -37,8 +39,8 @@ export async function verifyParentPin(pin: string, lock: Lock): Promise<boolean>
   return different === 0;
 }
 
-export function ParentGate({ explainListening, lock, onSetup, onUnlock, onCancel, open, onSwitch, confirm }: Props) {
-  const [introduction, setIntroduction] = useState(!!explainListening);
+export function ParentGate({ intro, lock, onSetup, onUnlock, onCancel, open, onSwitch, confirm }: Props) {
+  const [introduction, setIntroduction] = useState(!!intro);
   const {width, height, fontScale} = useWindowDimensions();
   const compact = width < 500 || height / fontScale < 780;
   const setup = !lock;
@@ -110,7 +112,7 @@ export function ParentGate({ explainListening, lock, onSetup, onUnlock, onCancel
     }
   };
   const disabled = busy || remaining > 0;
-  const leave = confirm?.cancel ?? 'Back to reading';
+  const leave = confirm?.cancel ?? (introduction && intro ? intro.stay : 'Back to reading');
   return <Modal visible transparent animationType="fade" onRequestClose={cancel}>
     <SafeAreaView edges={['top', 'bottom']} style={g.backdrop}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -118,10 +120,11 @@ export function ParentGate({ explainListening, lock, onSetup, onUnlock, onCancel
           contentContainerStyle={[g.scroll, compact && { padding: 12 }]}>
           <View accessibilityViewIsModal style={g.panel}>
             <View style={g.header}><View style={g.headerLabel}><Icon name="lock" size={19} color={C.green}/><Text style={g.overline}>Parent access</Text></View><IconButton name="close" label={leave} onPress={cancel} style={g.close}/></View>
-            {introduction ? <View style={[g.content, compact && g.compact]}>
-              <Text accessibilityRole="header" style={g.title}>Want to read aloud?</Text>
-              <Text style={g.description}>You can keep reading without a microphone. To let Sprout listen while you read, hand this device to a grown-up.</Text>
-              <Button label="Keep reading" icon="book" onPress={cancel}/>
+            {introduction && intro ? <View style={[g.content, compact && g.compact]}>
+              {intro.picture}
+              <Text accessibilityRole="header" style={g.title}>{intro.title}</Text>
+              <Text style={g.description}>{intro.text}</Text>
+              <Button label={intro.stay} icon="book" onPress={cancel}/>
               <Button label="I’m a grown-up" secondary onPress={() => open && onSwitch ? onSwitch() : setIntroduction(false)}/>
             </View> : <View style={[g.content, compact && g.compact]}>
               <View style={{ gap: 12 }}><Text accessibilityRole="header" style={g.title}>{confirm?.title ?? (setup ? 'Set your parent PIN' : 'Enter your parent PIN')}</Text><Text style={g.description}>{confirm?.description ?? (setup ? 'Choose 4–6 digits to keep reader settings in your hands.' : 'Open your readers’ settings and progress on this device.')}</Text></View>
