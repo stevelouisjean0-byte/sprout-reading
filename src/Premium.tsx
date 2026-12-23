@@ -74,9 +74,9 @@ export function FeaturedStory({story,width,resumePage,onRead,favorite,onFavorite
     </Svg>
     <View style={{minHeight:height,padding:pad,paddingTop:pad,justifyContent:'space-between',gap:wide?120:74}}>
       <View style={[styles.between,{gap:10}]}>
-        <View style={{flexDirection:'row',alignItems:'center',gap:7,backgroundColor:C.sun,paddingLeft:10,paddingRight:13,height:32,borderRadius:16}}>
+        <View style={{flexDirection:'row',alignItems:'center',flexShrink:1,gap:7,backgroundColor:C.sun,paddingLeft:10,paddingRight:13,paddingVertical:4,minHeight:32,borderRadius:16}}>
           <Icon name={resuming?'flag':'star'} size={15} color={C.sunInk} weight={2.6} fill={resuming?'none':C.sunInk}/>
-          <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',color:C.sunInk}}>{resuming?'Keep going':'Recommended for you'}</Text>
+          <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:18,fontWeight:'800',color:C.sunInk,flexShrink:1}}>{resuming?'Keep going':'Recommended for you'}</Text>
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel={(favorite?'Remove ':'Save ')+story.title+(favorite?' from favorites':' to favorites')} accessibilityState={{selected:favorite}} onPress={onFavorite}
           style={({pressed})=>({width:44,height:44,borderRadius:22,backgroundColor:favorite?C.coral:'#FFFFFFF2',alignItems:'center',justifyContent:'center',transform:[{scale:pressed?.88:1}]})}>
@@ -184,7 +184,7 @@ export function LevelLandCard({level,count,coverId,onPress}:{level:Level;count:n
 
 /** Segmented control: one choice at a time, shown as a raised white pill. */
 export function ShelfTabs<T extends string>({items,value,onChange}:{items:{id:T;label:string}[];value:T;onChange:(id:T)=>void}) {
-  return <View style={{flexDirection:'row',padding:4,gap:4,borderRadius:R.md+2,backgroundColor:C.sand,alignSelf:'stretch',maxWidth:520}}>
+  return <View style={{flexDirection:'row',flexWrap:'wrap',padding:4,gap:4,borderRadius:R.md+2,backgroundColor:C.sand,alignSelf:'stretch',maxWidth:520}}>
     {items.map(item=>{
       const selected=value===item.id;
       return <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={item.label} accessibilityState={{selected}} onPress={()=>onChange(item.id)}
