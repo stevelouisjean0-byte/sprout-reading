@@ -35,7 +35,7 @@ export function CoachBubble({ coach, text, voice, rate, spoken = text, mark, lan
   const speaking = !!voice?.speaking;
   useEffect(() => { if (!speaking) setMine(false); }, [speaking]);
   const playing = mine && speaking;
-  const parts = mark ? text.split(new RegExp('\\b(' + mark.replace(/[^\p{L}\p{N}]/gu, '\\$&') + ')\\b', 'iu')) : [text];
+  const parts = mark ? text.split(new RegExp('\\b(' + mark.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'iu')) : [text];
   return <View style={b.row}>
     <CoachFace coach={coach} size={small ? 56 : 74}/>
     <View style={b.bubble}>

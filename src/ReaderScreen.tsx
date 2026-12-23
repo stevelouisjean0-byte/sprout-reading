@@ -12,6 +12,7 @@ import { findRange, storyRange, type Clip } from './audio-plan';
 import { recordedWord } from './spoken-library';
 import { spokenQuestion } from './story-questions';
 import { HappyBuddy } from './Garden';
+import { holdStyle, KeptWord, useHold, type Kept } from './WordBank';
 import { Icon, StoryArt } from './Artwork';
 import { readingSentences, readingStep, pagePosition, sentenceAt, readingClockRuns, currentWordIndex, storyScore } from './reading-flow';
 import { C, F, R, Text, TrioBadge } from './ui';
@@ -22,7 +23,9 @@ type Props = {
   daily?: { onTick: () => void; timeUp: () => boolean; onPaper: () => void };
   story: Story; readerId: string; settings: Settings; saveError: boolean; initialPage: number; initialSentence?: number; initialSeconds: number; paused: boolean;
   onExit: () => void; onBookmark: (page: number, seconds: number, sentence: number) => void; onFinish: (session: Session) => void;
-  onWord: (word: Vocabulary, story: Story, curated: boolean) => void; onParent: () => void; onAskToListen: () => void; star?: React.ReactNode;
+  onWord: (word: Vocabulary, story: Story, curated: boolean, sentence?: string) => void;
+  /** Press and hold keeps a printed word with its sentence. */
+  onKeep: (token: string, sentence: string) => Kept | undefined; onUnkeep: (word: string) => void; onParent: () => void; onAskToListen: () => void; star?: React.ReactNode;
   onComfortChange: (patch: ReadingComfort) => void;
   /** Read With Me is on for this reader. onPracticeWords receives printed words from one page. */
   withMe?: boolean; onPracticeWords: (page: number, words: { word: string; why: Why }[]) => void;
@@ -53,7 +56,7 @@ function ReaderControl({ label, accessibilityLabel, icon, trailingIcon, onPress,
 /** Each reader comes back to the turn they chose last, until the app closes. */
 const lastTurn = new Map<string, Turn>();
 
-export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onParent, onAskToListen, onComfortChange, withMe = false, onPracticeWords, star }: Props) {
+export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onKeep, onUnkeep, onParent, onAskToListen, onComfortChange, withMe = false, onPracticeWords, star }: Props) {
   const { width, height, fontScale } = useWindowDimensions();
   const palette = readerPalette(settings.theme);
   const fontFamily = readerFontFamily(settings.font);
@@ -134,7 +137,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const matched = new Set(voice.highlights);
   const feedback = readerTurn ? 'following' : canListen ? voice.feedback : 'off';
   const hint = readerTurn ? readerHint(place, voice.speaking ? 'speaking' : voice.status, voice.feedback === 'stopped', unrecorded) : listeningMessage[feedback] || (voice.status === 'listening' ? 'Read at your own pace.' : readingAloud ? 'Tap a word to hear it from there.'
-    : voice.speaking ? 'Listen, then give it a try.' : 'Tap any word for a little help.');
+    : voice.speaking ? 'Listen, then give it a try.' : 'Tap a word for help. Hold it to save it.');
   const narratedWord = currentWordIndex(words, anySpeaking ? voice.spokenCharIndex : null);
   const correct = storyScore(story.questions, answers);
   const suspended = paused || comfortOpen || takingBreak || !active;
@@ -225,10 +228,14 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
     }
   });
   const exit = () => transition(() => { voice.reset(); if (mode !== 'result') onBookmark(page, seconds, focusedIndex); onExit(); });
+  const [kept, setKept] = useState<Kept>();
+  const sentenceFor = (start: number) => focus ? readingText : sentenceAt(pageText, sentences, start);
+  // Saving never stops the narration or the microphone.
+  const hold = useHold(index => { if (!busy) setKept(onKeep(words[index].text, sentenceFor(words[index].start))); });
   const wordHelp = (token: string, start: number) => transition(() => {
-    const word = normalize(token);
+    const word = normalize(token), sentence = sentenceFor(start);
     const found = story.vocabulary.find(value => normalize(value.word) === word);
-    onWord(found ?? { word: token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), definition: 'Listen to the word, then try saying it in the sentence.', hint: focus ? readingText : sentenceAt(pageText, sentences, start) }, story, !!found);
+    onWord(found ?? { word: token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), definition: 'Listen to the word, then try saying it in the sentence.', hint: sentence }, story, !!found, sentence);
   });
   const nextQuestion = () => {
     if (selected === null) return;
@@ -374,8 +381,8 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
                     const narrated = i === narratedWord;
                     const recognized = !anySpeaking && matched.has(i);
                     const following = place && !narrated ? followStyle(i, place, live, palette) : undefined;
-                    return <React.Fragment key={`${page}:${focusedIndex}:${i}`}><Text accessibilityRole="button" accessibilityLabel={(readingAloud ? 'Read from ' : place ? 'Hear ' : 'Word help for ') + word.text} onPress={() => { if (busy) return; if (place) hearInPlace(i); else if (readingAloud) readFrom(word.start); else void wordHelp(word.text, word.start); }}
-                      style={{ textDecorationLine:cue===i?'underline':'none', textDecorationColor:palette.accent, backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink, ...following }}>{word.text}</Text>{i === words.length - 1 ? '' : ' '}</React.Fragment>;
+                    return <React.Fragment key={`${page}:${focusedIndex}:${i}`}><Text accessibilityRole="button" accessibilityLabel={(readingAloud ? 'Read from ' : place ? 'Hear ' : 'Word help for ') + word.text} {...hold.props(i)} onPress={() => { if (busy || hold.justHeld()) return; if (place) hearInPlace(i); else if (readingAloud) readFrom(word.start); else void wordHelp(word.text, word.start); }}
+                      style={{ ...holdStyle, textDecorationLine:cue===i?'underline':'none', textDecorationColor:palette.accent, backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink, ...following }}>{word.text}</Text>{i === words.length - 1 ? '' : ' '}</React.Fragment>;
                   })}
                 </Text>
                 <View style={{ marginTop: 22, gap: 12 }}>
@@ -461,6 +468,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
 
     <View style={{ backgroundColor: palette.surface, borderTopWidth: 1, borderColor: palette.line, paddingHorizontal: compact ? 12 : 28, paddingTop: 10, paddingBottom: 10 }}>
       <View style={{ width: '100%', maxWidth: 1040, alignSelf: 'center' }}>
+        {mode === 'reading' && !takingBreak && kept && <KeptWord kept={kept} done={() => setKept(undefined)} undo={() => { onUnkeep(kept.word); setKept(undefined); }} ink={palette.ink} accent={palette.accent} background={palette.soft}/>}
         {mode === 'reading' && !takingBreak && pinHint && <View style={{ gap: 8, marginBottom: 10 }}>{readingHint}</View>}
         {!!voice.error && <Text accessibilityRole="alert" style={{ color: palette.noticeInk, backgroundColor: palette.notice, padding: 10, fontSize: 15, lineHeight: 21, marginBottom: 8 }}>{voice.error}</Text>}
         {mode === 'reading' && (takingBreak

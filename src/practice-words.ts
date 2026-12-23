@@ -59,7 +59,7 @@ export const knownWords = (list: PracticeWord[] | undefined) => (list ?? []).fil
 export const toPractice = (list: PracticeWord[] | undefined) => (list ?? []).filter(item => !item.known);
 
 /** The line in the story that holds the word, so it is practiced in context. */
-export function lineFor({ word, page }: PracticeWord, paragraphs: readonly string[] | undefined): string | undefined {
+export function lineFor({ word, page }: Pick<PracticeWord, 'word' | 'page'>, paragraphs: readonly string[] | undefined): string | undefined {
   const holds = (text: string) => tokenize(text.replace(/[-–—]/gu, ' ')).concat(tokenize(text)).some(token => same(token, word));
   const text = [paragraphs?.[page], ...(paragraphs ?? [])].find(paragraph => paragraph && holds(paragraph));
   return text && readingSentences(text).find(holds);

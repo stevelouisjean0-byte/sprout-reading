@@ -1,4 +1,5 @@
 import { coachLines } from './coach.ts';
+import { quizLine } from './word-bank.ts';
 import type { Level, PracticeResult, SavedWord, Session, Story } from './types';
 
 // Each row is an original read-together text. Only the target word is CVC.
@@ -183,6 +184,8 @@ export type Challenge = {
   clue: string;
   count?: number;
   book?: (typeof littleBooks)[number];
+  /** A word the reader chose, practiced in its own sentence. */
+  own?: { storyId: string; sentence: string };
 };
 function options(answer: string, others: string[], random: () => number) {
   const list = [...new Set(others)].filter((o) => o !== answer).slice(0, 2);
@@ -215,15 +218,16 @@ export function activities(topic: Topic, saved: SavedWord[] = [], random = Math.
       .filter((s) => !s.mastered)
       .map((s) => ({
         key: s.word,
-        display: s.definition,
+        display: quizLine(s),
         prompt: 'Which saved word fits?',
         answer: s.word,
         options: options(
           s.word,
-          unique.filter((x) => x.definition !== s.definition).map((x) => x.word),
+          unique.filter((x) => quizLine(x) !== quizLine(s)).map((x) => x.word),
           random,
         ),
-        clue: s.word + ' — ' + s.hint,
+        clue: s.word + ' — ' + (s.own && s.sentence ? s.sentence : s.hint),
+        ...(s.own && s.sentence ? { own: { storyId: s.storyId, sentence: s.sentence } } : {}),
       }))
       .filter((q) => q.options.length > 1);
   }
