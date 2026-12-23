@@ -8,7 +8,7 @@ export const printHelp = 'This browser could not open its print window. Choose C
 const id = 'sprout-groups';
 
 /**
- * Keep a plain print page beside the app while the groups are open. The Print button and the
+ * Keep a plain print page beside the app while the groups or a report are open. The Print button and the
  * browser's own print command then give the same page. It stays hidden on screen and from
  * screen readers. Pass null to remove it.
  */
@@ -31,11 +31,11 @@ export function preparePrint(html: string | null) {
   document.body.append(next);
 }
 
-export async function copyGroups(text: string) {
+export async function copyPage(text: string, _title: string) {
   await navigator.clipboard.writeText(text);
 }
 
-export async function printGroups(html: string) {
+export async function printPage(html: string, _title: string) {
   preparePrint(html);
   window.print();
 }

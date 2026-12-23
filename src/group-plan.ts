@@ -156,4 +156,7 @@ ${root} ol{margin-top:7pt;padding-top:7pt;border-top:1pt solid #bbb}
 ${root} li{margin-bottom:4pt;overflow-wrap:anywhere}
 ${root} small{font-size:10.5pt}
 ${root}>p{margin-bottom:11pt}
-${root} footer{margin-top:12pt;font-size:10.5pt}`;
+${root} footer{margin-top:12pt;font-size:10.5pt}
+${root} table{width:100%;border-collapse:collapse;margin-bottom:8pt}
+${root} th,${root} td{text-align:left;vertical-align:top;padding:4pt 8pt 4pt 0;border-bottom:1pt solid #bbb;overflow-wrap:anywhere}
+${root} tr{break-inside:avoid}`;

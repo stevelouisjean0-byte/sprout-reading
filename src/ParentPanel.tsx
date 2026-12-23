@@ -10,7 +10,8 @@ import { readerFontFamily, readerPalette } from './ReadingComfortSheet';
 import {CheckIn,SkillReport} from './Garden';
 import {topics} from './growth';
 import { Icon } from './Artwork';
-import { buildLearningPlan, getWeeklySummary } from './learning-plan';
+import { buildLearningPlan } from './learning-plan';
+import { ReadingDashboard, ReportPage, type RangeChoice } from './ReadingDashboard';
 import { familyActivity } from './family-activity';
 import { listeningAllowed } from './listening-state';
 import { OfflineManager } from './OfflineBooks';
@@ -25,16 +26,6 @@ import { ViewSwitch } from './ViewSwitch';
 type Props = { askPin: boolean; toReader: () => void; edge: number; offline: OfflineBooks; data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
 const activityNames: Record<string, string> = { ...topics, path:'Word lessons', phonics: 'Word families', sentences: 'Sentence studio', vocabulary: 'Word detective', alphabet:'ABCs', counting:'Counting', sight:'Sight words', builder:'Vocabulary builder' };
 const cleanName = (value: string) => value.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').slice(0, 30);
-const duration = (seconds: number) => {
-  const total = Math.max(0, Math.floor(seconds));
-  if (total < 60) return `${total}s`;
-  const minutes = Math.floor(total / 60);
-  return total % 60 === 0 ? `${minutes}m` : `${minutes}m ${total % 60}s`;
-};
-const dateLabel = (date: string) => {
-  const [year, month, day] = date.split('-').map(Number);
-  return new Date(year, month - 1, day, 12).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-};
 const csvCell = (value: unknown) => {
   const raw = String(value ?? '');
   // Quoting alone does not prevent spreadsheet formula interpretation.
@@ -69,9 +60,6 @@ export function createProgressCsv(data: AppData, stories: Story[]): string {
   ], ...records.map((record) => record.row)];
   return rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
 }
-function SummaryStat({ value, label }: { value: string | number; label: string }) {
-  return <View style={s.summaryStat}><Text style={s.summaryValue}>{value}</Text><Text style={s.summaryLabel}>{label}</Text></View>;
-}
 export function ParentPanel({ askPin, toReader, edge, offline, data, setData, close, reset, saveError, stories, onAddStory }: Props) {
   const { width } = useWindowDimensions();
   const reader = data.readers.find((item) => item.id === data.activeReaderId) ?? data.readers[0];
@@ -79,6 +67,8 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
   const [newName, setNewName] = useState('');
   const [saved, setSaved] = useState(false);
   const [groups, setGroups] = useState<'closed' | 'open' | 'returned'>('closed');
+  const [report, setReport] = useState<'closed' | 'open' | 'returned'>('closed');
+  const [range, setRange] = useState<RangeChoice>({ name: 'This week' });
   const [confirmClear, setConfirmClear] = useState(false);
   const [checkPin, setCheckPin] = useState(false);
   const erase = () => { reset(); close(); };
@@ -87,18 +77,9 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
   const exportBusy = useRef(false);
   const readerSessions = useMemo(() => data.sessions.filter((session) => session.readerId === reader.id), [data.sessions, reader.id]);
   const readerPractices = useMemo(() => (data.practices ?? []).filter((practice) => practice.readerId === reader.id), [data.practices, reader.id]);
-  const savedWordCount = useMemo(() => new Set(data.words.filter((word) => word.readerId === reader.id).map((word) => word.word.trim().toLowerCase())).size, [data.words, reader.id]);
-  const weekly = getWeeklySummary(readerSessions, savedWordCount);
   const plan = buildLearningPlan(stories, reader.level, readerSessions, readerPractices);
   const plannedStory = stories.find((story) => story.id === plan.storyId);
   const together = plannedStory && familyActivity(plannedStory, plan.focus);
-  const weekPractices = readerPractices.filter((practice) => {
-    const date = new Date(practice.completedAt);
-    if (!Number.isFinite(date.getTime()) || date.getTime() > Date.now()) return false;
-    const day = localDateKey(date);
-    return day >= weekly.thisWeek.startDate && day <= weekly.thisWeek.endDate;
-  });
-  const practiceScore = weekPractices.reduce((total, practice) => ({ correct: total.correct + practice.correct, total: total.total + practice.total }), { correct: 0, total: 0 });
   const comfort = {
     textSize: reader.comfort?.textSize ?? data.settings.textSize ?? 26,
     speechRate: reader.comfort?.speechRate ?? data.settings.speechRate ?? 0.82,
@@ -121,12 +102,14 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
     setData((current) => current.readers.length >= 8 ? current : ({ ...current, activeReaderId: id, readers: [...current.readers, { id, name: nickname, level: 'Starting', goal: 10, avatar: 'sprout' }] }));
     setNewName('');
   };
-  // Shown in place of the settings, inside the already unlocked parent modal. It only reads saved work.
-  if (groups === 'open' && data.readers.length > 1) {
-    return <Modal visible animationType="slide" transparent accessibilityLabel="Groups for today" onRequestClose={() => setGroups('returned')}>
+  // Shown in place of the settings, inside the already unlocked parent modal. Both only read saved work.
+  if (report === 'open' || (groups === 'open' && data.readers.length > 1)) {
+    const back = () => { setReport(report === 'open' ? 'returned' : 'closed'); setGroups(report === 'open' ? 'closed' : 'returned'); };
+    return <Modal visible animationType="slide" transparent accessibilityLabel={report === 'open' ? 'Reading report' : 'Groups for today'} onRequestClose={back}>
       <View style={s.backdrop}>
         <SafeAreaView edges={['top', 'bottom']} style={[s.sheet, { width: width > 650 ? 600 : '100%' }]} accessibilityViewIsModal>
-          <GroupsToday readers={data.readers} practices={data.practices ?? []} close={() => setGroups('returned')}/>
+          {report === 'open' ? <ReportPage reader={reader} sessions={data.sessions} practices={data.practices ?? []} stories={stories} range={range} close={back}/>
+            : <GroupsToday readers={data.readers} practices={data.practices ?? []} close={back}/>}
         </SafeAreaView>
       </View>
     </Modal>;
@@ -189,13 +172,9 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
             <FamilyPath key={reader.id} reader={reader} history={readerPractices} save={paper=>updateReader({paper})}/>
           </View>
           <View style={s.section}>
-            <View style={{ gap: 6 }}><Heading style={s.sectionTitle}>{reader.name}’s reading week</Heading><Text style={s.caption}>{dateLabel(weekly.thisWeek.startDate)} – {dateLabel(weekly.thisWeek.endDate)}</Text></View>
-            <View style={s.summaryGrid}><SummaryStat value={weekly.thisWeek.lessons} label="Story lessons completed" /><SummaryStat value={duration(weekly.thisWeek.seconds)} label="Reading time in completed lessons" /><SummaryStat value={weekly.thisWeek.daysPracticed} label="Days with a completed story" /><SummaryStat value={weekly.thisWeek.total > 0 ? weekly.thisWeek.correct + '/' + weekly.thisWeek.total : '—'} label="Story questions correct on the first try" /></View>
-            <View style={{ gap: 8 }}>
-              <Text style={s.description}>{weekPractices.length} skill {weekPractices.length === 1 ? 'session' : 'sessions'} completed{practiceScore.total > 0 ? ' · ' + practiceScore.correct + '/' + practiceScore.total + ' independent on the first try' : ''}.</Text>
-              <Text style={s.caption}>Previous 7 days: {weekly.previousWeek.lessons} story {weekly.previousWeek.lessons === 1 ? 'lesson' : 'lessons'} · {duration(weekly.previousWeek.seconds)} of reading.</Text>
-              <Text style={s.caption}>{weekly.wordsCount} {weekly.wordsCount === 1 ? 'word saved' : 'words saved'} overall.</Text>
-            </View>
+            <ReadingDashboard reader={reader} sessions={data.sessions} practices={data.practices ?? []} stories={stories} range={range} setRange={setRange} openReport={() => setReport('open')} returning={report === 'returned'}/>
+          </View>
+          <View style={s.section}>
             <SkillReport history={readerPractices.filter(p=>p.activity!=='path')} stories={stories}/>
             <PracticeWordsReport key={reader.id} reader={reader} stories={stories} remove={word => updateReader({ practiceWords: removeWord(reader.practiceWords, word) })}/>
             <View style={s.nextStep}>
@@ -325,10 +304,6 @@ const s = StyleSheet.create({
   input: { minHeight: 52, minWidth: 0, backgroundColor: C.white, borderWidth: 1.5, borderColor: C.line, paddingHorizontal: 15, paddingVertical: 13, borderRadius: 14, fontFamily: F.ui, fontSize: 16, color: C.ink },
   compactButton: { minWidth: 76, paddingHorizontal: 17 },
   actionButton: {},
-  summaryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  summaryStat: { flexGrow: 1, flexBasis: '43%', minWidth: 125, padding: 14, gap: 4, borderRadius: R.md, backgroundColor: C.paper },
-  summaryValue: { fontFamily: F.display, fontSize: 30, lineHeight: 36, fontWeight: '600', color: C.greenDark },
-  summaryLabel: { fontFamily: F.ui, fontSize: 14, lineHeight: 20, color: C.muted },
   nextStep: { gap: 10, padding: 18, borderRadius: R.lg, backgroundColor: C.sunTint },
   planTitle: { fontFamily: F.display, fontSize: 21, lineHeight: 27, color: C.ink },
   suggestedStory: { flexDirection: 'row', alignItems: 'flex-start', gap: 11, paddingVertical: 10 },

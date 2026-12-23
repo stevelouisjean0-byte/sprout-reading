@@ -87,7 +87,7 @@ test('practice words change no score, plan, garden, group or export', () => {
     assert.doesNotMatch(source('src/' + file), /practiceWords|collectWords|onPracticeWords/, file);
   }
   const panel = source('src/ParentPanel.tsx');
-  assert.doesNotMatch(panel.slice(panel.indexOf('export function createProgressCsv'), panel.indexOf('function SummaryStat')), /practiceWords/);
+  assert.doesNotMatch(panel.slice(panel.indexOf('export function createProgressCsv'), panel.indexOf('export function ParentPanel(')), /practiceWords/);
 });
 
 test('no words on the page, in the list or in the report call a reading wrong', () => {
