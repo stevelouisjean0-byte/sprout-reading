@@ -542,21 +542,23 @@ export function trayFor(word: string, random = Math.random) {
   );
   return shuffle([...tiles, extras[0], consonants[0], consonants[1]], random);
 }
+/** Reads the boxes from left to right. `keep` counts the tiles that fit before the first one that does not. */
 export function checkTiles(word: string, tiles: string[]) {
   const parts = word.split('.');
-  const index = parts.findIndex((p, i) => p !== tiles[i]);
-  if (index === -1 && tiles.length === parts.length)
-    return { ok: true, tip: 'Read it from left to right. Now blend it all together.' };
-  const at = Math.max(index, 0),
-    correct = parts[at];
-  const hint =
-    correct.length === 2
-      ? 'Those two letters make one sound in this word.'
-      : correct.length > 2
-      ? 'Those letters work together to make one sound in this word.'
-      : 'Point to that box and say its sound.';
-  return { ok: false, tip: 'Check box ' + (at + 1) + '. Try “' + correct + '” there. ' + hint };
+  const wrong = parts.findIndex((p, i) => p !== tiles[i]);
+  const ok = wrong === -1 && tiles.length === parts.length;
+  return { ok, keep: ok ? parts.length : Math.max(wrong, 0) };
 }
+/** What Milo says after a check. Each line has a recording, and the word always follows it. */
+export const buildLines = {
+  right: 'You built it!',
+  first: 'Not yet. Which sound comes first?',
+  next: 'Good start. Which sound comes next?',
+  together: 'Let’s build it together.',
+} as const;
+/** The first miss asks for one sound. The second shows the letters, and the child still puts every tile in place. */
+export const afterCheck = ({ ok, keep }: { ok: boolean; keep: number }, misses: number): keyof typeof buildLines =>
+  ok ? 'right' : misses > 1 ? 'together' : keep ? 'next' : 'first';
 export function score(d: Draft, choice: number, when = new Date()): Omit<PracticeResult, 'id' | 'readerId'> {
   if (d.step !== 'read' || !isDraft(d) || ![0, 1, 2].includes(choice)) throw new Error('Finish the lesson first');
   const key = d.unit + '.' + d.form + '.';

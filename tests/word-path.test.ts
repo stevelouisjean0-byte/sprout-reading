@@ -7,6 +7,8 @@ import {
   isDraft,
   pathPlan,
   score,
+  afterCheck,
+  buildLines,
   checkTiles,
   spelling,
   trayFor,
@@ -46,21 +48,34 @@ test('All 15 patterns have two distinct transfer words, two short texts and a pa
     }
   }
 });
-test('A spelling tray always includes the solution and three distinct distractors', () => {
+test('Every word can be built from the tiles it is offered with', () => {
+  let words = 0;
   for (const u of lessons)
     for (const word of [u.guide, ...u.forms.map((f) => f.target)]) {
-      for (const seed of [0, 0.125, 0.5, 0.9999]) {
+      words++;
+      for (const seed of [0, 0.125, 0.33, 0.5, 0.75, 0.9999]) {
         const tray = trayFor(word, () => seed);
         assert.equal(new Set(tray).size, word.split('.').length + 3);
-        for (const part of word.split('.')) assert.ok(tray.includes(part));
-        assert(checkTiles(word, word.split('.')).ok);
+        // A tile stays in the tray after it is used, so one of each is enough.
+        const built = word.split('.').map((part) => tray.find((tile) => tile === part) ?? '?');
+        assert.deepEqual(checkTiles(word, built), { ok: true, keep: built.length }, word + ' from ' + tray.join(' '));
       }
     }
+  assert.equal(words, lessons.length * 3);
 });
-test('Feedback identifies the first box to repair, treating sh as one sound and st as two', () => {
-  assert.match(checkTiles('sh.i.p', ['s', 'i', 't']).tip, /box 1.*sh.*two letters/);
-  assert.match(checkTiles('s.t.e.p', ['s', 'd', 'e', 'p']).tip, /box 2.*“t”/);
-  assert(!checkTiles('sh.i.p', ['s', 'h', 'i', 'p']).ok);
+test('A check keeps the tiles that fit, treating sh as one sound and st as two', () => {
+  assert.deepEqual(checkTiles('c.a.p', ['m', 'c', 'ee']), { ok: false, keep: 0 });
+  assert.deepEqual(checkTiles('c.a.p', ['c', 'a', 't']), { ok: false, keep: 2 });
+  assert.deepEqual(checkTiles('sh.i.p', ['s', 'i', 't']), { ok: false, keep: 0 });
+  assert.deepEqual(checkTiles('s.t.e.p', ['s', 'd', 'e', 'p']), { ok: false, keep: 1 });
+  assert.equal(checkTiles('sh.i.p', ['s', 'h', 'i', 'p']).ok, false);
+});
+test('The first miss asks for one sound, and only the second shows the letters', () => {
+  assert.equal(afterCheck({ ok: false, keep: 0 }, 1), 'first');
+  assert.equal(afterCheck({ ok: false, keep: 1 }, 1), 'next');
+  assert.equal(afterCheck({ ok: false, keep: 1 }, 2), 'together');
+  assert.equal(afterCheck({ ok: true, keep: 3 }, 2), 'right');
+  for (const line of Object.values(buildLines)) assert.doesNotMatch(line, /wrong|incorrect|fail|sorry/i);
 });
 test('Independent spelling, reading with help and incorrect answers remain distinct', () => {
   const d = { ...beginLesson('sh', 0), step: 'read' as const, first: true };
