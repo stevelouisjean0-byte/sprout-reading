@@ -24,7 +24,7 @@ Tries never run out. The first try is the only one that is saved, as before, so 
 
 ![Silence before and after](screenshots/silence-map.png)
 
-Measured at −40 dB on what the page played in Chromium, with nothing tapped to start a sound. Every page, question and card is heard within 0.4 seconds. The finish screen and Progress stay quiet because no recording fits them. [Coach lines](COACH-LINES.md) lists what could be recorded.
+Measured at −40 dB on what the page played in Chromium, with nothing tapped to start a sound. Every page, question and card is heard within 0.6 seconds of the tap that opens it. The finish screen and Progress stay quiet because no recording fits them. [Coach lines](COACH-LINES.md) lists what could be recorded.
 
 ## 3. A picture on every page
 
