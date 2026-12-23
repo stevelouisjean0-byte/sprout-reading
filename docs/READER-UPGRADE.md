@@ -127,3 +127,30 @@ The word lists are in `src/sight-sets.ts` and the listening rule is in `src/sigh
 **Still needs a phone:** short words are the hardest for any speech service. Try *the*, *of*, *a* and *it* with real children on an iPhone and an Android phone.
 
 [Ready](screenshots/say-ready-390.jpg) · [Three choices](screenshots/say-choices-390.jpg) · [Finished](screenshots/say-finish-390.jpg) · [Without a microphone](screenshots/say-quiet-390.jpg) · [Desktop size](screenshots/say-choices-1366.jpg)
+
+## 8. Grown-up dashboard
+
+**Already here:** a fixed "reading week" summary of the last seven days, a CSV export and Print and Copy for the groups page.
+**Enhanced:** the summary now answers for **Today, Yesterday, This week, Last week, This month, Last month** or **Custom** days picked on a small calendar. The Print and Copy tools now serve the report too.
+**New:** a bar chart of reading minutes against the daily goal, and **Open report**, one page with the same dates to print or share.
+
+| Shown | Counted from |
+| --- | --- |
+| Reading minutes, with the daily goal | Active time in finished stories |
+| Stories finished | Saved story records |
+| Story questions | First tries in finished stories |
+| Sight words practiced | Finished Say sight words sets and finished Sight words rounds |
+| Patterns used on paper | Worksheet notes a grown-up saved |
+
+- **Nothing comes from listening.** There are no accuracy percentages and no words per minute. A test keeps speech records out of these files.
+- The goal is the reader's **Reading goal for finished stories** in Family settings. Word lessons have no saved time, so the daily routine's length would not be a fair comparison.
+- Weeks start on Sunday. A week or month still in progress is compared with the matching days before it, never with a whole one.
+- One day shows a goal meter, because a chart with one bar says less. Up to 31 days show daily bars. Longer spans show weeks, then months.
+- Sprout keeps only the newest worksheet note for each pattern, and the report says so.
+- With large text the chart makes room for its labels, and the report's tables become short lists.
+
+The old summary also counted practice rounds and saved words. Those stay in **Skills to practice** and in the reader's own collection.
+
+The date rules and the report text are in `src/reading-report.ts`.
+
+[Summary](screenshots/dashboard-390.jpg) · [Chart](screenshots/dashboard-chart-390.jpg) · [Custom days](screenshots/dashboard-custom-390.jpg) · [Report](screenshots/dashboard-report-390.jpg) · [Desktop size](screenshots/dashboard-1366.jpg)

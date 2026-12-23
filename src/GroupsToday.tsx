@@ -2,13 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, AppState, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Icon } from './Artwork';
 import { groupsForToday, groupsHtml, groupsText, stillToSee, type GroupLine } from './group-plan';
-import { copied, copyGroups, copyHelp, copyLabel, preparePrint, printGroups, printHelp } from './share-groups';
+import { copied, copyHelp, copyLabel, copyPage, preparePrint, printHelp, printPage } from './share-groups';
 import type { PracticeResult, Reader } from './types';
 import { Body, Button, C, F, Heading, IconButton, R, Text, shadow } from './ui';
 import { lessons, spelling } from './word-path';
 
 /** Keyboard and screen-reader users follow the page that just opened, then return to where they were. */
-function useArrival(active = true) {
+export function useArrival(active = true) {
   const target = useRef<React.ComponentRef<typeof View>>(null);
   useEffect(() => {
     if (!active) return;
@@ -72,8 +72,8 @@ export function GroupsToday({ readers, practices, close }: { readers: Reader[]; 
     const current = groupsForToday(readers, practices, { all, now: today });
     setNow(today);
     try {
-      if (action === 'print') await printGroups(groupsHtml(current));
-      else { await copyGroups(groupsText(current)); setNote(copied); }
+      if (action === 'print') await printPage(groupsHtml(current), 'Groups for today');
+      else { await copyPage(groupsText(current), 'Groups for today'); setNote(copied); }
     } catch {
       setNote(action === 'print' ? printHelp : copyHelp);
       setBlocked(action === 'copy');
