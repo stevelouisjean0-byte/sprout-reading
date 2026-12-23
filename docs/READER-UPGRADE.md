@@ -49,6 +49,7 @@ The rule is in `src/recommend.ts`.
 **Already here:** a PIN gate in front of settings and data, asked every time.
 **Enhanced:** the name button in the header is now a two-sided switch, **Sunny | Grown-up**. The first switch asks for the PIN. After that, one tap changes the view in either direction, including from an open story.
 **New:** a **Lock** button in the grown-up area.
+**Fixed:** the bottom bar's labels ran into each other with very large text. They now stop growing at 130 percent, as phone tab bars usually do.
 
 The PIN is asked again after any of these:
 
