@@ -169,3 +169,17 @@ The date rules and the report text are in `src/reading-report.ts`.
 The two saved fields, `sentence` and `own`, went through types, `validateAppData` and `copyAppData` in the first pull request, before anything wrote to them. The rules are in `src/word-bank.ts`. A test saves and reopens every word in all 61 stories.
 
 [Hold a word](screenshots/words-hold-390.jpg) · [Saved words](screenshots/words-saved-390.jpg) · [Quiz](screenshots/words-quiz-390.jpg) · [Desktop size](screenshots/words-saved-1366.jpg)
+
+## 10. Profile cards
+
+**Already here:** Select reader cards with a name, and one story with a **Florida Grade 1** label. Readers had a reading group but no grade.
+**Enhanced:** each card shows the grade and the reading level (Starting, Growing or Stretching). The same line appears under the reader's name on the dashboard and in the report. **Reading group** moved up beside the grade, so both labels are set in one place.
+**New:** a grade picker, from Florida Kindergarten to Florida Grade 5, with **Not set** as the default.
+
+- **A grown-up chooses the grade.** Sprout never works it out from reading, and it changes no story, score or suggestion. A shared report says "chosen by a grown-up."
+- The child's screens do not show the grade.
+- Choosing a reader still needs the grown-up area, as before.
+
+The labels are in `src/reader-profile.ts`. A test checks that they match the labels on stories.
+
+[Cards](screenshots/profile-cards-390.jpg) · [Dashboard](screenshots/profile-parent-390.jpg) · [Desktop size](screenshots/profile-cards-1366.jpg)

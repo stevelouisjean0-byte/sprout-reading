@@ -2,8 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Svg, { Line, Path } from 'react-native-svg';
 import { useArrival } from './GroupsToday';
+import { ProfileLine } from './ReaderCards';
 import { formatMinutes, readingTime } from './reading-flow';
-import { addDays, addMonths, axisFor, daysBefore, daysFor, daysLabel, monthStart, noon, ranges, readingReport, reportHtml, reportLimits, reportText, type Bar, type Days, type RangeName, type ReadingReport } from './reading-report';
+import { addDays, addMonths, axisFor, daysBefore, daysFor, daysLabel, monthStart, noon, ranges, readingReport, reportHtml, reportLimits, reportProfile, reportText, type Bar, type Days, type RangeName, type ReadingReport } from './reading-report';
 import { localDateKey } from './reading-engine';
 import { copied, copyHelp, copyLabel, copyPage, preparePrint, printHelp, printPage } from './share-groups';
 import type { PracticeResult, Reader, Session, Story } from './types';
@@ -119,7 +120,7 @@ export function ReadingDashboard({ setRange, openReport, returning, ...records }
   const earlier = useMemo(() => readingReport(reader, sessions, practices, stories, before), [reader, sessions, practices, stories, before.start, before.end]);
   const read = useMemo(() => new Set(sessions.filter(item => item.readerId === reader.id).map(item => localDateKey(new Date(item.completedAt)))), [sessions, reader.id]);
   return <View style={{ gap: 18 }}>
-    <View style={{ gap: 6 }}><Heading style={s.title}>{reader.name}’s reading</Heading><Text accessibilityLiveRegion="polite" style={s.small}>{daysLabel(days)}</Text></View>
+    <View style={{ gap: 6 }}><Heading style={s.title}>{reader.name}’s reading</Heading><ProfileLine reader={reader}/><Text accessibilityLiveRegion="polite" style={s.small}>{daysLabel(days)}</Text></View>
     <View accessibilityLabel="Dates" style={s.chips}>{ranges.map(name => <Chip key={name} label={name} selected={range.name === name} onPress={() => setRange(name === 'Custom' ? { name, custom: range.custom ?? days } : { name, custom: range.custom })}/>)}</View>
     {range.name === 'Custom' && <Calendar key={reader.id} today={today} value={days} read={read} change={custom => setRange({ name: 'Custom', custom })}/>}
     <Facts report={report}/>
@@ -169,7 +170,7 @@ export function ReportPage({ close, ...records }: Records & { close: () => void 
       <View ref={title} accessible accessibilityRole="header" accessibilityLabel={'Reading report for ' + reader.name} tabIndex={-1} style={{ flex: 1, ...(Platform.OS === 'web' ? { outlineStyle: 'none' } as object : {}) }}><Text style={s.pageTitle}>Reading report</Text></View>
     </View>
     <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 36 }}><View style={{ width: '100%', maxWidth: 520, alignSelf: 'center', gap: 22 }}>
-      <View style={{ gap: 3 }}><Text style={s.title}>{reader.name}</Text><Text style={s.body}>{daysLabel(days)}</Text><Text style={s.small}>{reader.level} group</Text></View>
+      <View style={{ gap: 3 }}><Text style={s.title}>{reader.name}</Text><Text style={s.body}>{daysLabel(days)}</Text><Text style={s.small}>{reportProfile(reader)}</Text></View>
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}><Button secondary label="Print" onPress={() => void take('print')} style={{ flexGrow: 1, flexBasis: 130 }}/><Button secondary label={copyLabel} onPress={() => void take('copy')} style={{ flexGrow: 1, flexBasis: 130 }}/></View>
         <View accessibilityLiveRegion="polite">{note !== '' && <Text style={s.strong}>{note}</Text>}</View>
