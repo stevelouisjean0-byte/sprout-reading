@@ -14,7 +14,7 @@ import {storyCatalog} from './src/catalog';
 import {AppData,Level,Reader,Session,Story,Vocabulary,ReadingComfort} from './src/types';
 import {useAppData} from './src/useAppData';
 import {BROWSER_WARNING} from './src/progress-storage';
-import {computeStreak,localDateKey,normalize,storyMatches} from './src/reading-engine';
+import {addStory,computeStreak,localDateKey,normalize,storyMatches} from './src/reading-engine';
 import {Icon,SproutLogo,StoryArt} from './src/Artwork';
 import {Body,BuddyBadge,Button,C,F,R,LEVEL,Chip,Empty,Heading,IconButton,Label,Stat,Text,TrioBadge,fontFiles,fontState,shadow,styles} from './src/ui';
 import {BookCard,FeaturedStory,RecommendedBook,LevelLandCard,LevelMeta,ProgressRing,ReadingWeek,SectionHeading,ShelfTabs,TextLink} from './src/Premium';
@@ -160,7 +160,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const forgetWord=(word:string)=>setData(d=>({...d,words:dropWord(d.words,reader.id,word)}));
   const onFinish=(session:Session)=>{
     if(dailyStory)daily.completed('story');
-    setData(d=>({...d,sessions:[session,...d.sessions].slice(0,5000),bookmarks:d.bookmarks.filter(b=>!(b.readerId===session.readerId&&b.storyId===session.storyId))}));
+    setData(d=>addStory(d,session));
   };
   const updateReader=(id:string,change:(r:Reader)=>Partial<Reader>)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===id?{...r,...change(r)}:r)}));
   const saveBookmark=(page:number,seconds:number,sentence:number)=>setData(d=>({...d,bookmarks:[...d.bookmarks.filter(b=>b.readerId!==reader.id),{readerId:reader.id,storyId:story!.id,page,seconds,sentence}]}));

@@ -234,7 +234,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
       setSentenceIndex(step.sentence);
     }
   });
-  const exit = () => transition(() => { voice.reset(); if (mode !== 'result') onBookmark(page, seconds, focusedIndex); onExit(); });
+  const exit = () => transition(() => { voice.reset(); if (!saved.current) onBookmark(page, seconds, focusedIndex); onExit(); });
   const [kept, setKept] = useState<Kept>();
   const sentenceFor = (start: number) => focus ? readingText : sentenceAt(pageText, sentences, start);
   // Saving never stops the narration or the microphone.
@@ -244,6 +244,13 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
     const found = story.vocabulary.find(value => normalize(value.word) === word);
     onWord(found ?? { word: token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), definition: 'Listen to the word, then try saying it in the sentence.', hint: sentence }, story, !!found, sentence);
   });
+  /** The story counts as finished the moment its last question is answered, not at a later tap. */
+  const finishStory = (firstTries: number[]) => {
+    if (saved.current) return;
+    saved.current = true;
+    onFinish({ id: `lesson-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, readerId, storyId: story.id, completedAt: new Date().toISOString(), seconds,
+      correct: storyScore(story.questions, firstTries), total: story.questions.length, answers: firstTries, usedListening: usedListening.current });
+  };
   const hearClue = () => play(recording && findRange(recording, question.evidence, cluePage));
   const chooseAnswer = (choice: number) => {
     const next = tryAnswer(tries, choice, question.correctIndex);
@@ -252,18 +259,15 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
     if (!next.found) { hearClue(); return; }
     void voice.stop();
     setLookBack(false);
-    setAnswers([...answers, next.first ?? choice]);
+    const firstTries = [...answers, next.first ?? choice];
+    setAnswers(firstTries);
+    if (questionIndex === story.questions.length - 1) finishStory(firstTries);
   };
   const nextQuestion = () => {
     if (!tries.found) return;
     return transition(() => {
-      if (questionIndex < story.questions.length - 1) { setTries(noTries<number>()); setLookBack(false); setQuestionIndex(value => value + 1); return; }
-      setMode('result');
-      if (!saved.current) {
-        saved.current = true;
-      onFinish({ id: `lesson-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, readerId, storyId: story.id, completedAt: new Date().toISOString(), seconds,
-        correct, total: story.questions.length, answers, usedListening: usedListening.current });
-      }
+      if (questionIndex === story.questions.length - 1) { setMode('result'); return; }
+      setTries(noTries<number>()); setLookBack(false); setQuestionIndex(value => value + 1);
     });
   };
   const play = (clip?: Clip) => {

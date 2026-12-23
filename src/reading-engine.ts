@@ -121,6 +121,12 @@ export function localDateKey(date: Date = new Date()): string {
  * begin today or yesterday. Invalid timestamps and future completions are ignored.
  * Calendar arithmetic, rather than subtracting 24 hours, handles DST boundaries.
  */
+/** Saves one finished story. Its bookmark goes with it, so the story is never offered as unfinished. */
+export function addStory<T extends Pick<import('./types').AppData, 'sessions' | 'bookmarks'>>(data: T, session: import('./types').Session): T {
+  return { ...data, sessions: [session, ...data.sessions].slice(0, 5000),
+    bookmarks: data.bookmarks.filter(mark => mark.readerId !== session.readerId || mark.storyId !== session.storyId) };
+}
+
 export function computeStreak(
   sessions: ReadonlyArray<{ completedAt: string }>,
   now: Date = new Date(),
