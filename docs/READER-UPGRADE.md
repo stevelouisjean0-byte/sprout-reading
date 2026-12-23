@@ -43,3 +43,21 @@ The choice uses three facts, in this order: the reading group a grown-up selecte
 The rule is in `src/recommend.ts`.
 
 [Phone](screenshots/recommended-390.jpg) · [With an open story](screenshots/recommended-open-390.jpg) · [Desktop size](screenshots/recommended-1366.jpg)
+
+## 4. Reader and Grown-up switch
+
+**Already here:** a PIN gate in front of settings and data, asked every time.
+**Enhanced:** the name button in the header is now a two-sided switch, **Sunny | Grown-up**. The first switch asks for the PIN. After that, one tap changes the view in either direction, including from an open story.
+**New:** a **Lock** button in the grown-up area.
+**Fixed:** the bottom bar's labels ran into each other with very large text. They now stop growing at 130 percent, as phone tab bars usually do.
+
+The PIN is asked again after any of these:
+
+- ten minutes in the reader's view
+- leaving Sprout for another app or browser tab
+- **Lock**, the Back button or a tap outside the panel
+- a restart, because the session is never saved
+
+A child could tap the switch during those ten minutes. For that reason, deleting all data asks for the PIN again unless the PIN opened the area this time. The rule is in `src/grown-up-session.ts`, and `SWITCH_MINUTES` sets the time limit.
+
+[Phone, reader](screenshots/switch-reader-390.jpg) · [Phone, grown-up](screenshots/switch-grown-up-390.jpg) · [Desktop size](screenshots/switch-grown-up-1366.jpg)

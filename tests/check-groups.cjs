@@ -115,12 +115,41 @@ const checks = {
     await button(page, 'Back to reading').first().click();
     await groups(page);
     await page.keyboard.press('Escape');
-    await button(page, 'Close parent area').last().click();
+    await button(page, 'Lock parent area').click();
     await button(page, /^Open grown-up area/).first().click();
     await page.getByLabel('Enter grown-up PIN').waitFor();
     assert.equal(await page.getByText('Groups for today').count(), 0);
     assert.equal(await page.locator('#sprout-groups').count(), 0);
     await finish(page);
+  },
+  async 'after one PIN entry a grown-up switches views in one tap, until Lock, ten minutes or a reset'(browser) {
+    const page = await start(browser, classroom());
+    const inside = page.getByRole('heading', { name: 'Family settings' }), pin = page.getByLabel('Enter grown-up PIN');
+    await unlock(page);
+    for (let i = 0; i < 2; i++) {
+      await button(page, /^Switch to reader view/).click();
+      await inside.waitFor({ state: 'detached' });
+      await button(page, /^Open grown-up area .*no PIN needed now$/).click();
+      await inside.waitFor();
+      assert.equal(await pin.count(), 0);
+    }
+    // Deleting everything still asks for the PIN when a switch opened the area.
+    await button(page, 'Reset this device').click();
+    await button(page, 'Delete data and reset this device').click();
+    await pin.waitFor();
+    await button(page, 'Keep everything').last().click();
+    assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).readers.length, KEY), 6);
+    await button(page, 'Lock parent area').click();
+    await button(page, /^Open grown-up area/).first().click();
+    await pin.waitFor();
+    await finish(page);
+    const later = await start(browser, classroom(), { script: () => { const real = Date.now, set = setTimeout; window.skip = 0; Date.now = () => real() + window.skip; window.setTimeout = (f, ms, ...a) => set(f, ms > 500000 ? 900 : ms, ...a); } });
+    await unlock(later);
+    await button(later, /^Switch to reader view/).click();
+    await button(later, /^Open grown-up area for [^,]*$/).waitFor();
+    await button(later, /^Open grown-up area/).first().click();
+    await later.getByLabel('Enter grown-up PIN').waitFor();
+    await finish(later);
   },
   async 'each suggestion shows its reason, plan and source, and a reader without evidence is listed apart'(browser) {
     const page = await start(browser, classroom());
