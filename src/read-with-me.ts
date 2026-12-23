@@ -18,7 +18,7 @@ export type Follow = {
   look(now: number): number;
   /** The microphone opened again. Its first moments can miss a word. */
   resume(now: number): void;
-  /** The child asked to hear this word, so it is not collected for practice. */
+  /** The child asked to hear this word, so it is not collected for practice. When it is just ahead, they are there now. */
   helped(index: number): void;
   view(): FollowView;
   /** Printed words to practice from this page. */
@@ -35,10 +35,13 @@ export type FollowView = {
   /** True after a long quiet moment in the middle of a sentence. */
   waiting: boolean;
   started: boolean;
+  /** The microphone has been open for a while and nothing on this page has been heard. */
+  silent: boolean;
 };
 
 export const PAUSE_MS = 5_000;
 export const QUIET_MS = 20_000;
+export const SILENT_MS = 7_000;
 const SETTLE_MS = 1_200;
 /** A longer gap is a lost line or a lost signal, not a list of hard words. */
 const LONGEST_GAP = 3;
@@ -174,6 +177,7 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
   let phraseStart = 0, place = 0, finished = '';
   let opened = Infinity; // the first word heard since the microphone opened
   let lastSpeech = 0, tried = 0, waiting = false, started = false;
+  let openedAt = 0, spoke = false, silent = false;
 
   const mayMark = (n: number) => !small.has(page[n]) && !spared.has(n) && !heard.has(n) && !known.has(page[n]);
 
@@ -186,6 +190,8 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
     const phrases = guesses.map(guess => tokenize(guess.replace(/[-–—]/gu, ' ')).map(normalize).filter(Boolean).map(spoken).slice(-MAX_GUESS))
       .filter(phrase => phrase.length);
     if (!phrases.length || place >= page.length) return;
+    spoke = true;
+    silent = false;
     // Some devices send a finished phrase twice.
     const phrase = phrases[0].join(' ');
     if (final && phrase === finished && phraseStart === place) return;
@@ -231,7 +237,8 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
   function look(now: number) {
     settle(now, false);
     if (now >= lastSpeech + QUIET_MS) return 0;
-    const next = [lastSpeech + QUIET_MS, ...[...gaps].filter(([n]) => mayMark(n) && !marks.has(n)).map(([, gap]) => gap.since + SETTLE_MS)];
+    if (!spoke && !started && now >= openedAt + SILENT_MS) silent = true;
+    const next = [lastSpeech + QUIET_MS, ...(spoke || started ? [] : [openedAt + SILENT_MS]), ...[...gaps].filter(([n]) => mayMark(n) && !marks.has(n)).map(([, gap]) => gap.since + SETTLE_MS)];
     // The end of a sentence is a natural breath. A stop after another try is not a pause.
     // The last word on a page may have been read softly before the child looked up.
     if (started && place < page.length - 1 && !opensSentence[place] && !tried) {
@@ -247,9 +254,11 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
   return {
     hear, look,
     hints: [...new Set(page)].filter(word => word.length > 2).slice(0, 100),
-    resume(now) { match.forget(); phraseStart = place; opened = Infinity; lastSpeech = now; finished = ''; tried = 0; waiting = false; },
+    resume(now) { match.forget(); phraseStart = place; opened = Infinity; lastSpeech = openedAt = now; spoke = silent = false; finished = ''; tried = 0; waiting = false; },
     helped(index) {
       const n = places.indexOf(index);
+      // A child who points at each word moves the place along with their finger. A word far ahead is only a question.
+      if (n > place && n - place <= LONGEST_GAP) { phraseStart = place = n; finished = ''; tried = 0; waiting = false; }
       if (n < 0 || marks.get(n) === 'paused') return;
       spared.add(n);
       marks.delete(n);
@@ -258,7 +267,7 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
       at: places[place] ?? -1,
       done: places[place] ?? printed.length,
       marked: [...marks.keys()].map(n => places[n]),
-      waiting, started,
+      waiting, started, silent,
     }),
     practice: () => [...marks].sort(([a], [b]) => a - b)
       .map(([n, why]) => {

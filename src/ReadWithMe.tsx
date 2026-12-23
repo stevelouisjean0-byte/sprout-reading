@@ -27,17 +27,6 @@ export function TurnSwitch({ turn, change, palette, disabled, listens }: { turn:
   </View>;
 }
 
-/** One calm line for each moment. None of them says a word was missed. */
-export function readerHint(view: FollowView | undefined, status: 'idle' | 'requesting' | 'listening' | 'speaking', stopped: boolean, unrecorded: boolean) {
-  if (unrecorded) return 'That word has no recording yet. Try it together.';
-  if (status === 'speaking') return 'Listen, then keep reading.';
-  if (view && view.at < 0) return 'That’s the whole page. Turn it when you’re ready.';
-  if (status === 'requesting') return 'Getting ready…';
-  if (status === 'idle') return stopped ? 'Listening stopped. You can keep reading.' : 'Your turn. Tap a word any time to hear it.';
-  if (view?.waiting) return 'Take your time. Tap the word to hear it.';
-  return view?.started ? 'I’m following along.' : 'Read out loud. I’ll follow along.';
-}
-
 /** How a word looks while a child reads. Words behind the reader are always full strength. */
 export function followStyle(index: number, view: FollowView, live: boolean, palette: Palette) {
   const marked = view.marked.includes(index);
