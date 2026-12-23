@@ -170,11 +170,11 @@ export function LevelLandCard({level,count,coverId,onPress}:{level:Level;count:n
 
 /** Segmented control: one choice at a time, shown as a raised white pill. */
 export function ShelfTabs<T extends string>({items,value,onChange}:{items:{id:T;label:string}[];value:T;onChange:(id:T)=>void}) {
-  return <View style={{flexDirection:'row',padding:4,gap:4,borderRadius:R.md+2,backgroundColor:C.sand,alignSelf:'stretch',maxWidth:520}}>
+  return <View style={{flexDirection:'row',flexWrap:'wrap',padding:4,gap:4,borderRadius:R.md+2,backgroundColor:C.sand,alignSelf:'stretch',maxWidth:520}}>
     {items.map(item=>{
       const selected=value===item.id;
       return <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={item.label} accessibilityState={{selected}} onPress={()=>onChange(item.id)}
-        style={({pressed})=>({flex:1,minHeight:44,alignItems:'center',justifyContent:'center',paddingHorizontal:6,borderRadius:R.sm+2,backgroundColor:selected?C.white:'transparent',boxShadow:selected?'0 1px 4px rgba(84,62,16,0.14)':undefined,opacity:pressed?.65:1})}>
+        style={({pressed})=>({flexGrow:1,flexShrink:1,flexBasis:'auto',minWidth:44,minHeight:44,alignItems:'center',justifyContent:'center',paddingHorizontal:6,borderRadius:R.sm+2,backgroundColor:selected?C.white:'transparent',boxShadow:selected?'0 1px 4px rgba(84,62,16,0.14)':undefined,opacity:pressed?.65:1})}>
         <Text numberOfLines={1} style={{fontFamily:F.ui,fontSize:15,lineHeight:21,color:selected?C.greenDark:C.muted,fontWeight:selected?'800':'700'}}>{item.label}</Text>
       </Pressable>;
     })}
