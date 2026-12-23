@@ -3,6 +3,7 @@ import {FamilyPath} from './WordPath';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Switch, TextInput, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { GroupsLink, GroupsToday } from './GroupsToday';
 import type { AppData, Level, ReadingComfort, Story } from './types';
 import { Button, C, Chip, F, R, Heading, IconButton, Text } from './ui';
 import { readerFontFamily, readerPalette } from './ReadingComfortSheet';
@@ -70,6 +71,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
   const [name, setName] = useState(reader.name);
   const [newName, setNewName] = useState('');
   const [saved, setSaved] = useState(false);
+  const [groups, setGroups] = useState<'closed' | 'open' | 'returned'>('closed');
   const [confirmClear, setConfirmClear] = useState(false);
   const [exportError, setExportError] = useState('');
   const [exporting, setExporting] = useState(false);
@@ -110,6 +112,16 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
     setData((current) => current.readers.length >= 8 ? current : ({ ...current, activeReaderId: id, readers: [...current.readers, { id, name: nickname, level: 'Starting', goal: 10, avatar: 'sprout' }] }));
     setNewName('');
   };
+  // Shown in place of the settings, inside the already unlocked parent modal. It only reads saved work.
+  if (groups === 'open' && data.readers.length > 1) {
+    return <Modal visible animationType="slide" transparent accessibilityLabel="Groups for today" onRequestClose={() => setGroups('returned')}>
+      <View style={s.backdrop}>
+        <SafeAreaView edges={['top', 'bottom']} style={[s.sheet, { width: width > 650 ? 600 : '100%' }]} accessibilityViewIsModal>
+          <GroupsToday readers={data.readers} practices={data.practices ?? []} close={() => setGroups('returned')}/>
+        </SafeAreaView>
+      </View>
+    </Modal>;
+  }
   const exportProgress = async () => {
     if (exportBusy.current) return;
     exportBusy.current = true; setExporting(true); setExportError('');
@@ -136,6 +148,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
         </View>
         <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
           {saveError && <View style={s.notice}><Text accessibilityLiveRegion="polite" style={s.noticeText}>{saveError}</Text></View>}
+          {data.readers.length > 1 && <GroupsLink open={() => setGroups('open')} returning={groups === 'returned'}/>}
 
           <View style={s.firstSection}>
             <View style={s.sectionHeading}><Heading style={s.sectionTitle}>Your readers</Heading><Text style={s.caption}>{data.readers.length} of 8 profiles</Text></View>
