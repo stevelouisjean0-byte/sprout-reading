@@ -11,3 +11,23 @@ Ten additions requested on December 23, 2026, each in its own pull request. Ever
 A story is read when its questions are finished, using the reader's saved story records. A bookmark alone does not count. Each reader has their own shelves. The logic is in `src/shelves.ts`.
 
 [Phone](screenshots/library-read-390.jpg) · [Desktop size](screenshots/library-read-1366.jpg)
+
+## 2. Stories without internet
+
+**Already here on iPhone and Android:** every story, picture and recording ships inside the app. All 61 stories already work without internet, so there is nothing to download and no badge. Family settings now says so.
+**New in the browser version:** a download button on each cover, a green check once a story is ready, an offline notice in the Library, and a list in Family settings with sizes, **Remove** and **Remove all downloads**.
+
+One download holds the cover, the narration and the recorded questions, about 2 MB. Words in a downloaded story play from its own narration. Stories that are not downloaded can still be read without their picture and sound.
+
+**The helper script.** A browser needs a small script, `public/sw.js`, to open a web page without a connection. The original handoff said not to add one yet, because a stale copy could hold a family on an old version. These safeguards address that:
+
+- It is installed only when a family downloads a first story, and removed with the last one or by a device reset.
+- While there is a connection, the newest version always opens.
+- When a new version starts, the older saved copy is deleted before anything else, so an old version never meets a newer save. A copy that was cut short is never opened.
+- Publishing the two lines at the top of `sw.js` switches it off for everyone.
+
+**Before release:** the website's support page says the web version needs the internet. It needs new wording if this ships. Test on the real Cloudflare address, a managed Chromebook and Safari. Safari can clear a site's saved files after seven days without a visit.
+
+**For the social-emotional story pack:** its 385 MB is too large to build into a phone app. Phone downloads would need a place to host those files, which does not exist yet.
+
+[Library](screenshots/offline-library-390.jpg) · [Manage list](screenshots/offline-manage-390.jpg) · [Offline](screenshots/offline-notice-390.jpg) · [Desktop size](screenshots/offline-library-1366.jpg)

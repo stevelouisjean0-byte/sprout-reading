@@ -6,6 +6,8 @@ export type Clip = {
   start: number;
   end: number;
   cues?: { time: number; char: number }[];
+  /** The same word from another recording, for when the first cannot load. */
+  fallback?: Clip;
 };
 
 export type SoundEvents = {

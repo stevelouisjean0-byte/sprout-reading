@@ -13,11 +13,13 @@ import { Icon } from './Artwork';
 import { buildLearningPlan, getWeeklySummary } from './learning-plan';
 import { familyActivity } from './family-activity';
 import { listeningAllowed } from './listening-state';
+import { OfflineManager } from './OfflineBooks';
+import type { OfflineBooks } from './useOfflineBooks';
 import { PracticeWordsReport, ReadWithMeSetting } from './PracticeWords';
 import { removeWord } from './practice-words';
 import { localDateKey } from './reading-engine';
 
-type Props = { data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
+type Props = { offline: OfflineBooks; data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
 const activityNames: Record<string, string> = { ...topics, path:'Word lessons', phonics: 'Word families', sentences: 'Sentence studio', vocabulary: 'Word detective', alphabet:'ABCs', counting:'Counting', sight:'Sight words', builder:'Vocabulary builder' };
 const cleanName = (value: string) => value.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').slice(0, 30);
 const duration = (seconds: number) => {
@@ -67,7 +69,7 @@ export function createProgressCsv(data: AppData, stories: Story[]): string {
 function SummaryStat({ value, label }: { value: string | number; label: string }) {
   return <View style={s.summaryStat}><Text style={s.summaryValue}>{value}</Text><Text style={s.summaryLabel}>{label}</Text></View>;
 }
-export function ParentPanel({ data, setData, close, reset, saveError, stories, onAddStory }: Props) {
+export function ParentPanel({ offline, data, setData, close, reset, saveError, stories, onAddStory }: Props) {
   const { width } = useWindowDimensions();
   const reader = data.readers.find((item) => item.id === data.activeReaderId) ?? data.readers[0];
   const [name, setName] = useState(reader.name);
@@ -248,6 +250,10 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
           </View>
 
           <View style={s.section}>
+            <OfflineManager stories={stories} offline={offline}/>
+          </View>
+
+          <View style={s.section}>
             <ReadWithMeSetting reader={reader} available={listeningAllowed(Platform.OS)} change={on => updateReader({ readWithMe: on })}/>
           </View>
 
@@ -274,7 +280,7 @@ export function ParentPanel({ data, setData, close, reset, saveError, stories, o
               {exportError !== '' && <Text accessibilityLiveRegion="polite" style={s.noticeText}>{exportError}</Text>}
             </View>
             <View style={s.resetArea}>
-              {!confirmClear ? <Button quiet label="Reset this device" icon="trash" onPress={() => setConfirmClear(true)} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }} /> : <View style={s.notice}><Text style={s.resetTitle}>Delete all local reading data?</Text><Text style={s.noticeText}>This removes every reader profile, completed lesson, skill practice result, saved word, favorite, bookmark, reading setting, story you added, and the grown-up PIN from this device. This cannot be undone.</Text><Button label="Delete data and reset this device" onPress={() => { reset(); close(); }} style={s.actionButton} /><Button quiet label="Keep everything" onPress={() => setConfirmClear(false)} /></View>}
+              {!confirmClear ? <Button quiet label="Reset this device" icon="trash" onPress={() => setConfirmClear(true)} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }} /> : <View style={s.notice}><Text style={s.resetTitle}>Delete all local reading data?</Text><Text style={s.noticeText}>This removes every reader profile, completed lesson, skill practice result, saved word, favorite, bookmark, reading setting, story you added, downloaded story, and the grown-up PIN from this device. This cannot be undone.</Text><Button label="Delete data and reset this device" onPress={() => { reset(); close(); }} style={s.actionButton} /><Button quiet label="Keep everything" onPress={() => setConfirmClear(false)} /></View>}
             </View>
           </View>
           <Text style={s.footer}>Sprout Reading · Version 0.2{Platform.OS === 'web' ? ' · Browser preview' : ''}</Text>

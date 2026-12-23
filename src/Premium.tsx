@@ -28,7 +28,7 @@ export function LevelMeta({story,light=false}:{story:Story;light?:boolean}) {
   </View>;
 }
 
-export function BookCard({story,width,onPress,completed,favorite,onFavorite}:{story:Story;width:number;onPress:()=>void;completed:boolean;favorite:boolean;onFavorite:()=>void}) {
+export function BookCard({story,width,onPress,completed,favorite,onFavorite,badge}:{story:Story;width:number;onPress:()=>void;completed:boolean;favorite:boolean;onFavorite:()=>void;badge?:React.ReactNode}) {
   const height=Math.round(width*.86);
   const small=width<190;
   return <View style={{width,gap:10}}>
@@ -46,6 +46,7 @@ export function BookCard({story,width,onPress,completed,favorite,onFavorite}:{st
           <Icon name={favorite?'heart-filled':'heart'} color={favorite?C.white:C.ink} size={18} weight={2.3}/>
         </View>
       </Pressable>
+      {badge}
     </View>
     <Pressable accessibilityRole="button" accessibilityLabel={'Read '+story.title} onPress={onPress} style={({pressed})=>({gap:5,paddingHorizontal:2,opacity:pressed?.65:1})}>
       <Text numberOfLines={2} style={{fontFamily:F.display,fontSize:small?17:19,lineHeight:small?22:25,color:C.ink,minHeight:small?44:50}}>{story.title}</Text>

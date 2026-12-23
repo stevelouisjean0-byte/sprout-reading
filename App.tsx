@@ -27,6 +27,8 @@ import {Garden} from './src/Garden';
 import {garden,type Topic} from './src/growth';
 import {PracticeScreen} from './src/PracticeScreen';
 import {CustomStoryEditor} from './src/CustomStoryEditor';
+import {OfflineBadge,OfflineNotice} from './src/OfflineBooks';
+import {useOfflineBooks} from './src/useOfflineBooks';
 import {emptyShelf,shelfStories,shelves,type Shelf} from './src/shelves';
 import {buildLearningPlan,getWeeklySummary} from './src/learning-plan';
 import {practiceActivities,type PracticeActivity,type PracticeResult as ActivityResult} from './src/phonics-content';
@@ -78,6 +80,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const [wordModal,setWordModal]=useState<{word:Vocabulary;story:Story;curated:boolean}|null>(null);
   const stories=useMemo(()=>[...storyCatalog,...(data.customStories??[])],[data.customStories]);
   const reader=data.readers.find(r=>r.id===data.activeReaderId)??data.readers[0];
+  const offline=useOfflineBooks(stories);
   const sessions=data.sessions.filter(s=>s.readerId===reader.id);
   const savedWords=data.words.filter(w=>w.readerId===reader.id).sort((a,b)=>a.word.localeCompare(b.word));
   const completed=new Set(sessions.map(s=>s.storyId));
@@ -150,7 +153,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const updateComfort=(patch:ReadingComfort)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,comfort:{...r.comfort,...patch}}:r)}));
   const toggleFavorite=(id:string)=>setData(d=>{const list=d.favorites??[];return {...d,favorites:list.some(f=>f.readerId===reader.id&&f.storyId===id)?list.filter(f=>!(f.readerId===reader.id&&f.storyId===id)):[...list,{readerId:reader.id,storyId:id}].slice(-1000)};});
   const savePractice=(result:ActivityResult)=>setData(d=>({...d,practices:[{...result,id:'practice-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),readerId:reader.id},...(d.practices??[])].slice(0,5000)}));
-  const renderBook=(s:Story,w:number)=><BookCard key={s.id} story={s} width={w} completed={completed.has(s.id)} favorite={favorites.has(s.id)} onFavorite={()=>toggleFavorite(s.id)} onPress={()=>startStory(s.id)}/>;
+  const renderBook=(s:Story,w:number)=><BookCard key={s.id} story={s} width={w} completed={completed.has(s.id)} favorite={favorites.has(s.id)} onFavorite={()=>toggleFavorite(s.id)} onPress={()=>startStory(s.id)} badge={<OfflineBadge story={s} offline={offline}/>}/>;
   const resetLibrary=(all=false)=>{setShortOnly(false);setSearch('');setFilter(all||!reader.groupShelf?'All':reader.level);setShelf('All');setGenre('All');setRegion('Everywhere');setLibraryPage(0);};
   const openCollection=(value:string)=>{resetLibrary();setRegion(value);setFiltersOpen(false);navigate('library');};
   const filteredWords=savedWords.filter(w=>wordFilter==='All'||(wordFilter==='Known'?w.mastered:!w.mastered));
@@ -328,6 +331,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                 </View>}
                 <View style={[styles.between,{gap:12}]}><Text accessibilityLiveRegion="polite" style={[styles.small,{flex:1,fontWeight:'700'}]}>{visibleStories.length} {visibleStories.length===1?'story':'stories'}{region!=='Everywhere'?' · '+region:''}{genre!=='All'?' · '+genre:''}</Text>{(filtering||shelf!=='All')&&<TextLink label="Reset filters" onPress={()=>resetLibrary(true)}/>}</View>
               </View>
+              <OfflineNotice offline={offline}/>
               {visibleStories.length===0?<Empty {...emptyShelf[filtering?'All':shelf]}><Button secondary label="Show all stories" onPress={()=>resetLibrary(true)}/></Empty>
                 :<View style={{flexDirection:'row',flexWrap:'wrap',columnGap:gap,rowGap:26}}>{pageStories.map(s=>renderBook(s,bookWidth))}</View>}
               {visibleStories.length>12&&<View style={{gap:12,paddingTop:8}}>
@@ -424,7 +428,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
         {!desktop&&!immersive&&nav(true)}
       </View>
     </View>}
-    {parentOpen&&<ParentPanel data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{wiped.current=true;daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
+    {parentOpen&&<ParentPanel offline={offline} data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{void offline.removeAll();wiped.current=true;daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
     {parentGate&&<ParentGate explainListening={parentGate==='listening'} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>{setParentGate(null);setParentOpen(true);}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);setParentOpen(true);}}/>}
     {customEditorOpen&&<CustomStoryEditor onClose={()=>{setCustomEditorOpen(false);setParentOpen(true);}} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
     {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={saveWord} onClose={()=>setWordModal(null)}/>}

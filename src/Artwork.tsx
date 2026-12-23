@@ -87,6 +87,7 @@ export function Icon({ name, size = 22, color = '#145A3D', fill = 'none', weight
     case 'flag': paths = <><Path d="M5 22V3M5 4C10 1 14 7 20 4V14C14 17 10 11 5 14" /></>; break;
     case 'refresh': paths = <><Path d="M20 9A8 8 0 0 0 6 5L3 8M3 3V8H8M4 15A8 8 0 0 0 18 19L21 16M16 16H21V21" /></>; break;
     case 'download': paths = <><Path d="M12 3V15M7 10L12 15L17 10M4 16V21H20V16" /></>; break;
+    case 'saved': paths = <><Path d="M7 19A5 5 0 0 1 6.5 9A6.5 6.5 0 0 1 19 10.5A4.3 4.3 0 0 1 18 19Z" /><Path d="M9 13.5L11.5 16L15.5 11.5" /></>; break;
     case 'trash': paths = <><Path d="M3 6H21M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17" /></>; break;
     default: paths = <Circle cx="12" cy="12" r="8" />;
   }
