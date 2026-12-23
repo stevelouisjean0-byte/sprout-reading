@@ -2,6 +2,7 @@ import { STORY_NARRATION } from './story-audio';
 import { findRange, type Clip } from './audio-plan';
 import { tracks } from './practice-audio';
 import offsets from './practice-timings.json';
+import { soundKey } from './letter-sounds';
 
 export const welcomeLine = 'Welcome to Sprout Reading! A world in every story.';
 
@@ -26,6 +27,9 @@ export function recordedWord(word: string, storyId?: string): Clip | undefined {
   // A downloaded story can still say its own words without internet.
   return single ? { ...single, ...(inStory ? { fallback: { ...inStory, cues: undefined } } : {}) } : inStory;
 }
+
+/** The sound a letter tile makes. */
+export const recordedSound = (tile: string): Clip | undefined => index.get(soundKey(tile));
 
 export function recordedPrompt(text: string | string[]): Clip[] {
   const clips: Clip[] = [];

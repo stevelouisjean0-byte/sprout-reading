@@ -18,8 +18,13 @@ export function tryAnswer<T>(tries: Tries<T>, choice: T, answer: T): Tries<T> {
 export const helpFor = ({ found, missed }: Tries<unknown>): 'ask' | 'clue' | 'show' | 'found' =>
   found ? 'found' : missed.length > 1 ? 'show' : missed.length ? 'clue' : 'ask';
 
+/** A choice rests once it is tried. When the answer is shown it is the only one left to tap, so nobody can guess their way through. */
+export const canTry = <T>(tries: Tries<T>, choice: T, answer: T): boolean =>
+  !tries.found && !tries.missed.includes(choice) && (helpFor(tries) !== 'show' || choice === answer);
+
 /** Shown beside every question that is being tried again. */
 export const againLines = {
+  found: 'You found it!',
   clue: 'Try again. Here is a clue.',
   show: 'Let’s find it together.',
   tried: 'You tried this one',

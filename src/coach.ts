@@ -24,6 +24,14 @@ export const coachLines = {
   aloudAgain: 'I didn’t catch that one. What would you like to do?',
 };
 
+/** Shown and said out loud when something goes well. */
+export const praise = {
+  star: 'You earned a star!', story: 'A story well read.', round: 'Round complete!', worked: 'You worked it out.',
+  got: 'You got it!', finished: 'You finished the round!', read: 'You read it!', set: 'You finished the set!',
+} as const;
+/** Said before the clue on a card that is tried again. */
+export const tryAgain = 'Try again.';
+
 /** What the coach shows and says at the start of a number or word round. */
 export const roundLines = { tens: 'How many seeds?', patterns: 'Which number comes next?', sums: 'How many in all?', review: 'Which saved word fits?' };
 
@@ -51,10 +59,10 @@ export function gameLine(game: 'alphabet' | 'counting' | 'sight' | 'builder', { 
  */
 export function clueLine(game: 'alphabet' | 'counting' | 'sight' | 'builder', { word, hint, example }: Card, harder = false):
 { text: string; spoken: string | string[] } {
-  if (game === 'counting') return { text: 'Try again. Tap each star once.', spoken: 'How many stars? Tap each star once.' };
-  if (game === 'alphabet') return { text: 'Try again. ' + hint, spoken: hint };
-  if (game === 'sight') return { text: 'Try again. Listen for the missing word.', spoken: example };
-  if (!harder) return { text: 'Try again. Listen to the word in its story.', spoken: [word, example] };
+  if (game === 'counting') return { text: 'Try again. Tap each star once.', spoken: [tryAgain, 'How many stars? Tap each star once.'] };
+  if (game === 'alphabet') return { text: 'Try again. ' + hint, spoken: [tryAgain, hint] };
+  if (game === 'sight') return { text: 'Try again. Listen for the missing word.', spoken: [tryAgain, example] };
+  if (!harder) return { text: 'Try again. Listen to the word in its story.', spoken: [tryAgain, word, example] };
   const blank = example.replace(new RegExp('\\b' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'iu'), '____');
-  return { text: blank === example ? 'Try again. Listen to the meaning.' : 'Try again. ' + blank, spoken: hint };
+  return { text: blank === example ? 'Try again. Listen to the meaning.' : 'Try again. ' + blank, spoken: [tryAgain, hint] };
 }
