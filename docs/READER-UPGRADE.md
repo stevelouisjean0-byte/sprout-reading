@@ -61,3 +61,26 @@ The PIN is asked again after any of these:
 A child could tap the switch during those ten minutes. For that reason, deleting all data asks for the PIN again unless the PIN opened the area this time. The rule is in `src/grown-up-session.ts`, and `SWITCH_MINUTES` sets the time limit.
 
 [Phone, reader](screenshots/switch-reader-390.jpg) · [Phone, grown-up](screenshots/switch-grown-up-390.jpg) · [Desktop size](screenshots/switch-grown-up-1366.jpg)
+
+## 5. Stars
+
+**Already here:** the finish screen gave one star for each right answer, and each practice game counted its own stars. Nothing added them up.
+**Enhanced:** finishing a story now earns one star, whatever the answers were. The score still appears below it.
+**New:** a balance on Today, a "Your stars" list on Progress and a star after the daily session.
+
+| One star for | Counted from |
+| --- | --- |
+| Each finished story, including a second reading | Saved story records |
+| Each finished daily session (word, story, paper) | The paper step that ends it |
+| Each different word the reader knows | "I can read it" and "I know this word" |
+
+- **Stars are never removed.** Unmarking a word, deleting a practice word or losing old records leaves the balance alone.
+- **Stars open nothing and cost nothing.** A test checks that the balance is only shown.
+- Readers who already use Sprout start with the stars their saved work has earned.
+- Listening never adds or removes a star. Only the reader's own button marks a word as known.
+
+The rule is in `src/stars.ts`. The saved field was accepted in an earlier change, before anything wrote to it.
+
+**For the owner to decide:** the practice games still give their own stars for first tries, and those stay out of this balance. The Progress card says so.
+
+[Today](screenshots/stars-today-390.jpg) · [Finish](screenshots/stars-finish-390.jpg) · [Progress](screenshots/stars-progress-390.jpg) · [Desktop size](screenshots/stars-today-1366.jpg)

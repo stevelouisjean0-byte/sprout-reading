@@ -38,8 +38,8 @@ function Steps({ run, dark = false }: { run: DailyReading; dark?: boolean }) {
   </View>;
 }
 
-export function RoutineCard({ run, lesson, name, width, storyTitle, resume, open }: Props & {
-  name: string; width: number; storyTitle: string; resume: boolean; open: () => void;
+export function RoutineCard({ run, lesson, name, width, storyTitle, resume, open, stars }: Props & {
+  name: string; stars?: React.ReactNode; width: number; storyTitle: string; resume: boolean; open: () => void;
 }) {
   const { fontScale } = useWindowDimensions();
   const wide = width >= 740 && fontScale < 1.4;
@@ -62,7 +62,9 @@ export function RoutineCard({ run, lesson, name, width, storyTitle, resume, open
     </View>
     <View style={{ width: wide ? '52%' : '100%', padding: wide ? 30 : 19, marginTop: wide ? 0 : -36, gap: 16 }}>
       <View style={{ gap: 6 }}>
-        <Text style={{ color: C.mintDeep, fontSize: 16, lineHeight: 22, fontFamily: F.ui, fontWeight: '800' }}>Hello, {name}!</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: wide ? 'flex-start' : 'space-between', gap: 14 }}>
+          <Text style={{ flexShrink: 1, color: C.mintDeep, fontSize: 16, lineHeight: 22, fontFamily: F.ui, fontWeight: '800' }}>Hello, {name}!</Text>{stars}
+        </View>
         <Heading style={{ color: C.white, fontSize: wide ? 38 : 31, lineHeight: wide ? 45 : 38 }}>{title}</Heading>
         {!done && <Body style={{ color: C.white }}>{description}</Body>}
       </View>
@@ -139,13 +141,14 @@ export function PaperActivity({ lesson, timed, close, finish, saveError }: {
   </ScrollView>;
 }
 
-export function RoutineDone({ growth, quiet, explore, saveError }: {
-  growth: number; quiet?: boolean; explore: () => void; saveError: boolean;
+export function RoutineDone({ growth, quiet, explore, saveError, star }: {
+  star?: React.ReactNode; growth: number; quiet?: boolean; explore: () => void; saveError: boolean;
 }) {
   return <ScrollView style={{ flex: 1, backgroundColor: C.paper }} contentContainerStyle={s.center}>
     <View style={{ width: '100%', maxWidth: 450, alignItems: 'center', gap: 18 }}>
       <View style={{ borderRadius: 34, backgroundColor: C.mint, padding: 16 }}><Icon name="check" color={C.green} size={34} weight={3}/></View>
       <Heading style={[s.heading, { textAlign: 'center' }]}>You're done for today</Heading>
+      {star}
       {!quiet && <View style={{ width: '100%', gap: 12 }}>
         <Meadow growth={growth}/>
         <Body style={{ textAlign: 'center', color: C.greenDark }}>Your paper practice added one step to your garden.</Body>

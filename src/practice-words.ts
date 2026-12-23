@@ -53,6 +53,8 @@ export const markWord = (list: PracticeWord[] | undefined, word: string, known: 
 export const removeWord = (list: PracticeWord[] | undefined, word: string): PracticeWord[] =>
   (list ?? []).filter(item => !same(item.word, word));
 
+/** Words the reader has marked as ones they can read. */
+export const knownWords = (list: PracticeWord[] | undefined) => (list ?? []).filter(item => item.known);
 /** Words still to practice. */
 export const toPractice = (list: PracticeWord[] | undefined) => (list ?? []).filter(item => !item.known);
 

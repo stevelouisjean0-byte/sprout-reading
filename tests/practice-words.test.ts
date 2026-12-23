@@ -4,6 +4,7 @@ import test from 'node:test';
 import { copyAppData, createDefaultData, validateAppData } from '../src/data-schema.ts';
 import { garden } from '../src/growth.ts';
 import { buildLearningPlan, getWeeklySummary } from '../src/learning-plan.ts';
+import { collectStars } from '../src/stars.ts';
 import { collectWords, lineFor, markWord, MAX_PRACTICE_WORDS, reasonText, removeWord, toPractice, validPracticeWords } from '../src/practice-words.ts';
 import { smallGroups } from '../src/small-groups.ts';
 
@@ -73,8 +74,15 @@ test('practice words change no score, plan, garden, group or export', () => {
   const names = (value: unknown) => JSON.stringify(value).replace(/"practiceWords":\[.*?\],?/g, '');
   assert.equal(names(results[1].groups), names(results[0].groups));
 
-  // Only the page, the list, the report and the save may know about these words.
-  const allowed = ['ParentPanel.tsx', 'PracticeWords.tsx', 'ReaderScreen.tsx', 'data-schema.ts', 'practice-words.ts', 'types.ts'];
+  // A word offered for practice earns nothing and costs nothing. Only the reader's own "I can read it" adds a star.
+  assert.equal(collectStars(listed), listed);
+  const earned = collectStars({ ...listed, readers: listed.readers.map((r, i) => i ? r : { ...r, practiceWords: markWord(r.practiceWords, 'gust', true) }) });
+  assert.deepEqual(earned.readers[0].stars?.words, ['gust']);
+  const offered = { ...earned, readers: earned.readers.map((r, i) => i ? r : { ...r, practiceWords: collectWords(r.practiceWords, [{ word: 'gust', why: 'skipped' }], place) }) };
+  assert.equal(collectStars(offered), offered);
+
+  // Only the page, the list, the report, the stars and the save may know about these words.
+  const allowed = ['ParentPanel.tsx', 'PracticeWords.tsx', 'ReaderScreen.tsx', 'data-schema.ts', 'practice-words.ts', 'stars.ts', 'types.ts'];
   for (const file of readdirSync(new URL('../src/', import.meta.url)).filter(name => /\.tsx?$/.test(name) && !allowed.includes(name))) {
     assert.doesNotMatch(source('src/' + file), /practiceWords|collectWords|onPracticeWords/, file);
   }
