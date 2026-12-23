@@ -262,7 +262,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   if(!ready||!fontsSettled)return <View style={{flex:1,alignItems:'center',justifyContent:'center',gap:18,backgroundColor:C.paper}}><SproutLogo size={56}/><ActivityIndicator color={C.green}/><Text style={styles.body}>Opening your reading room…</Text></View>;
   return <>
     {daily.screen==='done'?<RoutineDone star={<StarEarned stars={reader.stars}/>} growth={stats.growth} quiet={reader.quiet} saveError={!!saveError} explore={daily.pause}/>
-    :daily.screen==='paper'?<PaperActivity lesson={daily.lesson} timed={daily.controls.timeUp()} close={daily.pause} saveError={!!saveError}
+    :daily.screen==='paper'?<PaperActivity lesson={daily.lesson} rate={settings.speechRate} timed={daily.controls.timeUp()} close={daily.pause} saveError={!!saveError}
       finish={()=>daily.finish(()=>setData(d=>addPaperStep(d,reader.id)))}/>
     :dailyWord||pathReader===reader.id?<WordPath key={reader.id}
       reader={dailyWord&&!reader.path?{...reader,path:daily.run.draft}:reader}

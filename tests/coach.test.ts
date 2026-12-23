@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import test from 'node:test';
-import { coachFor, gameLine, roundLines, coachLines } from '../src/coach.ts';
+import { coachFor, gameLine, roundLines, coachLines, praise, tryAgain } from '../src/coach.ts';
+import { soundKey } from '../src/letter-sounds.ts';
+import { againLines } from '../src/tries.ts';
+import { buildLines, lessons as path, trayFor } from '../src/word-path.ts';
 import { games, lessons, nextRound, type Game } from '../src/games.ts';
 import { activities, topics, type Topic } from '../src/growth.ts';
 import { practiceActivities, practiceQuestions } from '../src/phonics-content.ts';
@@ -63,6 +66,31 @@ test('the owner’s list holds exactly the directions that have no recording', (
   const list = [...read('docs/COACH-LINES.md').matchAll(/^\| ([^|]+) \| (?:Milo|Luna|Bibi) \|/gm)].map(match => match[1]);
   assert.deepEqual(list.sort(), Object.values(coachLines).filter(line => !recorded(line)).sort());
   assert.match(read('src/CoachBubble.tsx'), /voice && recorded\.length > 0 && <Pressable/);
+});
+
+test('every clue, cheer and finish can be heard, in kind words', () => {
+  const lines = [...Object.values(praise), ...Object.values(buildLines), tryAgain, againLines.found, againLines.clue, againLines.show];
+  for (const line of lines) {
+    assert.ok(recorded(line), line);
+    assert.doesNotMatch(line, /wrong|incorrect|fail|mistake|missed|oops|sorry|bad/i);
+  }
+  // A finish screen says its line instead of ending in silence.
+  for (const [file, line] of [['LearningGames', 'praise.round'], ['PracticeScreen', 'praise.worked'], ['Workshop', 'praise.finished'], ['SightAloud', 'praise.set'], ['ReaderScreen', 'praise.story'], ['StarCards', 'praise.star'], ['WordPath', 'againLines.found']])
+    assert.ok(read(`src/${file}.tsx`).includes(line), file);
+});
+
+test('every letter tile and sound box in the word lessons has its own sound', () => {
+  const tiles = new Set<string>();
+  for (const lesson of path) for (const word of [lesson.model, lesson.guide, ...lesson.forms.map(form => form.target)]) {
+    for (const tile of word.split('.')) tiles.add(tile);
+    for (let turn = 0; turn < 40; turn++) for (const tile of trayFor(word)) tiles.add(tile);
+  }
+  assert.equal(tiles.size, 28, [...tiles].sort().join(' '));
+  const sounds = new Map(rows.filter(row => row[0].startsWith('sound:')).map(row => [row[0], row[3] - row[2]]));
+  for (const tile of tiles) assert.ok(sounds.has(soundKey(tile)), tile);
+  assert.equal(sounds.size, new Set([...tiles].map(soundKey)).size, 'no sound is left over');
+  for (const [key, length] of sounds) assert.ok(length > 250 && length < 900, `${key} ${length}`);
+  assert.equal(soundKey('c'), soundKey('ck'), 'one sound, two spellings');
 });
 
 test('the plant stays in the garden and never coaches', () => {

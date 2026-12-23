@@ -23,7 +23,12 @@ test('every page, question and card starts its own sound, once', () => {
   assert.match(page, /if \(!here \|\| waiting \|\| arrived\.current === here\) return;\s+arrived\.current = here;\s+arrive\(\);/);
   assert.match(page, /if \(recording && !alone\) \{ setTurn\('sprout'\); readFrom\(0, true\); \}\s+else if \(hears && micWanted\) listenNow\(\);/);
   assert.match(page, /recordedPrompt\(spokenQuestion\(question\)\), settings\.speechRate, \{ auto: true \}/);
-  for (const file of ['LearningGames', 'Workshop', 'PracticeScreen', 'WordPath']) assert.equal(read(`src/${file}.tsx`).match(/useOpeningLine\(voice,/g)?.length, 1, file);
+  // One line for the card and one for its answer. Their switches are opposites, so two can never start together.
+  const switches = (file: string) => [...read(`src/${file}.tsx`).matchAll(/^\s*useOpeningLine\(voice, .*?, (?:rate|speechRate)(?:, (.+?))?\);$/gms)].map(match => match[1] ?? 'true');
+  assert.deepEqual(switches('LearningGames').length, 1);
+  assert.deepEqual(switches('WordPath').map(on => /(!+)finished/.exec(on)?.[1]), ['!', '!!']);
+  assert.deepEqual(switches('PracticeScreen').map(on => /&& (!?found)$/.exec(on)?.[1]), ['!found', 'found']);
+  assert.deepEqual(switches('Workshop').map(on => [/&& (!?done)\b/.exec(on)?.[1], /&& (!?found)\b/.exec(on)?.[1]].join(' ').trim()), ['!done !found', '!done found', 'done']);
   assert.match(read('src/WordSheet.tsx'), /useEffect\(\(\) => \{ sayWord\(\); \}, \[word\.word\]\);/);
 });
 
