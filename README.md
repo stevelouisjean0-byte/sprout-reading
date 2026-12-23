@@ -77,7 +77,7 @@ EAS login, build profiles, signing prerequisites, architecture, and the eight-ca
 
 Nicknames, preferences, favorites, authored passages, bookmarks, practice results, and saved words stay in local app/browser storage. The PIN stores a random salt and digest, not the entered PIN. It discourages accidental parent-area access; it does not create an authenticated parent account or encrypt the local reading data.
 
-On mobile, a grown-up must enable listening and a reader must tap to start. The [device speech service](https://github.com/jamsch/expo-speech-recognition) may process speech online. Sprout does not save recordings, speech text or word matches. The existing story record and progress CSV include whether listening was used. The browser ignores any older listening preference. Leave `WEB_LISTENING_ENABLED` off pending privacy review.
+On mobile, every story page has a microphone button. A grown-up approves it once for each reader with the PIN, and a reader must tap to start. Phones and tablets that can [recognize speech on the device](https://github.com/jamsch/expo-speech-recognition) never send it anywhere. On other devices the speech service may process it online, and the approval says so. Sprout does not save recordings, speech text or word matches. The existing story record and progress CSV include whether listening was used. The browser ignores any older listening preference. Leave `WEB_LISTENING_ENABLED` off pending privacy review.
 
 Clearing app/browser data removes local records. CSV is a summary, not a restorable backup. Author only passages you own or have permission to use. Production accounts, appropriate parent consent, durable synchronization if required, reviewed curriculum, and validated assessment remain separate release work.
 

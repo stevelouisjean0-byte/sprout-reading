@@ -19,6 +19,10 @@ import { OfflineManager } from './OfflineBooks';
 import type { OfflineBooks } from './useOfflineBooks';
 import { PracticeWordsReport, ReadWithMeSetting } from './PracticeWords';
 import { removeWord } from './practice-words';
+import { readsAloud } from './reading-aloud';
+import { listensOnDevice } from './useReadingVoice';
+import { APP_VERSION } from './about';
+import { AboutSprout } from './AboutSprout';
 import { localDateKey } from './reading-engine';
 import { SWITCH_MINUTES } from './grown-up-session';
 import { ParentGate } from './ParentGate';
@@ -236,10 +240,11 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
           </View>
 
           <View style={s.section}>
-            <ReadWithMeSetting reader={reader} available={listeningAllowed(Platform.OS)} change={on => updateReader({ readWithMe: on })}/>
+            <ReadWithMeSetting key={reader.id} reader={reader} on={readsAloud(reader, data.settings)} available={listeningAllowed(Platform.OS)} change={on => updateReader({ readWithMe: on })}/>
           </View>
 
-          <View style={s.section}>
+          {/* Where speech stays on the device, the switch above covers every kind of listening. */}
+          {!listensOnDevice() && <View style={s.section}>
             {listeningAllowed(Platform.OS) ? <>
               <View style={s.switchRow}>
                 <View style={{ flex: 1, gap: 6 }}><Heading style={s.sectionTitle}>Listening practice</Heading><Text style={s.caption}>Optional for all readers on this device.</Text></View>
@@ -251,7 +256,7 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
               <Heading style={s.sectionTitle}>Listening practice</Heading>
               <Text style={s.description}>Listening is off in the browser. You can still read aloud, use Read to me and get word help without a microphone.</Text>
             </>}
-          </View>
+          </View>}
 
           <View style={s.section}>
             <Heading style={s.sectionTitle}>Data &amp; reports</Heading>
@@ -265,7 +270,8 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
               {!confirmClear ? <Button quiet label="Reset this device" icon="trash" onPress={() => setConfirmClear(true)} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }} /> : <View style={s.notice}><Text style={s.resetTitle}>Delete all local reading data?</Text><Text style={s.noticeText}>This removes every reader profile, completed lesson, skill practice result, saved word, favorite, bookmark, reading setting, story you added, downloaded story, and the grown-up PIN from this device. This cannot be undone.</Text><Button label="Delete data and reset this device" onPress={() => askPin && data.parentLock ? setCheckPin(true) : erase()} style={s.actionButton} /><Button quiet label="Keep everything" onPress={() => setConfirmClear(false)} /></View>}
             </View>
           </View>
-          <Text style={s.footer}>Sprout Reading · Version 0.2{Platform.OS === 'web' ? ' · Browser preview' : ''}</Text>
+          <View style={s.section}><AboutSprout/></View>
+          <Text style={s.footer}>Sprout Reading · Version {APP_VERSION}{Platform.OS === 'web' ? ' · Browser' : ''}</Text>
         </ScrollView>
       </SafeAreaView>
       {checkPin && <ParentGate lock={data.parentLock} confirm={{ description: 'Enter it once more to delete all reading data from this device.', label: 'Delete all data', cancel: 'Keep everything' }} onCancel={() => setCheckPin(false)} onUnlock={erase}/>}

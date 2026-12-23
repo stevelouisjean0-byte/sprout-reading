@@ -11,7 +11,7 @@ import {StatusBar} from 'expo-status-bar';
 import {useFonts} from 'expo-font';
 import {formatMinutes as minutesLabel,readingTime} from './src/reading-flow';
 import {storyCatalog} from './src/catalog';
-import {Level,Reader,Session,Story,Vocabulary,ReadingComfort} from './src/types';
+import {AppData,Level,Reader,Session,Story,Vocabulary,ReadingComfort} from './src/types';
 import {useAppData} from './src/useAppData';
 import {BROWSER_WARNING} from './src/progress-storage';
 import {computeStreak,localDateKey,normalize,storyMatches} from './src/reading-engine';
@@ -39,7 +39,8 @@ import {useGrownUpSession} from './src/useGrownUpSession';
 import {ViewSwitch} from './src/ViewSwitch';
 import {SightAloud,SightAloudCard} from './src/SightAloud';
 import {addSightSet,nextSightSet} from './src/sight-sets';
-import {listensOnDevice} from './src/useReadingVoice';
+import {approval,readsAloud} from './src/reading-aloud';
+import {askForMicrophone,listensOnDevice} from './src/useReadingVoice';
 import {emptyShelf,shelfStories,shelves,type Shelf} from './src/shelves';
 import {buildLearningPlan,getWeeklySummary} from './src/learning-plan';
 import {practiceActivities,type PracticeActivity,type PracticeResult as ActivityResult} from './src/phonics-content';
@@ -170,6 +171,14 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const pageStories=visibleStories.slice(safePage*12,safePage*12+12);
   useEffect(()=>setLibraryPage(0),[filter,search,genre,region,shelf,shortOnly,reader.id]);
   const navigate=(id:Tab)=>{if(id==='library'&&tab!=='library'&&reader.groupShelf)setFilter(reader.level);setWorkshop(undefined);setInitialActivity(undefined);setPracticeActive(false);setTab(id);};
+  const aloud=readsAloud(reader,data.settings);
+  /** One yes from a grown-up turns on the microphone button for this reader's stories and sight words. */
+  const allowReadingAloud=(lock?:AppData['parentLock'])=>{
+    const here=listensOnDevice();
+    setData(d=>({...d,...(lock?{parentLock:lock}:{}),...(here?{readers:d.readers.map(r=>r.id===reader.id?{...r,readWithMe:true}:r)}:{settings:{...d.settings,voiceEnabled:true}})}));
+    setParentGate(null);
+    void askForMicrophone();
+  };
   const openParent=()=>{if(canSwitch(grownUp,Date.now()))sendGrownUp('to-grown-up');else{sendGrownUp('lock');setParentGate('settings');}};
   const sayWords=()=>setSightSet(last=>({words:nextSightSet(reader.level,reader.sightSets),key:(last?.key??0)+1}));
   const openWorkshop=(topic:Topic)=>{setInitialActivity(undefined);setWorkshop(topic);setPracticeActive(true);setTab('practice')};
@@ -253,7 +262,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       finish={()=>updateReader(reader.id,r=>({sightSets:addSightSet(r.sightSets,sightSet.words)}))}/>
     :wordsReader===reader.id?<PracticeWordsScreen key={reader.id} words={reader.practiceWords} stories={stories} rate={settings.speechRate} saveError={!!saveError}
       mark={(word,known)=>updateReader(reader.id,r=>({practiceWords:markWord(r.practiceWords,word,known)}))} close={()=>setWordsReader(null)}/>
-    :story?<ReaderScreen quiet={reader.quiet} withMe={!!reader.readWithMe&&listensOnDevice()}
+    :story?<ReaderScreen quiet={reader.quiet} withMe={aloud&&listensOnDevice()} canAsk={!aloud&&listensOnDevice()}
       onPracticeWords={(page,words)=>{if(!wiped.current)updateReader(reader.id,r=>({practiceWords:collectWords(r.practiceWords,words,{storyId:story.id,page})}));}} key={story.id+':'+reader.id} story={story} readerId={reader.id} settings={settings} saveError={!!saveError} onComfortChange={updateComfort}
       initialPage={bookmark?.storyId===story.id?bookmark.page:0}
       initialSentence={bookmark?.storyId===story.id?bookmark.sentence:0}
@@ -285,7 +294,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
             :wordmark(32,width<370||fontScale>1.15)}
           <ViewSwitch name={reader.name} open={grownUp.state==='open'} onSwitch={openParent}/>
         </View>}
-        {tab==='practice'?<PracticeScreen pathCard={<View style={{gap:12}}><PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/><PracticeWordsCard words={reader.practiceWords} open={()=>setWordsReader(reader.id)}/>{reader.readWithMe&&<SightAloudCard sets={reader.sightSets} open={sayWords}/>}</View>} initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
+        {tab==='practice'?<PracticeScreen pathCard={<View style={{gap:12}}><PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/><PracticeWordsCard words={reader.practiceWords} open={()=>setWordsReader(reader.id)}/>{aloud&&<SightAloudCard sets={reader.sightSets} open={sayWords}/>}</View>} initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
         :<ScrollView key={tab+':'+reader.id+':'+(tab==='library'?safePage:0)} contentContainerStyle={{paddingHorizontal:horizontalPadding,paddingTop:compact?6:14,paddingBottom:40}} keyboardShouldPersistTaps="handled">
           <View onLayout={e=>setMeasuredWidth(e.nativeEvent.layout.width)} style={{width:'100%',maxWidth:1240,alignSelf:'center',gap:compact?22:30}}>
             {saveError&&<Pressable accessibilityRole="button" onPress={openParent} style={{backgroundColor:C.coralTint,padding:16,borderRadius:R.md}}><Text style={{fontFamily:F.ui,fontSize:14,lineHeight:22,fontWeight:'700',color:C.coralInk}}>{saveError} Open the grown-up area for details.</Text></Pressable>}
@@ -454,7 +463,8 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       </View>
     </View>}
     {parentOpen&&<ParentPanel edge={horizontalPadding} askPin={!grownUp.pin} toReader={()=>sendGrownUp('to-reader')} offline={offline} data={data} setData={setData} close={()=>sendGrownUp('lock')} reset={()=>{void offline.removeAll();wiped.current=true;daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>setCustomEditorOpen(true)}/>}
-    {parentGate&&<ParentGate explainListening={parentGate==='listening'} open={canSwitch(grownUp,Date.now())} lock={data.parentLock} onCancel={()=>setParentGate(null)} onSwitch={()=>{setParentGate(null);openParent();}} onUnlock={()=>{setParentGate(null);sendGrownUp('pin');}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);sendGrownUp('pin');}}/>}
+    {parentGate==='listening'&&<ParentGate explainListening confirm={approval(reader.name,listensOnDevice())} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>allowReadingAloud()} onSetup={allowReadingAloud}/>}
+    {parentGate==='settings'&&<ParentGate open={canSwitch(grownUp,Date.now())} lock={data.parentLock} onCancel={()=>setParentGate(null)} onSwitch={()=>{setParentGate(null);openParent();}} onUnlock={()=>{setParentGate(null);sendGrownUp('pin');}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);sendGrownUp('pin');}}/>}
     {customEditorOpen&&<CustomStoryEditor onClose={()=>setCustomEditorOpen(false)} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
     {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={()=>bankWord(wordModal.word.word,wordModal.sentence,wordModal.story)} onClose={()=>setWordModal(null)}/>}
   </>;

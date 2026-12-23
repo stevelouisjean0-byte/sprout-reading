@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createDefaultData } from '../src/data-schema.ts';
 import { localDateKey } from '../src/reading-engine.ts';
-import { addDays, axisFor, countDays, daysBefore, daysFor, daysLabel, noon, ranges, readingReport, reportHtml, reportLimits, reportText, type Days } from '../src/reading-report.ts';
+import { storyName, addDays, axisFor, countDays, daysBefore, daysFor, daysLabel, noon, ranges, readingReport, reportHtml, reportLimits, reportText, type Days } from '../src/reading-report.ts';
 import type { PracticeResult, Reader, Session } from '../src/types.ts';
 
 const read = (file: string) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
@@ -108,8 +108,17 @@ test('the shared report repeats the same facts, escapes typed names and makes no
   assert.match(reportLimits, /not a grade, a reading level or a test/);
 });
 
-test('nothing from listening reaches the dashboard or the report', () => {
-  for (const file of ['src/reading-report.ts', 'src/ReadingDashboard.tsx']) assert.doesNotMatch(read(file), /usedListening|practiceWords|matches|listening|useReadingVoice/i, file);
+test('a grown-up can see which stories were read out loud, and nothing about how well', () => {
+  const when = new Date(2026, 11, 22, 16);
+  const value = report([session('a', when, { usedListening: true }), session('b', when, { storyId: 'pond' })], { start: '2026-12-20', end: '2026-12-23' });
+  assert.equal(fact(value, 'stories').detail, '2 different stories on 1 day. 1 read out loud.');
+  assert.deepEqual(value.finished.map(storyName).sort(), ['The Pond', 'The Red Kite (read out loud)']);
+  assert.match(reportText(reader(), value), /The Red Kite: .* of 3 questions, read out loud/);
+  assert.match(reportHtml(reader(), value), /The Red Kite \(read out loud\)/);
+  assert.doesNotMatch(fact(report([session('b', when)], { start: '2026-12-20', end: '2026-12-23' }), 'stories').detail, /out loud/);
+  // The microphone being on is the only thing listening adds. Matches and words to practice stay out.
+  assert.equal(read('src/reading-report.ts').match(/usedListening/g)!.length, 2);
+  for (const file of ['src/reading-report.ts', 'src/ReadingDashboard.tsx']) assert.doesNotMatch(read(file).replaceAll('usedListening', '').replace('Nothing else comes from listening', ''), /practiceWords|matches|listening|useReadingVoice/i, file);
 });
 
 test('the axis has clean steps that reach the tallest bar', () => {

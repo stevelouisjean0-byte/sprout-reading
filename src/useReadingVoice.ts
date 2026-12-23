@@ -88,6 +88,19 @@ export function listensOnDevice(): boolean {
   try { return !!nativeRecognizer()?.supportsOnDeviceRecognition(); } catch { return false; }
 }
 
+export type MicrophoneAccess = 'ready' | 'ask' | 'blocked' | 'none';
+const access = (answer: { granted: boolean; canAskAgain?: boolean }): MicrophoneAccess => answer.granted ? 'ready' : answer.canAskAgain === false ? 'blocked' : 'ask';
+
+/** What this device already allows. Nobody is asked. */
+export async function microphoneAccess(): Promise<MicrophoneAccess> {
+  try { const native = nativeRecognizer(); return native ? access(await native.getPermissionsAsync()) : 'none'; } catch { return 'none'; }
+}
+
+/** The device's own question, while the grown-up who turned listening on is still holding it. */
+export async function askForMicrophone(): Promise<MicrophoneAccess> {
+  try { const native = nativeRecognizer(); return native ? access(await native.requestPermissionsAsync()) : 'none'; } catch { return 'none'; }
+}
+
 function within(promise: Promise<unknown>, milliseconds: number): Promise<boolean> {
   return new Promise((resolve) => {
     const timer = setTimeout(() => resolve(false), milliseconds);

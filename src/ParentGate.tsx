@@ -9,8 +9,8 @@ type Lock = { salt: string; hash: string };
 type Props = { explainListening?: boolean; lock?: Lock; onSetup?: (lock: Lock) => void; onUnlock: () => void; onCancel: () => void;
   /** The PIN was entered a moment ago, so a grown-up can go straight in. */
   open?: boolean; onSwitch?: () => void;
-  /** Asks for the PIN again before something that cannot be undone. */
-  confirm?: { description: string; label: string; cancel: string } };
+  /** Asks for the PIN before one named step, such as deleting data or turning on the microphone. */
+  confirm?: { title?: string; description: string; label: string; cancel: string } };
 const validPin = (pin: string) => /^\d{4,6}$/.test(pin);
 // In-memory friction survives closing and reopening this modal; it is not account security.
 let attempts = { lockHash: '', failures: 0, until: 0 };
@@ -124,7 +124,7 @@ export function ParentGate({ explainListening, lock, onSetup, onUnlock, onCancel
               <Button label="Keep reading" icon="book" onPress={cancel}/>
               <Button label="I’m a grown-up" secondary onPress={() => open && onSwitch ? onSwitch() : setIntroduction(false)}/>
             </View> : <View style={[g.content, compact && g.compact]}>
-              <View style={{ gap: 12 }}><Text style={g.title}>{setup ? 'Set your parent PIN' : 'Enter your parent PIN'}</Text><Text style={g.description}>{setup ? 'Choose 4–6 digits to keep reader settings in your hands.' : confirm?.description ?? 'Open your readers’ settings and progress on this device.'}</Text></View>
+              <View style={{ gap: 12 }}><Text accessibilityRole="header" style={g.title}>{confirm?.title ?? (setup ? 'Set your parent PIN' : 'Enter your parent PIN')}</Text><Text style={g.description}>{confirm?.description ?? (setup ? 'Choose 4–6 digits to keep reader settings in your hands.' : 'Open your readers’ settings and progress on this device.')}</Text></View>
               <View style={g.field}><Text style={g.label}>{setup ? 'Choose a 4–6 digit PIN' : 'Your parent PIN'}</Text>
                 <TextInput accessibilityLabel={setup ? 'Create grown-up PIN, 4 to 6 digits' : 'Enter grown-up PIN'}
                   value={pin} onChangeText={value => { setPin(value.replace(/\D/g, '').slice(0, 6)); setError(''); }}
@@ -140,7 +140,7 @@ export function ParentGate({ explainListening, lock, onSetup, onUnlock, onCancel
                 <Text style={g.caption}>Keep your PIN somewhere safe. It only works on this device.</Text>
               </View>}
               {(error !== '' || remaining > 0) && <View style={g.notice}><Text accessibilityLiveRegion="polite" style={g.noticeText}>{remaining > 0 ? 'Please wait ' + remaining + ' seconds before trying again.' : error}</Text></View>}
-              <View style={{ gap: 5 }}><Button label={busy ? (setup ? 'Setting PIN…' : 'Checking PIN…') : setup ? 'Set PIN and continue' : confirm?.label ?? 'Open parent area'} icon="lock"
+              <View style={{ gap: 5 }}><Button label={busy ? (setup ? 'Setting PIN…' : 'Checking PIN…') : setup ? (confirm ? 'Set PIN and ' + confirm.label[0].toLowerCase() + confirm.label.slice(1) : 'Set PIN and continue') : confirm?.label ?? 'Open parent area'} icon="lock"
                 disabled={disabled || !validPin(pin) || (setup && !validPin(confirmation))} onPress={() => void submit()}/>
                 <Button quiet label={leave} onPress={cancel}/></View>
             </View>}

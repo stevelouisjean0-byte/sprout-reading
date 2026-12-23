@@ -4,7 +4,7 @@ import Svg, { Line, Path } from 'react-native-svg';
 import { useArrival } from './GroupsToday';
 import { ProfileLine } from './ReaderCards';
 import { formatMinutes, readingTime } from './reading-flow';
-import { addDays, addMonths, axisFor, daysBefore, daysFor, daysLabel, monthStart, noon, ranges, readingReport, reportHtml, reportLimits, reportProfile, reportText, type Bar, type Days, type RangeName, type ReadingReport } from './reading-report';
+import { storyName, addDays, addMonths, axisFor, daysBefore, daysFor, daysLabel, monthStart, noon, ranges, readingReport, reportHtml, reportLimits, reportProfile, reportText, type Bar, type Days, type RangeName, type ReadingReport } from './reading-report';
 import { localDateKey } from './reading-engine';
 import { copied, copyHelp, copyLabel, copyPage, preparePrint, printHelp, printPage } from './share-groups';
 import type { PracticeResult, Reader, Session, Story } from './types';
@@ -185,7 +185,7 @@ export function ReportPage({ close, ...records }: Records & { close: () => void 
       </View>
       <Facts report={report}/>
       {active.length > 0 && <View style={{ gap: 10 }}><Heading style={s.section}>{heading}</Heading><Table widths={[1.15, 1.25, .75]} head={['When', 'Time', 'Stories']} rows={active.map(bar => [bar.label, readingTime(bar.seconds), String(bar.stories)])}/></View>}
-      {report.finished.length > 0 && <View style={{ gap: 10 }}><Heading style={s.section}>Stories</Heading><Table widths={[1.6, .85, .95]} head={['Story', 'Finished', 'Questions']} rows={report.finished.map(item => [item.title, noon(item.day).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), `${item.correct} of ${item.total}`])}/></View>}
+      {report.finished.length > 0 && <View style={{ gap: 10 }}><Heading style={s.section}>Stories</Heading><Table widths={[1.6, .85, .95]} head={['Story', 'Finished', 'Questions']} rows={report.finished.map(item => [storyName(item), noon(item.day).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), `${item.correct} of ${item.total}`])}/></View>}
       {report.sightWords.length > 0 && <View style={{ gap: 6 }}><Heading style={s.section}>Sight words</Heading><Text style={s.body}>{report.sightWords.join(', ')}</Text></View>}
       {report.paper.length > 0 && <View style={{ gap: 10 }}><Heading style={s.section}>Patterns on paper</Heading><Table widths={[1, 1.3]} head={['Pattern', 'Your note']} rows={report.paper.map(item => [item.title, item.independent ? 'Wrote it independently' : 'Needed help'])}/></View>}
       <Text style={s.small}>{reportLimits}</Text>
