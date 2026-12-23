@@ -14,7 +14,7 @@ import { listensOnDevice, useReadingVoice } from './useReadingVoice';
 export function SightAloudCard({ sets, open }: { sets: SightSet[] | undefined; open: () => void }) {
   const count = sets?.length ?? 0;
   const detail = count ? `${count} ${count === 1 ? 'set' : 'sets'} finished` : `Read ${SET_SIZE} words out loud.`;
-  return <Pressable accessibilityRole="button" accessibilityLabel={`Say sight words. ${detail} Open.`} onPress={open}
+  return <Pressable accessibilityRole="button" accessibilityLabel={`Say sight words. ${detail}${count ? '.' : ''} Open.`} onPress={open}
     style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: R.lg, backgroundColor: C.sunTint, opacity: pressed ? .82 : 1 })}>
     <CoachFace coach={coachFor.sight} size={60}/>
     <View style={{ flex: 1, gap: 2 }}>
@@ -83,10 +83,10 @@ export function SightAloud({ words, owned, rate, saveError, finish, more, close 
 
   return <View style={{ flex: 1, backgroundColor: C.paper }}>
     <View style={{ borderBottomWidth: 1, borderColor: C.line, paddingHorizontal: 16, paddingVertical: 10 }}>
-      <View style={[styles.row, { width: '100%', maxWidth: 700, alignSelf: 'center', gap: 12 }]}>
+      <View style={[styles.row, { flexWrap: 'wrap', width: '100%', maxWidth: 700, alignSelf: 'center', gap: 12 }]}>
         <IconButton name="chevron-left" label="Back to Practice" onPress={leave}/>
-        <Text accessibilityRole="header" style={{ flex: 1, fontFamily: F.display, fontSize: 20, lineHeight: 26, color: C.ink }}>Say sight words</Text>
-        {mic && !done && <View accessible accessibilityLabel={matches + (matches === 1 ? ' match' : ' matches') + ' so far'} style={[styles.row, { gap: 6, minHeight: 36, paddingHorizontal: 12, borderRadius: R.pill, backgroundColor: C.mint }]}>
+        <Text accessibilityRole="header" style={{ flexGrow: 1, flexShrink: 1, flexBasis: 90, fontFamily: F.display, fontSize: 20, lineHeight: 26, color: C.ink }}>Say sight words</Text>
+        {mic && !done && <View accessible accessibilityLabel={matches + (matches === 1 ? ' match' : ' matches') + ' so far'} style={[styles.row, { marginLeft: 'auto', gap: 6, minHeight: 36, paddingHorizontal: 12, borderRadius: R.pill, backgroundColor: C.mint }]}>
           <Icon name="check" size={16} color={C.greenDark} weight={3}/><Text style={{ fontSize: 15, lineHeight: 20, fontWeight: '800', color: C.greenDark }}>{matches} {matches === 1 ? 'match' : 'matches'}</Text>
         </View>}
       </View>

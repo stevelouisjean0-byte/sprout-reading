@@ -201,7 +201,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
         ?{flex:1,alignItems:'center',justifyContent:'center',gap:2,minHeight:56,borderRadius:22,backgroundColor:active?C.mint:'transparent',opacity:pressed?.7:1}
         :{flexDirection:'row',alignItems:'center',gap:12,minHeight:50,paddingHorizontal:14,borderRadius:R.md,backgroundColor:active?C.mint:'transparent',opacity:pressed?.7:1}}>
       <Icon name={t.icon} color={active?C.green:C.muted} fill={active?C.mintDeep:'none'} weight={active?2.4:2.1} size={bottom?24:22}/>
-      <Text style={{fontFamily:F.ui,fontSize:bottom?13:16,lineHeight:bottom?17:22,fontWeight:active?'800':'700',color:active?C.greenDark:C.muted}}>{t.label}</Text>
+      <Text maxFontSizeMultiplier={bottom?1.3:undefined} style={{fontFamily:F.ui,fontSize:bottom?13:16,lineHeight:bottom?17:22,fontWeight:active?'800':'700',color:active?C.greenDark:C.muted}}>{t.label}</Text>
     </Pressable>;
   })}</View>;
 
