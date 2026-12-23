@@ -79,6 +79,8 @@ Nicknames, preferences, favorites, authored passages, bookmarks, practice result
 
 On mobile, Sprout reads each story page and then opens the microphone for the child. No PIN is asked. The device asks its own permission question once, and a grown-up can turn listening off for one reader in Family settings. Phones and tablets that can [recognize speech on the device](https://github.com/jamsch/expo-speech-recognition) never send it anywhere. On other devices the speech service may process it online, so a grown-up approves it first with the PIN. Sprout does not save recordings, speech text or word matches. The existing story record and progress CSV include whether listening was used. The browser ignores any older listening preference. Leave `WEB_LISTENING_ENABLED` off pending privacy review.
 
+The iPhone and iPad app sells one monthly subscription through the App Store. Twelve stories and all word practice are free. Apple takes the payment, and Sprout passes it nothing about a reader. See [the family plan](docs/FAMILY-PLAN.md).
+
 Clearing app/browser data removes local records. CSV is a summary, not a restorable backup. Author only passages you own or have permission to use. Production accounts, appropriate parent consent, durable synchronization if required, reviewed curriculum, and validated assessment remain separate release work.
 
 Development stays in this Git-backed project. Start with `App.tsx`, `src/ReaderScreen.tsx`, `src/PracticeScreen.tsx`, `src/learning-plan.ts`, and `src/useAppData.ts`; the full file guide is in the handoff.

@@ -32,7 +32,7 @@ test('no PIN stands between a child and a microphone that keeps speech on the de
 test('a device that can only recognize speech online still waits for a grown-up and says so', () => {
   const app = source('App.tsx');
   const gate = app.slice(app.indexOf("{parentGate==='listening'&&<ParentGate"), app.indexOf("{parentGate==='settings'&&<ParentGate"));
-  assert.match(gate, /explainListening confirm=\{onlineApproval\}/);
+  assert.match(gate, /intro=\{onlineIntro\} confirm=\{onlineApproval\}/);
   assert.doesNotMatch(gate, /open=|onSwitch|sendGrownUp/, 'the ten-minute switch never turns on a microphone or opens settings');
   assert.match(app, /setParentGate\(null\);\s+void askForMicrophone\(\);/, 'the device asks while the grown-up is there');
   assert.match(onlineApproval.description, /may process speech online/);
@@ -51,11 +51,12 @@ test('the privacy policy and help are in the app, behind a question for grown-up
     for (const typed of ['', ' ', '0', String(a * b + 1), 'x', String(a + b)]) assert.equal(answers(question, typed), false, typed);
   }
   assert.equal(grownUpQuestion(() => .9999).text, '9 × 9');
-  const about = source('src/AboutSprout.tsx');
-  assert.ok(about.indexOf('if (!answers(question, typed))') < about.indexOf('Linking.openURL(url)'), 'the answer is checked first');
+  const gate = source('src/GrownUpQuestion.tsx');
+  assert.ok(gate.indexOf('if (!answers(question, typed))') < gate.indexOf('await pass()'), 'the answer is checked first');
+  assert.match(source('src/AboutSprout.tsx'), /<GrownUpQuestion [^>]*pass=\{\(\) => open\(page\)\}/);
   // No other screen may leave the app. The device settings button is not a web page.
   const files = ['App.tsx', ...readdirSync(new URL('../src/', import.meta.url)).filter(name => /\.tsx?$/.test(name)).map(name => 'src/' + name)];
-  for (const file of files) if (file !== 'src/AboutSprout.tsx') assert.doesNotMatch(source(file), /openURL\(|window\.location\s*=|location\.href\s*=/, file);
+  for (const file of files) if (file !== 'src/GrownUpQuestion.tsx') assert.doesNotMatch(source(file), /openURL\(|window\.location\s*=|location\.href\s*=/, file);
 });
 
 test('the version a grown-up sees is the version in the store', () => {

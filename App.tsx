@@ -39,12 +39,16 @@ import {useGrownUpSession} from './src/useGrownUpSession';
 import {ViewSwitch} from './src/ViewSwitch';
 import {SightAloud,SightAloudCard} from './src/SightAloud';
 import {addSightSet,nextSightSet} from './src/sight-sets';
-import {onlineApproval,readsAloud} from './src/reading-aloud';
+import {onlineApproval,onlineIntro,readsAloud} from './src/reading-aloud';
+import {isLocked} from './src/family-plan';
+import {PlanBadge,waitingIntro} from './src/FamilyPlanPage';
+import {useFamilyPlan} from './src/useFamilyPlan';
 import {askForMicrophone,listensOnDevice} from './src/useReadingVoice';
 import {emptyShelf,shelfStories,shelves,type Shelf} from './src/shelves';
 import {buildLearningPlan,getWeeklySummary} from './src/learning-plan';
 import {practiceActivities,type PracticeActivity,type PracticeResult as ActivityResult} from './src/phonics-content';
 
+const libraryIds=new Set(storyCatalog.map(s=>s.id));
 type Tab='home'|'library'|'practice'|'words'|'progress';
 const tabs:{id:Tab;label:string;icon:string}[]=[
   {id:'home',label:'Today',icon:'home'},{id:'library',label:'Library',icon:'book'},
@@ -74,6 +78,9 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   useEffect(()=>{if(ready)setData(collectStars);},[data,ready,setData]);
   const {session:grownUp,send:sendGrownUp}=useGrownUpSession();
   const [parentGate,setParentGate]=useState<'settings'|'listening'|null>(null);
+  const family=useFamilyPlan();
+  // The story a child just asked for, while it waits for the family plan.
+  const [wanted,setWanted]=useState<Story|null>(null);
   const [customEditorOpen,setCustomEditorOpen]=useState(false);
   const [initialActivity,setInitialActivity]=useState<PracticeActivity|undefined>();
   const [workshop,setWorkshop]=useState<Topic|undefined>();
@@ -102,17 +109,21 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const settings={...data.settings,...reader.comfort,textSize:reader.comfort?.textSize??data.settings.textSize,speechRate:reader.comfort?.speechRate??data.settings.speechRate};
   const favorites=new Set((data.favorites??[]).filter(f=>f.readerId===reader.id).map(f=>f.storyId));
   const stats=garden(sessions,practices,savedWords,reader.paperSteps);
-  const plan=buildLearningPlan(stories,reader.level,sessions,practices);
   const weekly=getWeeklySummary(sessions,savedWords.length);
   const bookmark=data.bookmarks.find(b=>b.readerId===reader.id);
+  const waits=(s:Story)=>isLocked(family,s.id,libraryIds,bookmark?.storyId);
+  // Everything Sprout suggests comes from the stories this reader can open now.
+  const open=stories.filter(s=>!waits(s));
+  const plan=buildLearningPlan(open,reader.level,sessions,practices);
   const openStory=stories.find(s=>s.id===bookmark?.storyId);
-  const nextBook=recommendBook(stories,reader.level,sessions,favorites,openStory?.id);
-  const recommended=nextBook?.story??stories[0];
+  const nextBook=recommendBook(open,reader.level,sessions,favorites,openStory?.id,open.length===stories.length);
+  const recommended=nextBook?.story??open[0];
   const continueStory=openStory??recommended;
   const daily=useDailyReading(reader,practices,continueStory.id);
-  const routineStory=stories.find(s=>s.id===daily.run.storyId)??continueStory;
   const dailyWord=daily.screen==='word';
   const dailyStory=daily.screen==='story';
+  // A story that is on screen stays there, even if the plan ends while it is being read.
+  const routineStory=(dailyStory?stories:open).find(s=>s.id===daily.run.storyId)??continueStory;
   const parentOpen=grownUp.state==='inside'&&!customEditorOpen;
   const covered=parentOpen||parentGate!==null||customEditorOpen||wordModal!==null;
   const hasBookmark=!!bookmark&&continueStory.id===bookmark.storyId;
@@ -129,7 +140,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const homeColumns=contentWidth>=950?4:contentWidth>=650?3:2;
   const homeBookWidth=(contentWidth-(homeColumns-1)*gap)/homeColumns;
   const homeStories=stories.filter(s=>s.level===reader.level&&s.id!==continueStory.id&&s.id!==recommended.id)
-    .sort((a,b)=>Number(completed.has(a.id))-Number(completed.has(b.id))).slice(0,homeColumns);
+    .sort((a,b)=>Number(waits(a))-Number(waits(b))||Number(completed.has(a.id))-Number(completed.has(b.id))).slice(0,homeColumns);
   const splitHero=contentWidth>=850;
   const heroWidth=splitHero?contentWidth-310-28:contentWidth;
   const wordWidth=contentWidth>=750?(contentWidth-24)/2:contentWidth;
@@ -146,7 +157,11 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     sheet.textContent='[role="button"]:focus-visible,[role="radio"]:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #B87A00!important;outline-offset:3px}div[role="button"],div[role="radio"]{transition:transform .12s ease,opacity .12s ease,background-color .12s ease}@media (prefers-reduced-motion:reduce){div[role="button"],div[role="radio"]{transition:none}}::selection{background:#CFEBD9;color:#1C2B24}body{background:#FBF6EB}';
     document.head.appendChild(sheet);return()=>sheet.remove();
   },[]);
-  const startStory=(id:string)=>{setReaderReturnTab(tab);setStoryReaderId(reader.id);setStoryId(id);};
+  const startStory=(id:string)=>{
+    const chosen=stories.find(s=>s.id===id);
+    if(chosen&&waits(chosen)){setWanted(chosen);setParentGate('settings');return;}
+    setReaderReturnTab(tab);setStoryReaderId(reader.id);setStoryId(id);
+  };
   // Built on the first save, not at startup.
   const everyday=useRef<{from:Story[];words:ReadonlySet<string>}|null>(null);
   /** Adds a word with its sentence. Says whether it was new, so the page can offer Undo only then. */
@@ -165,6 +180,8 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const updateReader=(id:string,change:(r:Reader)=>Partial<Reader>)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===id?{...r,...change(r)}:r)}));
   const saveBookmark=(page:number,seconds:number,sentence:number)=>setData(d=>({...d,bookmarks:[...d.bookmarks.filter(b=>b.readerId!==reader.id),{readerId:reader.id,storyId:story!.id,page,seconds,sentence}]}));
   const visibleStories=shelfStories(stories,shelf,sessions,favorites).filter(s=>(!shortOnly||s.wordCount<=100)&&(filter==='All'||s.level===filter)&&(genre==='All'||s.genre===genre)&&(region==='Everywhere'||s.region===region)&&storyMatches(s,search));
+  // Stories that can be opened now come first. Finished stories keep their own order, the newest first.
+  if(shelf!=='Read')visibleStories.sort((a,b)=>Number(waits(a))-Number(waits(b)));
   const filtering=shortOnly||!!search.trim()||filter!=='All'||region!=='Everywhere'||genre!=='All';
   const pageCount=Math.max(1,Math.ceil(visibleStories.length/12));
   const safePage=Math.min(libraryPage,pageCount-1);
@@ -178,14 +195,15 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     setParentGate(null);
     void askForMicrophone();
   };
-  const openParent=()=>{if(canSwitch(grownUp,Date.now()))sendGrownUp('to-grown-up');else{sendGrownUp('lock');setParentGate('settings');}};
+  const enterParent=()=>{if(canSwitch(grownUp,Date.now()))sendGrownUp('to-grown-up');else{sendGrownUp('lock');setParentGate('settings');}};
+  const openParent=()=>{setWanted(null);enterParent();};
   const sayWords=()=>setSightSet(last=>({words:nextSightSet(reader.level,reader.sightSets),key:(last?.key??0)+1}));
   const openWorkshop=(topic:Topic)=>{setInitialActivity(undefined);setWorkshop(topic);setPracticeActive(true);setTab('practice')};
   const openPractice=(activity?:PracticeActivity)=>{setWorkshop(undefined);setInitialActivity(activity);setPracticeActive(!!activity);setTab('practice');};
   const updateComfort=(patch:ReadingComfort)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,comfort:{...r.comfort,...patch}}:r)}));
   const toggleFavorite=(id:string)=>setData(d=>{const list=d.favorites??[];return {...d,favorites:list.some(f=>f.readerId===reader.id&&f.storyId===id)?list.filter(f=>!(f.readerId===reader.id&&f.storyId===id)):[...list,{readerId:reader.id,storyId:id}].slice(-1000)};});
   const savePractice=(result:ActivityResult)=>setData(d=>({...d,practices:[{...result,id:'practice-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),readerId:reader.id},...(d.practices??[])].slice(0,5000)}));
-  const renderBook=(s:Story,w:number)=><BookCard key={s.id} story={s} width={w} completed={completed.has(s.id)} favorite={favorites.has(s.id)} onFavorite={()=>toggleFavorite(s.id)} onPress={()=>startStory(s.id)} badge={<OfflineBadge story={s} offline={offline}/>}/>;
+  const renderBook=(s:Story,w:number)=><BookCard key={s.id} story={s} width={w} completed={completed.has(s.id)} favorite={favorites.has(s.id)} onFavorite={()=>toggleFavorite(s.id)} onPress={()=>startStory(s.id)} waits={waits(s)} badge={waits(s)?<PlanBadge/>:<OfflineBadge story={s} offline={offline}/>}/>;
   const resetLibrary=(all=false)=>{setShortOnly(false);setSearch('');setFilter(all||!reader.groupShelf?'All':reader.level);setShelf('All');setGenre('All');setRegion('Everywhere');setLibraryPage(0);};
   const openCollection=(value:string)=>{resetLibrary();setRegion(value);setFiltersOpen(false);navigate('library');};
   const filteredWords=savedWords.filter(w=>wordFilter==='All'||(wordFilter==='Known'?w.mastered:!w.mastered));
@@ -356,7 +374,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                 <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['All','Starting','Growing','Stretching'] as const).map(l=><Chip key={l} label={l==='All'?'All levels':l} dot={l==='All'?undefined:LEVEL[l].dot} selected={filter===l} onPress={()=>setFilter(l)}/>)}</View>
                 <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
                   <Chip label="100 words or fewer" selected={shortOnly} onPress={()=>setShortOnly(v=>!v)}/>
-                  {visibleStories.length>0&&<Chip label="Surprise me" onPress={()=>{const unread=visibleStories.filter(s=>!completed.has(s.id));const pool=unread.length?unread:visibleStories;startStory(pool[Math.floor(Math.random()*pool.length) ].id)}}/>}
+                  {visibleStories.length>0&&<Chip label="Surprise me" onPress={()=>{const ready=visibleStories.filter(s=>!waits(s)),unread=ready.filter(s=>!completed.has(s.id));const pool=unread.length?unread:ready.length?ready:visibleStories;startStory(pool[Math.floor(Math.random()*pool.length) ].id)}}/>}
                 </View>
                 {filtersOpen&&<View style={[styles.card,{gap:17,padding:18}]}>
                   <View style={{gap:10}}><Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'800',color:C.ink}}>Kind of story</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['All','Fiction','Nonfiction'] as const).map(x=><Chip key={x} label={x==='All'?'All kinds':x} selected={genre===x} onPress={()=>setGenre(x)}/>)}</View></View>
@@ -461,9 +479,9 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
         {!desktop&&!immersive&&nav(true)}
       </View>
     </View>}
-    {parentOpen&&<ParentPanel edge={horizontalPadding} askPin={!grownUp.pin} toReader={()=>sendGrownUp('to-reader')} offline={offline} data={data} setData={setData} close={()=>sendGrownUp('lock')} reset={()=>{void offline.removeAll();wiped.current=true;daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>setCustomEditorOpen(true)}/>}
-    {parentGate==='listening'&&<ParentGate explainListening confirm={onlineApproval} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>allowOnlineListening()} onSetup={allowOnlineListening}/>}
-    {parentGate==='settings'&&<ParentGate open={canSwitch(grownUp,Date.now())} lock={data.parentLock} onCancel={()=>setParentGate(null)} onSwitch={()=>{setParentGate(null);openParent();}} onUnlock={()=>{setParentGate(null);sendGrownUp('pin');}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);sendGrownUp('pin');}}/>}
+    {parentOpen&&<ParentPanel edge={horizontalPadding} askPin={!grownUp.pin} toReader={()=>sendGrownUp('to-reader')} offline={offline} data={data} setData={setData} close={()=>sendGrownUp('lock')} reset={()=>{void offline.removeAll();wiped.current=true;daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} open={open} family={family} planFirst={wanted!==null} onAddStory={()=>{setWanted(null);setCustomEditorOpen(true);}}/>}
+    {parentGate==='listening'&&<ParentGate intro={onlineIntro} confirm={onlineApproval} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>allowOnlineListening()} onSetup={allowOnlineListening}/>}
+    {parentGate==='settings'&&<ParentGate intro={wanted?waitingIntro(wanted):undefined} open={canSwitch(grownUp,Date.now())} lock={data.parentLock} onCancel={()=>setParentGate(null)} onSwitch={()=>{setParentGate(null);enterParent();}} onUnlock={()=>{setParentGate(null);sendGrownUp('pin');}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);sendGrownUp('pin');}}/>}
     {customEditorOpen&&<CustomStoryEditor onClose={()=>setCustomEditorOpen(false)} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
     {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={()=>bankWord(wordModal.word.word,wordModal.sentence,wordModal.story)} onClose={()=>setWordModal(null)}/>}
   </>;
