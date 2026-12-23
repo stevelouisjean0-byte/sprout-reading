@@ -99,6 +99,7 @@ export async function removeAllBooks(): Promise<void> {
 const art = [
   require('../assets/illustrations/trio-badge.jpg'), require('../assets/illustrations/trio-home-banner.jpg'), require('../assets/illustrations/sprout-buddy-v2.png'),
   require('../assets/illustrations/trio-welcome-hero.jpg'), require('../assets/illustrations/trio-welcome-wide.webp'),
+  require('../assets/illustrations/coach-milo.jpg'), require('../assets/illustrations/coach-luna.jpg'), require('../assets/illustrations/coach-bibi.jpg'),
 ];
 
 /**
