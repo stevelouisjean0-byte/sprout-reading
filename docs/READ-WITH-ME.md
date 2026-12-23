@@ -6,7 +6,7 @@ A child reads a page aloud and the words follow the child's voice. It is off unt
 
 | Moment | What happens |
 | --- | --- |
-| A grown-up turns on **Read With Me** in Family settings | Stories gain a two-way switch: **Sprout reads** and **I read**. Choosing **I read** mutes Sprout |
+| A grown-up turns on **Reading out loud** in Family settings | Stories gain a two-way switch: **Sprout reads** and **I read**. Choosing **I read** mutes Sprout |
 | The child taps **Start reading** | Words not read yet are dimmed. The current word is lit. Words turn full strength as they are read |
 | A word is not heard, is heard as another word, or comes after a five-second pause inside a sentence | It turns soft blue once the child has read on. No sound, icon or message calls it a mistake |
 | The child taps any word | Sprout says it, then listening picks up at the same place |

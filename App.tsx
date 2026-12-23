@@ -35,6 +35,9 @@ import {collectStars} from './src/stars';
 import {StarBalance,StarCard,StarEarned} from './src/StarCards';
 import {useGrownUpSession} from './src/useGrownUpSession';
 import {ViewSwitch} from './src/ViewSwitch';
+import {SightAloud,SightAloudCard} from './src/SightAloud';
+import {addSightSet,nextSightSet} from './src/sight-sets';
+import {listensOnDevice} from './src/useReadingVoice';
 import {emptyShelf,shelfStories,shelves,type Shelf} from './src/shelves';
 import {buildLearningPlan,getWeeklySummary} from './src/learning-plan';
 import {practiceActivities,type PracticeActivity,type PracticeResult as ActivityResult} from './src/phonics-content';
@@ -60,6 +63,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const [tab,setTab]=useState<Tab>('home');
   const [pathReader,setPathReader]=useState<string|null>(null);
   const [wordsReader,setWordsReader]=useState<string|null>(null);
+  const [sightSet,setSightSet]=useState<{words:string[];key:number}|null>(null);
   // Leaving a story after a device reset must not bring any of its words back.
   const wiped=useRef(false);
   useEffect(()=>{wiped.current=false;},[data]);
@@ -128,7 +132,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const wordWidth=contentWidth>=750?(contentWidth-24)/2:contentWidth;
   const story=dailyStory?routineStory:storyReaderId===reader.id?stories.find(s=>s.id===storyId):undefined;
   const immersive=tab==='practice'&&practiceActive;
-  useEffect(()=>{setPathReader(null);setWordsReader(null);setStoryId(null);setStoryReaderId(null);setInitialActivity(undefined);setWorkshop(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
+  useEffect(()=>{setPathReader(null);setWordsReader(null);setSightSet(null);setStoryId(null);setStoryReaderId(null);setInitialActivity(undefined);setWorkshop(undefined);setPracticeActive(false);setWordFilter('All');setFiltersOpen(false);setWordModal(null);resetLibrary();},[reader.id]);
   useEffect(()=>{setFilter(reader.groupShelf?reader.level:'All');setLibraryPage(0)},[reader.id,reader.level,reader.groupShelf]);
   const handlePracticeActivityChange=useCallback((active:boolean)=>{setPracticeActive(active);if(!active){setInitialActivity(undefined);setWorkshop(undefined)}},[]);
   useEffect(()=>{
@@ -158,6 +162,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   useEffect(()=>setLibraryPage(0),[filter,search,genre,region,shelf,shortOnly,reader.id]);
   const navigate=(id:Tab)=>{if(id==='library'&&tab!=='library'&&reader.groupShelf)setFilter(reader.level);setWorkshop(undefined);setInitialActivity(undefined);setPracticeActive(false);setTab(id);};
   const openParent=()=>{if(canSwitch(grownUp,Date.now()))sendGrownUp('to-grown-up');else{sendGrownUp('lock');setParentGate('settings');}};
+  const sayWords=()=>setSightSet(last=>({words:nextSightSet(reader.level,reader.sightSets),key:(last?.key??0)+1}));
   const openWorkshop=(topic:Topic)=>{setInitialActivity(undefined);setWorkshop(topic);setPracticeActive(true);setTab('practice')};
   const openPractice=(activity?:PracticeActivity)=>{setWorkshop(undefined);setInitialActivity(activity);setPracticeActive(!!activity);setTab('practice');};
   const updateComfort=(patch:ReadingComfort)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,comfort:{...r.comfort,...patch}}:r)}));
@@ -235,9 +240,11 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
         setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,path:draft}:r),
           ...(entry?{practices:[entry,...(d.practices??[])].slice(0,5000)}:{})}));
       }}/>
+    :sightSet?<SightAloud key={sightSet.key} words={sightSet.words} owned={reader.stars?.words??[]} rate={settings.speechRate} saveError={!!saveError} close={()=>setSightSet(null)} more={sayWords}
+      finish={()=>updateReader(reader.id,r=>({sightSets:addSightSet(r.sightSets,sightSet.words)}))}/>
     :wordsReader===reader.id?<PracticeWordsScreen key={reader.id} words={reader.practiceWords} stories={stories} rate={settings.speechRate} saveError={!!saveError}
       mark={(word,known)=>updateReader(reader.id,r=>({practiceWords:markWord(r.practiceWords,word,known)}))} close={()=>setWordsReader(null)}/>
-    :story?<ReaderScreen quiet={reader.quiet} withMe={reader.readWithMe}
+    :story?<ReaderScreen quiet={reader.quiet} withMe={!!reader.readWithMe&&listensOnDevice()}
       onPracticeWords={(page,words)=>{if(!wiped.current)updateReader(reader.id,r=>({practiceWords:collectWords(r.practiceWords,words,{storyId:story.id,page})}));}} key={story.id+':'+reader.id} story={story} readerId={reader.id} settings={settings} saveError={!!saveError} onComfortChange={updateComfort}
       initialPage={bookmark?.storyId===story.id?bookmark.page:0}
       initialSentence={bookmark?.storyId===story.id?bookmark.sentence:0}
@@ -269,7 +276,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
             :wordmark(32,width<370||fontScale>1.15)}
           <ViewSwitch name={reader.name} open={grownUp.state==='open'} onSwitch={openParent}/>
         </View>}
-        {tab==='practice'?<PracticeScreen pathCard={<View style={{gap:12}}><PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/><PracticeWordsCard words={reader.practiceWords} open={()=>setWordsReader(reader.id)}/></View>} initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
+        {tab==='practice'?<PracticeScreen pathCard={<View style={{gap:12}}><PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/><PracticeWordsCard words={reader.practiceWords} open={()=>setWordsReader(reader.id)}/>{reader.readWithMe&&<SightAloudCard sets={reader.sightSets} open={sayWords}/>}</View>} initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
         :<ScrollView key={tab+':'+reader.id+':'+(tab==='library'?safePage:0)} contentContainerStyle={{paddingHorizontal:horizontalPadding,paddingTop:compact?6:14,paddingBottom:40}} keyboardShouldPersistTaps="handled">
           <View onLayout={e=>setMeasuredWidth(e.nativeEvent.layout.width)} style={{width:'100%',maxWidth:1240,alignSelf:'center',gap:compact?22:30}}>
             {saveError&&<Pressable accessibilityRole="button" onPress={openParent} style={{backgroundColor:C.coralTint,padding:16,borderRadius:R.md}}><Text style={{fontFamily:F.ui,fontSize:14,lineHeight:22,fontWeight:'700',color:C.coralInk}}>{saveError} Open the grown-up area for details.</Text></Pressable>}
