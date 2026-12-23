@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Body, Button, C, Chip, F, Heading, IconButton, Label, R, Text, styles } from './ui';
 import { HappyBuddy } from './Garden';
+import { coachFor, roundLines, coachLines } from './coach';
+import { CoachBubble, CoachFace } from './CoachBubble';
 import { activities, littleBooks, selectRound, topics, type Topic, type Challenge } from './growth';
 import type { PracticeResult, SavedWord } from './types';
 import { useReadingVoice } from './useReadingVoice';
@@ -210,7 +212,9 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
       ? '¿Con qué letra empieza la palabra?'
       : ayuda[topic]
     : q?.prompt;
-  const title = topics[topic];
+  const question = !q ? '' : topic === 'review' ? [q.prompt, q.display]
+    : q.prompt + ' ' + q.display.replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/   /g, ', ');
+  const title = topics[topic], coach = coachFor[topic];
   return (
     <View style={{ flex: 1, backgroundColor: C.paper }}>
       <View
@@ -246,18 +250,15 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
           {!q ? (
             <>
               {!showList && (
-                <View style={{ alignItems: 'center', gap: 14, paddingVertical: 12 }}>
-                  <HappyBuddy size={104} still={quiet} />
+                <View style={{ gap: 16, paddingVertical: 12 }}>
                   <Heading>{blend ? 'A story in a word' : title}</Heading>
-                  <Body style={{ textAlign: 'center' }}>
-                    {!eligible
-                      ? 'Save two different words from stories and keep at least one marked Learning to make your own quiz.'
-                      : es
-                        ? ayuda[topic]
-                        : blend
-                          ? 'Listen for a sound, complete a word and read its little story together.'
-                          : 'Try a short round. Tap the speaker for a clue or read at your own pace.'}
-                  </Body>
+                  {eligible ? (
+                    <CoachBubble coach={coach} voice={voice} rate={rate} language={es ? 'es-US' : undefined}
+                      text={es ? ayuda[topic] : topic === 'blend' ? coachLines.blendStart : roundLines[topic]} />
+                  ) : (
+                    <CoachBubble coach={coach} text="Save two different words from stories and keep at least one marked Learning to make your own quiz." />
+                  )}
+                  {eligible && !es && !blend && <Body>Try a short round. Tap the speaker for a clue or read at your own pace.</Body>}
                 </View>
               )}
               {eligible && !showList && (
@@ -294,7 +295,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
           ) : done ? (
             <View style={{ gap: 16, alignItems: 'stretch', paddingVertical: 20 }}>
               <View style={{ alignSelf: 'center' }}>
-                <HappyBuddy size={110} still={quiet} />
+                <HappyBuddy still={quiet}><CoachFace coach={coach} size={118} /></HappyBuddy>
               </View>
               <Heading style={{ textAlign: 'center' }}>{es ? '¡Lo lograste!' : 'You finished the round!'}</Heading>
               <Body style={{ textAlign: 'center' }}>
@@ -343,19 +344,10 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                   ))}
                 </View>
               </View>
+              {!chosen && <CoachBubble coach={coach} text={prompt} spoken={es || book ? prompt : question} voice={voice} rate={rate} language={es ? 'es-US' : undefined} />}
               <View style={[styles.card, { padding: 18, gap: 14 }]}>
                 {!chosen ? (
                   <>
-                    <Heading style={{ fontSize: 23, lineHeight: 30 }}>{prompt}</Heading>
-                    {es && (
-                      <Button
-                        secondary
-                        small
-                        icon="volume"
-                        label="Escuchar instrucciones"
-                        onPress={() => void voice.speak(prompt, rate, 'es-US')}
-                      />
-                    )}
                     {!!q.display && (
                       <Text
                         style={{
@@ -382,20 +374,10 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                         {book.text.replace(new RegExp('\\b' + book.word + '\\b', 'gi'), q.display)}
                       </Body>
                     )}
-                    <Button
-                      secondary
-                      icon="volume"
-                      label={book ? 'Hear the word' : 'Hear the question'}
-                      onPress={() =>
-                        say(
-                          book
-                            ? book.word + '. ' + book.text
-                            : topic === 'review' ? [q.prompt, q.display] : q.prompt +
-                                ' ' +
-                                q.display.replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/   /g, ', '),
-                        )
-                      }
-                    />
+                    {(book || es) && (
+                      <Button secondary icon="volume" label={book ? 'Hear the word' : 'Hear the question'}
+                        onPress={() => say(book ? book.word + '. ' + book.text : question)} />
+                    )}
                     <View
                       style={{ flexDirection: topic === 'review' ? 'column' : 'row', gap: 9, flexWrap: 'wrap' }}
                     >

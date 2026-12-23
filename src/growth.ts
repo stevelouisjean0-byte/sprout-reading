@@ -1,3 +1,4 @@
+import { coachLines } from './coach.ts';
 import type { Level, PracticeResult, SavedWord, Session, Story } from './types';
 
 // Each row is an original read-together text. Only the target word is CVC.
@@ -195,7 +196,7 @@ export function activities(topic: Topic, saved: SavedWord[] = [], random = Math.
       return {
         key: w,
         display: w[0] + ' _ ' + w[2],
-        prompt: 'Which vowel completes the word?',
+        prompt: coachLines.blend,
         answer: w[1],
         options: options(
           w[1],

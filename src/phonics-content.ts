@@ -1,3 +1,4 @@
+import { coachLines } from './coach.ts';
 import type { Level } from './types';
 
 export type PracticeActivity = 'phonics' | 'sentences' | 'vocabulary';
@@ -40,7 +41,7 @@ const families = {
 } satisfies Record<string, { ending: string; examples: [string, string] }>;
 
 function phonics(id: string, level: Level, word: string, endings: (keyof typeof families)[], correctIndex: number, explanation: string): PhonicsQuestion {
-  return { id, level, kind: 'phonics', word, prompt: 'Which word family does this word belong to?',
+  return { id, level, kind: 'phonics', word, prompt: coachLines.phonics,
     families: endings.map((key) => families[key]), correctIndex, explanation };
 }
 

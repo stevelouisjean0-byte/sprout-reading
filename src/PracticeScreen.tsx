@@ -7,7 +7,9 @@ import type {SavedWord} from './types';
 import { GameShelf, LearningGame } from './LearningGames';
 import type { Game } from './games';
 import { Icon } from './Artwork';
-import { Body, BuddyBadge, Button, C, F, Heading, IconButton, Label, R, shadow, styles, Text } from './ui';
+import { Body, Button, C, F, Heading, IconButton, Label, R, shadow, styles, Text, TrioBadge } from './ui';
+import { coachFor, coachLines } from './coach';
+import { CoachBubble, CoachFace } from './CoachBubble';
 import { useReadingVoice } from './useReadingVoice';
 import {
   getPracticeQuestions, practiceActivities, practiceModel, sentenceAnswerMatches,
@@ -206,7 +208,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
               <Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 32 : 44, lineHeight: narrow ? 39 : 52 }]}>Choose an activity</Text>
               {!narrow && <Body style={{ maxWidth: 560 }}>Choose a sound lesson or a favorite activity.</Body>}
             </View>
-            {availableWidth >= 760 && <BuddyBadge size={96} tint={C.mint}/>}
+            {availableWidth >= 760 && <TrioBadge size={96}/>}
           </View>
           {!narrow && pathCard}
           <GameShelf history={history} open={id=>{voice.reset();setGame(id)}}/>
@@ -248,7 +250,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
             <Body style={{ color: P.ink, fontSize: 18, lineHeight: 29 }}>{model.explanation}</Body>
           </View>
           <View style={{ gap: 10 }}><Text style={{ fontSize: 17, fontWeight: '600', color: P.ink }}>Now it’s your turn.</Text>
-            <Body style={s.instructions}>{activity === 'sentences' ? 'Tap words to build a sentence that matches the clue. There is one extra word. Tap a word in your sentence to put it back.' : activity === 'phonics' ? 'Read or listen to the word. Choose the group with the same ending sounds and letters. You can hear each group before you choose.' : 'Read or listen to the whole sentence. Find the clues, then choose the meaning that fits.'}</Body>
+            <CoachBubble coach={coachFor[activity]} text={coachLines[activity === 'phonics' ? 'phonicsStart' : activity]} voice={voice} rate={speechRate}/>
           </View>
           <Button label={`Start ${questions.length} questions`} trailingIcon="chevron-right" disabled={busy} onPress={() => { voice.reset(); setPhase('questions'); }} style={{ minHeight: 54 }}/>
         </>}
@@ -266,7 +268,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
               <View style={{ width: 56, height: 5, borderRadius: 3, backgroundColor: P.gold }}/>
               <Button label="Hear the word" quiet icon="volume" disabled={busy} onPress={() => say(question.word)}/>
             </View>
-            <Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 36 }]}>{question.prompt}</Text>
+            <CoachBubble coach={coachFor.phonics} text={question.prompt} voice={voice} rate={speechRate}/>
             <View style={{ gap: 12 }}>
               {question.families.map((family, index) => {
                 const chosen = selectedOption === index;
@@ -284,7 +286,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
           </>}
 
           {question.kind === 'sentences' && <>
-            <View style={s.example}><View style={[styles.between, { gap: 12 }]}><Label style={{ color: P.green, fontSize: 13 }}>YOUR SENTENCE CLUE</Label><IconButton name="volume" label="Hear the sentence clue" disabled={busy} onPress={() => say(question.prompt)} style={s.audioButton}/></View><Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 27 : 33, lineHeight: narrow ? 38 : 44 }]}>{question.prompt}</Text></View>
+            <CoachBubble large coach={coachFor.sentences} text={question.prompt} voice={voice} rate={speechRate}/>
             <View style={{ gap: 13 }}>
               <View style={[styles.between, { gap: 10 }]}><Text style={{ fontSize: 17, fontWeight: '600', color: P.ink }}>Your sentence</Text><Text style={{ fontSize: 14, color: P.muted }}>{selectedWords.length} of {question.wordCount} words</Text></View>
               <View style={{ minHeight: 126, borderRadius: R.lg, padding: 16, borderWidth: 2, borderColor: feedback === null ? C.lineDark : feedback ? C.green : C.sunDark, borderStyle: feedback === null ? 'dashed' : 'solid', backgroundColor: P.white, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'center', gap: 9 }}>
@@ -309,10 +311,10 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
 
           {question.kind === 'vocabulary' && <>
             <View style={s.example}>
-              <View style={[styles.between, { gap: 12 }]}><Label style={{ color: P.green, fontSize: 13 }}>READ FOR CLUES</Label><IconButton name="volume" label="Hear the sentence and question" disabled={busy} onPress={() => say(spokenQuestion(question))} style={s.audioButton}/></View>
+              <Label style={{ color: P.green, fontSize: 13 }}>READ FOR CLUES</Label>
               <Text style={[s.display, { fontSize: narrow ? 28 : 34, lineHeight: narrow ? 40 : 47 }]}>{question.context}</Text>
             </View>
-            <View style={{ gap: 8 }}><Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 36 }]}>{question.prompt}</Text><Button label="Hear the choices" quiet icon="volume" disabled={busy} onPress={hearChoices} style={{ alignSelf: 'flex-start', paddingLeft: 0 }}/></View>
+            <View style={{ gap: 8 }}><CoachBubble coach={coachFor.vocabulary} text={question.prompt} spoken={spokenQuestion(question)} voice={voice} rate={speechRate}/><Button label="Hear the choices" quiet icon="volume" disabled={busy} onPress={hearChoices} style={{ alignSelf: 'flex-start', paddingLeft: 0 }}/></View>
             <View style={{ gap: 12 }}>{question.options.map((option, index) => {
               const chosen = selectedOption === index;
               const right = feedback !== null && index === question.correctIndex;
@@ -324,7 +326,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
           </>}
 
           {feedback !== null && <View onLayout={(event) => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 18), animated: false })} style={[s.feedback, { backgroundColor: feedback ? C.mint : C.sunTint }]}>
-            <View accessibilityLiveRegion="polite" style={[styles.row, { gap: 12 }]}><View style={s.feedbackIcon}><Icon name={feedback ? 'star' : 'book'} color={feedback ? C.green : C.sunInk} fill={feedback ? C.green : 'none'} size={23}/></View><Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 35, flex: 1 }]}>{feedback ? 'You worked it out.' : 'Let’s look at the clue.'}</Text></View>
+            <View accessibilityLiveRegion="polite" style={[styles.row, { gap: 12 }]}><CoachFace coach={coachFor[question.kind]} size={60}/><Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 35, flex: 1 }]}>{feedback ? 'You worked it out.' : 'Let’s look at the clue.'}</Text></View>
             {(question.kind === 'sentences' || !feedback) && <View style={{ gap: 6, padding: 14, borderRadius: R.md, backgroundColor: C.white }}><Label style={{ color: P.muted }}>{question.kind === 'sentences' ? 'A SENTENCE THAT MATCHES' : 'CORRECT ANSWER'}</Label><Text style={{ fontSize: 22, lineHeight: 33, color: P.ink }}>{answerText(question)}</Text></View>}
             <Body style={{ color: P.ink, fontSize: 18, lineHeight: 29 }}>{question.explanation}</Body>
             <Button label="Hear the explanation" quiet icon="volume" disabled={busy} onPress={() => say(`${answerText(question)}. ${question.explanation}`)} style={{ alignSelf: 'flex-start', paddingLeft: 0 }}/>
@@ -360,11 +362,9 @@ const s = StyleSheet.create({
   collection: { backgroundColor: P.green, borderRadius: R.xl, padding: 24, gap: 10 },
   example: { padding: 22, backgroundColor: P.white, borderRadius: R.lg, borderWidth: 1, borderColor: P.line, gap: 16, boxShadow: shadow.card },
   audioButton: { borderRadius: 24, backgroundColor: P.sage, borderWidth: 0, width: 48, height: 48 },
-  instructions: { fontSize: 17, lineHeight: 27, color: P.muted },
   focusWord: { paddingHorizontal: 22, paddingVertical: 22, alignItems: 'center', backgroundColor: P.white, borderRadius: R.xl, borderWidth: 1, borderColor: P.line, gap: 8, boxShadow: shadow.card },
   choice: { flexDirection: 'row', alignItems: 'center', borderWidth: 2, borderRadius: 18, overflow: 'hidden' },
   wordToken: { paddingHorizontal: 17, paddingVertical: 11, minHeight: 54, borderRadius: 14, borderWidth: 1.5, borderBottomWidth: 4, alignItems: 'center', justifyContent: 'center' },
   tokenText: { fontSize: 21, lineHeight: 28, fontWeight: '700', color: P.ink },
   feedback: { padding: 20, borderRadius: R.lg, gap: 14, marginTop: 4 },
-  feedbackIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: P.white, alignItems: 'center', justifyContent: 'center' },
 });

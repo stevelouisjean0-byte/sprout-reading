@@ -84,3 +84,21 @@ The rule is in `src/stars.ts`. The saved field was accepted in an earlier change
 **For the owner to decide:** the practice games still give their own stars for first tries, and those stay out of this balance. The Progress card says so.
 
 [Today](screenshots/stars-today-390.jpg) · [Finish](screenshots/stars-finish-390.jpg) · [Progress](screenshots/stars-progress-390.jpg) · [Desktop size](screenshots/stars-today-1366.jpg)
+
+## 6. Milo, Luna and Bibi as coaches
+
+**Already here:** the trio appeared on the welcome screen and Today. Practice screens used the potted plant, and speaker buttons sat in different places with different names.
+**Enhanced:** each direction is now a speech bubble from one coach, with one green speaker in the same corner. Finish, break and empty screens show the trio. The plant stays in the garden.
+**New:** a portrait of each coach, cropped from the existing Today banner, and `src/CoachBubble.tsx` for new screens to use.
+
+| Coach | Activities |
+| --- | --- |
+| Milo builds words | ABCs, word families, little books, word lessons |
+| Luna reads words in sentences | Sight words, vocabulary builder, sentence studio, my word quiz, words to visit again |
+| Bibi counts and finds clues | Counting, count to 20, number patterns, add to 10, word detective, paper |
+
+Sight Words came first. Luna reads the word and its sentence on the learning card, then asks which word is missing.
+
+The speaker plays only recordings with the same words as the bubble. Every question card in the four practice games, the number rounds, my word quiz, sentence studio, word detective and the word lessons has one. **Eight longer directions have no recording yet,** so those bubbles show text without a speaker. [Coach lines](COACH-LINES.md) lists them. Once a line is recorded, its speaker appears by itself.
+
+[Sight words](screenshots/coach-sight-390.jpg) · [ABCs](screenshots/coach-abc-390.jpg) · [Counting](screenshots/coach-counting-390.jpg) · [Desktop size](screenshots/coach-sight-1366.jpg)

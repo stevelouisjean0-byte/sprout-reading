@@ -3,6 +3,8 @@ import { Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions 
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Icon, TrioHomeBanner } from './Artwork';
 import { Body, Button, C, F, Heading, IconButton, Label, R, Text, shadow } from './ui';
+import { coachFor, coachLines } from './coach';
+import { CoachBubble } from './CoachBubble';
 import { Meadow } from './Garden';
 import { type DailyReading, paperPage } from './daily-reading';
 import { printLesson } from './print-lesson';
@@ -102,7 +104,7 @@ export function PaperActivity({ lesson, timed, close, finish, saveError }: {
       </View>
       <View style={{ gap: 8 }}>
         <Heading style={s.heading}>{timed ? "Great stopping place. Let's take it to paper." : "Let's take it to paper."}</Heading>
-        <Body style={{ color: C.ink }}>Find a grown-up or a reading partner.</Body>
+        <CoachBubble coach={coachFor.paper} text={coachLines.paper}/>
       </View>
       <View style={s.sheet}>
         <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>

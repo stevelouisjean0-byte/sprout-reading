@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import { hasFiles, readSavedBooks, sizeLabel, unusedFiles, type SavedBook } from '../src/offline-books.ts';
@@ -85,4 +85,14 @@ test('the helper is installed only by a download, and phones never use it', () =
   const keep = store.slice(store.indexOf('export async function keepAppCurrent'));
   assert.ok(keep.indexOf('caches.delete(SHELL)') < keep.indexOf('fetch('));
   assert.ok(keep.lastIndexOf('shell.put(') === keep.indexOf('shell.put(BUILD'));
+});
+
+test('every picture on the app’s own screens is kept for reading without internet', () => {
+  // Story covers are saved with their story. Everything else must be in the list the browser keeps.
+  const pictures = (text: string) => [...text.matchAll(/illustrations\/([\w.-]+)/g)].map(match => match[1]);
+  const kept = new Set(pictures(source('src/offline-store.web.ts')));
+  const screens = readdirSync(new URL('../src/', import.meta.url)).filter(file => /\.tsx?$/.test(file) && !['story-covers.ts', 'offline-store.web.ts'].includes(file));
+  const used = new Set([source('App.tsx'), ...screens.map(file => source('src/' + file))].flatMap(pictures));
+  assert.ok(used.size >= 8, 'the pictures were found');
+  assert.deepEqual([...used].filter(name => !kept.has(name)), []);
 });

@@ -4,7 +4,9 @@ import { soundTip, games, lessons, nextRound, progress, gap, type Game, type Att
 import { HappyBuddy } from './Garden';
 import { LetterPicture } from './LetterPicture';
 import { Icon } from './Artwork';
-import { C, F, R, Heading, Body, BuddyBadge, Button, IconButton, Label, styles, Text } from './ui';
+import { C, F, R, Heading, Body, Button, IconButton, Label, styles, Text } from './ui';
+import { coachFor, gameLine } from './coach';
+import { CoachBubble, CoachFace } from './CoachBubble';
 import { storyCatalog } from './catalog';
 import { useReadingVoice } from './useReadingVoice';
 import type { Level, PracticeResult } from './types';
@@ -120,20 +122,9 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
   const counting = game === 'counting',
     alphabet = game === 'alphabet',
     sight = game === 'sight';
-  const intro = alphabet
-    ? item.hint
-    : counting
-      ? 'Tap the stars to count. ' + item.hint + '.'
-      : sight
-        ? item.word + '. ' + item.example
-        : [item.word, item.hint, item.example];
-  const instruction = alphabet
-    ? [prompt, item.word + ' as in ' + item.example + '.']
-    : sight
-      ? [prompt, item.example]
-      : counting
-        ? prompt + ' Tap each star once.'
-        : [prompt, harder ? item.hint : item.word];
+  const coach = coachFor[game];
+  const intro = gameLine(game, item, prompt, 'learn');
+  const line = challenge ? gameLine(game, item, prompt, 'try', harder) : intro;
   const directions=alphabet?(harder?'Busca la mayúscula.':'Busca la minúscula.'):counting?'Cuenta las estrellas.':sight?'¿Qué palabra falta?':harder?'¿Qué palabra significa esto?':'Elige el significado de la palabra.';
   const title = alphabet
     ? challenge
@@ -253,7 +244,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
         <View style={{ maxWidth: 640, width: '100%', alignSelf: 'center', gap: 16 }}>
           {done ? (
             <View style={{ gap: 18, alignItems: 'center', paddingTop: 18 }}>
-              <HappyBuddy size={116} still={quiet} />
+              <HappyBuddy still={quiet}><CoachFace coach={coach} size={124} /></HappyBuddy>
               {!quiet&&<Text style={styles.body}>Your garden grew one step.</Text>}
               <Heading>Round complete!</Heading>
               <View style={[styles.row, { gap: 8 }]}>
@@ -301,19 +292,20 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                   accessibilityLiveRegion="polite"
                   style={{ backgroundColor: g.color, borderRadius: R.xl, padding: 22, gap: 12 }}
                 >
-                  <View style={{ width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center', backgroundColor: C.white }}>
-                    <Icon name={correct ? 'star' : 'leaf'} color={correct ? C.sunDark : g.ink} fill={correct ? C.sun : 'none'} size={34} />
+                  <View style={[styles.row, { gap: 10 }]}>
+                    <CoachFace coach={coach} size={68} />
+                    {correct && <Icon name="star" color={C.sunDark} fill={C.sun} size={34} />}
                   </View>
                   <Heading style={{ color: g.ink }}>
                     {correct ? 'You earned a star!' : 'Let’s try that together.'}
                   </Heading>
                   {!correct && <Text style={{ fontSize: 20, color: g.ink }}>The answer is {answer}</Text>}
                   <Text style={{ fontSize: 22, lineHeight: 32, color: g.ink }}>{explain}</Text>
-                  <Button secondary label="Hear the answer" icon="volume" onPress={() => say(intro)} />
+                  <Button secondary label="Hear the answer" icon="volume" onPress={() => say(intro.spoken)} />
                 </View>
               ) : (
                 <>
-                  {challenge && <Heading>{prompt}</Heading>}
+                  <CoachBubble coach={coach} {...line} voice={voice} rate={speechRate} />
                   {spanish&&<Button secondary small icon="volume" label={directions} onPress={()=>void voice.speak(directions,speechRate,'es-US')}/>}
                   <View
                     style={{
@@ -344,10 +336,8 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                     )}
                     {alphabet&&!challenge&&<Button secondary icon="volume" label={soundTip(item.word)} onPress={()=>say(soundTip(item.word))}/>}
                     {stars}
-                    {!challenge && (
-                      <Text style={{ fontSize: 22, textAlign: 'center', lineHeight: 32, color: g.ink }}>
-                        {sight ? item.example : item.hint}
-                      </Text>
+                    {!challenge && counting && (
+                      <Text style={{ fontSize: 22, textAlign: 'center', lineHeight: 32, color: g.ink }}>{item.hint}</Text>
                     )}
                     {game === 'builder' && (!challenge || !harder) && (
                       <View style={{ borderLeftWidth: 3, borderColor: g.ink, paddingLeft: 12, gap: 6 }}>
@@ -355,12 +345,6 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                         <Text style={{ fontSize: 15, fontWeight: '600', color: g.ink }}>{item.source}</Text>
                       </View>
                     )}
-                    <Button
-                      secondary
-                      icon="volume"
-                      label={challenge ? 'Hear the question' : 'Listen and learn'}
-                      onPress={() => say(challenge ? instruction : intro)}
-                    />
                   </View>
                   {challenge && (
                     <View style={{ gap: 10, flexDirection: alphabet || counting ? 'row' : 'column' }}>
