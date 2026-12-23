@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Svg, { Line, Path } from 'react-native-svg';
 import { useArrival } from './GroupsToday';
 import { ProfileLine } from './ReaderCards';
@@ -35,39 +35,41 @@ function Meter({ report }: { report: ReadingReport }) {
   </View>;
 }
 
-const PLOT = 148, LEFT = 32;
+const PLOT = 148, LARGEST = 1.3;
 /** Reading minutes by day, week or month. Tap or point anywhere above a bar, or step through with the arrows. */
 function MinutesChart({ bars, goal, unit }: { bars: Bar[]; goal: number; unit: ReadingReport['unit'] }) {
   const [width, setWidth] = useState(0);
+  // Labels grow with the phone's text size up to a limit, and the chart makes room for them. The line below it has no limit.
+  const grow = Math.max(1, Math.min(LARGEST, useWindowDimensions().fontScale)), left = 32 * grow, foot = 26 * grow;
   const newest = bars.reduce((last, bar, i) => bar.seconds > 0 ? i : last, bars.length - 1);
   const [picked, pick] = useState(newest);
   const at = Math.min(picked, bars.length - 1), bar = bars[at];
-  const daily = unit === 'day', right = daily ? 46 : 4;
+  const daily = unit === 'day', right = daily ? 46 * grow : 4;
   const ticks = axisFor(Math.max(daily ? goal : 0, ...bars.map(item => item.seconds / 60))), top = ticks.at(-1)!;
-  const plot = Math.max(0, width - LEFT - right), band = plot / bars.length, thick = Math.max(2, Math.min(24, band - 2));
+  const plot = Math.max(0, width - left - right), band = plot / bars.length, thick = Math.max(2, Math.min(24, band - 2));
   const y = (minutes: number) => PLOT - minutes / top * (PLOT - 8);
   const choose = (x: number) => pick(Math.max(0, Math.min(bars.length - 1, Math.floor(x / Math.max(1, band)))));
-  const every = Math.ceil(bars.length / Math.max(1, Math.floor(plot / (daily && bars.length > 7 ? 34 : 48))));
+  const every = Math.ceil(bars.length / Math.max(1, Math.floor(plot / ((daily && bars.length > 7 ? 34 : 48) * grow))));
   const shape = (item: Bar, i: number) => {
-    const x = LEFT + i * band + (band - thick) / 2, tip = Math.min(PLOT - 2, y(item.seconds / 60)), r = Math.min(4, thick / 2, PLOT - tip);
+    const x = left + i * band + (band - thick) / 2, tip = Math.min(PLOT - 2, y(item.seconds / 60)), r = Math.min(4, thick / 2, PLOT - tip);
     return `M${x},${PLOT}V${tip + r}Q${x},${tip} ${x + r},${tip}H${x + thick - r}Q${x + thick},${tip} ${x + thick},${tip + r}V${PLOT}Z`;
   };
   const summary = `Bar chart of reading minutes by ${unit}. ${bars.filter(item => item.seconds > 0).length} of ${bars.length} ${unit}s have finished reading.${daily ? ` The daily goal is ${goal} minutes.` : ''}`;
   return <View style={{ gap: 6 }}>
-    <View onLayout={event => setWidth(event.nativeEvent.layout.width)} style={{ height: PLOT + 26 }}>
+    <View onLayout={event => setWidth(event.nativeEvent.layout.width)} style={{ height: PLOT + foot }}>
       {width > 0 && <>
         <Svg width={width} height={PLOT + 2} accessible={false}>
-          {ticks.map(tick => <Line key={tick} x1={LEFT} x2={LEFT + plot} y1={y(tick)} y2={y(tick)} stroke={tick ? C.line : C.lineDark} strokeWidth={1}/>)}
+          {ticks.map(tick => <Line key={tick} x1={left} x2={left + plot} y1={y(tick)} y2={y(tick)} stroke={tick ? C.line : C.lineDark} strokeWidth={1}/>)}
           {bars.map((item, i) => item.seconds > 0 && <Path key={item.start} d={shape(item, i)} fill={i === at ? C.forest : C.green}/>)}
-          {daily && <Line x1={LEFT} x2={LEFT + plot} y1={y(goal)} y2={y(goal)} stroke={C.muted} strokeWidth={1.5} strokeDasharray="6 4"/>}
+          {daily && <Line x1={left} x2={left + plot} y1={y(goal)} y2={y(goal)} stroke={C.muted} strokeWidth={1.5} strokeDasharray="6 4"/>}
         </Svg>
-        {ticks.map(tick => <Text key={tick} accessible={false} style={[s.axis, { left: 0, width: LEFT - 7, top: y(tick) - 9, textAlign: 'right' }]}>{tick}</Text>)}
-        {daily && <View style={{ position: 'absolute', left: LEFT + plot + 6, top: Math.max(0, y(goal) - 17) }}><Text style={[s.axis, { position: 'relative' }]}>Goal</Text><Text style={[s.axis, { position: 'relative', fontWeight: '800', color: C.ink }]}>{goal} min</Text></View>}
-        {bars.map((item, i) => i % every === 0 && <Text key={item.start} accessible={false} numberOfLines={1} style={[s.axis, { left: LEFT + i * band + band / 2 - 24, width: 48, top: PLOT + 6, textAlign: 'center' }, i === at && { color: C.ink, fontWeight: '800' }]}>{item.axis}</Text>)}
+        {ticks.map(tick => <Text key={tick} accessible={false} numberOfLines={1} maxFontSizeMultiplier={LARGEST} style={[s.axis, { left: 0, width: left - 7, top: y(tick) - 9 * grow, textAlign: 'right' }]}>{tick}</Text>)}
+        {daily && <View style={{ position: 'absolute', left: left + plot + 6, top: Math.max(0, y(goal) - 17 * grow) }}><Text maxFontSizeMultiplier={LARGEST} style={[s.axis, { position: 'relative' }]}>Goal</Text><Text numberOfLines={1} maxFontSizeMultiplier={LARGEST} style={[s.axis, { position: 'relative', fontWeight: '800', color: C.ink }]}>{goal} min</Text></View>}
+        {bars.map((item, i) => i % every === 0 && <Text key={item.start} accessible={false} numberOfLines={1} maxFontSizeMultiplier={LARGEST} style={[s.axis, { left: left + i * band + band / 2 - 24 * grow, width: 48 * grow, top: PLOT + 6, textAlign: 'center' }, i === at && { color: C.ink, fontWeight: '800' }]}>{item.axis}</Text>)}
         <View accessible accessibilityRole="image" accessibilityLabel={summary}
           onStartShouldSetResponder={() => true} onResponderGrant={event => choose(event.nativeEvent.locationX)} onResponderMove={event => choose(event.nativeEvent.locationX)}
           {...(Platform.OS === 'web' ? { onPointerMove: (event: { nativeEvent: { offsetX: number; pointerType?: string } }) => { if (event.nativeEvent.pointerType === 'mouse') choose(event.nativeEvent.offsetX); } } as object : {})}
-          style={{ position: 'absolute', left: LEFT, width: plot, top: 0, height: PLOT + 26 }}/>
+          style={{ position: 'absolute', left, width: plot, top: 0, height: PLOT + foot }}/>
       </>}
     </View>
     <View style={s.readout}>
@@ -95,7 +97,7 @@ function Calendar({ today, value, change, read }: { today: string; value: Days; 
       <Text accessibilityLiveRegion="polite" style={[s.strong, { flex: 1, textAlign: 'center' }]}>{title}</Text>
       {addMonths(month, 1) <= today ? <IconButton name="chevron-right" label="Later month" onPress={() => setMonth(addMonths(month, 1))} style={s.step}/> : <View style={{ width: 44 }}/>}
     </View>
-    <View style={{ flexDirection: 'row' }}>{'SMTWTFS'.split('').map((letter, i) => <Text key={i} accessible={false} style={[s.small, { flex: 1, textAlign: 'center' }]}>{letter}</Text>)}</View>
+    <View style={{ flexDirection: 'row' }}>{'SMTWTFS'.split('').map((letter, i) => <Text key={i} accessible={false} maxFontSizeMultiplier={1.5} style={[s.small, { flex: 1, textAlign: 'center' }]}>{letter}</Text>)}</View>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
       {Array.from({ length: blanks }, (_, i) => <View key={'blank' + i} style={s.cell}/>)}
       {Array.from({ length }, (_, i) => addDays(month, i)).map((day, i) => {
@@ -103,7 +105,7 @@ function Calendar({ today, value, change, read }: { today: string; value: Days; 
         return <Pressable key={day} accessibilityRole="button" disabled={later} accessibilityState={{ selected: inside, disabled: later }} onPress={() => press(day)}
           accessibilityLabel={noon(day).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + (read.has(day) ? ', finished reading' : '')}
           style={({ pressed }) => [s.cell, inside && { backgroundColor: C.mint }, day === value.start && s.cellStart, day === value.end && s.cellEnd, edge && { backgroundColor: C.green }, pressed && { opacity: .7 }]}>
-          <Text style={[s.day, later && { color: C.lineDark }, edge && { color: C.white, fontWeight: '800' }]}>{i + 1}</Text>
+          <Text maxFontSizeMultiplier={1.5} style={[s.day, later && { color: C.lineDark }, edge && { color: C.white, fontWeight: '800' }]}>{i + 1}</Text>
           <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: !read.has(day) ? 'transparent' : edge ? C.white : C.green }}/>
         </Pressable>;
       })}
@@ -137,6 +139,11 @@ export function ReadingDashboard({ setRange, openReport, returning, ...records }
 }
 
 function Table({ head, rows, widths }: { head: string[]; rows: string[][]; widths: number[] }) {
+  const { width, fontScale } = useWindowDimensions();
+  // Very large text leaves no room for columns, so each row becomes a short list.
+  if (width / fontScale < 230) return <View style={s.table}>{rows.map((row, n) => <View key={n} accessible style={[s.row, s.stacked, n === 0 && { borderTopWidth: 0 }]}>
+    <Text style={[s.cellText, { fontWeight: '700' }]}>{row[0]}</Text>{row.slice(1).map((cell, i) => <Text key={i} style={s.cellText}>{head[i + 1]}: {cell}</Text>)}
+  </View>)}</View>;
   const cellStyle = (i: number) => ({ flex: widths[i], textAlign: i ? 'right' as const : 'left' as const });
   return <View role="table" style={s.table}>
     <View role="row" style={[s.row, { borderTopWidth: 0 }]}>{head.map((cell, i) => <Text key={cell} role="columnheader" style={[s.cellText, s.headText, cellStyle(i)]}>{cell}</Text>)}</View>
@@ -213,6 +220,7 @@ const s = StyleSheet.create({
   section: { fontSize: 21, lineHeight: 27 },
   table: { paddingHorizontal: 14, paddingVertical: 4, borderRadius: R.md, backgroundColor: C.white, borderWidth: 1, borderColor: C.line },
   row: { flexDirection: 'row', gap: 12, paddingVertical: 10, borderTopWidth: 1, borderColor: C.line },
+  stacked: { flexDirection: 'column', gap: 2 },
   cellText: { fontFamily: F.ui, fontSize: 15, lineHeight: 21, color: C.ink },
   headText: { fontSize: 13, lineHeight: 19, fontWeight: '800', color: C.muted },
 });
