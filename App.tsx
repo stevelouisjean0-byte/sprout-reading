@@ -208,6 +208,8 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const openCollection=(value:string)=>{resetLibrary();setRegion(value);setFiltersOpen(false);navigate('library');};
   const filteredWords=savedWords.filter(w=>wordFilter==='All'||(wordFilter==='Known'?w.mastered:!w.mastered));
 
+  // On a phone it sits beside the count, so the first titles are in full view above the tabs.
+  const surpriseMe=visibleStories.length>0&&<Chip tight={compact} label="Surprise me" onPress={()=>{const ready=visibleStories.filter(s=>!waits(s)),unread=ready.filter(s=>!completed.has(s.id));const pool=unread.length?unread:ready.length?ready:visibleStories;startStory(pool[Math.floor(Math.random()*pool.length)].id)}}/>;
   const suggested=practiceActivities.find(a=>a.id===plan.practiceActivity);
   const goalFraction=todaySeconds/(reader.goal*60);
   const pageTitle={fontSize:compact?32:44,lineHeight:compact?39:52} as const;
@@ -364,23 +366,23 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
             {tab==='library'&&<>
               <View style={[styles.between,{gap:8,flexWrap:'wrap'}]}><Heading style={pageTitle}>Library</Heading>
               <Button secondary small label="Little books" icon="book" onPress={()=>openWorkshop('blend')}/></View>
-              <View style={{gap:16}}>
+              <View style={{gap:compact?12:16}}>
                 <View style={[styles.row,{gap:10,backgroundColor:C.white,borderWidth:1.5,borderColor:C.line,borderRadius:R.lg,paddingLeft:16,paddingRight:6,minHeight:56}]}>
                   <Icon name="search" size={21} color={C.muted} weight={2.3}/><TextInput accessibilityLabel="Search stories" placeholder="Story, topic or place" placeholderTextColor={C.muted} value={search} onChangeText={setSearch} style={{flex:1,minWidth:0,fontFamily:F.ui,fontSize:16,color:C.ink,paddingVertical:15}}/>
                   {search!==''&&<IconButton name="close" label="Clear story search" onPress={()=>setSearch('')} style={{width:44,height:44,borderWidth:0,backgroundColor:'transparent'}}/>}
                   <Pressable accessibilityRole="button" accessibilityLabel="Filter stories" accessibilityState={{expanded:filtersOpen}} onPress={()=>setFiltersOpen(x=>!x)} style={({pressed})=>({width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:14,backgroundColor:filtersOpen?C.green:C.mint,opacity:pressed?.7:1})}><Icon name="filter" size={21} color={filtersOpen?C.white:C.greenDark} weight={2.3}/></Pressable>
                 </View>
                 <ShelfTabs items={shelves.map(id=>({id,label:id}))} value={shelf} onChange={setShelf}/>
-                <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['All','Starting','Growing','Stretching'] as const).map(l=><Chip key={l} label={l==='All'?'All levels':l} dot={l==='All'?undefined:LEVEL[l].dot} selected={filter===l} onPress={()=>setFilter(l)}/>)}</View>
-                <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
-                  <Chip label="100 words or fewer" selected={shortOnly} onPress={()=>setShortOnly(v=>!v)}/>
-                  {visibleStories.length>0&&<Chip label="Surprise me" onPress={()=>{const ready=visibleStories.filter(s=>!waits(s)),unread=ready.filter(s=>!completed.has(s.id));const pool=unread.length?unread:ready.length?ready:visibleStories;startStory(pool[Math.floor(Math.random()*pool.length) ].id)}}/>}
+                <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
+                  {(['All','Starting','Growing','Stretching'] as const).map(l=><Chip key={l} tight={compact} label={l==='All'?'All levels':l} dot={l==='All'?undefined:LEVEL[l].dot} selected={filter===l} onPress={()=>setFilter(l)}/>)}
+                  <Chip tight={compact} label="100 words or fewer" selected={shortOnly} onPress={()=>setShortOnly(v=>!v)}/>
+                  {!compact&&surpriseMe}
                 </View>
                 {filtersOpen&&<View style={[styles.card,{gap:17,padding:18}]}>
                   <View style={{gap:10}}><Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'800',color:C.ink}}>Kind of story</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['All','Fiction','Nonfiction'] as const).map(x=><Chip key={x} label={x==='All'?'All kinds':x} selected={genre===x} onPress={()=>setGenre(x)}/>)}</View></View>
                   <View style={{gap:10}}><Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'800',color:C.ink}}>Explore a place</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{['Everywhere',...new Set(stories.map(s=>s.region).filter((x):x is string=>!!x))].map(x=><Chip key={x} label={x} selected={region===x} onPress={()=>setRegion(x)}/>)}</View></View>
                 </View>}
-                <View style={[styles.between,{gap:12}]}><Text accessibilityLiveRegion="polite" style={[styles.small,{flex:1,fontWeight:'700'}]}>{visibleStories.length} {visibleStories.length===1?'story':'stories'}{region!=='Everywhere'?' · '+region:''}{genre!=='All'?' · '+genre:''}</Text>{(filtering||shelf!=='All')&&<TextLink label="Reset filters" onPress={()=>resetLibrary(true)}/>}</View>
+                <View style={[styles.between,{gap:12}]}><Text accessibilityLiveRegion="polite" style={[styles.small,{flex:1,fontWeight:'700'}]}>{visibleStories.length} {visibleStories.length===1?'story':'stories'}{region!=='Everywhere'?' · '+region:''}{genre!=='All'?' · '+genre:''}</Text>{(filtering||shelf!=='All')&&<TextLink label="Reset filters" onPress={()=>resetLibrary(true)}/>}{compact&&surpriseMe}</View>
               </View>
               <OfflineNotice offline={offline}/>
               {visibleStories.length===0?<Empty {...emptyShelf[filtering?'All':shelf]}><Button secondary label="Show all stories" onPress={()=>resetLibrary(true)}/></Empty>
