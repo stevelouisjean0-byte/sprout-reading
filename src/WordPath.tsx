@@ -3,7 +3,7 @@ import { AppState, View, ScrollView, Pressable, Platform } from 'react-native';
 import { Body, Button, C, F, Heading, IconButton, Label, Text, R } from './ui';
 import { coachFor } from './coach';
 import { CoachBubble } from './CoachBubble';
-import { useReadingVoice } from './useReadingVoice';
+import { useOpeningLine, useReadingVoice } from './useReadingVoice';
 import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import { paperLink } from './daily-reading';
 import { createWordClock } from './word-clock';
@@ -325,6 +325,7 @@ export function WordPath({
   const index = ['model', 'build', 'spell', 'read'].indexOf(step);
   const directions = es ? esp[step] : instructions[step];
   const help = helpFor(tries);
+  useOpeningLine(voice, key + tries.missed.length, tries.missed.length ? scene.passage : step === 'read' || es ? instructions[step] : [instructions[step], word], rate, !finished && !browse && !(daily?.paused ?? false));
   return (
     <View style={{ flex: 1, backgroundColor: C.paper }}>
       <View

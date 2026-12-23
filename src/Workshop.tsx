@@ -6,7 +6,7 @@ import { coachFor, roundLines, coachLines } from './coach';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { activities, littleBooks, selectRound, topics, type Topic, type Challenge, firstClue } from './growth';
 import type { PracticeResult, SavedWord } from './types';
-import { useReadingVoice } from './useReadingVoice';
+import { useOpeningLine, useReadingVoice } from './useReadingVoice';
 import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import { Icon } from './Artwork';
 import { wordClips } from './spoken-library';
@@ -213,6 +213,9 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
   const again = !q || (help !== 'clue' && help !== 'show') ? undefined
     : help === 'clue' ? (es ? 'Inténtalo otra vez. Aquí tienes una pista.' : 'Try again. ' + firstClue(q))
       : es ? 'La respuesta es ' + q.answer + '. Tócala para seguir.' : againLines.tap(q.answer);
+  // A little book is heard as its word and its story, so the sound is there to find.
+  const opening = book ? book.word + '. ' + book.text : question;
+  useOpeningLine(voice, [index, tries.missed.length, done, !!q].join(), opening, rate, !!q && !done && !found && !es);
   // The word, then its sentence from the story's own narration.
   const ownClips = q?.own ? wordClips(q.answer, q.own.storyId, q.own.sentence) : [];
   return (

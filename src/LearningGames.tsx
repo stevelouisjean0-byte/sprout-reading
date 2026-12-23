@@ -9,7 +9,7 @@ import { clueLine, coachFor, gameLine } from './coach';
 import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { storyCatalog } from './catalog';
-import { useReadingVoice } from './useReadingVoice';
+import { useOpeningLine, useReadingVoice } from './useReadingVoice';
 import type { Level, PracticeResult } from './types';
 
 type Props = {
@@ -129,6 +129,8 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
   const intro = gameLine(game, item, prompt, 'learn');
   const line = help === 'clue' ? clueLine(game, item, harder) : help === 'show' ? { text: againLines.tap(answer), spoken: intro.spoken }
     : challenge ? gameLine(game, item, prompt, 'try', harder) : intro;
+  // Every card says its own line as it opens. The end of a round says its words once more.
+  useOpeningLine(voice, [i, challenge, tries.missed.length, answered, done].join(), done ? round.map((x) => x.item.word) : answered ? intro.spoken : line.spoken, speechRate);
   const directions=alphabet?(harder?'Busca la mayúscula.':'Busca la minúscula.'):counting?'Cuenta las estrellas.':sight?'¿Qué palabra falta?':harder?'¿Qué palabra significa esto?':'Elige el significado de la palabra.';
   const title = alphabet
     ? challenge

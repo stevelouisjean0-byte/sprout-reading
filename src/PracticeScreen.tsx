@@ -10,7 +10,7 @@ import { Icon } from './Artwork';
 import { Body, Button, C, F, Heading, IconButton, Label, R, shadow, styles, Text, TrioBadge } from './ui';
 import { coachFor, coachLines } from './coach';
 import { CoachBubble, CoachFace } from './CoachBubble';
-import { useReadingVoice } from './useReadingVoice';
+import { useOpeningLine, useReadingVoice } from './useReadingVoice';
 import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import {
   getPracticeQuestions, practiceActivities, practiceModel, sentenceAnswerMatches,
@@ -180,6 +180,11 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
     }
     advancing.current = false; setBusy(false);
   };
+
+  // A question says itself as it opens, and again after a try that needs one more look.
+  // The word-family direction has no recording yet, so that card says its word.
+  const opening = !question ? '' : question.kind === 'phonics' ? question.word : spokenQuestion(question);
+  useOpeningLine(voice, [activity, phase, questionIndex, tries.missed.length].join(), opening, speechRate, phase === 'questions' && !!question && !found);
 
   const hearChoices = () => {
     if (!question) return;

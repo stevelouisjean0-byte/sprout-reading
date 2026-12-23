@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 import { requireOptionalNativeModule } from 'expo';
 import { prepareSound } from './play-clip';
@@ -15,7 +15,12 @@ type VoiceState = CaptureState & {
   error: string;
   speaking: boolean;
   spokenCharIndex: number | null;
+  /** The recording that started last, so the button for that line can show that it is playing. */
+  now?: Clip;
 };
+
+/** `auto` is for sound a screen starts by itself: if the device stays silent, nothing is said about it. `ended` runs only when the recording plays to its end. */
+export type PlayOptions = { auto?: boolean; ended?: () => void };
 
 export type ReadingVoice = VoiceState & {
   /** With follow, words are recognized on this device only and the page keeps the reader's place. */
@@ -24,7 +29,7 @@ export type ReadingVoice = VoiceState & {
   stop: () => Promise<boolean>;
   reset: () => void;
   speak: (text: string | string[], rate?: number, language?: string) => Promise<void>;
-  playRecording: (clips: Clip[], rate?: number) => Promise<void>;
+  playRecording: (clips: Clip[], rate?: number, options?: PlayOptions) => Promise<void>;
 };
 
 type BrowserResult = ArrayLike<{ transcript: string }> & { isFinal: boolean };
@@ -388,8 +393,9 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     }
   }, [owner, update]);
 
-  const playRecording = useCallback(async (clips: Clip[], rate = .82) => {
-    if (!mounted.current || backgrounded.current) return;
+  const playRecording = useCallback(async (clips: Clip[], rate = .82, options?: PlayOptions) => {
+    if (!mounted.current || backgrounded.current || (options?.auto && !clips.length)) return;
+    const problem = (text: string) => options?.auto ? '' : text;
     // The browser must see the gesture even if the microphone takes time to close.
     clearTimeout(timer.current);
     update({ ...quiet, error: '' });
@@ -400,7 +406,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     try { await serialized(async () => {
       if (!current()) return;
       if (activeSession && !(await finishListening(activeSession))) {
-        if (current()) update({ status: 'idle', error: 'Audio is still stopping. Please try again in a moment.' });
+        if (current()) update({ status: 'idle', error: problem('Audio is still stopping. Please try again in a moment.') });
         return;
       }
       if (activePlayback) await activePlayback.cancel();
@@ -409,7 +415,7 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
         update({ status: 'idle', speaking: false, spokenCharIndex: null, error: 'No recording for this text yet. Try reading it together.' });
         return;
       }
-      update({ status: 'idle', speaking: true, spokenCharIndex: null, error: '' });
+      update({ status: 'idle', speaking: true, spokenCharIndex: null, error: '', now: clips[0] });
       let finished = false;
       let cancel: () => void = () => {};
       const done = (error = '') => {
@@ -422,15 +428,15 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
         try { cancel(); } finally { done(); }
       }};
       activePlayback = playback;
-      const fail = () => done('Audio couldn’t play. Check your volume and connection, then tap to retry.');
+      const fail = () => done(problem('Audio couldn’t play. Check your volume and connection, then tap to retry.'));
       try {
         cancel = play(clips, rate, {
           position: char => { if (!finished && current()) update({ spokenCharIndex: char }); },
-          end: () => done(), fail,
+          end: () => { const whole = !finished && current(); done(); if (whole) options?.ended?.(); }, fail,
         });
       } catch { fail(); }
     }); } catch {
-      if (current()) update({ status: 'idle', speaking: false, error: 'Audio is still stopping. Please try again in a moment.' });
+      if (current()) update({ status: 'idle', speaking: false, error: problem('Audio is still stopping. Please try again in a moment.') });
     }
   }, [owner, update]);
 
@@ -438,4 +444,10 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     playRecording(recordedPrompt(text), rate), [playRecording]);
 
   return { ...state, start, stop, reset, speak, playRecording };
+}
+
+/** Plays a card's own line once, as soon as the card opens. A line without a recording stays quiet. */
+export function useOpeningLine(voice: ReadingVoice, card: string, line: string | string[], rate: number, on = true) {
+  const say = useEffectEvent(() => { void voice.playRecording(recordedPrompt(line), rate, { auto: true }); });
+  useEffect(() => { if (on) say(); }, [card, on]);
 }

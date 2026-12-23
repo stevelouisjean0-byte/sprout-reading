@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useEffectEvent } from 'react';
 import { Modal, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Vocabulary, Settings } from './types';
@@ -29,6 +29,9 @@ export function WordSheet({ storyId, settings, saveError, word, curated, saved, 
   const voice = useReadingVoice(`word:${word.word}`);
   const recording = recordedWord(word.word, storyId);
   const close = () => { voice.reset(); onClose(); };
+  // The card says its word as it opens.
+  const sayWord = useEffectEvent(() => { if (recording) void voice.playRecording([recording], rate, { auto: true }); });
+  useEffect(() => { sayWord(); }, [word.word]);
 
   return <Modal visible transparent animationType="fade" onRequestClose={close}>
     <SafeAreaView edges={compact ? ['top'] : ['top', 'bottom']} style={{ flex: 1, backgroundColor: 'rgba(17,35,29,.42)', justifyContent: compact ? 'flex-end' : 'center', alignItems: 'center', padding: compact ? 0 : 28 }}>
