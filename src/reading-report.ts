@@ -7,7 +7,7 @@ import { lessons, spelling } from './word-path.ts';
 /**
  * The grown-up summary for any span of days. It counts finished work that is already saved:
  * minutes in finished stories, stories, first answers, sight words and worksheet notes.
- * Nothing here comes from speech recognition.
+ * One line says which stories a reader read out loud with the microphone on. Nothing else comes from listening.
  */
 export const ranges = ['Today', 'Yesterday', 'This week', 'Last week', 'This month', 'Last month', 'Custom'] as const;
 export type RangeName = typeof ranges[number];
@@ -63,7 +63,7 @@ export function daysLabel({ start, end }: Days, year = true): string {
 }
 
 export type Bar = Days & { axis: string; label: string; seconds: number; stories: number };
-type Work = Pick<Session, 'id' | 'readerId' | 'storyId' | 'completedAt' | 'seconds' | 'correct' | 'total'> & { day: string };
+type Work = Pick<Session, 'id' | 'readerId' | 'storyId' | 'completedAt' | 'seconds' | 'correct' | 'total'> & { day: string; aloud: boolean };
 
 /** One bar for each day. Longer spans use calendar weeks, then months, so bars stay wide enough to read. */
 function bars(days: Days, work: Work[]): { unit: 'day' | 'week' | 'month'; bars: Bar[] } {
@@ -101,7 +101,7 @@ export function readingReport(reader: Reader, sessions: readonly Session[], prac
   const within = (day: string) => day >= days.start && day <= days.end;
   const seen = new Set<string>();
   const work = sessions.filter(item => item.readerId === reader.id && !seen.has(item.id) && seen.add(item.id))
-    .map(({ id, readerId, storyId, completedAt, seconds, correct, total }) => ({ id, readerId, storyId, completedAt, seconds: Number.isFinite(seconds) && seconds > 0 ? seconds : 0, correct, total, day: dayOf(completedAt) }))
+    .map(({ id, readerId, storyId, completedAt, seconds, correct, total, usedListening }) => ({ id, readerId, storyId, completedAt, seconds: Number.isFinite(seconds) && seconds > 0 ? seconds : 0, correct, total, day: dayOf(completedAt), aloud: usedListening === true }))
     .filter(item => within(item.day)).sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
   const perDay = new Map<string, number>();
   for (const { day, seconds } of work) perDay.set(day, (perDay.get(day) ?? 0) + seconds);
@@ -115,14 +115,14 @@ export function readingReport(reader: Reader, sessions: readonly Session[], prac
   ])].map(word => word === 'i' ? 'I' : word);
   const paper = (reader.paper ?? []).filter(note => within(note.date)).map(note => ({ title: lessons.find(lesson => lesson.id === note.unit)?.title ?? spelling(note.unit), date: note.date, independent: note.independent }));
   const alone = paper.filter(note => note.independent).map(note => note.title), helped = paper.filter(note => !note.independent).map(note => note.title);
-  const different = new Set(work.map(item => item.storyId)).size;
+  const different = new Set(work.map(item => item.storyId)).size, aloud = work.filter(item => item.aloud).length;
   return {
     days, count, goal: reader.goal, seconds, goalDays, ...bars(days, work), sightWords, paper,
     finished: work.map(item => ({ ...item, title: stories.find(story => story.id === item.storyId)?.title ?? 'A story no longer in the library' })),
     empty: !work.length && !sightWords.length && !paper.length,
     facts: [
       { key: 'minutes', label: 'Reading minutes', value: formatMinutes(seconds), detail: count === 1 ? `Daily goal: ${reader.goal} minutes.${goalDays ? ' Met.' : ''}` : `Daily goal: ${reader.goal} minutes. Met on ${goalDays} of ${plural(count, 'day')}.` },
-      { key: 'stories', label: 'Stories finished', value: String(work.length), detail: work.length ? `${plural(different, 'different story', 'different stories')} on ${plural(perDay.size, 'day')}.` : 'None in these days.' },
+      { key: 'stories', label: 'Stories finished', value: String(work.length), detail: work.length ? `${plural(different, 'different story', 'different stories')} on ${plural(perDay.size, 'day')}.${aloud ? ` ${aloud} read out loud.` : ''}` : 'None in these days.' },
       { key: 'questions', label: 'Story questions', value: answered ? `${correct} of ${answered}` : '0', detail: answered ? 'Right on the first try.' : 'None answered in these days.' },
       { key: 'sight', label: 'Sight words practiced', value: String(sightWords.length), detail: sightWords.length ? someWords(sightWords, 6) + '.' : 'None in these days.' },
       { key: 'paper', label: 'Patterns used on paper', value: String(alone.length), detail: [alone.length ? `Wrote it independently: ${joined(alone)}.` : '', helped.length ? `Needed help: ${joined(helped)}.` : ''].filter(Boolean).join(' ') || 'No worksheet notes in these days.' },
@@ -131,10 +131,12 @@ export function readingReport(reader: Reader, sessions: readonly Session[], prac
 }
 
 /** What the numbers are, in the words a grown-up needs before sharing them. */
-export const reportLimits = 'Minutes are active time in finished stories. They leave out Read to me, questions, word lessons and time away. Question results are first tries. Sprout keeps the newest worksheet note for each pattern. These counts are not a grade, a reading level or a test.';
+export const reportLimits = 'Minutes are active time in finished stories. They leave out Read to me, questions, word lessons and time away. Question results are first tries. Read out loud means the microphone was on during part of the story. Sprout keeps the newest worksheet note for each pattern. These counts are not a grade, a reading level or a test.';
 
 /** A shared page must not look as if Sprout measured the grade. */
 export const reportProfile = (reader: Reader) => profileLine(reader) + (reader.grade ? ', chosen by a grown-up' : '');
+/** A story keeps its title, with a note when the microphone was on. */
+export const storyName = (item: { title: string; aloud: boolean }) => item.title + (item.aloud ? ' (read out loud)' : '');
 const dayRows = (report: ReadingReport) => report.bars.filter(bar => bar.stories > 0).map(bar => ({ label: bar.label, time: readingTime(bar.seconds), stories: plural(bar.stories, 'story', 'stories') }));
 
 /** Plain text for a message or a document. */
@@ -144,7 +146,7 @@ export function reportText(reader: Reader, report: ReadingReport): string {
     `Reading report for ${reader.name}`, daysLabel(report.days), reportProfile(reader),
     '', ...report.facts.map(fact => `${fact.label}: ${fact.value}. ${fact.detail}`),
     ...(rows.length ? ['', report.unit === 'day' ? 'Day by day' : report.unit === 'week' ? 'Week by week' : 'Month by month', ...rows.map(row => `• ${row.label}: ${row.time}, ${row.stories}`)] : []),
-    ...(report.finished.length ? ['', 'Stories', ...report.finished.map(item => `• ${item.title}: ${say(item.day, { month: 'short', day: 'numeric' })}, ${readingTime(item.seconds)}, ${item.correct} of ${item.total} questions`)] : []),
+    ...(report.finished.length ? ['', 'Stories', ...report.finished.map(item => `• ${item.title}: ${say(item.day, { month: 'short', day: 'numeric' })}, ${readingTime(item.seconds)}, ${item.correct} of ${item.total} questions${item.aloud ? ', read out loud' : ''}`)] : []),
     ...(report.sightWords.length ? ['', 'Sight words', report.sightWords.join(', ')] : []),
     '', reportLimits,
   ].join('\n');
@@ -162,7 +164,7 @@ export function reportHtml(reader: Reader, report: ReadingReport): string {
     `<section><h2>Summary</h2>${table(['What was finished', 'Count', 'Details'], report.facts.map(fact => [fact.label, fact.value, fact.detail]))}</section>`,
     // Long lists sit outside a box, so they can continue on the next sheet.
     rows.length ? `<h2>${report.unit === 'day' ? 'Day by day' : report.unit === 'week' ? 'Week by week' : 'Month by month'}</h2>${table(['When', 'Reading time', 'Stories'], rows.map(row => [row.label, row.time, row.stories]))}` : '',
-    report.finished.length ? `<h2>Stories</h2>${table(['Story', 'Finished', 'Reading time', 'Questions'], report.finished.map(item => [item.title, say(item.day, { month: 'short', day: 'numeric' }), readingTime(item.seconds), `${item.correct} of ${item.total}`]))}` : '',
+    report.finished.length ? `<h2>Stories</h2>${table(['Story', 'Finished', 'Reading time', 'Questions'], report.finished.map(item => [storyName(item), say(item.day, { month: 'short', day: 'numeric' }), readingTime(item.seconds), `${item.correct} of ${item.total}`]))}` : '',
     report.sightWords.length ? `<section><h2>Sight words</h2><p>${safe(report.sightWords.join(', '))}</p></section>` : '',
     `<footer><p>${safe(reportLimits)}</p></footer>`,
   ].join('');

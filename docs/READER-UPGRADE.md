@@ -186,6 +186,15 @@ The labels are in `src/reader-profile.ts`. A test checks that they match the lab
 
 [Cards](screenshots/profile-cards-390.jpg) · [Dashboard](screenshots/profile-parent-390.jpg) · [Desktop size](screenshots/profile-cards-1366.jpg)
 
+## Ready for the App Store
+
+Changes made for Apple's review rules and for the first public version:
+
+- **The microphone button is on every passage.** See [Read With Me](READ-WITH-ME.md) and the [desktop size](screenshots/read-aloud-page-1366.jpg).
+- **Privacy policy and help** open from the end of Family settings. Both leave the app, so a grown-up answers a multiplication question first. No other screen opens a web page. [Screenshot](screenshots/privacy-help-390.jpg).
+- **The version** at the end of Family settings matches `app.json`. It used to say 0.2.
+- **Milo's shoes** carried a mark that looked like a well-known logo in two trio pictures, one story cover and the welcome film. The marks are painted out.
+
 ## Website wording to change before release
 
 These pull requests do not touch the website. Its pages describe earlier builds, so these lines need new wording when this work ships.
@@ -193,7 +202,7 @@ These pull requests do not touch the website. Its pages describe earlier builds,
 | Page | What it says now | What will be true |
 | --- | --- | --- |
 | Home | The browser version needs an internet connection | Stories a family downloads open without one |
-| Home, Privacy, Support | One listening switch covers every reader on the device, and speech may be processed online | That is still true for **Listening practice**. **Reading out loud** is a second switch, set for each reader. It listens only on devices that recognize speech without sending audio away |
+| Home, Privacy, Support | One listening switch covers every reader on the device, and speech may be processed online | **Reading out loud** is a choice for each reader, approved with the PIN. Where a device can recognize speech by itself, nothing is sent away. Only a device that cannot do that keeps **Listening practice** for every reader, where speech may be processed online |
 | Privacy | The app records only that listening was used | Read With Me also keeps words to visit again, each with its page and a reason. It keeps no audio and no record of what was said |
 | Privacy | The list of what the app stores | Add the grade a grown-up chose, stars, finished sight-word sets, words to visit again, the sentence with a saved word, and downloaded stories in a browser |
 | Support | Family settings shows the reading week | It shows any dates a grown-up picks, with a report to print or share |

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Pressable, ScrollView, Switch, View, useWindowDimensions } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Linking, Pressable, ScrollView, Switch, View, useWindowDimensions } from 'react-native';
 import { Icon } from './Artwork';
 import { findRange } from './audio-plan';
 import { coachFor, coachLines } from './coach';
@@ -10,7 +10,7 @@ import { recordedWord } from './spoken-library';
 import { STORY_NARRATION } from './story-audio';
 import type { Reader, Story } from './types';
 import { Body, Button, C, F, Heading, IconButton, Label, R, Text, styles } from './ui';
-import { listensOnDevice, useReadingVoice } from './useReadingVoice';
+import { askForMicrophone, listensOnDevice, microphoneAccess, useReadingVoice, type MicrophoneAccess } from './useReadingVoice';
 import { wordSoundsLicense } from './word-sounds-license';
 
 /** Opens the list from the Practice tab. Nothing shows until there is a word to visit. */
@@ -89,17 +89,30 @@ const description = { fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: C.m
 const title = { fontFamily: F.display, fontSize: 23, lineHeight: 30, fontWeight: '400' } as const;
 
 /** One grown-up switch for both kinds of reading out loud. Off until someone turns it on for this reader. */
-export function ReadWithMeSetting({ reader, available, change }: { reader: Reader; available: boolean; change: (on: boolean) => void }) {
+export function ReadWithMeSetting({ reader, on, available, change }: { reader: Reader; on: boolean; available: boolean; change: (on: boolean) => void }) {
   const [listens] = useState(() => available && listensOnDevice());
+  const [access, setAccess] = useState<MicrophoneAccess>('none');
+  useEffect(() => {
+    if (!listens || !on) return;
+    let current = true;
+    void microphoneAccess().then(next => { if (current) setAccess(next); });
+    return () => { current = false; };
+  }, [listens, on]);
+  const turn = (next: boolean) => { change(next); if (next && listens) void askForMicrophone().then(setAccess); };
   const [notice, showNotice] = useState(false);
   const strong = { fontWeight: '800' } as const;
   return <>
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
       <View style={{ flex: 1, gap: 6 }}><Heading style={title}>Reading out loud</Heading><Text style={caption}>For {reader.name}. Off until you turn it on.</Text></View>
-      <Switch accessibilityLabel={'Reading out loud for ' + reader.name} hitSlop={10} value={!!reader.readWithMe}
-        trackColor={{ false: C.lineDark, true: C.green }} thumbColor={C.white} onValueChange={change}/>
+      <Switch accessibilityLabel={'Reading out loud for ' + reader.name} hitSlop={10} value={on}
+        trackColor={{ false: C.lineDark, true: C.green }} thumbColor={C.white} onValueChange={turn}/>
     </View>
-    {listens && <Text style={description}><Text style={strong}>Read With Me, in stories:</Text> {reader.name} can choose <Text style={strong}>I read</Text>. Words light up as they are read aloud. Words that were not heard, sounded like another word or came after a long pause turn soft blue and join a practice list.</Text>}
+    {listens && on && access === 'ready' && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9 }}><Icon name="mic" size={18} color={C.green} weight={2.3}/><Text style={{ ...caption, flex: 1, color: C.greenDark, fontWeight: '700' }}>The microphone is ready on this device.</Text></View>}
+    {listens && on && access === 'blocked' && <View style={{ gap: 10, padding: 16, borderRadius: R.lg, backgroundColor: C.paper }}>
+      <Text style={{ ...caption, color: C.ink }}>This device’s settings block the microphone or speech recognition for Sprout. Turn on both, and {reader.name} can read out loud.</Text>
+      <Button secondary label="Open device settings" icon="settings" onPress={() => void Linking.openSettings().catch(() => {})} style={{ alignSelf: 'flex-start' }}/>
+    </View>}
+    {listens && <Text style={description}><Text style={strong}>Read With Me, in stories:</Text> Every page has a microphone button called <Text style={strong}>I read</Text>. Words light up as they are read aloud. Words that were not heard, sounded like another word or came after a long pause turn soft blue and join a practice list.</Text>}
     <Text style={description}><Text style={strong}>Say sight words, on Practice:</Text> five words, one at a time. {listens ? 'Sprout says when it hears a match. ' : `${reader.name} reads each word out loud and moves on. `}Every word in a finished set earns its star{listens ? ' either way' : ''}.</Text>
     <Text style={caption}>{listens ? 'Both work with the microphone off. Speech is recognized on this device only. Sprout never records, saves or sends it. Listening makes mistakes, so it never changes a score, a star or the next page.'
       : available ? 'This device cannot recognize speech without sending it to the internet, so the microphone stays off here.'
