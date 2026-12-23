@@ -90,6 +90,22 @@ export function currentWordIndex(words: {start: number; end: number}[], char: nu
   return words.findIndex(w => w.start <= char && char < w.end);
 }
 
+/** Every story picture is drawn at this shape and shown whole. */
+export const PICTURE_SHAPE = 3 / 2;
+/** Header, progress bar, padding and the controls under a story page. */
+const AROUND_THE_PAGE = 372;
+/**
+ * The picture for every page of a story. It gives way to the words: a story with long pages gets a smaller
+ * picture, never a stretched or cropped one.
+ */
+export function pictureSize({ width, height, lines, lineHeight }: { width: number; height: number; lines: number; lineHeight: number }) {
+  const room = Math.max(180, height - AROUND_THE_PAGE);
+  const largest = Math.min(width / PICTURE_SHAPE, room * .56);
+  const smallest = Math.min(largest, Math.max(88, room * .3));
+  const tall = Math.round(Math.max(smallest, Math.min(largest, room - Math.ceil(lines) * lineHeight)));
+  return { width: Math.round(tall * PICTURE_SHAPE), height: tall };
+}
+
 /** The stars on screen and the saved result use the same first answers. */
 export function storyScore(questions: { correctIndex: number }[], answers: number[]) {
   return questions.reduce((sum, question, i) => sum + Number(answers[i] === question.correctIndex), 0);

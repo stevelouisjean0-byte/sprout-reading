@@ -15,7 +15,7 @@ import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import { HappyBuddy } from './Garden';
 import { holdStyle, KeptWord, useHold, type Kept } from './WordBank';
 import { Icon, StoryArt } from './Artwork';
-import { readingSentences, readingStep, pagePosition, sentenceAt, readingClockRuns, currentWordIndex, storyScore } from './reading-flow';
+import { pictureSize, readingSentences, readingStep, pagePosition, sentenceAt, readingClockRuns, currentWordIndex, storyScore } from './reading-flow';
 import { C, F, R, Text, TrioBadge } from './ui';
 import { ReadingComfortSheet, readerFontFamily, readerPalette } from './ReadingComfortSheet';
 
@@ -151,15 +151,16 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const compact = width < 600;
   const spread = width >= 980;
   const wideToolbar = width >= 920 && fontScale < 1.25;
-  const short = height < 650;
-  const showArt = page === 0 && (!focus || focusedIndex === 0);
-  const showSpread = spread && showArt;
+  const showSpread = spread;
+  const opening = page === 0 && (!focus || focusedIndex === 0);
   const quizSize = Math.max(18, Math.min(28, settings.textSize - 5));
   const quizLine = Math.round(quizSize * Math.min(1.85, settings.lineSpacing ?? 1.7));
   const gutter = compact ? 18 : 36;
   const contentWidth = Math.min(width - gutter * 2, 1040);
-  const artWidth = spread ? 340 : Math.min(contentWidth, 680);
-  const artHeight = spread ? Math.round(artWidth * .66) : compact ? Math.min(short ? 104 : 155, Math.round(artWidth * .45)) : 215;
+  // The whole story shares one picture size, chosen so its longest page still has room for the words.
+  const picture = spread ? { width: 340, height: Math.round(340 / 1.5) } : pictureSize({ width: Math.min(contentWidth, 680), height,
+    lines: Math.max(...pages.map(lines => (focus ? Math.max(...lines.map(line => line.length)) : lines.join(' ').length))) * settings.textSize * .5 / Math.min(contentWidth, 680),
+    lineHeight: settings.textSize * (settings.lineSpacing ?? 1.7) });
   const question = story.questions[questionIndex];
   const help = helpFor(tries);
   const stageProgress = mode === 'quiz' ? (questionIndex + Number(tries.found)) / story.questions.length : progress;
@@ -379,7 +380,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             <Text style={{ fontFamily: F.ui, fontSize: 18, lineHeight: 28, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>Take a breath, stretch, or come back when you’re ready.</Text>
             <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>The practice timer is paused.{showListening && ' Listening stays off until you choose it.'}</Text>
           </View> : <>
-            {(story.narrator || story.gradeLevel || story.benchmarks?.length) ? (
+            {opening && (story.narrator || story.gradeLevel || story.benchmarks?.length) ? (
               <View style={{ width: '100%', maxWidth: showSpread ? 1040 : 680, alignSelf: 'center', marginBottom: 12, gap: 3 }}>
                 {story.narrator && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: palette.accent }}>Narrated by {story.narrator}</Text>}
                 {story.gradeLevel && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, color: palette.muted }}>{story.level} · {story.gradeLevel}</Text>}
@@ -387,16 +388,16 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
               </View>
             ) : null}
             <View style={{ flexDirection: showSpread ? 'row' : 'column', gap: showSpread ? 48 : compact ? 12 : 18, width: '100%', maxWidth: showSpread ? 1040 : 680, alignSelf: 'center' }}>
-              {showArt && <View style={{ width: spread ? artWidth : '100%', gap: compact ? 10 : 18 }}>
-                <View style={{ width: '100%', height: artHeight, borderRadius: R.lg, overflow: 'hidden', backgroundColor: story.themeColor }}>
-                  <StoryArt id={story.id} width={artWidth} height={artHeight}/>
+              <View style={{ width: spread ? picture.width : '100%', gap: compact ? 10 : 18 }}>
+                <View testID="page-picture" style={{ ...picture, alignSelf: 'center', borderRadius: R.lg, overflow: 'hidden', backgroundColor: story.themeColor }}>
+                  <StoryArt id={story.id} page={page} {...picture}/>
                 </View>
-                {!compact && <View style={{ gap: 10 }}>
+                {!compact && opening && <View style={{ gap: 10 }}>
                   <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>{story.category.toUpperCase()}</Text>
                   <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: 36, lineHeight: 43, color: palette.ink }}>{story.title}</Text>
                   <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted }}>{story.subtitle}</Text>
                 </View>}
-              </View>}
+              </View>
               <View style={{ flex: showSpread ? 1 : undefined, paddingTop: showSpread ? 8 : 0 }}>
                 {focus && <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '800', color: palette.accent, alignSelf: 'flex-start', backgroundColor: palette.soft, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 15, overflow: 'hidden', marginBottom: 12 }}>
                   Sentence {focusedIndex + 1} of {sentences.length}

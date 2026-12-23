@@ -1,17 +1,21 @@
 import React from 'react';
 import { Image } from 'react-native';
 import { illustrations } from './story-covers';
+import { pagePictures } from './story-pages';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
-type StoryArtProps = { id: string; width?: number; height?: number };
+type StoryArtProps = { id: string; width?: number; height?: number;
+  /** The page being read. It shows the page's own picture once there is one. */
+  page?: number };
 type SizeProps = { size?: number };
 type IconProps = { name: string; size?: number; color?: string; fill?: string; weight?: number };
 const decorative = { accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' as const };
 
 
 /** Original storybook artwork, with all titles and controls as accessible live text. */
-export function StoryArt({ id, width = 320, height = 210 }: StoryArtProps) {
-  if (illustrations[id]) return <Image source={illustrations[id]} style={{width,height}} resizeMode="cover" {...decorative}/>;
+export function StoryArt({ id, width = 320, height = 210, page }: StoryArtProps) {
+  const picture = (page === undefined ? undefined : pagePictures[id]?.[page]) ?? illustrations[id];
+  if (picture) return <Image source={picture} style={{width,height}} resizeMode="cover" {...decorative}/>;
   return <Svg width={width} height={height} viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" {...decorative}>
     <Rect width="400" height="260" fill="#DCEDE1"/>
     <Circle cx="320" cy="35" r="100" fill="#C0DDC8"/><Circle cx="40" cy="240" r="115" fill="#C9E2D2"/>

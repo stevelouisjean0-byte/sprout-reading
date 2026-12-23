@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { clueLine } from '../src/coach.ts';
 import { gap, lessons, type Game } from '../src/games.ts';
 import { activities, firstClue, topics, type Topic } from '../src/growth.ts';
+import { PICTURE_SHAPE, pictureSize } from '../src/reading-flow.ts';
 import type { Level, Story } from '../src/types.ts';
 
 const read = (file: string) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
@@ -27,4 +28,14 @@ test('a clue never gives the answer away and always has a recording', () => {
     if (game === 'builder') assert.ok(!line.text.toLowerCase().includes((harder ? item.word : item.hint).toLowerCase()) || gap(item) === item.example, line.text);
     if (game === 'counting') assert.doesNotMatch(line.text, /\b\d+\b/);
   }
+});
+
+test('a story picture keeps its shape on every screen and leaves room for the words', () => {
+  for (const width of [288, 339, 354, 390, 680]) for (const height of [320, 568, 667, 844, 932, 1180]) for (const lineCount of [2, 5, 9, 14, 30]) {
+    const size = pictureSize({ width, height, lines: lineCount, lineHeight: 44 });
+    assert.ok(Math.abs(size.width / size.height - PICTURE_SHAPE) < .02, JSON.stringify({ width, height, lineCount, size }));
+    assert.ok(size.width <= width + 1 && size.height >= 80, JSON.stringify({ width, height, lineCount, size }));
+  }
+  const short = pictureSize({ width: 354, height: 844, lines: 3, lineHeight: 44 }), long = pictureSize({ width: 354, height: 844, lines: 12, lineHeight: 44 });
+  assert.ok(short.height > long.height, 'long pages give the room to the words');
 });
