@@ -184,7 +184,7 @@ export function LevelLandCard({level,count,coverId,onPress}:{level:Level;count:n
 
 /** Segmented control: one choice at a time, shown as a raised white pill. */
 export function ShelfTabs<T extends string>({items,value,onChange}:{items:{id:T;label:string}[];value:T;onChange:(id:T)=>void}) {
-  return <View style={{flexDirection:'row',padding:4,gap:4,borderRadius:R.md+2,backgroundColor:C.sand,alignSelf:'stretch',maxWidth:520}}>
+  return <View style={{flexDirection:'row',flexWrap:'wrap',padding:4,gap:4,borderRadius:R.md+2,backgroundColor:C.sand,alignSelf:'stretch',maxWidth:520}}>
     {items.map(item=>{
       const selected=value===item.id;
       return <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={item.label} accessibilityState={{selected}} onPress={()=>onChange(item.id)}
