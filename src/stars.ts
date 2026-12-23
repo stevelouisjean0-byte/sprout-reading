@@ -30,8 +30,10 @@ const wordKey = (word: string) => normalize(word).replace(/[^\p{L}\p{N}]/gu, '')
 /** What the reader's own records show, added to what was already earned. Every part can only grow. */
 function earned(reader: Reader, { sessions, words }: Pick<AppData, 'sessions' | 'words'>): Stars {
   const before = reader.stars, learned = new Set(before?.words);
-  const known = [...knownWords(reader.practiceWords), ...words.filter(item => item.readerId === reader.id && item.mastered)];
-  for (const { word } of known) if (wordKey(word) && learned.size < MAX_STAR_WORDS) learned.add(wordKey(word));
+  const known = [...knownWords(reader.practiceWords), ...words.filter(item => item.readerId === reader.id && item.mastered)].map(item => item.word);
+  // Finishing a set earns the star for each of its words, whether or not the device heard them.
+  known.push(...(reader.sightSets ?? []).flatMap(set => set.words));
+  for (const word of known) if (wordKey(word) && learned.size < MAX_STAR_WORDS) learned.add(wordKey(word));
   return {
     stories: Math.max(before?.stories ?? 0, sessions.filter(session => session.readerId === reader.id).length),
     // A daily session ends with its paper step.

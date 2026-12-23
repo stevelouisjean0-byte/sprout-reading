@@ -74,5 +74,6 @@ test('nothing in the app opens, closes or costs anything because of the balance'
   const readers = readdirSync(src).filter(file => /\.tsx?$/.test(file) && /\bbalance\(|reader\.stars|\.stars\b/.test(readFileSync(new URL(file, src), 'utf8')));
   assert.deepEqual(readers.sort(), ['StarCards.tsx', 'data-schema.ts', 'stars.ts']);
   const app = readFileSync(new URL('../App.tsx', import.meta.url), 'utf8');
-  for (const use of app.matchAll(/reader\.stars/g)) assert.match(app.slice(use.index - 8, use.index), /stars=\{$/, 'the balance is only shown');
+  // `owned` only tells the sight-word finish screen how many stars are new.
+  for (const use of app.matchAll(/reader\.stars/g)) assert.match(app.slice(use.index - 8, use.index), /(stars|owned)=\{$/, 'the balance is only shown');
 });

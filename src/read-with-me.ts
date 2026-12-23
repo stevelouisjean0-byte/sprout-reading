@@ -60,7 +60,7 @@ const ones = 'zero one two three four five six seven eight nine ten eleven twelv
 const tens = '  twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
 const ordinals: Record<string, string> = { '1st': 'first', '2nd': 'second', '3rd': 'third', '4th': 'fourth', '5th': 'fifth', '6th': 'sixth', '7th': 'seventh', '8th': 'eighth', '9th': 'ninth', '10th': 'tenth' };
 /** Devices write "24" for twenty-four. */
-function spoken(word: string): string {
+export function spoken(word: string): string {
   if (ordinals[word]) return ordinals[word];
   if (!/^\d{1,2}$/.test(word)) return word;
   const value = Number(word);

@@ -98,6 +98,31 @@ The rule is in `src/stars.ts`. The saved field was accepted in an earlier change
 
 Sight Words came first. Luna reads the word and its sentence on the learning card, then asks which word is missing.
 
-The speaker plays only recordings with the same words as the bubble. Every question card in the four practice games, the number rounds, my word quiz, sentence studio, word detective and the word lessons has one. **Eight longer directions have no recording yet,** so those bubbles show text without a speaker. [Coach lines](COACH-LINES.md) lists them. Once a line is recorded, its speaker appears by itself.
+The speaker plays only recordings with the same words as the bubble. Every question card in the four practice games, the number rounds, my word quiz, sentence studio, word detective and the word lessons has one. **Eleven longer directions have no recording yet** (eight here and three in section 7), so those bubbles show text without a speaker. [Coach lines](COACH-LINES.md) lists them. Once a line is recorded, its speaker appears by itself.
 
 [Sight words](screenshots/coach-sight-390.jpg) · [ABCs](screenshots/coach-abc-390.jpg) · [Counting](screenshots/coach-counting-390.jpg) · [Desktop size](screenshots/coach-sight-1366.jpg)
+
+## 7. Say sight words
+
+**Already here:** the Sight words game, where a child finds the missing word in a sentence. It has no microphone and is unchanged.
+**Enhanced:** the grown-up switch from Read With Me is now **Reading out loud**, one choice for both. It works in the browser too, where the microphone stays off.
+**New:** **Say sight words** on Practice. It shows five large words, one at a time, with a matches counter and a progress bar.
+
+| Moment | What the child sees |
+| --- | --- |
+| Sprout hears the word | "You read it!" and one more match |
+| Sprout cannot confirm it | "I didn’t catch that one." **Try again**, **Hear the word** and **Keep going** have the same size and color |
+| Microphone refused, missing or in the browser | "Read the word out loud." with **Hear the word** and **Keep going** |
+| The set is finished | A star for all five words, matched or not. A repeated set adds none |
+
+- **No word is ever marked wrong.** Unconfirmed words are not counted, listed, reported or saved.
+- **Community pronunciations count,** such as "dis" for *this*, "wif" for *with* and "tree" for *three*. A different common word does not. If the card says *was* and Sprout hears *saw*, it offers the three choices.
+- **No recording or speech text is saved.** A finished set keeps its five words and the time.
+- Listening happens on the device only, for one word at a time. It stops after about seven quiet seconds.
+- There are 38 sets: 12 for Starting, 12 for Growing and 14 for Stretching. Every word has a recording. The first six sets match the Sight words game.
+
+The word lists are in `src/sight-sets.ts` and the listening rule is in `src/sight-aloud.ts`.
+
+**Still needs a phone:** short words are the hardest for any speech service. Try *the*, *of*, *a* and *it* with real children on an iPhone and an Android phone.
+
+[Ready](screenshots/say-ready-390.jpg) · [Three choices](screenshots/say-choices-390.jpg) · [Finished](screenshots/say-finish-390.jpg) · [Without a microphone](screenshots/say-quiet-390.jpg) · [Desktop size](screenshots/say-choices-1366.jpg)

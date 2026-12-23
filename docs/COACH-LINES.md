@@ -12,6 +12,9 @@ Milo, Luna and Bibi show these directions, but they cannot say them yet. No reco
 | Read or listen to the whole sentence. Find the clues, then choose the meaning that fits. | Bibi | Word detective, before the questions |
 | These words are from your stories. Hear one, read its line out loud, then tell Sprout when you can read it. | Luna | Words to visit again |
 | Find a grown-up or a reading partner. | Bibi | Paper activity |
+| Tap the microphone. Then read the word. | Luna | Say sight words |
+| Read the word out loud. | Luna | Say sight words, with the microphone off |
+| I didn’t catch that one. What would you like to do? | Luna | Say sight words |
 
 The word or example on each of these screens already has its own speaker.
 

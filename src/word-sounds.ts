@@ -152,6 +152,7 @@ const familiar: Record<string, string> = {
   going: 'gone goin', nothing: 'nuttin nuthin', something: 'sumthin sumptin', little: 'lil', children: 'chirren', library: 'liberry', probably: 'prolly',
   your: 'yo ya', you: 'ya yuh', for: 'fo fer', to: 'ta tuh', my: 'mah', isnt: 'aint', wasnt: 'wadnt', yes: 'yeah yep', get: 'git', just: 'jus jist',
   pretty: 'purdy purty', aunt: 'ant auntie', grandma: 'gramma granma', grandpa: 'grampa granpa', mama: 'momma mamma', mister: 'mr', street: 'skreet',
+  these: 'dese deez dees', those: 'dose doze', there: 'deir dere', their: 'deir dere', they: 'dey', both: 'bof boff', from: 'fum frum',
   okay: 'ok', oh: 'o', our: 'are', are: 'our', were: 'was', until: 'til till', though: 'tho', through: 'thru', was: 'wuz',
 };
 const spelledOut: Record<string, string> = Object.fromEntries(('im:iam ill:iwill id:iwould ive:ihave its:itis thats:thatis whats:whatis heres:hereis theres:thereis lets:letus hes:heis shes:sheis '
@@ -173,3 +174,6 @@ export function soundsLike(printed: string, heard: string): boolean {
     return changes(p, h, printed, guessed) <= room;
   }));
 }
+
+/** Two spellings of one sound, such as "two" and "to". */
+export const sameSound = (a: string, b: string) => a === b || soundsOf(a).some(sounds => soundsOf(b).includes(sounds));

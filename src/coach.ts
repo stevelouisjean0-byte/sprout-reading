@@ -19,6 +19,9 @@ export const coachLines = {
   vocabulary: 'Read or listen to the whole sentence. Find the clues, then choose the meaning that fits.',
   words: 'These words are from your stories. Hear one, read its line out loud, then tell Sprout when you can read it.',
   paper: 'Find a grown-up or a reading partner.',
+  aloud: 'Tap the microphone. Then read the word.',
+  aloudQuiet: 'Read the word out loud.',
+  aloudAgain: 'I didn’t catch that one. What would you like to do?',
 };
 
 /** What the coach shows and says at the start of a number or word round. */
