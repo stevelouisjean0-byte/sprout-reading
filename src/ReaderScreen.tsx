@@ -14,7 +14,7 @@ import { spokenQuestion } from './story-questions';
 import { HappyBuddy } from './Garden';
 import { Icon, StoryArt } from './Artwork';
 import { readingSentences, readingStep, pagePosition, sentenceAt, readingClockRuns, currentWordIndex, storyScore } from './reading-flow';
-import { C, F, R, BuddyBadge, Text } from './ui';
+import { C, F, R, Text, TrioBadge } from './ui';
 import { ReadingComfortSheet, readerFontFamily, readerPalette } from './ReadingComfortSheet';
 
 type Props = {
@@ -341,7 +341,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
       <View style={{ width: '100%', maxWidth: 1040, alignSelf: 'center', flexGrow: 1 }}>
         {mode === 'reading' && <>
           {takingBreak ? <View style={{ flex: 1, minHeight: 340, justifyContent: 'center', alignItems: 'center', paddingVertical: 26, gap: 20 }}>
-            <HappyBuddy size={126} still={quiet}/>
+            <HappyBuddy still={quiet}><TrioBadge size={126}/></HappyBuddy>
             <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: compact ? 30 : 38, lineHeight: compact ? 38 : 47, color: palette.ink, textAlign: 'center' }}>A little pause is welcome.</Text>
             <Text style={{ fontFamily: F.ui, fontSize: 18, lineHeight: 28, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>Take a breath, stretch, or come back when you’re ready.</Text>
             <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>The practice timer is paused.{showListening && ' Listening stays off until you choose it.'}</Text>
@@ -439,7 +439,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
         </View>}
 
         {mode === 'result' && <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', alignItems: 'center', paddingTop: 8 }}>
-          <BuddyBadge size={150} tint={palette.soft}/>
+          <TrioBadge size={150} tint={palette.soft}/>
           <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent, marginTop: 18 }}>{quiet || daily ? 'STORY COMPLETE' : 'ONE STEP FOR YOUR GARDEN'}</Text>
           <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: compact ? 34 : 42, lineHeight: compact ? 42 : 51, color: palette.ink, textAlign: 'center', marginTop: 6 }}>A story well read.</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 26, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: 10 }}>You finished {story.title} and answered {correct} of {story.questions.length} questions correctly.</Text>

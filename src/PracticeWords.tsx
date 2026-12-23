@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, Switch, View, useWindowDimensions } from 'react-native';
 import { Icon } from './Artwork';
 import { findRange } from './audio-plan';
+import { coachFor, coachLines } from './coach';
+import { CoachBubble } from './CoachBubble';
 import { lineFor, reasonText, toPractice, type PracticeWord } from './practice-words';
 import { normalize } from './reading-engine';
 import { recordedWord } from './spoken-library';
@@ -48,7 +50,7 @@ export function PracticeWordsScreen({ words, stories, rate, saveError, mark, clo
     </View>
     <ScrollView contentContainerStyle={{ padding: compact ? 16 : 30, paddingBottom: 40 }}>
       <View style={{ width: '100%', maxWidth: 760, alignSelf: 'center', gap: 14 }}>
-        <Body>These words are from your stories. Hear one, read its line out loud, then tell Sprout when you can read it.</Body>
+        <CoachBubble coach={coachFor.words} text={coachLines.words} voice={voice} rate={rate}/>
         {saveError && <Body>Progress may not save on this device.</Body>}
         {!!voice.error && <Text accessibilityLiveRegion="polite" style={styles.body}>{voice.error}</Text>}
         {list.map(item => {

@@ -1,6 +1,8 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AppState, View, ScrollView, Pressable, Platform } from 'react-native';
 import { Body, Button, C, F, Heading, IconButton, Label, Text, R } from './ui';
+import { coachFor } from './coach';
+import { CoachBubble } from './CoachBubble';
 import { useReadingVoice } from './useReadingVoice';
 import { paperLink } from './daily-reading';
 import { createWordClock } from './word-clock';
@@ -315,7 +317,6 @@ export function WordPath({
   }
   const index = ['model', 'build', 'spell', 'read'].indexOf(step);
   const directions = es ? esp[step] : instructions[step];
-  const hearInstructions = () => void voice.speak(directions, rate, es ? 'es-US' : 'en-US');
   return (
     <View style={{ flex: 1, backgroundColor: C.paper }}>
       <View
@@ -477,19 +478,16 @@ export function WordPath({
                 ))}
               </View>
               <View style={panel}>
-                <View style={{ ...row, justifyContent: 'space-between' }}>
-                  <Heading style={{ ...title, flex: 1 }}>
-                    {step === 'model'
-                      ? 'One box, one sound'
-                      : step === 'build'
-                        ? 'Build “' + word + '”'
-                        : step === 'spell'
-                          ? 'Now try a new word'
-                          : 'Find the clue'}
-                  </Heading>
-                  <IconButton name="volume" label="Hear directions" onPress={hearInstructions} />
-                </View>
-                <Body>{directions}</Body>
+                <Heading style={title}>
+                  {step === 'model'
+                    ? 'One box, one sound'
+                    : step === 'build'
+                      ? 'Build “' + word + '”'
+                      : step === 'spell'
+                        ? 'Now try a new word'
+                        : 'Find the clue'}
+                </Heading>
+                <CoachBubble coach={coachFor.path} text={directions} voice={voice} rate={rate} language={es ? 'es-US' : 'en-US'} />
                 {step === 'model' ? (
                   <>
                     <View style={{ ...panel, backgroundColor: C.forest, padding: 12 }}>

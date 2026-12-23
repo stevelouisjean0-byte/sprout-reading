@@ -164,7 +164,7 @@ export function TrioBadge({size=72,tint=C.sunTint}:{size?:number;tint?:string}) 
 }
 export function Empty({title,text,children}:{title:string;text:string;children?:React.ReactNode}) {
   return <View style={{alignItems:'center',paddingVertical:34,paddingHorizontal:24,gap:12,backgroundColor:C.white,borderRadius:R.xl,borderWidth:1,borderColor:C.line}}>
-    <BuddyBadge size={96} tint={C.mint}/>
+    <TrioBadge size={96}/>
     <Heading style={{fontSize:24,lineHeight:31,textAlign:'center',marginTop:4}}>{title}</Heading>
     <Body style={{maxWidth:430,textAlign:'center'}}>{text}</Body>{children}
   </View>;

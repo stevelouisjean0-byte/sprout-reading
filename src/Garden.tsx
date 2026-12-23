@@ -5,7 +5,8 @@ import { Body, Button, C, F, Heading, Label, R, Text, BuddyBadge } from './ui';
 import { checks, checkInResult, garden, skillReport } from './growth';
 import type { Level, PracticeResult, Story } from './types';
 
-export function HappyBuddy({ size = 76, still = false }: { size?: number; still?: boolean }) {
+/** A small hop. The plant lives in the garden; pass a coach or the trio for anything that speaks to the reader. */
+export function HappyBuddy({ size = 76, still = false, children }: { size?: number; still?: boolean; children?: React.ReactNode }) {
   const y = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (still) return;
@@ -33,7 +34,7 @@ export function HappyBuddy({ size = 76, still = false }: { size?: number; still?
   }, [still, y]);
   return (
     <Animated.View style={{ transform: [{ translateY: y }] }}>
-      <BuddyBadge size={size} />
+      {children ?? <BuddyBadge size={size} />}
     </Animated.View>
   );
 }
