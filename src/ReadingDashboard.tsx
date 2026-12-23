@@ -73,7 +73,7 @@ function MinutesChart({ bars, goal, unit }: { bars: Bar[]; goal: number; unit: R
     </View>
     <View style={s.readout}>
       <IconButton name="chevron-left" label={`Earlier ${unit}`} onPress={() => pick(Math.max(0, at - 1))} style={s.step}/>
-      <View accessibilityLiveRegion="polite" style={{ flex: 1, alignItems: 'center' }}><Text style={s.strong}>{bar.label}</Text><Text style={[s.small, { textAlign: 'center' }]}>{bar.stories ? `${readingTime(bar.seconds)} · ${bar.stories} ${bar.stories === 1 ? 'story' : 'stories'}` : 'No finished reading'}</Text></View>
+      <View accessibilityLiveRegion="polite" style={{ flex: 1, alignItems: 'center' }}><Text style={[s.strong, { textAlign: 'center' }]}>{bar.label}</Text><Text style={[s.small, { textAlign: 'center' }]}>{bar.stories ? `${readingTime(bar.seconds)} · ${bar.stories} ${bar.stories === 1 ? 'story' : 'stories'}` : 'No finished reading'}</Text></View>
       <IconButton name="chevron-right" label={`Later ${unit}`} onPress={() => pick(Math.min(bars.length - 1, at + 1))} style={s.step}/>
     </View>
   </View>;
