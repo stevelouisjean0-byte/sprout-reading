@@ -5,7 +5,8 @@ import { HappyBuddy } from './Garden';
 import { LetterPicture } from './LetterPicture';
 import { Icon } from './Artwork';
 import { C, F, R, Heading, Body, Button, IconButton, Label, styles, Text } from './ui';
-import { coachFor, gameLine } from './coach';
+import { clueLine, coachFor, gameLine } from './coach';
+import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { storyCatalog } from './catalog';
 import { useReadingVoice } from './useReadingVoice';
@@ -103,7 +104,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
   const pool = useMemo(() => lessons(game, storyCatalog, level), [game, level]);
   const [round, newRound] = useState(() => nextRound(pool, history, game));
   const [attempts, record] = useState<Attempt[]>([]);
-  const [selected, select] = useState('');
+  const [tries, setTries] = useState(noTries<string>);
   const [challenge, show] = useState(false);
   const [tapped, mark] = useState<number[]>([]);
   const count = tapped.length;
@@ -116,15 +117,18 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
   const g = games[game];
   const q = round[Math.min(i, round.length - 1)];
   const { item, answer, prompt, choices, harder } = q;
-  const answered = !!selected;
-  const correct = selected === answer;
+  // The card opens the way forward once its answer is found. A star is for finding it first.
+  const answered = tries.found;
+  const correct = tries.first === answer;
+  const help = helpFor(tries);
   const score = attempts.filter((x) => x.right).length;
   const counting = game === 'counting',
     alphabet = game === 'alphabet',
     sight = game === 'sight';
   const coach = coachFor[game];
   const intro = gameLine(game, item, prompt, 'learn');
-  const line = challenge ? gameLine(game, item, prompt, 'try', harder) : intro;
+  const line = help === 'clue' ? clueLine(game, item, harder) : help === 'show' ? { text: againLines.tap(answer), spoken: intro.spoken }
+    : challenge ? gameLine(game, item, prompt, 'try', harder) : intro;
   const directions=alphabet?(harder?'Busca la mayúscula.':'Busca la minúscula.'):counting?'Cuenta las estrellas.':sight?'¿Qué palabra falta?':harder?'¿Qué palabra significa esto?':'Elige el significado de la palabra.';
   const title = alphabet
     ? challenge
@@ -156,7 +160,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
   useEffect(() => {
     locked.current = false;
     scroll.current?.scrollTo({ y: 0, animated: false });
-  }, [i, challenge, done, answered]);
+  }, [i, challenge, done, answered, tries.missed.length]);
   function advance() {
     if (locked.current || !answered || done) return;
     locked.current = true;
@@ -164,7 +168,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
     record(updated);
     show(false);
     mark([]);
-    select('');
+    setTries(noTries<string>());
     if (updated.length === round.length) {
       finish(true);
       onComplete({
@@ -235,7 +239,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
           <View style={[styles.row, { gap: 6, height: 36, paddingHorizontal: 13, borderRadius: 18, backgroundColor: C.sunTint }]}>
             <Icon name="star" color={C.sunInk} fill={C.sunInk} size={17} />
             <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.display, fontWeight: '600', fontSize: 18, lineHeight: 23, color: C.sunInk }}>
-              {score + Number(!!selected && correct)}
+              {score + Number(answered && correct)}
             </Text>
           </View>
         </View>
@@ -297,9 +301,8 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                     {correct && <Icon name="star" color={C.sunDark} fill={C.sun} size={34} />}
                   </View>
                   <Heading style={{ color: g.ink }}>
-                    {correct ? 'You earned a star!' : 'Let’s try that together.'}
+                    {correct ? 'You earned a star!' : 'You found it!'}
                   </Heading>
-                  {!correct && <Text style={{ fontSize: 20, color: g.ink }}>The answer is {answer}</Text>}
                   <Text style={{ fontSize: 22, lineHeight: 32, color: g.ink }}>{explain}</Text>
                   <Button secondary label="Hear the answer" icon="volume" onPress={() => say(intro.spoken)} />
                 </View>
@@ -348,23 +351,29 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                   </View>
                   {challenge && (
                     <View style={{ gap: 10, flexDirection: alphabet || counting ? 'row' : 'column' }}>
-                      {choices.map((option) => (
+                      {choices.map((option) => {
+                        const tried = tries.missed.includes(option);
+                        const shown = help === 'show' && option === answer;
+                        return (
                         <Pressable
                           accessibilityRole="button"
-                          accessibilityLabel={option}
+                          accessibilityLabel={option + (tried ? ', ' + againLines.tried.toLowerCase() : shown ? ', tap this one' : '')}
+                          accessibilityState={{ disabled: tried }}
+                          disabled={tried}
                           key={option}
                           onPress={() => {
                             if (!answered && !locked.current) {
-                              locked.current = true;
                               voice.reset();
-                              select(option);
+                              // Counting starts over, so the next try is a fresh count.
+                              if (option !== answer) mark([]);
+                              setTries(tryAnswer(tries, option, answer));
                             }
                           }}
                           style={({ pressed }) => ({
-                            backgroundColor: pressed ? C.mint : C.white,
+                            backgroundColor: tried ? C.paper : pressed || shown ? C.mint : C.white,
                             borderWidth: 1.5,
-                            borderBottomWidth: 4,
-                            borderColor: C.lineDark,
+                            borderBottomWidth: tried ? 1.5 : 4,
+                            borderColor: shown ? C.green : C.lineDark,
                             padding: 13,
                             borderRadius: R.md,
                             transform: [{ translateY: pressed ? 2 : 0 }],
@@ -378,15 +387,19 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                               fontSize: alphabet || counting ? 30 : 20,
                               lineHeight: alphabet || counting ? 38 : 28,
                               fontFamily: F.display,
-                              color: C.greenDark,
+                              color: tried ? C.muted : C.greenDark,
                               textAlign: 'center',
                               fontWeight: '600',
                             }}
                           >
                             {option}
                           </Text>
+                          {tried && !alphabet && !counting && (
+                            <Text style={{ fontSize: 14, lineHeight: 20, fontWeight: '700', color: C.muted, textAlign: 'center' }}>{againLines.tried}</Text>
+                          )}
                         </Pressable>
-                      ))}
+                        );
+                      })}
                     </View>
                   )}
                 </>

@@ -11,6 +11,7 @@ import { STORY_NARRATION } from './story-audio';
 import { findRange, storyRange, type Clip } from './audio-plan';
 import { recordedWord } from './spoken-library';
 import { spokenQuestion } from './story-questions';
+import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import { HappyBuddy } from './Garden';
 import { holdStyle, KeptWord, useHold, type Kept } from './WordBank';
 import { Icon, StoryArt } from './Artwork';
@@ -67,7 +68,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const [lookBack, setLookBack] = useState(false);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [tries, setTries] = useState(noTries<number>);
   const [seconds, setSeconds] = useState(Math.max(0, Math.min(86400, initialSeconds)));
   const [active, setActive] = useState(() => Platform.OS === 'web' && typeof document !== 'undefined' ? !document.hidden : AppState.currentState !== 'background' && AppState.currentState !== 'inactive');
   const windowFocused = useRef(true);
@@ -159,7 +160,9 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const contentWidth = Math.min(width - gutter * 2, 1040);
   const artWidth = spread ? 340 : Math.min(contentWidth, 680);
   const artHeight = spread ? Math.round(artWidth * .66) : compact ? Math.min(short ? 104 : 155, Math.round(artWidth * .45)) : 215;
-  const stageProgress = mode === 'quiz' ? (questionIndex + (selected !== null ? 1 : 0)) / story.questions.length : progress;
+  const question = story.questions[questionIndex];
+  const help = helpFor(tries);
+  const stageProgress = mode === 'quiz' ? (questionIndex + Number(tries.found)) / story.questions.length : progress;
 
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   useEffect(() => { if (mode === 'reading') onBookmark(page, seconds, focusedIndex); }, [page, focusedIndex, Math.floor(seconds / 5), mode, suspended]);
@@ -241,18 +244,25 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
     const found = story.vocabulary.find(value => normalize(value.word) === word);
     onWord(found ?? { word: token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), definition: 'Listen to the word, then try saying it in the sentence.', hint: sentence }, story, !!found, sentence);
   });
+  const hearClue = () => play(recording && findRange(recording, question.evidence, cluePage));
+  const chooseAnswer = (choice: number) => {
+    const next = tryAnswer(tries, choice, question.correctIndex);
+    if (busy || next === tries) return;
+    setTries(next);
+    if (!next.found) { hearClue(); return; }
+    void voice.stop();
+    setLookBack(false);
+    setAnswers([...answers, next.first ?? choice]);
+  };
   const nextQuestion = () => {
-    if (selected === null) return;
+    if (!tries.found) return;
     return transition(() => {
-      const next = [...answers, selected]; setAnswers(next); setSelected(null); setLookBack(false);
-      if (questionIndex < story.questions.length - 1) setQuestionIndex(value => value + 1);
-      else {
-        setMode('result');
-        if (!saved.current) {
-          saved.current = true;
-          onFinish({ id: `lesson-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, readerId, storyId: story.id, completedAt: new Date().toISOString(), seconds,
-            correct: storyScore(story.questions, next), total: story.questions.length, answers: next, usedListening: usedListening.current });
-        }
+      if (questionIndex < story.questions.length - 1) { setTries(noTries<number>()); setLookBack(false); setQuestionIndex(value => value + 1); return; }
+      setMode('result');
+      if (!saved.current) {
+        saved.current = true;
+      onFinish({ id: `lesson-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, readerId, storyId: story.id, completedAt: new Date().toISOString(), seconds,
+        correct, total: story.questions.length, answers, usedListening: usedListening.current });
       }
     });
   };
@@ -352,7 +362,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
       </View>
     </View>
     {saveError && <Text accessibilityRole="alert" style={{ backgroundColor: palette.notice, color: palette.noticeInk, fontWeight: '700', padding: 10, textAlign: 'center' }}>Progress may not save. Ask a grown-up for help.</Text>}
-    <View accessibilityRole="progressbar" accessibilityLabel={mode === 'quiz' ? 'Story question progress' : 'Story page progress'} accessibilityValue={{ min: 0, max: 100, now: Math.round(stageProgress * 100), text: mode === 'reading' ? `Page ${page + 1} of ${story.paragraphs.length}` + (focus ? `, sentence ${focusedIndex + 1} of ${sentences.length}` : '') : mode === 'quiz' ? `${questionIndex + (selected !== null ? 1 : 0)} of ${story.questions.length} questions answered` : 'Story complete' }} style={{ height: 6, backgroundColor: palette.line }}>
+    <View accessibilityRole="progressbar" accessibilityLabel={mode === 'quiz' ? 'Story question progress' : 'Story page progress'} accessibilityValue={{ min: 0, max: 100, now: Math.round(stageProgress * 100), text: mode === 'reading' ? `Page ${page + 1} of ${story.paragraphs.length}` + (focus ? `, sentence ${focusedIndex + 1} of ${sentences.length}` : '') : mode === 'quiz' ? `${questionIndex + Number(tries.found)} of ${story.questions.length} questions answered` : 'Story complete' }} style={{ height: 6, backgroundColor: palette.line }}>
       <View style={{ height: 6, width: `${stageProgress * 100}%`, backgroundColor: palette.accent, borderTopRightRadius: 3, borderBottomRightRadius: 3 }}/>
     </View>
 
@@ -416,11 +426,21 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
         {mode === 'quiz' && <View style={{ width: '100%', maxWidth: 720, alignSelf: 'center' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 17 }}>
             <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>LET’S THINK ABOUT IT</Text>
-            {recording && <ReaderControl icon={voice.speaking ? "pause" : "volume"} accessibilityLabel={voice.speaking ? 'Stop audio' : 'Hear this question and choices'} palette={palette} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(spokenQuestion(story.questions[questionIndex]), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>}
+            {recording && <ReaderControl icon={voice.speaking ? "pause" : "volume"} accessibilityLabel={voice.speaking ? 'Stop audio' : 'Hear this question and choices'} palette={palette} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(spokenQuestion(question), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>}
           </View>
-          <Text accessibilityRole="header" style={{ fontFamily, fontSize: compact ? Math.max(24, quizSize) : 32, lineHeight: compact ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{story.questions[questionIndex].question}</Text>
+          <Text accessibilityRole="header" style={{ fontFamily, fontSize: compact ? Math.max(24, quizSize) : 32, lineHeight: compact ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{question.question}</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, marginTop: 8, marginBottom: 16 }}>Choose the answer that fits the story.</Text>
-          {cluePage>=0&&selected===null&&<View style={{gap:12,marginBottom:15}}>
+          {(help === 'clue' || help === 'show') && <View key={help} accessibilityLiveRegion="polite"
+            onLayout={event => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 12), animated: false })}
+            style={{ marginBottom: 15, gap: 10, padding: 16, borderRadius: R.lg, backgroundColor: palette.soft }}>
+            <Text style={{ fontFamily: F.display, fontSize: 23, lineHeight: 30, color: palette.ink }}>{againLines[help]}</Text>
+            {help === 'show' && <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{againLines.tap(question.options[question.correctIndex])}</Text>}
+            <View style={{ borderLeftWidth: 4, borderColor: palette.accent, borderRadius: 2, paddingLeft: 16, gap: 4 }}>
+              <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{question.evidence}”</Text>
+              {recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} disabled={busy} onPress={() => hearClue()} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
+            </View>
+          </View>}
+          {cluePage>=0&&!tries.found&&<View style={{gap:12,marginBottom:15}}>
             <ReaderControl label={lookBack?'Hide story page':'Look back in the story'} small icon="book" palette={palette} variant="secondary" onPress={()=>{void voice.stop();setLookBack(!lookBack)}}/>
             {lookBack&&<View style={{backgroundColor:palette.soft,padding:16,borderRadius:R.md,gap:10}}>
               <Text style={{color:palette.accent,fontFamily:F.display,fontSize:17}}>Page {cluePage+1} · Which words are your clue?</Text>
@@ -429,30 +449,32 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             </View>}
           </View>}
           <View style={{ gap: 10 }}>
-            {story.questions[questionIndex].options.map((option, i) => {
-              const correctChoice = story.questions[questionIndex].correctIndex === i;
-              const chosen = selected === i;
-              return <Pressable key={i} accessibilityRole="radio" accessibilityLabel={option + (selected !== null && correctChoice ? ", correct answer" : chosen ? ", your answer" : "")} accessibilityState={{ checked: chosen, disabled: selected !== null || busy }} disabled={selected !== null || busy} onPress={() => setSelected(i)}
-                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 64, paddingHorizontal: compact ? 14 : 20, paddingVertical: 12, borderRadius: 18, borderWidth: 2, borderBottomWidth: selected === null ? 4 : 2, borderColor: selected !== null && correctChoice ? palette.accent : chosen ? C.sunDark : palette.line, backgroundColor: selected !== null && correctChoice ? palette.soft : pressed ? palette.soft : palette.surface, transform: [{ translateY: pressed ? 2 : 0 }] })}>
-                <View style={{ height: 36, width: 36, borderRadius: 18, backgroundColor: selected !== null && correctChoice ? palette.accent : palette.soft, alignItems: 'center', justifyContent: 'center' }}>
-                  {selected !== null && correctChoice ? <Icon name="check" size={18} color={palette.surface} weight={3}/> : <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 16, lineHeight: 21, color: palette.accent }}>{String.fromCharCode(65 + i)}</Text>}
+            {question.options.map((option, i) => {
+              const right = question.correctIndex === i, tried = tries.missed.includes(i);
+              // The answer stands out once it is found, or once a second try has shown it.
+              const shown = right && (tries.found || help === 'show');
+              const note = right && tries.found ? 'You found it' : shown ? 'Tap this one' : tried ? againLines.tried : '';
+              const off = tries.found || tried || busy;
+              return <Pressable key={i} accessibilityRole="radio" accessibilityLabel={option + (note && ', ' + note.toLowerCase())} aria-checked={right && tries.found} accessibilityState={{ checked: right && tries.found, disabled: off }} disabled={off} onPress={() => chooseAnswer(i)}
+                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 64, paddingHorizontal: compact ? 14 : 20, paddingVertical: 12, borderRadius: 18, borderWidth: 2, borderBottomWidth: off ? 2 : 4, borderColor: shown ? palette.accent : palette.line, backgroundColor: shown || pressed ? palette.soft : tried ? palette.canvas : palette.surface, transform: [{ translateY: pressed ? 2 : 0 }] })}>
+                <View style={{ height: 36, width: 36, borderRadius: 18, backgroundColor: right && tries.found ? palette.accent : palette.soft, alignItems: 'center', justifyContent: 'center' }}>
+                  {right && tries.found ? <Icon name="check" size={18} color={palette.surface} weight={3}/> : <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 16, lineHeight: 21, color: tried ? palette.muted : palette.accent }}>{String.fromCharCode(65 + i)}</Text>}
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{option}</Text>
-                  {selected !== null && (chosen || correctChoice) && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '800', color: correctChoice ? palette.accent : palette.muted }}>{correctChoice ? 'Correct answer' : 'Your answer'}</Text>}
+                  <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: tried ? palette.muted : palette.ink }}>{option}</Text>
+                  {!!note && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '800', color: shown ? palette.accent : palette.muted }}>{note}</Text>}
                 </View>
               </Pressable>;
             })}
           </View>
-          {selected !== null && <View accessibilityLiveRegion="polite"
+          {tries.found && <View accessibilityLiveRegion="polite"
             onLayout={event => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 12), animated: false })}
             style={{ marginTop: 18, gap: 12, padding: 18, borderRadius: R.lg, backgroundColor: palette.soft }}>
-            <Text style={{ fontFamily: F.display, fontSize: 25, lineHeight: 33, color: palette.ink }}>{selected === story.questions[questionIndex].correctIndex ? 'You found it.' : 'Let’s look back together.'}</Text>
-            {selected !== story.questions[questionIndex].correctIndex && <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>The answer is {story.questions[questionIndex].options[story.questions[questionIndex].correctIndex]}</Text>}
-            <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{story.questions[questionIndex].explanation}</Text>
+            <Text style={{ fontFamily: F.display, fontSize: 25, lineHeight: 33, color: palette.ink }}>You found it.</Text>
+            <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{question.explanation}</Text>
             <View style={{ borderLeftWidth: 4, borderColor: palette.accent, borderRadius: 2, paddingLeft: 18, marginTop: 3, gap: 6 }}>
-              <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{story.questions[questionIndex].evidence}”</Text>
-              {recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} onPress={() => play(recording && findRange(recording, story.questions[questionIndex].evidence, cluePage))} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
+              <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{question.evidence}”</Text>
+              {recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} disabled={busy} onPress={() => hearClue()} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
             </View>
           </View>}
         </View>}
@@ -461,11 +483,11 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
           <TrioBadge size={150} tint={palette.soft}/>
           <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent, marginTop: 18 }}>{quiet || daily ? 'STORY COMPLETE' : 'ONE STEP FOR YOUR GARDEN'}</Text>
           <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: compact ? 34 : 42, lineHeight: compact ? 42 : 51, color: palette.ink, textAlign: 'center', marginTop: 6 }}>A story well read.</Text>
-          <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 26, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: 10 }}>You finished {story.title} and answered {correct} of {story.questions.length} questions correctly.</Text>
+          <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 26, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: 10 }}>You finished {story.title} and found every answer.</Text>
           {star && <View style={{ marginTop: 22 }}>{star}</View>}
           <View style={{ flexDirection: 'row', width: '100%', maxWidth: 440, gap: 12, marginTop: 24 }}>
             <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>1</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story finished</Text></View>
-            <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>{correct}/{story.questions.length}</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story questions</Text></View>
+            <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>{correct}/{story.questions.length}</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink, textAlign: 'center' }}>Right on the first try</Text></View>
           </View>
           <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, textAlign: 'center', color: palette.muted, marginTop: 20 }}>A little practice is something to be proud of.</Text>
           {!daily && story.vocabulary.length > 0 && <View style={{ width: '100%', marginTop: 32, gap: 10 }}>
@@ -504,8 +526,8 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             </View>
           </View>)}
         {mode === 'quiz' && <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 18, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
-          <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{selected === null ? 'Choose one answer.' : selected === story.questions[questionIndex].correctIndex ? 'That’s right!' : 'Read the clue.'}</Text>
-          <ReaderControl label={questionIndex === story.questions.length - 1 ? 'Finish my story' : 'Next question'} variant="primary" palette={palette} onPress={() => void nextQuestion()} disabled={selected === null || busy} style={{ flexShrink: 1, maxWidth: compact ? 180 : 240, paddingHorizontal: 12 }}/>
+          <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{{ ask: 'Choose one answer.', clue: 'Try again with the clue.', show: 'Tap the answer to keep going.', found: 'That’s right!' }[help]}</Text>
+          <ReaderControl label={questionIndex === story.questions.length - 1 ? 'Finish my story' : 'Next question'} variant="primary" palette={palette} onPress={() => void nextQuestion()} disabled={!tries.found || busy} style={{ flexShrink: 1, maxWidth: compact ? 180 : 240, paddingHorizontal: 12 }}/>
         </View>}
         {mode === 'result' && <ReaderControl label={daily ? 'Go to paper' : 'Close story'} icon="leaf" variant="primary" palette={palette} disabled={busy}
           onPress={() => daily ? void transition(daily.onPaper) : void exit()} style={{ alignSelf: 'center', width: '100%', maxWidth: 440 }}/>}
