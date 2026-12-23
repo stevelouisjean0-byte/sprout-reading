@@ -5,7 +5,7 @@ import { Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Switch, Text
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { GroupsLink, GroupsToday } from './GroupsToday';
 import type { AppData, Level, ReadingComfort, Story } from './types';
-import { Button, C, Chip, F, R, Heading, IconButton, Text } from './ui';
+import { Button, C, Chip, F, R, Heading, Text } from './ui';
 import { readerFontFamily, readerPalette } from './ReadingComfortSheet';
 import {CheckIn,SkillReport} from './Garden';
 import {topics} from './growth';
@@ -18,8 +18,11 @@ import type { OfflineBooks } from './useOfflineBooks';
 import { PracticeWordsReport, ReadWithMeSetting } from './PracticeWords';
 import { removeWord } from './practice-words';
 import { localDateKey } from './reading-engine';
+import { SWITCH_MINUTES } from './grown-up-session';
+import { ParentGate } from './ParentGate';
+import { ViewSwitch } from './ViewSwitch';
 
-type Props = { offline: OfflineBooks; data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
+type Props = { askPin: boolean; toReader: () => void; edge: number; offline: OfflineBooks; data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
 const activityNames: Record<string, string> = { ...topics, path:'Word lessons', phonics: 'Word families', sentences: 'Sentence studio', vocabulary: 'Word detective', alphabet:'ABCs', counting:'Counting', sight:'Sight words', builder:'Vocabulary builder' };
 const cleanName = (value: string) => value.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').slice(0, 30);
 const duration = (seconds: number) => {
@@ -69,7 +72,7 @@ export function createProgressCsv(data: AppData, stories: Story[]): string {
 function SummaryStat({ value, label }: { value: string | number; label: string }) {
   return <View style={s.summaryStat}><Text style={s.summaryValue}>{value}</Text><Text style={s.summaryLabel}>{label}</Text></View>;
 }
-export function ParentPanel({ offline, data, setData, close, reset, saveError, stories, onAddStory }: Props) {
+export function ParentPanel({ askPin, toReader, edge, offline, data, setData, close, reset, saveError, stories, onAddStory }: Props) {
   const { width } = useWindowDimensions();
   const reader = data.readers.find((item) => item.id === data.activeReaderId) ?? data.readers[0];
   const [name, setName] = useState(reader.name);
@@ -77,6 +80,8 @@ export function ParentPanel({ offline, data, setData, close, reset, saveError, s
   const [saved, setSaved] = useState(false);
   const [groups, setGroups] = useState<'closed' | 'open' | 'returned'>('closed');
   const [confirmClear, setConfirmClear] = useState(false);
+  const [checkPin, setCheckPin] = useState(false);
+  const erase = () => { reset(); close(); };
   const [exportError, setExportError] = useState('');
   const [exporting, setExporting] = useState(false);
   const exportBusy = useRef(false);
@@ -146,11 +151,14 @@ export function ParentPanel({ offline, data, setData, close, reset, saveError, s
     <View style={s.backdrop}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close parent area" onPress={close} style={StyleSheet.absoluteFill} />
       <SafeAreaView edges={['top', 'bottom']} style={[s.sheet, { width: width > 650 ? 600 : '100%' }]} accessibilityViewIsModal>
-        <View style={s.header}>
-          <View style={{ flex: 1, gap: 7 }}><Text style={s.overline}>Parent area</Text><Text style={s.title}>Family settings</Text></View>
-          <IconButton name="close" label="Close parent area" onPress={close} style={s.close} />
+        <View style={[s.header, { paddingRight: edge }]}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Lock parent area" onPress={close} style={({ pressed }) => [s.lock, { opacity: pressed ? 0.7 : 1 }]}>
+            <Icon name="lock" size={17} color={C.greenDark} weight={2.4} /><Text maxFontSizeMultiplier={1.4} style={s.lockLabel}>Lock</Text>
+          </Pressable>
+          <ViewSwitch grownUp name={reader.name} onSwitch={toReader}/>
         </View>
         <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
+          <View style={{ gap: 6 }}><Heading style={s.title}>Family settings</Heading><Text style={s.caption}>Switch views without the PIN for {SWITCH_MINUTES} minutes, or lock this area when you are done.</Text></View>
           {saveError && <View style={s.notice}><Text accessibilityLiveRegion="polite" style={s.noticeText}>{saveError}</Text></View>}
           {data.readers.length > 1 && <GroupsLink open={() => setGroups('open')} returning={groups === 'returned'}/>}
 
@@ -280,22 +288,23 @@ export function ParentPanel({ offline, data, setData, close, reset, saveError, s
               {exportError !== '' && <Text accessibilityLiveRegion="polite" style={s.noticeText}>{exportError}</Text>}
             </View>
             <View style={s.resetArea}>
-              {!confirmClear ? <Button quiet label="Reset this device" icon="trash" onPress={() => setConfirmClear(true)} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }} /> : <View style={s.notice}><Text style={s.resetTitle}>Delete all local reading data?</Text><Text style={s.noticeText}>This removes every reader profile, completed lesson, skill practice result, saved word, favorite, bookmark, reading setting, story you added, downloaded story, and the grown-up PIN from this device. This cannot be undone.</Text><Button label="Delete data and reset this device" onPress={() => { reset(); close(); }} style={s.actionButton} /><Button quiet label="Keep everything" onPress={() => setConfirmClear(false)} /></View>}
+              {!confirmClear ? <Button quiet label="Reset this device" icon="trash" onPress={() => setConfirmClear(true)} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }} /> : <View style={s.notice}><Text style={s.resetTitle}>Delete all local reading data?</Text><Text style={s.noticeText}>This removes every reader profile, completed lesson, skill practice result, saved word, favorite, bookmark, reading setting, story you added, downloaded story, and the grown-up PIN from this device. This cannot be undone.</Text><Button label="Delete data and reset this device" onPress={() => askPin && data.parentLock ? setCheckPin(true) : erase()} style={s.actionButton} /><Button quiet label="Keep everything" onPress={() => setConfirmClear(false)} /></View>}
             </View>
           </View>
           <Text style={s.footer}>Sprout Reading · Version 0.2{Platform.OS === 'web' ? ' · Browser preview' : ''}</Text>
         </ScrollView>
       </SafeAreaView>
+      {checkPin && <ParentGate lock={data.parentLock} confirm={{ description: 'Enter it once more to delete all reading data from this device.', label: 'Delete all data', cancel: 'Keep everything' }} onCancel={() => setCheckPin(false)} onUnlock={erase}/>}
     </View>
   </Modal>;
 }
 const s = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(11,30,24,.38)', justifyContent: 'flex-end', alignItems: 'flex-end' },
   sheet: { height: '100%', backgroundColor: C.white },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 24, paddingTop: 20, paddingBottom: 18, borderBottomWidth: 1, borderColor: C.line },
-  overline: { fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '800', color: C.green },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingLeft: 16, paddingVertical: 9, borderBottomWidth: 1, borderColor: C.line },
+  lock: { flexDirection: 'row', alignItems: 'center', gap: 7, minHeight: 46, paddingHorizontal: 12, borderRadius: R.pill, backgroundColor: C.sand },
+  lockLabel: { fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '800', color: C.greenDark },
   title: { fontFamily: F.display, fontSize: 30, lineHeight: 37, fontWeight: '400', color: C.ink },
-  close: { width: 44, height: 44, borderWidth: 0, borderRadius: 22, backgroundColor: C.sand },
   content: { paddingHorizontal: 26, paddingTop: 28, paddingBottom: 36, gap: 30 },
   firstSection: { gap: 21 },
   section: { paddingTop: 29, borderTopWidth: 1, borderColor: C.line, gap: 21 },

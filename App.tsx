@@ -30,6 +30,9 @@ import {CustomStoryEditor} from './src/CustomStoryEditor';
 import {OfflineBadge,OfflineNotice} from './src/OfflineBooks';
 import {useOfflineBooks} from './src/useOfflineBooks';
 import {recommendBook} from './src/recommend';
+import {canSwitch} from './src/grown-up-session';
+import {useGrownUpSession} from './src/useGrownUpSession';
+import {ViewSwitch} from './src/ViewSwitch';
 import {emptyShelf,shelfStories,shelves,type Shelf} from './src/shelves';
 import {buildLearningPlan,getWeeklySummary} from './src/learning-plan';
 import {practiceActivities,type PracticeActivity,type PracticeResult as ActivityResult} from './src/phonics-content';
@@ -48,7 +51,7 @@ function lastSevenDays(){return Array.from({length:7},(_,i)=>{const d=new Date()
 function titleFor(tab:Tab){return tab==='words'?'Saved words':tabs.find(t=>t.id===tab)?.label??'Today';}
 
 function AppContent({fontsSettled}:{fontsSettled:boolean}){
-  const {width}=useWindowDimensions();
+  const {width,fontScale}=useWindowDimensions();
   const desktop=width>=1100;const compact=width<600;
   const {data,setData,ready,saveError,resetData}=useAppData();
   const [welcomed,setWelcomed]=useState(false);
@@ -58,7 +61,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   // Leaving a story after a device reset must not bring any of its words back.
   const wiped=useRef(false);
   useEffect(()=>{wiped.current=false;},[data]);
-  const [parentOpen,setParentOpen]=useState(false);
+  const {session:grownUp,send:sendGrownUp}=useGrownUpSession();
   const [parentGate,setParentGate]=useState<'settings'|'listening'|null>(null);
   const [customEditorOpen,setCustomEditorOpen]=useState(false);
   const [initialActivity,setInitialActivity]=useState<PracticeActivity|undefined>();
@@ -99,6 +102,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const routineStory=stories.find(s=>s.id===daily.run.storyId)??continueStory;
   const dailyWord=daily.screen==='word';
   const dailyStory=daily.screen==='story';
+  const parentOpen=grownUp.state==='inside'&&!customEditorOpen;
   const covered=parentOpen||parentGate!==null||customEditorOpen||wordModal!==null;
   const hasBookmark=!!bookmark&&continueStory.id===bookmark.storyId;
   const days=lastSevenDays();const today=localDateKey();
@@ -149,7 +153,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const pageStories=visibleStories.slice(safePage*12,safePage*12+12);
   useEffect(()=>setLibraryPage(0),[filter,search,genre,region,shelf,shortOnly,reader.id]);
   const navigate=(id:Tab)=>{if(id==='library'&&tab!=='library'&&reader.groupShelf)setFilter(reader.level);setWorkshop(undefined);setInitialActivity(undefined);setPracticeActive(false);setTab(id);};
-  const openParent=()=>setParentGate('settings');
+  const openParent=()=>{if(canSwitch(grownUp,Date.now()))sendGrownUp('to-grown-up');else{sendGrownUp('lock');setParentGate('settings');}};
   const openWorkshop=(topic:Topic)=>{setInitialActivity(undefined);setWorkshop(topic);setPracticeActive(true);setTab('practice')};
   const openPractice=(activity?:PracticeActivity)=>{setWorkshop(undefined);setInitialActivity(activity);setPracticeActive(!!activity);setTab('practice');};
   const updateComfort=(patch:ReadingComfort)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,comfort:{...r.comfort,...patch}}:r)}));
@@ -162,13 +166,12 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
 
   const suggested=practiceActivities.find(a=>a.id===plan.practiceActivity);
   const goalFraction=todaySeconds/(reader.goal*60);
-  const initial=Array.from(reader.name.trim())[0]?.toUpperCase()??'R';
   const pageTitle={fontSize:compact?32:44,lineHeight:compact?39:52} as const;
   const collectionTints=[{bg:C.mint,ink:C.greenDark},{bg:C.sunTint,ink:C.sunInk},{bg:C.skyTint,ink:C.skyInk}];
 
-  const wordmark=(size:number)=><View style={[styles.row,{gap:9}]}>
+  const wordmark=(size:number,mark=false)=><View style={[styles.row,{gap:9}]}>
     <SproutLogo size={size}/>
-    <Text style={{fontFamily:F.display,fontWeight:'600',fontSize:size*.9,lineHeight:size*1.12,color:C.greenDark}}>sprout</Text>
+    {!mark&&<Text style={{fontFamily:F.display,fontWeight:'600',fontSize:size*.9,lineHeight:size*1.12,color:C.greenDark}}>sprout</Text>}
   </View>;
 
   const nav=(bottom=false)=><View style={bottom
@@ -259,12 +262,8 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       <View style={{flex:1,minWidth:0}}>
         {!immersive&&<View style={[styles.between,{minHeight:desktop?76:64,paddingHorizontal:horizontalPadding,gap:16,backgroundColor:C.paper}]}>
           {desktop?<View style={[styles.row,{gap:9}]}><Text style={{fontFamily:F.ui,fontSize:14,color:C.muted}}>Your reading room</Text><Icon name="chevron-right" size={13} color={C.lineDark} weight={2.6}/><Text style={{fontFamily:F.ui,fontSize:14,color:C.ink,fontWeight:'800'}}>{titleFor(tab)}</Text></View>
-            :wordmark(32)}
-          <Pressable accessibilityRole="button" accessibilityLabel={'Open grown-up area for '+reader.name} onPress={openParent}
-            style={({pressed})=>({flexDirection:'row',flexShrink:1,minWidth:0,gap:9,alignItems:'center',minHeight:46,paddingVertical:5,paddingLeft:6,paddingRight:12,borderRadius:R.pill,backgroundColor:C.white,borderWidth:1.5,borderColor:C.line,opacity:pressed?.7:1})}>
-            <View style={{width:32,height:32,borderRadius:16,alignItems:'center',justifyContent:'center',backgroundColor:C.green}}><Text style={{fontFamily:F.display,fontWeight:'600',fontSize:17,lineHeight:22,color:C.white}}>{initial}</Text></View>
-            <Text numberOfLines={1} style={{fontFamily:F.ui,fontSize:15,fontWeight:'700',color:C.ink,maxWidth:100,flexShrink:1,minWidth:0}}>{reader.name}</Text><Icon name="chevron-down" size={14} color={C.muted} weight={2.6}/>
-          </Pressable>
+            :wordmark(32,width<370||fontScale>1.15)}
+          <ViewSwitch name={reader.name} open={grownUp.state==='open'} onSwitch={openParent}/>
         </View>}
         {tab==='practice'?<PracticeScreen pathCard={<View style={{gap:12}}><PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/><PracticeWordsCard words={reader.practiceWords} open={()=>setWordsReader(reader.id)}/></View>} initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
         :<ScrollView key={tab+':'+reader.id+':'+(tab==='library'?safePage:0)} contentContainerStyle={{paddingHorizontal:horizontalPadding,paddingTop:compact?6:14,paddingBottom:40}} keyboardShouldPersistTaps="handled">
@@ -434,9 +433,9 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
         {!desktop&&!immersive&&nav(true)}
       </View>
     </View>}
-    {parentOpen&&<ParentPanel offline={offline} data={data} setData={setData} close={()=>setParentOpen(false)} reset={()=>{void offline.removeAll();wiped.current=true;daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>{setParentOpen(false);setCustomEditorOpen(true);}}/>}
-    {parentGate&&<ParentGate explainListening={parentGate==='listening'} lock={data.parentLock} onCancel={()=>setParentGate(null)} onUnlock={()=>{setParentGate(null);setParentOpen(true);}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);setParentOpen(true);}}/>}
-    {customEditorOpen&&<CustomStoryEditor onClose={()=>{setCustomEditorOpen(false);setParentOpen(true);}} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
+    {parentOpen&&<ParentPanel edge={horizontalPadding} askPin={!grownUp.pin} toReader={()=>sendGrownUp('to-reader')} offline={offline} data={data} setData={setData} close={()=>sendGrownUp('lock')} reset={()=>{void offline.removeAll();wiped.current=true;daily.reset();setStoryId(null);setWordModal(null);resetData();}} saveError={saveError} stories={stories} onAddStory={()=>setCustomEditorOpen(true)}/>}
+    {parentGate&&<ParentGate explainListening={parentGate==='listening'} open={canSwitch(grownUp,Date.now())} lock={data.parentLock} onCancel={()=>setParentGate(null)} onSwitch={()=>{setParentGate(null);openParent();}} onUnlock={()=>{setParentGate(null);sendGrownUp('pin');}} onSetup={lock=>{setData(d=>({...d,parentLock:lock}));setParentGate(null);sendGrownUp('pin');}}/>}
+    {customEditorOpen&&<CustomStoryEditor onClose={()=>setCustomEditorOpen(false)} onSave={newStory=>{setData(d=>({...d,customStories:[...(d.customStories??[]),newStory].slice(-100)}));setStoryId(null);setStoryReaderId(null);resetLibrary(true);setTab('library');}}/>}
     {wordModal&&<WordSheet storyId={wordModal.story.id} word={wordModal.word} settings={settings} saveError={!!saveError} curated={wordModal.curated} saved={savedWords.some(w=>normalize(w.word)===normalize(wordModal.word.word))} rate={settings.speechRate} onSave={saveWord} onClose={()=>setWordModal(null)}/>}
   </>;
 }
