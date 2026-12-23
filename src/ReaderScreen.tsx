@@ -357,7 +357,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: compact ? 4 : 10, maxWidth: 1100, width: '100%', alignSelf: 'center', paddingVertical: compact ? 7 : 10 }}>
         <ReaderControl icon="chevron-left" accessibilityLabel={mode === 'result' ? 'Close results' : saveError ? 'Close story' : 'Save my place and close'} disabled={busy} palette={palette} onPress={() => void exit()} style={{ width: 44, minHeight: 44, paddingHorizontal: 0, borderRadius: 22, backgroundColor: palette.soft }}/>
         <View style={{ flex: 1, paddingHorizontal: 8, gap: 1 }}>
-          <Text numberOfLines={1} style={{ fontFamily: F.display, fontSize: 18, lineHeight: 24, color: palette.ink }}>{story.title}</Text>
+          <Text maxFontSizeMultiplier={1.5} style={{ fontFamily: F.display, fontSize: compact ? 17 : 18, lineHeight: compact ? 21 : 24, color: palette.ink }}>{story.title}</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 18, fontWeight: '700', color: palette.muted }}>{mode === 'reading' ? `${daily ? 'Story · ' : ''}Page ${page + 1} of ${story.paragraphs.length}` : mode === 'quiz' ? `Story question ${questionIndex + 1} of ${story.questions.length}` : 'Story complete'}</Text>
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel="Make reading comfortable" accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { setComfortOpen(true); void voice.stop(); }} style={({ pressed }) => ({ width: 52, minHeight: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.soft, opacity: busy ? .35 : pressed ? .65 : 1 })}>

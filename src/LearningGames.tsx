@@ -4,7 +4,7 @@ import { soundTip, games, lessons, nextRound, progress, gap, type Game, type Att
 import { HappyBuddy } from './Garden';
 import { LetterPicture } from './LetterPicture';
 import { Icon } from './Artwork';
-import { C, F, R, Heading, Body, Button, IconButton, Label, styles, Text } from './ui';
+import { C, F, R, Heading, Body, Button, IconButton, Label, styles, Text, wholeWords } from './ui';
 import { clueLine, coachFor, gameLine } from './coach';
 import { againLines, helpFor, noTries, tryAnswer } from './tries';
 import { CoachBubble, CoachFace } from './CoachBubble';
@@ -325,6 +325,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                     {(!challenge || !counting) && (
                       <Text
                         accessibilityRole="header"
+                        maxFontSizeMultiplier={wholeWords(title, Math.min(width, 640) - (compact ? 74 : 112), textSize)}
                         style={{
                           fontFamily: F.display,
                           fontWeight: '600',
