@@ -22,7 +22,7 @@ type Props = {
   daily?: { onTick: () => void; timeUp: () => boolean; onPaper: () => void };
   story: Story; readerId: string; settings: Settings; saveError: boolean; initialPage: number; initialSentence?: number; initialSeconds: number; paused: boolean;
   onExit: () => void; onBookmark: (page: number, seconds: number, sentence: number) => void; onFinish: (session: Session) => void;
-  onWord: (word: Vocabulary, story: Story, curated: boolean) => void; onParent: () => void; onAskToListen: () => void;
+  onWord: (word: Vocabulary, story: Story, curated: boolean) => void; onParent: () => void; onAskToListen: () => void; star?: React.ReactNode;
   onComfortChange: (patch: ReadingComfort) => void;
   /** Read With Me is on for this reader. onPracticeWords receives printed words from one page. */
   withMe?: boolean; onPracticeWords: (page: number, words: { word: string; why: Why }[]) => void;
@@ -53,7 +53,7 @@ function ReaderControl({ label, accessibilityLabel, icon, trailingIcon, onPress,
 /** Each reader comes back to the turn they chose last, until the app closes. */
 const lastTurn = new Map<string, Turn>();
 
-export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onParent, onAskToListen, onComfortChange, withMe = false, onPracticeWords }: Props) {
+export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onParent, onAskToListen, onComfortChange, withMe = false, onPracticeWords, star }: Props) {
   const { width, height, fontScale } = useWindowDimensions();
   const palette = readerPalette(settings.theme);
   const fontFamily = readerFontFamily(settings.font);
@@ -443,11 +443,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
           <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent, marginTop: 18 }}>{quiet || daily ? 'STORY COMPLETE' : 'ONE STEP FOR YOUR GARDEN'}</Text>
           <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: compact ? 34 : 42, lineHeight: compact ? 42 : 51, color: palette.ink, textAlign: 'center', marginTop: 6 }}>A story well read.</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 26, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: 10 }}>You finished {story.title} and answered {correct} of {story.questions.length} questions correctly.</Text>
-          <View accessible accessibilityLabel={`${correct} of ${story.questions.length} stars`} style={{ flexDirection: 'row', gap: 10, marginTop: 22 }}>
-            {story.questions.map((_, i) => <View key={i} style={{ width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: i < correct ? C.sun : palette.soft, borderBottomWidth: i < correct ? 4 : 0, borderBottomColor: C.sunDark }}>
-              <Icon name="star" size={26} color={i < correct ? C.sunInk : palette.muted} fill={i < correct ? C.sunInk : 'none'}/>
-            </View>)}
-          </View>
+          {star && <View style={{ marginTop: 22 }}>{star}</View>}
           <View style={{ flexDirection: 'row', width: '100%', maxWidth: 440, gap: 12, marginTop: 24 }}>
             <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>1</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story finished</Text></View>
             <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>{correct}/{story.questions.length}</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story questions</Text></View>

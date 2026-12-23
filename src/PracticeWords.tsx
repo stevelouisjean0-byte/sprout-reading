@@ -72,7 +72,8 @@ export function PracticeWordsScreen({ words, stories, rate, saveError, mark, clo
               <Button small secondary={!!item.known} icon={item.known ? 'refresh' : 'check'} label={item.known ? 'Keep practicing' : 'I can read it'}
                 accessibilityLabel={(item.known ? 'Keep practicing: ' : 'I can read it: ') + item.word} onPress={() => mark(item.word, !item.known)}/>
             </View>
-            {item.known && <Text accessibilityLiveRegion="polite" style={{ fontWeight: '800', fontSize: 16, color: C.green }}>You worked on that one.</Text>}
+            {item.known && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Icon name="star" size={20} color={C.sunDark} fill={C.sun}/>
+              <Text accessibilityLiveRegion="polite" style={{ flexShrink: 1, fontWeight: '800', fontSize: 16, color: C.green }}>You worked on that one. It earned a star.</Text></View>}
           </View>;
         })}
         {!list.length && <Body>No words are waiting. Read a story and come back any time.</Body>}

@@ -31,6 +31,8 @@ import {OfflineBadge,OfflineNotice} from './src/OfflineBooks';
 import {useOfflineBooks} from './src/useOfflineBooks';
 import {recommendBook} from './src/recommend';
 import {canSwitch} from './src/grown-up-session';
+import {collectStars} from './src/stars';
+import {StarBalance,StarCard,StarEarned} from './src/StarCards';
 import {useGrownUpSession} from './src/useGrownUpSession';
 import {ViewSwitch} from './src/ViewSwitch';
 import {emptyShelf,shelfStories,shelves,type Shelf} from './src/shelves';
@@ -61,6 +63,8 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   // Leaving a story after a device reset must not bring any of its words back.
   const wiped=useRef(false);
   useEffect(()=>{wiped.current=false;},[data]);
+  // Every kind of star comes from the saved records, so one place keeps the balance for all readers.
+  useEffect(()=>{if(ready)setData(collectStars);},[data,ready,setData]);
   const {session:grownUp,send:sendGrownUp}=useGrownUpSession();
   const [parentGate,setParentGate]=useState<'settings'|'listening'|null>(null);
   const [customEditorOpen,setCustomEditorOpen]=useState(false);
@@ -217,7 +221,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
 
   if(!ready||!fontsSettled)return <View style={{flex:1,alignItems:'center',justifyContent:'center',gap:18,backgroundColor:C.paper}}><SproutLogo size={56}/><ActivityIndicator color={C.green}/><Text style={styles.body}>Opening your reading room…</Text></View>;
   return <>
-    {daily.screen==='done'?<RoutineDone growth={stats.growth} quiet={reader.quiet} saveError={!!saveError} explore={daily.pause}/>
+    {daily.screen==='done'?<RoutineDone star={<StarEarned stars={reader.stars}/>} growth={stats.growth} quiet={reader.quiet} saveError={!!saveError} explore={daily.pause}/>
     :daily.screen==='paper'?<PaperActivity lesson={daily.lesson} timed={daily.controls.timeUp()} close={daily.pause} saveError={!!saveError}
       finish={()=>daily.finish(()=>setData(d=>addPaperStep(d,reader.id)))}/>
     :dailyWord||pathReader===reader.id?<WordPath key={reader.id}
@@ -240,7 +244,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       initialSeconds={bookmark?.storyId===story.id?bookmark.seconds??0:0}
       paused={covered} daily={dailyStory?daily.controls:undefined}
       onExit={dailyStory?daily.pause:()=>{setStoryId(null);setTab(readerReturnTab);}}
-      onBookmark={saveBookmark} onFinish={onFinish} onWord={(word,s,curated)=>setWordModal({word,story:s,curated})} onParent={openParent} onAskToListen={()=>setParentGate('listening')}/>
+      onBookmark={saveBookmark} onFinish={onFinish} onWord={(word,s,curated)=>setWordModal({word,story:s,curated})} onParent={openParent} onAskToListen={()=>setParentGate('listening')} star={<StarEarned stars={reader.stars}/>}/>
     :!welcomed?<WelcomeScreen quiet={reader.quiet} storageWarning={saveError === BROWSER_WARNING} onStart={()=>setWelcomed(true)} onParent={openParent}/>
     :<View style={{flex:1,flexDirection:'row',backgroundColor:C.paper}}>
       {desktop&&!immersive&&<View style={{width:224,backgroundColor:C.white,borderRightWidth:1,borderColor:C.line}}><ScrollView contentContainerStyle={{flexGrow:1,paddingTop:30}} showsVerticalScrollIndicator={false}>
@@ -272,7 +276,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
 
             {tab==='home'&&<>
               <RoutineCard name={reader.name} width={contentWidth} run={daily.run} lesson={daily.lesson}
-                storyTitle={routineStory.title} resume={daily.resume} open={daily.open}/>
+                storyTitle={routineStory.title} resume={daily.resume} open={daily.open} stars={<StarBalance stars={reader.stars} onPress={()=>navigate('progress')}/>}/>
               <View style={{flexDirection:splitHero?'row':'column',gap:splitHero?28:18,alignItems:'stretch'}}>
                 <View style={{width:heroWidth,gap:6}}>
                   <FeaturedStory story={continueStory} width={heroWidth} resumePage={hasBookmark?Math.min(bookmark!.page+1,continueStory.paragraphs.length):undefined} onRead={()=>startStory(continueStory.id)} favorite={favorites.has(continueStory.id)} onFavorite={()=>toggleFavorite(continueStory.id)}/>
@@ -354,7 +358,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
               {savedWords.length>1&&savedWords.some(w=>!w.mastered)&&<Button label="Quiz me on my words" onPress={()=>openWorkshop('review')}/>}
               {savedWords.length>0&&<><ShelfTabs items={[{id:'All',label:'All words'},{id:'Learning',label:'Learning'},{id:'Known',label:'Known'}]} value={wordFilter} onChange={setWordFilter}/>
                 <View style={{flexDirection:'row',flexWrap:'wrap',gap:contentWidth>=750?24:14}}>{filteredWords.map(w=><View key={w.word} style={[styles.card,{width:wordWidth,padding:20,gap:10}]}>
-                  <View style={[styles.between,{gap:12}]}><View style={{flex:1,gap:6}}><Heading style={{fontSize:28,lineHeight:35,fontWeight:'600',flexShrink:1}}>{w.word}</Heading>{w.mastered&&<Pill label="You know this" icon="check" tint={C.sunTint} ink={C.sunInk}/>}</View><IconButton name="volume" label={'Hear the word '+w.word} onPress={()=>setWordModal({word:w,story:stories.find(s=>s.id===w.storyId)??stories[0],curated:true})} style={{flexShrink:0,backgroundColor:C.mint,borderWidth:0}}/></View>
+                  <View style={[styles.between,{gap:12}]}><View style={{flex:1,gap:6}}><Heading style={{fontSize:28,lineHeight:35,fontWeight:'600',flexShrink:1}}>{w.word}</Heading>{w.mastered&&<Pill label="You know this" icon="star" tint={C.sunTint} ink={C.sunInk}/>}</View><IconButton name="volume" label={'Hear the word '+w.word} onPress={()=>setWordModal({word:w,story:stories.find(s=>s.id===w.storyId)??stories[0],curated:true})} style={{flexShrink:0,backgroundColor:C.mint,borderWidth:0}}/></View>
                   <Body style={{color:C.ink}}>{w.definition}</Body><Button secondary small style={{alignSelf:'flex-start',marginTop:4}} label={w.mastered?'Keep practicing':'I know this word'} icon={w.mastered?'refresh':'check'} onPress={()=>setData(d=>({...d,words:d.words.map(x=>x.readerId===reader.id&&x.word===w.word?{...x,mastered:!x.mastered}:x)}))}/>
                 </View>)}</View>
                 {filteredWords.length===0&&<Empty title={wordFilter==='Known'?'A little practice goes a long way.':'You know your saved words.'} text={wordFilter==='Known'?'When a word feels familiar, mark it as a word you know.':'Find more words in a story, or revisit a favorite.'}/>}
@@ -368,6 +372,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
                 <View style={{gap:5,flex:1}}><Label>YOUR READING JOURNEY</Label><Heading style={pageTitle}>Look at you grow.</Heading><Body>Every finished story becomes part of your story.</Body></View>
                 {!compact&&<BuddyBadge size={84} tint={C.mint}/>}
               </View>
+              <StarCard stars={reader.stars}/>
               {!reader.quiet&&<Garden stats={stats} open={()=>openPractice()}/>}
               <View style={{flexDirection:'row',gap:compact?10:16}}>
                 <Stat tone="mint" value={completed.size} label="Stories explored" icon="book"/><Stat tone="sky" value={minutesLabel(totalSeconds)} label="Reading minutes" icon="clock"/><Stat tone="sun" value={streak} label="Day streak" icon="leaf"/>
