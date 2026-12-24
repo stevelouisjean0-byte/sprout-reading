@@ -1,7 +1,13 @@
 import type { Level } from './types';
 
-/** The subscription exactly as App Store Connect knows it. Apple never lets a product ID be changed or used again. */
-export const FAMILY_PLAN = { id: 'com.stevenlouisjean.sproutreading.family.monthly', name: 'Sprout Family' } as const;
+export type PlanKind = 'yearly' | 'monthly';
+/** The two subscriptions exactly as App Store Connect knows them. They open the same things. Apple never lets a product ID be changed or used again. */
+export const FAMILY_PLAN = { name: 'Sprout Family', ids: {
+  yearly: 'com.stevenlouisjean.sproutreading.family.yearly',
+  monthly: 'com.stevenlouisjean.sproutreading.family.monthly',
+} } as const satisfies { name: string; ids: Record<PlanKind, string> };
+export const planKinds: readonly PlanKind[] = ['yearly', 'monthly'];
+export const planLabel: Record<PlanKind, string> = { yearly: 'Yearly', monthly: 'Monthly' };
 
 /** Four stories in each reading group are free for everyone, with no time limit. Word lessons, games and reports are free too. */
 export const freeStories: Record<Level, readonly string[]> = {
@@ -29,6 +35,10 @@ const several = (count: number, unit: Unit) => `${count} ${unit}${count === 1 ? 
 export const priceLine = ({ price, unit, count }: Offer) => `${price} ${count === 1 ? 'a ' + unit : 'every ' + several(count, unit)}`;
 export const trialLine = ({ freeUnit, freeCount }: Offer) => freeUnit && freeCount ? several(freeCount, freeUnit) + ' free' : undefined;
 
+/** Both prices in one line for the grown-up area, or nothing until the App Store has answered. */
+export const bothPrices = (offers: Partial<Record<PlanKind, Offer>>): string =>
+  (['monthly', 'yearly'] as const).flatMap(kind => { const offer = offers[kind]; return offer ? [priceLine(offer)] : []; }).join(' or ');
+
 /** Apple asks for these facts beside the button: the length, the price, the renewal and how to stop it. */
 export function terms(offer: Offer): string {
   const trial = trialLine(offer);
@@ -36,6 +46,11 @@ export function terms(offer: Offer): string {
     + `${trial ? 'After that, ' : ''}${priceLine(offer)} is charged to your Apple Account${trial ? '' : ' when you confirm'}, and it renews by itself until you cancel. `
     + `To avoid the next charge, cancel at least 24 hours before the ${trial ? 'free time or the ' : ''}current period ends. You can cancel on this page, or in Settings under your name and Subscriptions.`;
 }
+
+/** Apple takes the payment, and it accepts more than Apple Pay. These are the ways it lists for the United States, where the plan is sold. */
+export const waysToPay = ['Credit or debit card', 'PayPal', 'Apple Pay', 'Apple gift card', 'Apple Cash'] as const;
+/** Apple's own page on adding a payment method to an Apple Account. */
+export const PAYMENT_HELP = 'https://support.apple.com/118429';
 
 /** Apple's standard agreement for apps. It covers this app until it has terms of its own. */
 export const APPLE_TERMS = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';

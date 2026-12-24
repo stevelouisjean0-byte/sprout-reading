@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
-import { FAMILY_PLAN, freeCount, freeStories, isLocked, priceLine, purchaseNote, terms, trialLine, type Offer } from '../src/family-plan.ts';
+import { FAMILY_PLAN, PAYMENT_HELP, waysToPay, bothPrices, planKinds, freeCount, freeStories, isLocked, priceLine, purchaseNote, terms, trialLine, type Offer } from '../src/family-plan.ts';
 import { recommendBook } from '../src/recommend.ts';
 import type { Level, Story } from '../src/types';
 
@@ -60,14 +60,44 @@ test('the price, length, renewal and way to cancel are stated, and all of it com
   for (const file of ['App.tsx', ...readdirSync(new URL('../src/', import.meta.url)).filter(name => /\.tsx?$/.test(name)).map(name => 'src/' + name)]) assert.doesNotMatch(source(file), /[$€£]\s?\d+[.,]\d\d/, file);
 });
 
+test('the grown-up area names both prices, and one missing plan never hides the other', () => {
+  const year: Offer = { price: '$49.99', unit: 'year', count: 1, freeUnit: 'day', freeCount: 7 };
+  assert.equal(bothPrices({ monthly: month, yearly: year }), '$6.99 a month or $49.99 a year');
+  assert.equal(bothPrices({ monthly: month }), '$6.99 a month');
+  assert.equal(bothPrices({}), '');
+  assert.match(terms(year), /lasts 1 year at a time\. It starts with 7 days free\. After that, \$49\.99 a year/);
+});
+
 test('buying and web links wait for the grown-up question, and only a finished purchase opens anything', () => {
   const page = source('src/FamilyPlanPage.tsx');
-  assert.match(page, /ask\(\{ from: 'plan', action: 'Continue', go: plan\.buy \}\)/);
+  assert.match(page, /ask\(\{ from: 'plan', action: 'Continue', go: \(\) => plan\.buy\(kind\) \}\)/);
   assert.equal(page.match(/plan\.buy/g)?.length, 1, 'there is no other way to buy');
   assert.match(page, /pass=\{\(\) => \{ setPassed\(true\); void go\(next\); \}\}/);
-  assert.match(source('src/useFamilyPlan.ts'), /if \(result === 'bought'\) \{ setActive\(true\)/);
+  assert.match(source('src/useFamilyPlan.ts'), /if \(result === 'bought'\) \{ setActive\(true\); setCurrent\(kind\)/);
   assert.equal(purchaseNote.cancelled, '');
   for (const note of Object.values(purchaseNote)) assert.doesNotMatch(note, /fail|wrong|error/i);
+});
+
+test('the plan is one question away from Today and the Library, and a child never meets a price there', () => {
+  const app = source('App.tsx'), page = source('src/FamilyPlanPage.tsx');
+  assert.equal(app.match(/\{planCard\}/g)?.length, 2, 'on Today and in the Library');
+  assert.match(app, /family\.selling&&family\.active===false&&<PlanCard/);
+  assert.match(app, /if\(chosen&&waits\(chosen\)\)\{setWanted\(chosen\);setPlanDoor\(true\);return;\}/);
+  const card = page.slice(page.indexOf('export function PlanCard'), page.indexOf('export function PlanDoor'));
+  assert.doesNotMatch(card, /price|offer|subscri|buy|trial|month/i);
+  assert.match(card, /For grown-ups/);
+  assert.doesNotMatch(card, /unlock|stories/i, 'the signpost offers nothing');
+  // The page behind the door opens only from the right answer.
+  const door = page.slice(page.indexOf('export function PlanDoor'), page.indexOf('function Point('));
+  assert.equal(door.match(/setStep\('plan'\)/g)?.length, 1);
+  assert.match(door, /<GrownUpQuestion [^>]*pass=\{\(\) => setStep\('plan'\)\}/);
+  assert.match(door, /useState<[^>]*>\(story \? 'story' : 'question'\)/);
+});
+
+test('the ways to pay are named, and help with them is Apple’s own page', () => {
+  for (const way of ['Credit or debit card', 'PayPal', 'Apple Pay', 'Apple gift card']) assert.ok((waysToPay as readonly string[]).includes(way), way);
+  assert.match(PAYMENT_HELP, /^https:\/\/support\.apple\.com\//);
+  assert.match(source('src/FamilyPlanPage.tsx'), /ask\(\{ from: 'plan', action: 'Open payment help', go: \(\) => openPage\(PAYMENT_HELP\) \}\)/);
 });
 
 test('the iPhone side answers every question the app asks, and nothing is sold anywhere else', () => {
@@ -79,7 +109,7 @@ test('the iPhone side answers every question the app asks, and nothing is sold a
   assert.match(store, /Platform\.OS === 'ios' \? requireOptionalNativeModule<Store>\('SproutStore'\) : null/);
   for (const answer of [...swift.matchAll(/return "(\w+)"/g)].map(match => match[1]).filter(word => !['day', 'week', 'month', 'year'].includes(word))) assert.ok(answer in purchaseNote, answer);
   assert.doesNotMatch(swift, /URLSession|https?:/, 'the module talks to nobody but the App Store');
-  assert.ok(FAMILY_PLAN.id.startsWith(JSON.parse(source('app.json')).expo.ios.bundleIdentifier + '.'));
+  for (const kind of planKinds) assert.equal(FAMILY_PLAN.ids[kind], `${JSON.parse(source('app.json')).expo.ios.bundleIdentifier}.family.${kind}`);
   // Git and EAS leave out every folder named ios, so this one must keep its name to reach a build.
   assert.equal(existsSync(new URL('../modules/sprout-store/ios', import.meta.url)), false);
   assert.deepEqual(JSON.parse(source('modules/sprout-store/expo-module.config.json')).platforms, ['apple']);
