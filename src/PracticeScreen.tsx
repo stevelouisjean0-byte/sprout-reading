@@ -187,7 +187,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
   const card = !question ? [] : question.kind === 'phonics' ? [question.prompt, question.word] : [spokenQuestion(question)];
   const opening = help === 'clue' || help === 'show' ? [againLines[help], ...card] : card;
   useOpeningLine(voice, [activity, phase, questionIndex, tries.missed.length].join(), opening, speechRate, phase === 'questions' && !!question && !found);
-  useOpeningLine(voice, ['found', activity, questionIndex].join(), question ? [praise.worked, `${answerText(question)}. ${question.explanation}`] : '', speechRate, phase === 'questions' && !!question && found);
+  useOpeningLine(voice, ['found', activity, questionIndex].join(), question ? [againLines.found, `${answerText(question)}. ${question.explanation}`] : '', speechRate, phase === 'questions' && !!question && found);
 
   const hearChoices = () => {
     if (!question) return;
@@ -347,7 +347,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
           </>}
 
           {found && <View onLayout={(event) => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 18), animated: false })} style={[s.feedback, { backgroundColor: C.mint }]}>
-            <View accessibilityLiveRegion="polite" style={[styles.row, { gap: 12 }]}><CoachFace coach={coachFor[question.kind]} size={60}/><Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 35, flex: 1 }]}>{praise.worked}</Text></View>
+            <View accessibilityLiveRegion="polite" style={[styles.row, { gap: 12 }]}><CoachFace coach={coachFor[question.kind]} size={60}/><Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 35, flex: 1 }]}>{againLines.found}</Text></View>
             {question.kind === 'sentences' && <View style={{ gap: 6, padding: 14, borderRadius: R.md, backgroundColor: C.white }}><Label style={{ color: P.muted }}>A SENTENCE THAT MATCHES</Label><Text style={{ fontSize: 22, lineHeight: 33, color: P.ink }}>{answerText(question)}</Text></View>}
             <Body style={{ color: P.ink, fontSize: 18, lineHeight: 29 }}>{question.explanation}</Body>
             <Button label="Hear the explanation" quiet icon="volume" disabled={busy} onPress={() => say(`${answerText(question)}. ${question.explanation}`)} style={{ alignSelf: 'flex-start', paddingLeft: 0 }}/>

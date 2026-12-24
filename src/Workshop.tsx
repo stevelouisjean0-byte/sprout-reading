@@ -212,7 +212,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
   const title = topics[topic], coach = coachFor[topic];
   const again = !q || (help !== 'clue' && help !== 'show') ? undefined
     : help === 'clue' ? (es ? 'Inténtalo otra vez. Aquí tienes una pista.' : 'Try again. ' + firstClue(q))
-      : es ? 'La respuesta es ' + q.answer + '. Tócala para seguir.' : againLines.tap(q.answer);
+      : es ? 'Inténtalo otra vez. La respuesta es ' + q.answer + '. Tócala para seguir.' : 'Try again. ' + againLines.tap(q.answer);
   // The coach says the direction as the start page opens.
   const startLine = topic === 'blend' ? coachLines.blendStart : roundLines[topic];
   useOpeningLine(voice, 'start', startLine, rate, !q && eligible && !showList && !es);
@@ -222,7 +222,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
   useOpeningLine(voice, [index, tries.missed.length, done, !!q].join(), opening, rate, !!q && !done && !found && !es);
   // The word, then its sentence from the story's own narration.
   const ownClips = q?.own ? wordClips(q.answer, q.own.storyId, q.own.sentence) : [];
-  const cheer = tries.first === q?.answer ? praise.got : againLines.found;
+  const cheer = againLines.found;
   const answerLine = !q || q.own ? [] : book ? [book.word + '. ' + book.text] : topic === 'review' ? [q.answer, q.clue.slice(q.answer.length + 3)] : [q.clue];
   // A saved word from a family story may have no recording. The cheer is still heard.
   useOpeningLine(voice, ['found', index, found].join(), recordedPrompt(answerLine).length ? [cheer, ...answerLine] : cheer, rate, !!q && !done && found && !es);

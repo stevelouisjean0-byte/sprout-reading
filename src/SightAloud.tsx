@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { Icon } from './Artwork';
-import { coachFor, coachLines, praise } from './coach';
+import { coachFor, coachLines, praise, right } from './coach';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { listeningAllowed } from './listening-state';
 import type { Follow } from './read-with-me';
@@ -35,7 +35,7 @@ function Choice({ label, icon, onPress }: { label: string; icon: string; onPress
 }
 
 /**
- * Five words, one at a time. Sprout can say "You read it!" or nothing about a word. Every word in a
+ * Five words, one at a time. Sprout can say "Great job!" or nothing about a word. Every word in a
  * finished set earns its star either way, and the game is complete without a microphone.
  */
 export function SightAloud({ words, owned, rate, saveError, finish, more, close }: {
@@ -78,9 +78,9 @@ export function SightAloud({ words, owned, rate, saveError, finish, more, close 
     else { setDone(true); finish(); }
   };
   const leave = () => { ear.current = null; voice.reset(); close(); };
-  const line = listening ? 'I’m listening.' : busy ? 'Getting ready…' : moment === 'heard' ? praise.read : moment === 'unsure' ? coachLines.aloudAgain : mic ? coachLines.aloud : coachLines.aloudQuiet;
+  const line = listening ? 'I’m listening.' : busy ? 'Getting ready…' : moment === 'heard' ? right : moment === 'unsure' ? coachLines.aloudAgain : mic ? coachLines.aloud : coachLines.aloudQuiet;
   // The first card says what to do. A word is never said before it is read.
-  useOpeningLine(voice, ['sight', done, index, moment].join(), done ? praise.set : moment === 'heard' ? praise.read : moment === 'unsure' ? coachLines.aloudAgain : mic ? coachLines.aloud : coachLines.aloudQuiet,
+  useOpeningLine(voice, ['sight', done, index, moment].join(), done ? praise.set : moment === 'heard' ? right : moment === 'unsure' ? coachLines.aloudAgain : mic ? coachLines.aloud : coachLines.aloudQuiet,
     rate, done || moment !== 'ready' || index === 0);
   const size = Math.min(word.length <= 3 ? 112 : word.length <= 5 ? 88 : 68, (width - 72) / Math.max(3, word.length) * 1.6);
 

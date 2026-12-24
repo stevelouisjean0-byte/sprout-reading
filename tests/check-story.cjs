@@ -74,7 +74,7 @@ async function firstStory(browser) {
       for (const index of wrong) assert.ok(await choice(index).isDisabled(), 'After two misses only the answer can be tapped.');
     }
     await choice(correctIndex).click();
-    await page.getByText('You found it!', { exact: true }).waitFor();
+    await page.getByText('Great job!', { exact: true }).first().waitFor();
     assert.ok(await next.isEnabled(), 'The right answer opens Next.');
     before = await started(page);
     if (n < story.questions.length - 1) await next.click();

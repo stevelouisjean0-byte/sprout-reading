@@ -551,14 +551,16 @@ export function checkTiles(word: string, tiles: string[]) {
 }
 /** What Milo says after a check. Each line has a recording, and the word always follows it. */
 export const buildLines = {
-  right: 'You built it!',
-  first: 'Not yet. Which sound comes first?',
-  next: 'Good start. Which sound comes next?',
+  right: 'Great job!',
+  first: 'Try again. Which sound comes first?',
+  next: 'Try again. Which sound comes next?',
+  again: 'Try again. Let’s build it together.',
+  /** The child asked to be shown, so nothing was missed. */
   together: 'Let’s build it together.',
 } as const;
 /** The first miss asks for one sound. The second shows the letters, and the child still puts every tile in place. */
 export const afterCheck = ({ ok, keep }: { ok: boolean; keep: number }, misses: number): keyof typeof buildLines =>
-  ok ? 'right' : misses > 1 ? 'together' : keep ? 'next' : 'first';
+  ok ? 'right' : misses > 1 ? 'again' : keep ? 'next' : 'first';
 export function score(d: Draft, choice: number, when = new Date()): Omit<PracticeResult, 'id' | 'readerId'> {
   if (d.step !== 'read' || !isDraft(d) || ![0, 1, 2].includes(choice)) throw new Error('Finish the lesson first');
   const key = d.unit + '.' + d.form + '.';

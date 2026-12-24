@@ -6,7 +6,7 @@ These rules answer the December 23, 2026 fix list. They hold for every story que
 
 | The child | What happens |
 | --- | --- |
-| Taps the right answer | "You found it." The way forward opens |
+| Taps the right answer | "Great job!" The way forward opens |
 | Misses once | "Try again. Here is a clue." The clue plays, and **Look back in the story** stays there. The choice is grayed out with "You tried this one" |
 | Misses again | "Let’s find it together." The answer is shown. The child still taps it to go on |
 

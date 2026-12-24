@@ -3909,5 +3909,11 @@
   ["Find a grown-up or a reading partner.", 164, 35896, 38213],
   ["Tap the microphone. Then read the word.", 164, 38421, 40829],
   ["Read the word out loud.", 164, 41037, 42526],
-  ["I didn’t catch that one. What would you like to do?", 164, 42734, 45348]
+  ["I didn’t catch that one. What would you like to do?", 164, 42734, 45348],
+  ["Great job!", 165, 85, 1112],
+  ["Try again. Let’s find it together.", 165, 1320, 3534],
+  ["Try again. Which sound comes first?", 165, 3742, 5980],
+  ["Try again. Which sound comes next?", 165, 6188, 8469],
+  ["Try again. Let’s build it together.", 165, 8677, 10921],
+  ["Try again. I didn’t catch that one. What would you like to do?", 165, 11129, 14546]
 ]

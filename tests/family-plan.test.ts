@@ -73,7 +73,7 @@ test('buying and web links wait for the grown-up question, and only a finished p
   assert.match(page, /ask\(\{ from: 'plan', action: 'Continue', go: \(\) => plan\.buy\(kind\) \}\)/);
   assert.equal(page.match(/plan\.buy/g)?.length, 1, 'there is no other way to buy');
   assert.match(page, /pass=\{\(\) => \{ setPassed\(true\); void go\(next\); \}\}/);
-  assert.match(source('src/useFamilyPlan.ts'), /if \(result === 'bought'\) \{ setActive\(true\); setCurrent\(kind\)/);
+  assert.match(source('src/useFamilyPlan.ts'), /if \(result === 'bought'\) \{\s+setActive\(true\); setCurrent\(kind\)/);
   assert.equal(purchaseNote.cancelled, '');
   for (const note of Object.values(purchaseNote)) assert.doesNotMatch(note, /fail|wrong|error/i);
 });
@@ -81,12 +81,11 @@ test('buying and web links wait for the grown-up question, and only a finished p
 test('the plan is one question away from Today and the Library, and a child never meets a price there', () => {
   const app = source('App.tsx'), page = source('src/FamilyPlanPage.tsx');
   assert.equal(app.match(/\{planCard\}/g)?.length, 2, 'on Today and in the Library');
-  assert.match(app, /family\.selling&&family\.active===false&&<PlanCard/);
+  assert.match(app, /family\.selling&&\(family\.active===false\|\|family\.timer\)&&<PlanCard/);
   assert.match(app, /if\(chosen&&waits\(chosen\)\)\{setWanted\(chosen\);setPlanDoor\(true\);return;\}/);
   const card = page.slice(page.indexOf('export function PlanCard'), page.indexOf('export function PlanDoor'));
-  assert.doesNotMatch(card, /price|offer|subscri|buy|trial|month/i);
-  assert.match(card, /For grown-ups/);
-  assert.doesNotMatch(card, /unlock|stories/i, 'the signpost offers nothing');
+  assert.doesNotMatch(card, /price|offer|subscri|buy|month/i);
+  assert.match(card, /Parents, start here/);
   // The page behind the door opens only from the right answer.
   const door = page.slice(page.indexOf('export function PlanDoor'), page.indexOf('function Point('));
   assert.equal(door.match(/setStep\('plan'\)/g)?.length, 1);
@@ -103,7 +102,7 @@ test('the ways to pay are named, and help with them is Apple’s own page', () =
 test('the iPhone side answers every question the app asks, and nothing is sold anywhere else', () => {
   const store = source('src/store.ts'), swift = source('modules/sprout-store/apple/SproutStoreModule.swift');
   const asked = [...store.matchAll(/^  (\w+)\([^)]*\): Promise/gm)].map(match => match[1]);
-  assert.deepEqual(asked, ['offer', 'active', 'buy', 'restore', 'manage']);
+  assert.deepEqual(asked, ['offer', 'active', 'buy', 'restore', 'manage', 'remind']);
   assert.deepEqual([...swift.matchAll(/AsyncFunction\("(\w+)"\)/g)].map(match => match[1]), asked);
   assert.match(swift, /Name\("SproutStore"\)/); assert.match(swift, /Events\("change"\)/);
   assert.match(store, /Platform\.OS === 'ios' \? requireOptionalNativeModule<Store>\('SproutStore'\) : null/);

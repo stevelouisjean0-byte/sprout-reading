@@ -371,7 +371,7 @@ export function WordPath({
     else {
       // The tiles that fit stay. The others go back, so no box is left holding the wrong letter.
       change({ ...d, help: true, tiles: d.tiles.slice(0, result.keep) });
-      if (line === 'together') showLetters(true);
+      if (line === 'again') showLetters(true);
     }
     say([buildLines[line], word]);
     showBoxes();
@@ -418,7 +418,7 @@ export function WordPath({
   const index = ['model', 'build', 'spell', 'read'].indexOf(step);
   const directions = es ? esp[step] : instructions[step];
   const help = helpFor(tries);
-  useOpeningLine(voice, key + tries.missed.length, tries.missed.length ? scene.passage : step === 'read' || es ? instructions[step] : [instructions[step], word], rate, !finished && !browse && !(daily?.paused ?? false));
+  useOpeningLine(voice, key + tries.missed.length, tries.missed.length ? [help === 'show' ? againLines.show : againLines.clue, scene.passage] : step === 'read' || es ? instructions[step] : [instructions[step], word], rate, !finished && !browse && !(daily?.paused ?? false));
   useOpeningLine(voice, 'found ' + key, againLines.found, rate, !!finished && !browse);
   const spelled = step === 'build' || step === 'spell';
   const full = d.tiles.length === target.split('.').length;
@@ -552,7 +552,7 @@ export function WordPath({
             )
           ) : finished && daily ? (
             <View style={{ ...panel, backgroundColor: C.mint }}>
-              <Label>{finished.choice === 0 ? 'YOU FOUND THE CLUE' : 'LET’S FIND THE CLUE TOGETHER'}</Label>
+              <Label>{againLines.found.toUpperCase()}</Label>
               <Heading style={title}>{scene.choices[0]}</Heading>
               <Body>{scene.why}</Body>
               {daily.timeUp() ? (
@@ -563,7 +563,7 @@ export function WordPath({
             </View>
           ) : finished ? (
             <View style={panel}>
-              <Label>{finished.choice === 0 ? 'YOU FOUND THE CLUE' : 'LET’S READ THAT AGAIN'}</Label>
+              <Label>{againLines.found.toUpperCase()}</Label>
               <Heading style={title}>{scene.choices[0]}</Heading>
               <Body>{scene.why}</Body>
               <View style={{ ...panel, backgroundColor: C.mint }}>
@@ -680,7 +680,7 @@ export function WordPath({
                     <Hear small quiet voice={voice} line={[scene.question, ...order.map((i) => scene.choices[i])]} rate={rate} label="Hear the question" />
                     {(help === 'clue' || help === 'show') && (
                       <Text accessibilityLiveRegion="polite" style={{ fontSize: 18, lineHeight: 26, fontWeight: '700', color: C.greenDark }}>
-                        {help === 'clue' ? 'Try again. Listen to the story once more.' : againLines.tap(scene.choices[0])}
+                        {help === 'clue' ? 'Try again. Listen to the story once more.' : 'Try again. ' + againLines.tap(scene.choices[0])}
                       </Text>
                     )}
                     {order.map((i) => {
