@@ -14,6 +14,9 @@ android/
 # Local downloadable archive; source and artwork are versioned individually.
 deliverables/
 
+# Marketing website; not part of the app build.
+website/
+
 .git/
 .openai/
 *.key
