@@ -2,14 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Body, Button, C, Chip, F, Heading, IconButton, Label, R, Text, styles } from './ui';
 import { HappyBuddy } from './Garden';
-import { coachFor, roundLines, coachLines } from './coach';
+import { coachFor, roundLines, coachLines, praise, tryAgain } from './coach';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { activities, littleBooks, selectRound, topics, type Topic, type Challenge, firstClue } from './growth';
 import type { PracticeResult, SavedWord } from './types';
 import { useOpeningLine, useReadingVoice } from './useReadingVoice';
-import { againLines, helpFor, noTries, tryAnswer } from './tries';
+import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import { Icon } from './Artwork';
-import { wordClips } from './spoken-library';
+import { recordedPrompt, wordClips } from './spoken-library';
 
 const cards = [
   ['blend', 'Aa', 'Read 20 tiny tales and build words.', C.mint, C.greenDark],
@@ -213,11 +213,20 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
   const again = !q || (help !== 'clue' && help !== 'show') ? undefined
     : help === 'clue' ? (es ? 'Inténtalo otra vez. Aquí tienes una pista.' : 'Try again. ' + firstClue(q))
       : es ? 'La respuesta es ' + q.answer + '. Tócala para seguir.' : againLines.tap(q.answer);
+  // The coach says the direction as the start page opens.
+  const startLine = topic === 'blend' ? coachLines.blendStart : roundLines[topic];
+  useOpeningLine(voice, 'start', startLine, rate, !q && eligible && !showList && !es);
   // A little book is heard as its word and its story, so the sound is there to find.
-  const opening = book ? book.word + '. ' + book.text : question;
+  const card = book ? [coachLines.blend, book.word + '. ' + book.text] : [question].flat();
+  const opening = help === 'clue' ? [tryAgain, ...card] : help === 'show' ? [againLines.show, ...card] : card;
   useOpeningLine(voice, [index, tries.missed.length, done, !!q].join(), opening, rate, !!q && !done && !found && !es);
   // The word, then its sentence from the story's own narration.
   const ownClips = q?.own ? wordClips(q.answer, q.own.storyId, q.own.sentence) : [];
+  const cheer = tries.first === q?.answer ? praise.got : againLines.found;
+  const answerLine = !q || q.own ? [] : book ? [book.word + '. ' + book.text] : topic === 'review' ? [q.answer, q.clue.slice(q.answer.length + 3)] : [q.clue];
+  // A saved word from a family story may have no recording. The cheer is still heard.
+  useOpeningLine(voice, ['found', index, found].join(), recordedPrompt(answerLine).length ? [cheer, ...answerLine] : cheer, rate, !!q && !done && found && !es);
+  useOpeningLine(voice, 'done', praise.finished, rate, !!q && done && !es);
   return (
     <View style={{ flex: 1, backgroundColor: C.paper }}>
       <View
@@ -257,7 +266,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                   <Heading>{blend ? 'A story in a word' : title}</Heading>
                   {eligible ? (
                     <CoachBubble coach={coach} voice={voice} rate={rate} language={es ? 'es-US' : undefined}
-                      text={es ? ayuda[topic] : topic === 'blend' ? coachLines.blendStart : roundLines[topic]} />
+                      text={es ? ayuda[topic] : startLine} />
                   ) : (
                     <CoachBubble coach={coach} text="Save two different words from stories and keep at least one marked Learning to make your own quiz." />
                   )}
@@ -300,7 +309,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
               <View style={{ alignSelf: 'center' }}>
                 <HappyBuddy still={quiet}><CoachFace coach={coach} size={118} /></HappyBuddy>
               </View>
-              <Heading style={{ textAlign: 'center' }}>{es ? '¡Lo lograste!' : 'You finished the round!'}</Heading>
+              <Heading style={{ textAlign: 'center' }}>{es ? '¡Lo lograste!' : praise.finished}</Heading>
               <Body style={{ textAlign: 'center' }}>
                 {right} of {log.length} right on the first try.{!quiet ? ' Your garden grew one step.' : ''}
               </Body>
@@ -389,7 +398,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                           key={o}
                           label={o}
                           secondary={help === 'show' && o !== q.answer}
-                          disabled={tries.missed.includes(o)}
+                          disabled={!canTry(tries, o, q.answer)}
                           accessibilityLabel={o + (tries.missed.includes(o) ? ', ' + againLines.tried.toLowerCase() : help === 'show' && o === q.answer ? ', tap this one' : '')}
                           style={topic === 'review' ? {} : { flex: 1, minWidth: 62, paddingHorizontal: 8 }}
                           onPress={() => {
@@ -410,7 +419,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                       accessibilityLiveRegion="polite"
                       style={{ color: C.forest, fontSize: 20, fontFamily: F.display, fontWeight: '600' }}
                     >
-                      {es ? '¡Muy bien!' : tries.first === q.answer ? 'You got it!' : 'You found it!'}
+                      {es ? '¡Muy bien!' : cheer}
                     </Text>
                     {book ? (
                       <>
@@ -482,7 +491,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                       onPress={() => {
                         selectWord(-1);
                         if (q.own) void voice.playRecording(ownClips, rate);
-                        else say(book ? book.word + '. ' + book.text : topic === 'review' ? [q.answer, q.clue.slice(q.answer.length + 3)] : q.clue);
+                        else say(answerLine);
                       }}
                     />}
                     <Button label={index + 1 === round.length ? 'Finish round' : 'Next card'} onPress={advance} />

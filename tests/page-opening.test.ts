@@ -23,7 +23,13 @@ test('every page, question and card starts its own sound, once', () => {
   assert.match(page, /if \(!here \|\| waiting \|\| arrived\.current === here\) return;\s+arrived\.current = here;\s+arrive\(\);/);
   assert.match(page, /if \(recording && !alone\) \{ setTurn\('sprout'\); readFrom\(0, true\); \}\s+else if \(hears && micWanted\) listenNow\(\);/);
   assert.match(page, /recordedPrompt\(spokenQuestion\(question\)\), settings\.speechRate, \{ auto: true \}/);
-  for (const file of ['LearningGames', 'Workshop', 'PracticeScreen', 'WordPath']) assert.equal(read(`src/${file}.tsx`).match(/useOpeningLine\(voice,/g)?.length, 1, file);
+  // One line for the card and one for its answer. Their switches are opposites, so two can never start together.
+  const switches = (file: string) => [...read(`src/${file}.tsx`).matchAll(/^\s*useOpeningLine\(voice, .*?, (?:rate|speechRate)(?:, (.+?))?\);$/gms)].map(match => match[1] ?? 'true');
+  assert.deepEqual(switches('LearningGames').length, 1);
+  assert.deepEqual(switches('WordPath').map(on => /(!+)finished/.exec(on)?.[1]), ['!', '!!']);
+  assert.deepEqual(switches('PracticeScreen').map(on => /&& (!?found)$/.exec(on)?.[1] ?? /phase === '(\w+)'/.exec(on)?.[1]), ['intro', '!found', 'found']);
+  assert.deepEqual(switches('Workshop').map(on => [/&& (!?done)\b/.exec(on)?.[1], /&& (!?found)\b/.exec(on)?.[1]].join(' ').trim()), ['', '!done !found', '!done found', 'done']);
+  assert.match(switches('Workshop')[0], /^!q && /, 'the start page, before any card');
   assert.match(read('src/WordSheet.tsx'), /useEffect\(\(\) => \{ sayWord\(\); \}, \[word\.word\]\);/);
 });
 
@@ -60,7 +66,7 @@ test('every card in the games opens with a recorded line, and a round ends with 
 
 test('practice questions, number rounds and word lessons all open with a recorded line', () => {
   for (const level of levels) {
-    for (const question of getPracticeQuestions('phonics', level)) assert.ok(question.kind === 'phonics' && recorded(question.word), question.id);
+    for (const question of getPracticeQuestions('phonics', level)) assert.ok(question.kind === 'phonics' && recorded([question.prompt, question.word]), question.id);
     for (const question of getPracticeQuestions('vocabulary', level)) assert.ok(question.kind === 'vocabulary' && recorded(`${question.context} ${question.prompt}`), question.id);
     for (const question of getPracticeQuestions('sentences', level)) assert.ok(recorded(question.prompt), question.id);
   }

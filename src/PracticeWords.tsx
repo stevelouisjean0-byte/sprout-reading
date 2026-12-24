@@ -10,7 +10,7 @@ import { recordedWord } from './spoken-library';
 import { STORY_NARRATION } from './story-audio';
 import type { Reader, Story } from './types';
 import { Body, Button, C, F, Heading, IconButton, Label, R, Text, styles } from './ui';
-import { askForMicrophone, listensOnDevice, microphoneAccess, useReadingVoice, type MicrophoneAccess } from './useReadingVoice';
+import { askForMicrophone, listensOnDevice, microphoneAccess, useOpeningLine, useReadingVoice, type MicrophoneAccess } from './useReadingVoice';
 import { wordSoundsLicense } from './word-sounds-license';
 
 /** Opens the list from the Practice tab. Nothing shows until there is a word to visit. */
@@ -41,6 +41,7 @@ export function PracticeWordsScreen({ words, stories, rate, saveError, mark, clo
   // A word stays in view after the reader marks it, so a mistaken tap can be undone.
   const [shown] = useState(() => toPractice(words).map(item => item.word));
   const list = (words ?? []).filter(item => shown.includes(item.word));
+  useOpeningLine(voice, 'list', coachLines.words, rate, shown.length > 0);
   return <View style={{ flex: 1, backgroundColor: C.paper }}>
     <View style={{ borderBottomWidth: 1, borderColor: C.line, paddingHorizontal: 16, paddingVertical: 10 }}>
       <View style={[styles.row, { width: '100%', maxWidth: 760, alignSelf: 'center', gap: 12 }]}>

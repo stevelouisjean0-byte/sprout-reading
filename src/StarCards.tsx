@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, View } from 'react-native';
 import { Icon } from './Artwork';
 import { balance, type Stars } from './stars';
+import { praise } from './coach';
 import { C, F, Heading, R, Text } from './ui';
 
 const named = (count: number) => count + (count === 1 ? ' star' : ' stars');
@@ -22,7 +23,7 @@ export function StarEarned({ stars }: { stars?: Stars }) {
   return <View accessible accessibilityLabel={'You earned a star. You have ' + named(count)}
     style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center', gap: 10, paddingVertical: 10, paddingLeft: 13, paddingRight: 19, borderRadius: R.xl, backgroundColor: C.sun, borderBottomWidth: 4, borderBottomColor: C.sunDark }}>
     <Icon name="star" size={30} color={C.sunInk} fill={C.sunInk}/>
-    <Text style={{ fontFamily: F.display, fontSize: 21, lineHeight: 28, fontWeight: '600', color: C.sunInk }}>You earned a star!</Text>
+    <Text style={{ fontFamily: F.display, fontSize: 21, lineHeight: 28, fontWeight: '600', color: C.sunInk }}>{praise.star}</Text>
     <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 22, fontWeight: '800', color: C.sunInk }}>{named(count)}</Text>
   </View>;
 }

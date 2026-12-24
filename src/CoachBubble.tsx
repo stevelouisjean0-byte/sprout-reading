@@ -25,15 +25,35 @@ type Props = {
   /** A word to highlight inside the text. */
   mark?: string;
   language?: string; large?: boolean;
+  /** A smaller bubble that is its own button, for pages that need the room. */
+  compact?: boolean;
+  /** Its button also stops any other sound on the page. */
+  stopsAll?: boolean;
 };
 /** One direction from Milo, Luna or Bibi. The speaker shows only when the exact line has a recording. */
-export function CoachBubble({ coach, text, voice, rate, spoken = text, mark, language, large }: Props) {
+export function CoachBubble({ coach, text, voice, rate, spoken = text, mark, language, large, compact, stopsAll }: Props) {
   const { width, fontScale } = useWindowDimensions();
   const small = width < 360 || fontScale > 1.3;
   const line = JSON.stringify(spoken);
   const recorded = useMemo(() => recordedPrompt(JSON.parse(line)), [line]);
   // The line may have started by itself when the card opened.
-  const playing = !!voice?.speaking && recorded.length > 0 && voice.now === recorded[0];
+  const playing = !!voice?.speaking && (stopsAll || (recorded.length > 0 && voice.now === recorded[0]));
+  const press = () => { if (playing) voice?.stop(); else voice?.speak(spoken, rate, language); };
+  if (compact) {
+    const hears = !!voice && recorded.length > 0;
+    return <View style={[b.row, { gap: 11 }]}>
+      <CoachFace coach={coach} size={52}/>
+      <Pressable accessibilityRole={hears ? 'button' : 'text'} accessibilityLabel={hears ? (playing ? 'Stop ' + coach : 'Hear ' + coach + ': ' + text) : coach + ': ' + text} disabled={!hears} onPress={press}
+        style={({ pressed }) => [b.bubble, { gap: 1, paddingHorizontal: 13, paddingTop: 7, paddingBottom: 9, backgroundColor: pressed ? C.mint : C.white }]}>
+        <View style={[b.tail, { top: 17 }]}/>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+          <Text style={b.name}>{coach}</Text>
+          {hears && <View style={[b.speaker, { width: 28, height: 28, borderRadius: 14 }]}><Icon name={playing ? 'pause' : 'volume'} size={15} color={C.white} weight={2.6}/></View>}
+        </View>
+        <Text style={{ fontFamily: F.display, fontSize: 18, lineHeight: 24, color: C.ink }}>{text}</Text>
+      </Pressable>
+    </View>;
+  }
   const parts = mark ? text.split(new RegExp('\\b(' + mark.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'iu')) : [text];
   return <View style={b.row}>
     <CoachFace coach={coach} size={small ? 56 : 74}/>
@@ -42,7 +62,7 @@ export function CoachBubble({ coach, text, voice, rate, spoken = text, mark, lan
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
         <Text style={b.name}>{coach}</Text>
         {voice && recorded.length > 0 && <Pressable accessibilityRole="button" accessibilityLabel={(playing ? 'Stop ' : 'Hear ') + coach + (playing ? '' : ': ' + text)}
-          onPress={() => { if (playing) voice.stop(); else voice.speak(spoken, rate, language); }}
+          onPress={press}
           style={({ pressed }) => [b.speaker, { opacity: pressed ? .75 : 1 }]}>
           <Icon name={playing ? 'pause' : 'volume'} size={22} color={C.white} weight={2.4}/>
         </Pressable>}

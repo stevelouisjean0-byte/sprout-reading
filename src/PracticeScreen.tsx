@@ -8,10 +8,10 @@ import { GameShelf, LearningGame } from './LearningGames';
 import type { Game } from './games';
 import { Icon } from './Artwork';
 import { Body, Button, C, F, Heading, IconButton, Label, R, shadow, styles, Text, TrioBadge } from './ui';
-import { coachFor, coachLines } from './coach';
+import { coachFor, coachLines, praise } from './coach';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { useOpeningLine, useReadingVoice } from './useReadingVoice';
-import { againLines, helpFor, noTries, tryAnswer } from './tries';
+import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import {
   getPracticeQuestions, practiceActivities, practiceModel, sentenceAnswerMatches,
   type PracticeActivity, type PracticeQuestion, type PracticeResult,
@@ -181,10 +181,13 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
     advancing.current = false; setBusy(false);
   };
 
+  const direction = !activity ? '' : coachLines[activity === 'phonics' ? 'phonicsStart' : activity];
+  useOpeningLine(voice, ['intro', activity].join(), direction, speechRate, phase === 'intro' && !!activity);
   // A question says itself as it opens, and again after a try that needs one more look.
-  // The word-family direction has no recording yet, so that card says its word.
-  const opening = !question ? '' : question.kind === 'phonics' ? question.word : spokenQuestion(question);
+  const card = !question ? [] : question.kind === 'phonics' ? [question.prompt, question.word] : [spokenQuestion(question)];
+  const opening = help === 'clue' || help === 'show' ? [againLines[help], ...card] : card;
   useOpeningLine(voice, [activity, phase, questionIndex, tries.missed.length].join(), opening, speechRate, phase === 'questions' && !!question && !found);
+  useOpeningLine(voice, ['found', activity, questionIndex].join(), question ? [praise.worked, `${answerText(question)}. ${question.explanation}`] : '', speechRate, phase === 'questions' && !!question && found);
 
   const hearChoices = () => {
     if (!question) return;
@@ -263,7 +266,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
             <Body style={{ color: P.ink, fontSize: 18, lineHeight: 29 }}>{model.explanation}</Body>
           </View>
           <View style={{ gap: 10 }}><Text style={{ fontSize: 17, fontWeight: '600', color: P.ink }}>Now it’s your turn.</Text>
-            <CoachBubble coach={coachFor[activity]} text={coachLines[activity === 'phonics' ? 'phonicsStart' : activity]} voice={voice} rate={speechRate}/>
+            <CoachBubble coach={coachFor[activity]} text={direction} voice={voice} rate={speechRate}/>
           </View>
           <Button label={`Start ${questions.length} questions`} trailingIcon="chevron-right" disabled={busy} onPress={() => { voice.reset(); setPhase('questions'); }} style={{ minHeight: 54 }}/>
         </>}
@@ -289,10 +292,10 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
             <CoachBubble coach={coachFor.phonics} text={question.prompt} voice={voice} rate={speechRate}/>
             <View style={{ gap: 12 }}>
               {question.families.map((family, index) => {
-                const tried = tries.missed.includes(index);
+                const tried = tries.missed.includes(index), off = !canTry<number | string>(tries, index, question.correctIndex) || busy;
                 const right = index === question.correctIndex && (found || help === 'show');
                 return <View key={family.ending} style={[s.choice, { borderColor: right ? P.green : P.line, backgroundColor: right ? P.sage : tried ? P.paper : P.white }]}>
-                  <Pressable accessibilityRole="radio" accessibilityLabel={`${family.ending} family: ${family.examples.join(' and ')}${tried ? ', ' + againLines.tried.toLowerCase() : right && !found ? ', tap this one' : ''}`} aria-checked={right && found} accessibilityState={{ checked: right && found, disabled: found || tried || busy }} disabled={found || tried || busy} onPress={() => chooseAnswer(index)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 16, padding: narrow ? 16 : 20, minHeight: 92 }}>
+                  <Pressable accessibilityRole="radio" accessibilityLabel={`${family.ending} family: ${family.examples.join(' and ')}${tried ? ', ' + againLines.tried.toLowerCase() : right && !found ? ', tap this one' : ''}`} aria-checked={right && found} accessibilityState={{ checked: right && found, disabled: off }} disabled={off} onPress={() => chooseAnswer(index)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 16, padding: narrow ? 16 : 20, minHeight: 92 }}>
                     <View style={{ width: narrow ? 50 : 66, alignItems: 'center' }}><Text style={[s.display, { fontSize: 29 }]}>{family.ending}</Text></View>
                     <View style={{ flex: 1, gap: 4 }}><Text style={{ fontSize: 19, lineHeight: 28, color: P.ink }}>{family.examples.join(' · ')}</Text>{(right || tried) && <Text style={{ color: right ? P.green : P.muted, fontSize: 14 }}>{right ? (found ? 'Same word family' : 'Tap this one') : againLines.tried}</Text>}</View>
                     {right && found && !narrow && <Icon name="check" size={22} color={P.green}/>}
@@ -334,9 +337,9 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
             </View>
             <View style={{ gap: 8 }}><CoachBubble coach={coachFor.vocabulary} text={question.prompt} spoken={spokenQuestion(question)} voice={voice} rate={speechRate}/><Button label="Hear the choices" quiet icon="volume" disabled={busy} onPress={hearChoices} style={{ alignSelf: 'flex-start', paddingLeft: 0 }}/></View>
             <View style={{ gap: 12 }}>{question.options.map((option, index) => {
-              const tried = tries.missed.includes(index);
+              const tried = tries.missed.includes(index), off = !canTry<number | string>(tries, index, question.correctIndex) || busy;
               const right = index === question.correctIndex && (found || help === 'show');
-              return <Pressable key={option} accessibilityRole="radio" aria-checked={right && found} accessibilityState={{ checked: right && found, disabled: found || tried || busy }} accessibilityLabel={option + (tried ? ', ' + againLines.tried.toLowerCase() : right && !found ? ', tap this one' : '')} disabled={found || tried || busy} onPress={() => chooseAnswer(index)} style={({ pressed }) => [s.choice, { padding: 20, minHeight: 78, gap: 16, borderColor: right ? P.green : P.line, backgroundColor: right ? P.sage : tried ? P.paper : P.white, opacity: pressed ? .8 : 1 }]}>
+              return <Pressable key={option} accessibilityRole="radio" aria-checked={right && found} accessibilityState={{ checked: right && found, disabled: off }} accessibilityLabel={option + (tried ? ', ' + againLines.tried.toLowerCase() : right && !found ? ', tap this one' : '')} disabled={off} onPress={() => chooseAnswer(index)} style={({ pressed }) => [s.choice, { padding: 20, minHeight: 78, gap: 16, borderColor: right ? P.green : P.line, backgroundColor: right ? P.sage : tried ? P.paper : P.white, opacity: pressed ? .8 : 1 }]}>
                 <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: right && found ? C.green : C.sand, alignItems: 'center', justifyContent: 'center' }}>{right && found ? <Icon name="check" size={18} color={C.white} weight={3}/> : <Text style={{ color: P.ink, fontWeight: '800', fontSize: 15 }}>{String.fromCharCode(65 + index)}</Text>}</View>
                 <View style={{ flex: 1 }}><Text style={{ fontSize: 19, lineHeight: 28, color: tried ? P.muted : P.ink }}>{option}</Text>{(tried || (right && !found)) && <Text style={{ fontSize: 14, lineHeight: 20, fontWeight: '700', color: tried ? P.muted : P.green }}>{tried ? againLines.tried : 'Tap this one'}</Text>}</View>
               </Pressable>;
@@ -344,7 +347,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
           </>}
 
           {found && <View onLayout={(event) => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 18), animated: false })} style={[s.feedback, { backgroundColor: C.mint }]}>
-            <View accessibilityLiveRegion="polite" style={[styles.row, { gap: 12 }]}><CoachFace coach={coachFor[question.kind]} size={60}/><Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 35, flex: 1 }]}>You worked it out.</Text></View>
+            <View accessibilityLiveRegion="polite" style={[styles.row, { gap: 12 }]}><CoachFace coach={coachFor[question.kind]} size={60}/><Text accessibilityRole="header" style={[s.display, { fontSize: 27, lineHeight: 35, flex: 1 }]}>{praise.worked}</Text></View>
             {question.kind === 'sentences' && <View style={{ gap: 6, padding: 14, borderRadius: R.md, backgroundColor: C.white }}><Label style={{ color: P.muted }}>A SENTENCE THAT MATCHES</Label><Text style={{ fontSize: 22, lineHeight: 33, color: P.ink }}>{answerText(question)}</Text></View>}
             <Body style={{ color: P.ink, fontSize: 18, lineHeight: 29 }}>{question.explanation}</Body>
             <Button label="Hear the explanation" quiet icon="volume" disabled={busy} onPress={() => say(`${answerText(question)}. ${question.explanation}`)} style={{ alignSelf: 'flex-start', paddingLeft: 0 }}/>

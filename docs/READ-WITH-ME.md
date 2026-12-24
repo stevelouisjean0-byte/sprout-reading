@@ -13,8 +13,9 @@ A child reads a page aloud and the words follow the child's voice. It is on for 
 | The child taps **Stop listening** | The microphone stays closed on every page until the child taps **Start reading** |
 | A grown-up uses **Reading out loud** in Family settings | Turns it off or on for one reader, with a line that says whether the microphone is ready or blocked in the device's settings |
 | A word is not heard, is heard as another word, or comes after a five-second pause inside a sentence | It turns soft blue once the child has read on. No sound, icon or message calls it a mistake |
-| The child taps any word | Sprout says it, then listening picks up at the same place |
+| The child taps any word | Sprout says it, then listening picks up at the same place. After several quick taps the microphone opens once. The place moves along with a finger that points at each word |
 | The page is finished | The microphone closes. On the next page Sprout reads first, then the microphone opens again |
+| No voice for 7 seconds after the microphone opens | The line says “I can’t hear you yet.” and **Let Sprout read** and **Try again** take the place of **Stop listening**, so the page keeps its size. Reading on makes both go away |
 | Silence for 20 seconds, a break, settings, or leaving the app | The microphone closes until the next page or until the child asks for it |
 | The microphone is denied | No message and no error. Sprout still reads each page, and **I read** gives the child a quiet turn |
 | The device can only recognize speech online | Listening stays off. **Listen to me** asks a grown-up for the PIN, because a child's voice would leave the device |
@@ -30,7 +31,7 @@ Soft-blue words join **Words to visit again** in Practice, each in its story lin
 - **No PIN on the device.** Listening that stays on the device needs no approval inside Sprout. The device's own permission still decides, and a refusal is respected without a word to the child.
 - **Listening changes nothing else.** It cannot block a page, a question or the next story. Practice words never reach story scores, stars from questions, the learning plan, the garden, groups, paper notes or the CSV.
 
-Five seconds, 20 seconds and the two-words-after rule are starting choices to adjust with real readers. They are not research claims.
+Five, seven and 20 seconds and the two-words-after rule are starting choices to adjust with real readers. They are not research claims.
 
 ## Verification
 

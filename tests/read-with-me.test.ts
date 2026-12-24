@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
 import { normalize, tokenize } from '../src/reading-engine.ts';
-import { PAUSE_MS, QUIET_MS, readWithMe, storyNames } from '../src/read-with-me.ts';
+import { PAUSE_MS, QUIET_MS, readWithMe, SILENT_MS, storyNames } from '../src/read-with-me.ts';
 
 type Follow = ReturnType<typeof readWithMe>;
 const page = 'The big brown horse ran to the old barn. It was a long way home.';
@@ -46,14 +46,14 @@ const words = (follow: Follow) => follow.practice().map(item => item.word + ':' 
 test('the place follows the voice one word at a time on newer and older phones', () => {
   for (const older of [false, true]) {
     const follow = readWithMe(page);
-    assert.deepEqual(follow.view(), { at: 0, done: 0, marked: [], waiting: false, started: false });
+    assert.deepEqual(follow.view(), { at: 0, done: 0, marked: [], waiting: false, started: false, silent: false });
     const phone = device(follow);
     phone.say('the big', { older });
     assert.equal(follow.view().at, 2);
     phone.say('brown horse ran', { older });
     assert.equal(follow.view().at, 5);
     phone.say('to the old barn', { older }).say('it was a long way home', { older });
-    assert.deepEqual(follow.view(), { at: -1, done: 15, marked: [], waiting: false, started: true });
+    assert.deepEqual(follow.view(), { at: -1, done: 15, marked: [], waiting: false, started: true, silent: false });
     assert.deepEqual(follow.practice(), []);
   }
 });
@@ -187,6 +187,37 @@ test('hearing a word first means it is not collected as skipped or changed', () 
   device(paused).say('the big').wait(PAUSE_MS + 100);
   paused.helped(2);
   assert.equal(words(paused), 'brown:paused');
+});
+
+test('a microphone that hears nothing says so once, soon, and only before the first word', () => {
+  assert.ok(SILENT_MS <= 8_000, 'a few seconds, not a long wait');
+  const follow = readWithMe(page), phone = device(follow);
+  phone.wait(SILENT_MS - 500);
+  assert.equal(follow.view().silent, false);
+  phone.wait(600);
+  assert.deepEqual([follow.view().silent, words(follow)], [true, ''], 'nothing is collected from a quiet page');
+  phone.say('the big');
+  assert.deepEqual([follow.view().silent, follow.view().at], [false, 2]);
+  phone.wait(SILENT_MS + 2000);
+  assert.equal(follow.view().silent, false, 'a pause after reading is thinking time');
+  const noise = readWithMe(page);
+  device(noise).say('mommy look').wait(SILENT_MS + 1000);
+  assert.equal(noise.view().silent, false, 'any voice shows that the microphone works');
+  const again = readWithMe(page), second = device(again).wait(SILENT_MS + 100);
+  again.resume(second.now);
+  assert.equal(again.view().silent, false, 'a new try starts fresh');
+});
+
+test('the place moves along with a finger that points at each word', () => {
+  const follow = readWithMe(page), phone = device(follow);
+  for (const word of [1, 2, 3]) { follow.helped(word); assert.equal(follow.view().at, word); follow.resume(phone.now); }
+  assert.deepEqual([follow.view().done, words(follow)], [3, '']);
+  phone.say('horse ran to');
+  assert.equal(follow.view().at, 6, 'and the voice carries on from there');
+  follow.helped(12);
+  assert.equal(follow.view().at, 6, 'a word much further on is only a question');
+  follow.helped(1);
+  assert.equal(follow.view().at, 6, 'an earlier word is only a question');
 });
 
 test('one stray word, chatter or noise cannot carry the place away', () => {

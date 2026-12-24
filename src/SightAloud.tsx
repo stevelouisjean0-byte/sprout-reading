@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { Icon } from './Artwork';
-import { coachFor, coachLines } from './coach';
+import { coachFor, coachLines, praise } from './coach';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { listeningAllowed } from './listening-state';
 import type { Follow } from './read-with-me';
 import { listenForWord } from './sight-aloud';
 import { printed, SET_SIZE, type SightSet } from './sight-sets';
 import { Body, Button, C, F, Heading, IconButton, Label, R, Text, styles } from './ui';
-import { listensOnDevice, useReadingVoice } from './useReadingVoice';
+import { listensOnDevice, useOpeningLine, useReadingVoice } from './useReadingVoice';
 
 /** On the Practice tab unless a grown-up has turned reading out loud off for this reader. */
 export function SightAloudCard({ sets, open }: { sets: SightSet[] | undefined; open: () => void }) {
@@ -78,7 +78,10 @@ export function SightAloud({ words, owned, rate, saveError, finish, more, close 
     else { setDone(true); finish(); }
   };
   const leave = () => { ear.current = null; voice.reset(); close(); };
-  const line = listening ? 'I’m listening.' : busy ? 'Getting ready…' : moment === 'heard' ? 'You read it!' : moment === 'unsure' ? coachLines.aloudAgain : mic ? coachLines.aloud : coachLines.aloudQuiet;
+  const line = listening ? 'I’m listening.' : busy ? 'Getting ready…' : moment === 'heard' ? praise.read : moment === 'unsure' ? coachLines.aloudAgain : mic ? coachLines.aloud : coachLines.aloudQuiet;
+  // The first card says what to do. A word is never said before it is read.
+  useOpeningLine(voice, ['sight', done, index, moment].join(), done ? praise.set : moment === 'heard' ? praise.read : moment === 'unsure' ? coachLines.aloudAgain : mic ? coachLines.aloud : coachLines.aloudQuiet,
+    rate, done || moment !== 'ready' || index === 0);
   const size = Math.min(word.length <= 3 ? 112 : word.length <= 5 ? 88 : 68, (width - 72) / Math.max(3, word.length) * 1.6);
 
   return <View style={{ flex: 1, backgroundColor: C.paper }}>
@@ -95,7 +98,7 @@ export function SightAloud({ words, owned, rate, saveError, finish, more, close 
       <View style={{ width: '100%', maxWidth: 560, alignSelf: 'center', gap: 16 }}>
         {done ? <View style={{ alignItems: 'center', gap: 18, paddingTop: 16 }}>
           <CoachFace coach={coachFor.sight} size={124}/>
-          <Heading style={{ textAlign: 'center' }}>You finished the set!</Heading>
+          <Heading style={{ textAlign: 'center' }}>{praise.set}</Heading>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>
             {words.map(item => <View key={item} accessible accessibilityLabel={printed(item) + ', star'} style={[styles.row, { gap: 7, minHeight: 46, paddingHorizontal: 15, borderRadius: R.pill, backgroundColor: C.sunTint }]}>
               <Icon name="star" size={19} color={C.sunDark} fill={C.sun}/><Text style={{ fontFamily: F.display, fontSize: 21, lineHeight: 28, fontWeight: '600', color: C.sunInk }}>{printed(item)}</Text>

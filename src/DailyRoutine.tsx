@@ -5,6 +5,7 @@ import { Icon, TrioHomeBanner } from './Artwork';
 import { Body, Button, C, F, Heading, IconButton, Label, R, Text, shadow } from './ui';
 import { coachFor, coachLines } from './coach';
 import { CoachBubble } from './CoachBubble';
+import { useOpeningLine, useReadingVoice } from './useReadingVoice';
 import { Meadow } from './Garden';
 import { type DailyReading, paperPage } from './daily-reading';
 import { printLesson } from './print-lesson';
@@ -77,11 +78,13 @@ export function RoutineCard({ run, lesson, name, width, storyTitle, resume, open
   </View>;
 }
 
-export function PaperActivity({ lesson, timed, close, finish, saveError }: {
-  lesson: Lesson;
+export function PaperActivity({ lesson, timed, close, finish, saveError, rate }: {
+  lesson: Lesson; rate: number;
   timed: boolean; close: () => void; finish: () => void; saveError: boolean;
 }) {
   const [hidden, setHidden] = useState(false);
+  const voice = useReadingVoice('paper-' + lesson.id);
+  useOpeningLine(voice, lesson.id, coachLines.paper, rate);
   const [plain, setPlain] = useState(false);
   const [printHelp, setPrintHelp] = useState(false);
   const printing = useRef(false);
@@ -104,7 +107,7 @@ export function PaperActivity({ lesson, timed, close, finish, saveError }: {
       </View>
       <View style={{ gap: 8 }}>
         <Heading style={s.heading}>{timed ? "Great stopping place. Let's take it to paper." : "Let's take it to paper."}</Heading>
-        <CoachBubble coach={coachFor.paper} text={coachLines.paper}/>
+        <CoachBubble coach={coachFor.paper} text={coachLines.paper} voice={voice} rate={rate}/>
       </View>
       <View style={s.sheet}>
         <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>

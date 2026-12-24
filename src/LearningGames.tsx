@@ -5,8 +5,8 @@ import { HappyBuddy } from './Garden';
 import { LetterPicture } from './LetterPicture';
 import { Icon } from './Artwork';
 import { C, F, R, Heading, Body, Button, IconButton, Label, styles, Text, wholeWords } from './ui';
-import { clueLine, coachFor, gameLine } from './coach';
-import { againLines, helpFor, noTries, tryAnswer } from './tries';
+import { clueLine, coachFor, gameLine, praise } from './coach';
+import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { storyCatalog } from './catalog';
 import { useOpeningLine, useReadingVoice } from './useReadingVoice';
@@ -130,7 +130,8 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
   const line = help === 'clue' ? clueLine(game, item, harder) : help === 'show' ? { text: againLines.tap(answer), spoken: intro.spoken }
     : challenge ? gameLine(game, item, prompt, 'try', harder) : intro;
   // Every card says its own line as it opens. The end of a round says its words once more.
-  useOpeningLine(voice, [i, challenge, tries.missed.length, answered, done].join(), done ? round.map((x) => x.item.word) : answered ? intro.spoken : line.spoken, speechRate);
+  useOpeningLine(voice, [i, challenge, tries.missed.length, answered, done].join(), done ? [praise.round, ...round.map((x) => x.item.word)]
+    : answered ? [correct ? praise.star : againLines.found, intro.spoken].flat() : line.spoken, speechRate);
   const directions=alphabet?(harder?'Busca la mayúscula.':'Busca la minúscula.'):counting?'Cuenta las estrellas.':sight?'¿Qué palabra falta?':harder?'¿Qué palabra significa esto?':'Elige el significado de la palabra.';
   const title = alphabet
     ? challenge
@@ -252,7 +253,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
             <View style={{ gap: 18, alignItems: 'center', paddingTop: 18 }}>
               <HappyBuddy still={quiet}><CoachFace coach={coach} size={124} /></HappyBuddy>
               {!quiet&&<Text style={styles.body}>Your garden grew one step.</Text>}
-              <Heading>Round complete!</Heading>
+              <Heading>{praise.round}</Heading>
               <View style={[styles.row, { gap: 8 }]}>
                 {attempts.map((a, n) => (
                   <View key={n} style={{ width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: a.right ? C.sun : C.mint }}>
@@ -303,7 +304,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                     {correct && <Icon name="star" color={C.sunDark} fill={C.sun} size={34} />}
                   </View>
                   <Heading style={{ color: g.ink }}>
-                    {correct ? 'You earned a star!' : 'You found it!'}
+                    {correct ? praise.star : againLines.found}
                   </Heading>
                   <Text style={{ fontSize: 22, lineHeight: 32, color: g.ink }}>{explain}</Text>
                   <Button secondary label="Hear the answer" icon="volume" onPress={() => say(intro.spoken)} />
@@ -355,14 +356,14 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                   {challenge && (
                     <View style={{ gap: 10, flexDirection: alphabet || counting ? 'row' : 'column' }}>
                       {choices.map((option) => {
-                        const tried = tries.missed.includes(option);
+                        const tried = tries.missed.includes(option), off = !canTry(tries, option, answer);
                         const shown = help === 'show' && option === answer;
                         return (
                         <Pressable
                           accessibilityRole="button"
                           accessibilityLabel={option + (tried ? ', ' + againLines.tried.toLowerCase() : shown ? ', tap this one' : '')}
-                          accessibilityState={{ disabled: tried }}
-                          disabled={tried}
+                          accessibilityState={{ disabled: off }}
+                          disabled={off}
                           key={option}
                           onPress={() => {
                             if (!answered && !locked.current) {
@@ -373,9 +374,9 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                             }
                           }}
                           style={({ pressed }) => ({
-                            backgroundColor: tried ? C.paper : pressed || shown ? C.mint : C.white,
+                            backgroundColor: off ? C.paper : pressed || shown ? C.mint : C.white,
                             borderWidth: 1.5,
-                            borderBottomWidth: tried ? 1.5 : 4,
+                            borderBottomWidth: off ? 1.5 : 4,
                             borderColor: shown ? C.green : C.lineDark,
                             padding: 13,
                             borderRadius: R.md,
@@ -390,7 +391,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                               fontSize: alphabet || counting ? 30 : 20,
                               lineHeight: alphabet || counting ? 38 : 28,
                               fontFamily: F.display,
-                              color: tried ? C.muted : C.greenDark,
+                              color: off ? C.muted : C.greenDark,
                               textAlign: 'center',
                               fontWeight: '600',
                             }}
