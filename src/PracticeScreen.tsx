@@ -181,9 +181,11 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
     advancing.current = false; setBusy(false);
   };
 
+  const direction = !activity ? '' : coachLines[activity === 'phonics' ? 'phonicsStart' : activity];
+  useOpeningLine(voice, ['intro', activity].join(), direction, speechRate, phase === 'intro' && !!activity);
   // A question says itself as it opens, and again after a try that needs one more look.
-  // The word-family direction has no recording yet, so that card says its word.
-  const opening = !question ? '' : question.kind === 'phonics' ? question.word : spokenQuestion(question);
+  const card = !question ? [] : question.kind === 'phonics' ? [question.prompt, question.word] : [spokenQuestion(question)];
+  const opening = help === 'clue' || help === 'show' ? [againLines[help], ...card] : card;
   useOpeningLine(voice, [activity, phase, questionIndex, tries.missed.length].join(), opening, speechRate, phase === 'questions' && !!question && !found);
   useOpeningLine(voice, ['found', activity, questionIndex].join(), question ? [praise.worked, `${answerText(question)}. ${question.explanation}`] : '', speechRate, phase === 'questions' && !!question && found);
 
@@ -264,7 +266,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
             <Body style={{ color: P.ink, fontSize: 18, lineHeight: 29 }}>{model.explanation}</Body>
           </View>
           <View style={{ gap: 10 }}><Text style={{ fontSize: 17, fontWeight: '600', color: P.ink }}>Now it’s your turn.</Text>
-            <CoachBubble coach={coachFor[activity]} text={coachLines[activity === 'phonics' ? 'phonicsStart' : activity]} voice={voice} rate={speechRate}/>
+            <CoachBubble coach={coachFor[activity]} text={direction} voice={voice} rate={speechRate}/>
           </View>
           <Button label={`Start ${questions.length} questions`} trailingIcon="chevron-right" disabled={busy} onPress={() => { voice.reset(); setPhase('questions'); }} style={{ minHeight: 54 }}/>
         </>}
