@@ -59,7 +59,8 @@ async function firstStory(browser) {
     await speaks(page, before, 'Question ' + (n + 1));
     const next = button(page, /^(Next question|Finish my story)$/), choice = index => page.getByRole('radio').nth(index);
     assert.ok(await next.isDisabled(), 'Next waits for an answer.');
-    const misses = n === 0 ? options.map((_, index) => index).filter(index => index !== correctIndex) : [];
+    const wrong = options.map((_, index) => index).filter(index => index !== correctIndex);
+    const misses = n === 0 ? wrong.slice(0, 2) : [];
     for (const [k, index] of misses.entries()) {
       before = await started(page);
       await choice(index).click();
@@ -68,7 +69,10 @@ async function firstStory(browser) {
       assert.ok(await next.isDisabled(), `Next stays closed after ${k + 1} wrong taps.`);
       assert.equal(await page.getByText(/^Here is the answer: /).count(), k ? 1 : 0, 'The answer is shown only after a second miss.');
     }
-    if (misses.length) assert.equal(await button(page, 'Look back in the story').count(), 1);
+    if (misses.length) {
+      assert.equal(await button(page, 'Look back in the story').count(), 1);
+      for (const index of wrong) assert.ok(await choice(index).isDisabled(), 'After two misses only the answer can be tapped.');
+    }
     await choice(correctIndex).click();
     await page.getByText('You found it!', { exact: true }).waitFor();
     assert.ok(await next.isEnabled(), 'The right answer opens Next.');
