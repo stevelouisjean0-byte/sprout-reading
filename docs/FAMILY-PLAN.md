@@ -1,6 +1,6 @@
 # Sprout Family, the monthly and yearly plans
 
-The iPhone and iPad app sells **Sprout Family** for $6.99 a month, or $49.99 a year after 7 free days. Both open the same things. Apple takes the payment. Sprout has no account, server or payment code of its own, and it passes nothing about a reader to the App Store.
+The iPhone and iPad app sells **Sprout Family** for $6.99 a month or $49.99 a year. Both start with 7 free days for new subscribers. Both open the same things. Apple takes the payment. Sprout has no account, server or payment code of its own, and it passes nothing about a reader to the App Store.
 
 ## What is free and what the plan opens
 
@@ -50,7 +50,7 @@ Paying on the Sprout website is not built. It needs a payment company, family ac
 | Subscription group | Sprout Family |
 | Product IDs | `com.stevenlouisjean.sproutreading.family.monthly` and `com.stevenlouisjean.sproutreading.family.yearly`. They can never be changed or used again |
 | Length and price | 1 month, $6.99. 1 year, $49.99. United States |
-| Free trial | Yearly: 7 days for new subscribers. Monthly: none. The page shows whatever App Store Connect offers |
+| Free trial | 7 days on each, for new subscribers. Apple gives one free trial for the whole group, not one per plan. The page shows whatever App Store Connect offers |
 | Family Sharing | On for both. It cannot be turned off again. Apple lists a shared plan among the family member's own, so the app needs no extra code |
 | Level | The same for both, so a family can switch |
 
