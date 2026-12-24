@@ -70,7 +70,7 @@ async function firstStory(browser) {
     }
     if (misses.length) assert.equal(await button(page, 'Look back in the story').count(), 1);
     await choice(correctIndex).click();
-    await page.getByText('You found it.', { exact: true }).waitFor();
+    await page.getByText('You found it!', { exact: true }).waitFor();
     assert.ok(await next.isEnabled(), 'The right answer opens Next.');
     before = await started(page);
     if (n < story.questions.length - 1) await next.click();

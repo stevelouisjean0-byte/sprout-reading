@@ -184,8 +184,7 @@ const checks = {
     await button(page, 'Build with me').click();
     await spell(['s', 'a', 't']);
     await button(page, 'Try on my own').click();
-    await spell(['p', 'a', 'c']); // The first try needs help.
-    await button(page, 'Clear').click();
+    await spell(['p', 'a', 'c']); // The first try needs help, and its tiles go back by themselves.
     await spell(['c', 'a', 'p']);
     await button(page, 'Read a tiny story').click();
     await button(page, 'The cat was in his cap.').click();
