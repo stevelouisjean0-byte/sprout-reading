@@ -7,6 +7,7 @@ import { useOpeningLine, useReadingVoice, type ReadingVoice } from './useReading
 import { recordedPrompt, recordedSound } from './spoken-library';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import { paperLink } from './daily-reading';
+import { scrollFor } from './scroll-for';
 import { createWordClock } from './word-clock';
 import type { PracticeResult, Reader } from './types';
 import {
@@ -304,6 +305,15 @@ export function WordPath({
   // The tiles and the main button stay on screen under the page. With very large text or a short screen they scroll with it.
   const pinned = height >= 560 && fontScale <= 1.3;
   const phone = width < 600;
+  // The boxes and the line under them stay in sight while a word is built, also on a small phone.
+  const page = useRef<React.ElementRef<typeof ScrollView>>(null);
+  const spot = useRef({ panel: 0, boxes: 0, tall: 0, offset: 0, room: 0 });
+  const showBoxes = () => {
+    const { panel, boxes, tall, offset, room } = spot.current;
+    const y = pinned ? scrollFor(panel + boxes, panel + boxes + tall, offset, room) : undefined;
+    if (y !== undefined) page.current?.scrollTo({ y, animated: true });
+  };
+  useLayoutEffect(() => { spot.current.offset = 0; }, [key, replacement]);
   const clock = useWordClock(daily?.onTick);
   // A letter sound is part of the work, so the practice clock keeps running through it.
   const speaking = voice.speaking && (!voice.now || voice.now.end - voice.now.start > 1);
@@ -364,6 +374,7 @@ export function WordPath({
       if (line === 'together') showLetters(true);
     }
     say([buildLines[line], word]);
+    showBoxes();
   }
   function place(tile: string) {
     const tiles = [...d.tiles];
@@ -372,6 +383,7 @@ export function WordPath({
     setNoteFor(undefined);
     change({ ...d, tiles });
     sound(tile);
+    showBoxes();
   }
   function takeBack(tiles: string[]) {
     setEdit(null);
@@ -467,6 +479,10 @@ export function WordPath({
       </View>
       <ScrollView
         key={key + !!replacement}
+        ref={page}
+        scrollEventThrottle={64}
+        onLayout={(event) => { spot.current.room = event.nativeEvent.layout.height; }}
+        onScroll={(event) => { spot.current.offset = event.nativeEvent.contentOffset.y; }}
         contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: 45, paddingTop: 6 }}
       >
         <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: 16 }}>
@@ -588,8 +604,9 @@ export function WordPath({
                   </View>
                 ))}
               </View>
-              <View style={panel}>
-                <Heading style={title}>
+              <View style={panel} onLayout={(event) => { spot.current.panel = event.nativeEvent.layout.y + 6; }}>
+                {/* On a short phone the coach's line says it, and the boxes need the room. */}
+                {!(step === 'spell' && phone && height < 700) && <Heading style={title}>
                   {step === 'model'
                     ? 'One box, one sound'
                     : step === 'build'
@@ -597,7 +614,7 @@ export function WordPath({
                       : step === 'spell'
                         ? 'Now try a new word'
                         : 'Find the clue'}
-                </Heading>
+                </Heading>}
                 <CoachBubble coach={coachFor.path} text={directions} voice={voice} rate={rate} language={es ? 'es-US' : 'en-US'} compact={phone} stopsAll />
                 {step === 'model' ? (
                   <>
@@ -697,7 +714,10 @@ export function WordPath({
                         onPress={() => say(word, Math.max(0.4, rate * 0.7))}
                       />
                     </View>
-                    <View style={{ ...panel, backgroundColor: C.mint, paddingHorizontal: 6, paddingVertical: 14, gap: 10 }}>
+                    <View
+                      onLayout={(event) => { spot.current.boxes = event.nativeEvent.layout.y; spot.current.tall = event.nativeEvent.layout.height - 8; }}
+                      style={{ ...panel, backgroundColor: C.mint, paddingHorizontal: 6, paddingVertical: 14, gap: 10 }}
+                    >
                       <Boxes
                         editing={edit}
                         word={target}
