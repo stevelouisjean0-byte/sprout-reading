@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { FAMILY_PLAN, purchaseNote, type Access, type Offer } from './family-plan';
+import { FAMILY_PLAN, planKinds, purchaseNote, type Access, type Offer, type PlanKind } from './family-plan';
 import { store } from './store';
 
 export type FamilyPlan = Access & {
-  offer?: Offer;
+  /** What the App Store sells right now. One plan can be missing without hiding the other. */
+  offers: Partial<Record<PlanKind, Offer>>;
+  /** The plan that is on, when one is. */
+  current?: PlanKind;
   step: 'idle' | 'loading' | 'buying' | 'restoring';
   note: string;
   load: () => Promise<void>;
-  buy: () => Promise<void>;
+  buy: (kind: PlanKind) => Promise<void>;
   restore: () => Promise<void>;
   manage: () => Promise<void>;
 };
@@ -16,16 +19,18 @@ export type FamilyPlan = Access & {
 /** Whether the plan is active comes from the App Store each time. Sprout keeps no copy of it, so there is nothing to fall out of date. */
 export function useFamilyPlan(): FamilyPlan {
   const [active, setActive] = useState<boolean>();
-  const [offer, setOffer] = useState<Offer>();
+  const [offers, setOffers] = useState<FamilyPlan['offers']>({});
+  const [current, setCurrent] = useState<PlanKind>();
   const [step, setStep] = useState<FamilyPlan['step']>('idle');
   const [note, setNote] = useState('');
   const busy = useRef(false);
 
   const check = useCallback(async () => {
     try {
-      const now = !!await store?.active(FAMILY_PLAN.id);
-      setActive(now);
-      return now;
+      let on: PlanKind | undefined;
+      for (const kind of planKinds) if (!on && await store?.active(FAMILY_PLAN.ids[kind])) on = kind;
+      setCurrent(on); setActive(!!on);
+      return !!on;
     } catch { return undefined; }
   }, []);
   useEffect(() => {
@@ -47,13 +52,14 @@ export function useFamilyPlan(): FamilyPlan {
   }, []);
 
   const load = useCallback(() => run('loading', async () => {
-    const found = await store!.offer(FAMILY_PLAN.id);
-    setOffer(found ?? undefined);
-    return found ? '' : purchaseNote.unavailable;
+    const found: FamilyPlan['offers'] = {};
+    for (const kind of planKinds) { const offer = await store!.offer(FAMILY_PLAN.ids[kind]); if (offer) found[kind] = offer; }
+    setOffers(found);
+    return Object.keys(found).length ? '' : purchaseNote.unavailable;
   }), [run]);
-  const buy = useCallback(() => run('buying', async () => {
-    const result = await store!.buy(FAMILY_PLAN.id);
-    if (result === 'bought') { setActive(true); void check(); }
+  const buy = useCallback((kind: PlanKind) => run('buying', async () => {
+    const result = await store!.buy(FAMILY_PLAN.ids[kind]);
+    if (result === 'bought') { setActive(true); setCurrent(kind); void check(); }
     return purchaseNote[result];
   }), [run, check]);
   const restore = useCallback(() => run('restoring', async () => {
@@ -62,5 +68,5 @@ export function useFamilyPlan(): FamilyPlan {
   }), [run, check]);
   const manage = useCallback(async () => { try { await store?.manage(); } catch { setNote(purchaseNote.failed); } void check(); }, [check]);
 
-  return { selling: !!store, active, offer, step, note, load, buy, restore, manage };
+  return { selling: !!store, active, offers, current, step, note, load, buy, restore, manage };
 }

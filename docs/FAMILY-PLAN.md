@@ -1,6 +1,6 @@
-# Sprout Family, the monthly plan
+# Sprout Family, the monthly and yearly plans
 
-The iPhone and iPad app sells one subscription, **Sprout Family**, for $6.99 a month. Apple takes the payment. Sprout has no account, server or payment code of its own, and it passes nothing about a reader to the App Store.
+The iPhone and iPad app sells **Sprout Family** for $6.99 a month, or $49.99 a year after 7 free days. Both open the same things. Apple takes the payment. Sprout has no account, server or payment code of its own, and it passes nothing about a reader to the App Store.
 
 ## What is free and what the plan opens
 
@@ -16,7 +16,7 @@ The free stories are listed in `src/family-plan.ts`. Changing that list is the w
 ## What people see
 
 - **A child** sees a small lock on a cover. Tapping it shows the story, "A grown-up can open this story for you" and **Pick another story** first. There is no price and nothing to buy.
-- **A grown-up** finds **For grown-ups: Open all 61 stories** first on Today and in the Library. It shows no price. A tap leads to one multiplication question, then the plan page. **I’m a grown-up** on a waiting story leads the same way, and that story opens by itself once the plan is on. No PIN has to be made first. Settings and reports stay behind the PIN, and Family settings still has the plan page. It shows the App Store's own price, what is included, the terms, **Restore purchases**, and **Change or cancel the plan** once it is on.
+- **A grown-up** finds **For grown-ups: Sprout Family** first on Today and in the Library. It says nothing about buying. A tap leads to one multiplication question, then the plan page. **I’m a grown-up** on a waiting story leads the same way, and that story opens by itself once the plan is on. No PIN has to be made first. Settings and reports stay behind the PIN, and Family settings still has the plan page. It shows both of the App Store's own prices, the free days, what is included, the terms of the chosen plan, **Restore purchases**, and **Switch or cancel the plan** once it is on. The card at the top of Family settings names both prices.
 - Buying and every web link wait for that question. It is asked once, and it comes first because a PIN can be made by whoever holds the device.
 - The card is gone when the plan is on, when the App Store has not answered, in a browser and on Android.
 
@@ -48,11 +48,13 @@ Paying on the Sprout website is not built. It needs a payment company, family ac
 | Setting | Value |
 | --- | --- |
 | Subscription group | Sprout Family |
-| Product ID | `com.stevenlouisjean.sproutreading.family.monthly`. It can never be changed or used again |
-| Length and price | 1 month, $6.99 in the United States |
-| Free trial | None. If one is added there, the page shows it by itself |
+| Product IDs | `com.stevenlouisjean.sproutreading.family.monthly` and `com.stevenlouisjean.sproutreading.family.yearly`. They can never be changed or used again |
+| Length and price | 1 month, $6.99. 1 year, $49.99. United States |
+| Free trial | Yearly: 7 days for new subscribers. Monthly: none. The page shows whatever App Store Connect offers |
+| Family Sharing | On for both. It cannot be turned off again. Apple lists a shared plan among the family member's own, so the app needs no extra code |
+| Level | The same for both, so a family can switch |
 
-Until this product exists, the plan page says it is not available and the other 49 stories stay locked on an iPhone. **Create it before testing a build that contains this code.** The first subscription goes to Apple together with the app version.
+Until a product exists, the plan page says it is not available and the other 49 stories stay locked on an iPhone. **Create it before testing a build that contains this code.** The first subscription goes to Apple together with the app version.
 
 ## Checks
 

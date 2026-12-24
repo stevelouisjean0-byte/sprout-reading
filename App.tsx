@@ -205,7 +205,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const toggleFavorite=(id:string)=>setData(d=>{const list=d.favorites??[];return {...d,favorites:list.some(f=>f.readerId===reader.id&&f.storyId===id)?list.filter(f=>!(f.readerId===reader.id&&f.storyId===id)):[...list,{readerId:reader.id,storyId:id}].slice(-1000)};});
   const savePractice=(result:ActivityResult)=>setData(d=>({...d,practices:[{...result,id:'practice-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),readerId:reader.id},...(d.practices??[])].slice(0,5000)}));
   // Shown only where the plan is sold, once the App Store has said it is not on.
-  const planCard=family.selling&&family.active===false&&<PlanCard total={storyCatalog.length} open={()=>{setWanted(null);setPlanDoor(true);}}/>;
+  const planCard=family.selling&&family.active===false&&<PlanCard open={()=>{setWanted(null);setPlanDoor(true);}}/>;
   const renderBook=(s:Story,w:number)=><BookCard key={s.id} story={s} width={w} completed={completed.has(s.id)} favorite={favorites.has(s.id)} onFavorite={()=>toggleFavorite(s.id)} onPress={()=>startStory(s.id)} waits={waits(s)} badge={waits(s)?<PlanBadge/>:<OfflineBadge story={s} offline={offline}/>}/>;
   const resetLibrary=(all=false)=>{setShortOnly(false);setSearch('');setFilter(all||!reader.groupShelf?'All':reader.level);setShelf('All');setGenre('All');setRegion('Everywhere');setLibraryPage(0);};
   const openCollection=(value:string)=>{resetLibrary();setRegion(value);setFiltersOpen(false);navigate('library');};

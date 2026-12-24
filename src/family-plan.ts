@@ -1,7 +1,13 @@
 import type { Level } from './types';
 
-/** The subscription exactly as App Store Connect knows it. Apple never lets a product ID be changed or used again. */
-export const FAMILY_PLAN = { id: 'com.stevenlouisjean.sproutreading.family.monthly', name: 'Sprout Family' } as const;
+export type PlanKind = 'yearly' | 'monthly';
+/** The two subscriptions exactly as App Store Connect knows them. They open the same things. Apple never lets a product ID be changed or used again. */
+export const FAMILY_PLAN = { name: 'Sprout Family', ids: {
+  yearly: 'com.stevenlouisjean.sproutreading.family.yearly',
+  monthly: 'com.stevenlouisjean.sproutreading.family.monthly',
+} } as const satisfies { name: string; ids: Record<PlanKind, string> };
+export const planKinds: readonly PlanKind[] = ['yearly', 'monthly'];
+export const planLabel: Record<PlanKind, string> = { yearly: 'Yearly', monthly: 'Monthly' };
 
 /** Four stories in each reading group are free for everyone, with no time limit. Word lessons, games and reports are free too. */
 export const freeStories: Record<Level, readonly string[]> = {
@@ -28,6 +34,10 @@ export type Offer = { price: string; unit: Unit; count: number; freeUnit?: Unit;
 const several = (count: number, unit: Unit) => `${count} ${unit}${count === 1 ? '' : 's'}`;
 export const priceLine = ({ price, unit, count }: Offer) => `${price} ${count === 1 ? 'a ' + unit : 'every ' + several(count, unit)}`;
 export const trialLine = ({ freeUnit, freeCount }: Offer) => freeUnit && freeCount ? several(freeCount, freeUnit) + ' free' : undefined;
+
+/** Both prices in one line for the grown-up area, or nothing until the App Store has answered. */
+export const bothPrices = (offers: Partial<Record<PlanKind, Offer>>): string =>
+  (['monthly', 'yearly'] as const).flatMap(kind => { const offer = offers[kind]; return offer ? [priceLine(offer)] : []; }).join(' or ');
 
 /** Apple asks for these facts beside the button: the length, the price, the renewal and how to stop it. */
 export function terms(offer: Offer): string {

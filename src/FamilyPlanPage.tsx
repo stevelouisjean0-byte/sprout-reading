@@ -3,7 +3,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, Sc
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { pages } from './about';
 import { Icon, StoryArt } from './Artwork';
-import { APPLE_TERMS, FAMILY_PLAN, PAYMENT_HELP, freeCount, priceLine, terms, trialLine, waysToPay } from './family-plan';
+import { APPLE_TERMS, FAMILY_PLAN, PAYMENT_HELP, bothPrices, freeCount, planKinds, planLabel, priceLine, terms, trialLine, waysToPay, type PlanKind } from './family-plan';
 import { GrownUpQuestion, openPage } from './GrownUpQuestion';
 import { useArrival } from './GroupsToday';
 import type { Story } from './types';
@@ -28,23 +28,25 @@ export const waitingIntro = (story: Story) => ({
 /** The way in from Family settings. */
 export function FamilyPlanLink({ plan, total, open, returning }: { plan: FamilyPlan; total: number; open: () => void; returning: boolean }) {
   const target = useArrival(returning);
+  const { load, active } = plan, prices = bothPrices(plan.offers);
+  useEffect(() => { if (active === false) void load(); }, [active, load]);
   return <Pressable ref={target} accessibilityRole="button" onPress={open} style={({ pressed }) => [s.link, pressed && { opacity: .75 }]}>
     <View style={s.linkIcon}><Icon name={plan.active ? 'check' : 'book'} size={23} color={C.sunInk}/></View>
     <View style={{ flex: 1, gap: 2 }}>
       <Text style={s.linkTitle}>{FAMILY_PLAN.name}</Text>
-      <Text style={s.small}>{plan.active ? `On. All ${total} stories are open.` : `${freeCount} stories are free. Open all ${total}.`}</Text>
+      <Text style={s.small}>{plan.active ? `On. All ${total} stories are open.` : `Unlock all ${total} stories.${prices ? ` ${prices}.` : ''}`}</Text>
     </View>
     <Icon name="chevron-right" size={20} color={C.sunInk}/>
   </Pressable>;
 }
 
-/** The way in, first on Today and in the Library. It speaks to a grown-up, shows no price, and leads only to the grown-up question. */
-export function PlanCard({ total, open }: { total: number; open: () => void }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel={`For grown-ups. Open all ${total} stories`} onPress={open} style={({ pressed }) => [s.link, s.card, pressed && { opacity: .75 }]}>
+/** A signpost for a grown-up on Today and in the Library. It says nothing about buying, and it leads only to the grown-up question. */
+export function PlanCard({ open }: { open: () => void }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={'For grown-ups. ' + FAMILY_PLAN.name} onPress={open} style={({ pressed }) => [s.link, s.card, pressed && { opacity: .75 }]}>
     <View style={s.linkIcon}><Icon name="book" size={23} color={C.sunInk}/></View>
     <View style={{ flex: 1, gap: 1 }}>
       <Text style={s.overline}>For grown-ups</Text>
-      <Text style={s.linkTitle}>Open all {total} stories</Text>
+      <Text style={s.linkTitle}>{FAMILY_PLAN.name}</Text>
     </View>
     <Icon name="chevron-right" size={22} color={C.sunInk} weight={2.8}/>
   </Pressable>;
@@ -77,8 +79,8 @@ export function PlanDoor({ plan, total, story, close }: { plan: FamilyPlan; tota
                 <Button label={intro.stay} onPress={close} style={{ minHeight: 56 }}/>
                 <Button secondary label="I’m a grown-up" onPress={() => setStep('question')}/>
               </> : <>
-                <Text style={s.body}>Answer this to see the family plan. No PIN needed.</Text>
-                <GrownUpQuestion action="See the plan" cancel={close} pass={() => setStep('plan')}/>
+                <Text style={s.body}>This part is for a grown-up. No PIN needed.</Text>
+                <GrownUpQuestion action="Go on" cancel={close} pass={() => setStep('plan')}/>
               </>}
             </View>
           </ScrollView>
@@ -97,7 +99,9 @@ type Next = { from: 'plan' | 'links'; action: string; go: () => string | void | 
 export function FamilyPlanPage({ plan, total, close, back = 'Back to family settings', asked = false }: { plan: FamilyPlan; total: number; close: () => void; back?: string;
   /** The grown-up question was answered on the way in. */
   asked?: boolean }) {
-  const { offer, active, step, load } = plan;
+  const { offers, active, step, load } = plan;
+  const [picked, setPicked] = useState<PlanKind>('yearly');
+  const kind = offers[picked] ? picked : planKinds.find(item => offers[item]) ?? picked, offer = offers[kind];
   const title = useArrival();
   useEffect(() => { void load(); }, [load]);
   // A PIN can be made by whoever holds the device first, so buying and web links ask one question more. Once is enough.
@@ -120,14 +124,22 @@ export function FamilyPlanPage({ plan, total, close, back = 'Back to family sett
       </View> : <View style={{ gap: 12 }}>
         <Heading style={s.panelTitle}>Open every story</Heading>
         <Point>All {total} stories, in all three reading groups</Point>
-        <Point>For every reader on this device</Point>
-        <Point>On your other iPhones and iPads with the same Apple Account</Point>
+        <Point>New stories while you subscribe</Point>
+        <Point>Every reader on this device</Point>
+        <Point>Your family too, with Apple Family Sharing</Point>
       </View>}
 
       {!active && <View style={s.panel}>
         {offer ? <>
-          <View style={{ gap: 2 }}><Text style={s.price}>{trial ?? priceLine(offer)}</Text>{trial && <Text style={s.body}>Then {priceLine(offer)}.</Text>}</View>
-          {question('plan') || <Button sunny label={step === 'buying' ? 'Opening the App Store…' : trial ? `Start ${trial}` : 'Subscribe'} disabled={waiting} onPress={() => ask({ from: 'plan', action: 'Continue', go: plan.buy })} style={{ minHeight: 56 }}/>}
+          <View accessibilityRole="radiogroup" accessibilityLabel="Choose a plan" style={{ gap: 10 }}>{planKinds.map(item => {
+            const one = offers[item], free = one && trialLine(one), on = item === kind;
+            return one && <Pressable key={item} accessibilityRole="radio" aria-checked={on} accessibilityState={{ checked: on }} accessibilityLabel={`${planLabel[item]}. ${free ? free + ', then ' : ''}${priceLine(one)}`} disabled={waiting} onPress={() => setPicked(item)}
+              style={({ pressed }) => [s.choice, on && s.chosen, pressed && { opacity: .8 }]}>
+              <View style={[s.dot, on && { borderColor: C.green, backgroundColor: C.green }]}>{on && <Icon name="check" size={15} color={C.white} weight={3.4}/>}</View>
+              <View style={{ flex: 1 }}><Text style={s.strong}>{planLabel[item]}</Text><Text style={s.price}>{priceLine(one)}</Text>{free && <Text style={s.strong}>{free} first</Text>}</View>
+            </Pressable>;
+          })}</View>
+          {question('plan') || <Button sunny label={step === 'buying' ? 'Opening the App Store…' : trial ? `Start ${trial}` : 'Subscribe'} disabled={waiting} onPress={() => ask({ from: 'plan', action: 'Continue', go: () => plan.buy(kind) })} style={{ minHeight: 56 }}/>}
           <View style={{ gap: 8 }}>
             <Text style={s.strong}>Ways to pay</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{waysToPay.map(way => <View key={way} style={s.way}><Text style={s.wayText}>{way}</Text></View>)}</View>
@@ -142,7 +154,7 @@ export function FamilyPlanPage({ plan, total, close, back = 'Back to family sett
       <View accessibilityLiveRegion="polite">{note !== '' && <Text style={s.strong}>{note}</Text>}</View>
 
       <View style={{ gap: 10 }}>
-        {active && <Button secondary label="Change or cancel the plan" icon="settings" disabled={waiting} onPress={() => void plan.manage()}/>}
+        {active && <Button secondary label="Switch or cancel the plan" icon="settings" disabled={waiting} onPress={() => void plan.manage()}/>}
         <Button secondary label={step === 'restoring' ? 'Checking…' : 'Restore purchases'} icon="refresh" disabled={waiting} onPress={() => void plan.restore()}/>
       </View>
 
@@ -167,12 +179,15 @@ const s = StyleSheet.create({
   pageTitle: { fontFamily: F.display, fontSize: 26, lineHeight: 33, color: C.ink },
   panel: { gap: 14, padding: 18, borderRadius: R.lg, backgroundColor: C.white, borderWidth: 1, borderColor: C.line },
   panelTitle: { fontSize: 25, lineHeight: 32 },
-  price: { fontFamily: F.display, fontSize: 30, lineHeight: 38, fontWeight: '600', color: C.greenDark },
+  price: { fontFamily: F.display, fontSize: 24, lineHeight: 31, fontWeight: '600', color: C.greenDark },
   body: { fontFamily: F.ui, fontSize: 17, lineHeight: 26, color: C.ink },
   small: { fontFamily: F.ui, fontSize: 14, lineHeight: 21, color: C.muted },
   strong: { fontFamily: F.ui, fontSize: 16, lineHeight: 24, fontWeight: '800', color: C.ink },
   webLink: { fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '800', color: C.green, textDecorationLine: 'underline' },
   card: { paddingVertical: 11, borderWidth: 1, borderColor: '#F4DC9C' },
+  choice: { flexDirection: 'row', alignItems: 'center', gap: 13, paddingVertical: 11, paddingHorizontal: 14, borderRadius: R.md, borderWidth: 2, borderColor: C.line, backgroundColor: C.white },
+  chosen: { borderColor: C.green, backgroundColor: C.mint },
+  dot: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: C.lineDark, alignItems: 'center', justifyContent: 'center' },
   overline: { fontFamily: F.ui, fontSize: 13, lineHeight: 18, fontWeight: '800', color: C.sunInk },
   way: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: R.pill, backgroundColor: C.mint },
   wayText: { fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: C.greenDark },
