@@ -113,7 +113,7 @@ export function ParentGate({ intro, lock, onSetup, onUnlock, onCancel, open, onS
   };
   const disabled = busy || remaining > 0;
   const leave = confirm?.cancel ?? (introduction && intro ? intro.stay : 'Back to reading');
-  return <Modal visible transparent animationType="fade" onRequestClose={cancel}>
+  return <Modal visible transparent animationType="fade" accessibilityLabel="Parent access" onRequestClose={cancel}>
     <SafeAreaView edges={['top', 'bottom']} style={g.backdrop}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"

@@ -34,8 +34,7 @@ import { ViewSwitch } from './ViewSwitch';
 type Props = { askPin: boolean; toReader: () => void; edge: number; offline: OfflineBooks; family: FamilyPlan;
   /** Stories a reader can start now. `stories` is the whole library. */
   open: Story[];
-  /** A child asked for a story that waits for the plan, so its page comes first. */
-  planFirst: boolean; data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
+  data: AppData; setData: React.Dispatch<React.SetStateAction<AppData>>; close: () => void; reset: () => void; saveError: string | null; stories: Story[]; onAddStory: () => void };
 const activityNames: Record<string, string> = { ...topics, path:'Word lessons', phonics: 'Word families', sentences: 'Sentence studio', vocabulary: 'Word detective', alphabet:'ABCs', counting:'Counting', sight:'Sight words', builder:'Vocabulary builder' };
 const cleanName = (value: string) => value.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').slice(0, 30);
 const csvCell = (value: unknown) => {
@@ -72,7 +71,7 @@ export function createProgressCsv(data: AppData, stories: Story[]): string {
   ], ...records.map((record) => record.row)];
   return rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
 }
-export function ParentPanel({ askPin, toReader, edge, offline, data, setData, close, reset, saveError, stories, open, family, planFirst, onAddStory }: Props) {
+export function ParentPanel({ askPin, toReader, edge, offline, data, setData, close, reset, saveError, stories, open, family, onAddStory }: Props) {
   const { width } = useWindowDimensions();
   const reader = data.readers.find((item) => item.id === data.activeReaderId) ?? data.readers[0];
   const [name, setName] = useState(reader.name);
@@ -89,7 +88,7 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
   const exportBusy = useRef(false);
   const readerSessions = useMemo(() => data.sessions.filter((session) => session.readerId === reader.id), [data.sessions, reader.id]);
   const readerPractices = useMemo(() => (data.practices ?? []).filter((practice) => practice.readerId === reader.id), [data.practices, reader.id]);
-  const [planPage, setPlanPage] = useState<'closed' | 'open' | 'returned'>(planFirst && family.selling ? 'open' : 'closed');
+  const [planPage, setPlanPage] = useState<'closed' | 'open' | 'returned'>('closed');
   const library = stories.length - (data.customStories?.length ?? 0);
   const plan = buildLearningPlan(open, reader.level, readerSessions, readerPractices);
   const plannedStory = stories.find((story) => story.id === plan.storyId);
@@ -145,7 +144,7 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
     } catch { setExportError('Your progress could not be exported. Please try again.'); }
     finally { exportBusy.current = false; setExporting(false); }
   };
-  return <Modal visible animationType="slide" transparent onRequestClose={close}>
+  return <Modal visible animationType="slide" transparent accessibilityLabel="Family settings" onRequestClose={close}>
     <View style={s.backdrop}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close parent area" onPress={close} style={StyleSheet.absoluteFill} />
       <SafeAreaView edges={['top', 'bottom']} style={[s.sheet, { width: width > 650 ? 600 : '100%' }]} accessibilityViewIsModal>

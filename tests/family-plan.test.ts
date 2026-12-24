@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
-import { FAMILY_PLAN, freeCount, freeStories, isLocked, priceLine, purchaseNote, terms, trialLine, type Offer } from '../src/family-plan.ts';
+import { FAMILY_PLAN, PAYMENT_HELP, waysToPay, freeCount, freeStories, isLocked, priceLine, purchaseNote, terms, trialLine, type Offer } from '../src/family-plan.ts';
 import { recommendBook } from '../src/recommend.ts';
 import type { Level, Story } from '../src/types';
 
@@ -68,6 +68,27 @@ test('buying and web links wait for the grown-up question, and only a finished p
   assert.match(source('src/useFamilyPlan.ts'), /if \(result === 'bought'\) \{ setActive\(true\)/);
   assert.equal(purchaseNote.cancelled, '');
   for (const note of Object.values(purchaseNote)) assert.doesNotMatch(note, /fail|wrong|error/i);
+});
+
+test('the plan is one question away from Today and the Library, and a child never meets a price there', () => {
+  const app = source('App.tsx'), page = source('src/FamilyPlanPage.tsx');
+  assert.equal(app.match(/\{planCard\}/g)?.length, 2, 'on Today and in the Library');
+  assert.match(app, /family\.selling&&family\.active===false&&<PlanCard/);
+  assert.match(app, /if\(chosen&&waits\(chosen\)\)\{setWanted\(chosen\);setPlanDoor\(true\);return;\}/);
+  const card = page.slice(page.indexOf('export function PlanCard'), page.indexOf('export function PlanDoor'));
+  assert.doesNotMatch(card, /price|offer|subscri|buy|trial|month/i);
+  assert.match(card, /For grown-ups/);
+  // The page behind the door opens only from the right answer.
+  const door = page.slice(page.indexOf('export function PlanDoor'), page.indexOf('function Point('));
+  assert.equal(door.match(/setStep\('plan'\)/g)?.length, 1);
+  assert.match(door, /<GrownUpQuestion [^>]*pass=\{\(\) => setStep\('plan'\)\}/);
+  assert.match(door, /useState<[^>]*>\(story \? 'story' : 'question'\)/);
+});
+
+test('the ways to pay are named, and help with them is Apple’s own page', () => {
+  for (const way of ['Credit or debit card', 'PayPal', 'Apple Pay', 'Apple gift card']) assert.ok((waysToPay as readonly string[]).includes(way), way);
+  assert.match(PAYMENT_HELP, /^https:\/\/support\.apple\.com\//);
+  assert.match(source('src/FamilyPlanPage.tsx'), /ask\(\{ from: 'plan', action: 'Open payment help', go: \(\) => openPage\(PAYMENT_HELP\) \}\)/);
 });
 
 test('the iPhone side answers every question the app asks, and nothing is sold anywhere else', () => {

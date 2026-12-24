@@ -1,5 +1,5 @@
 /** Shown to grown-ups. A test keeps it equal to the version in app.json. */
-export const APP_VERSION = '1.0';
+export const APP_VERSION = '1.0.1';
 
 export const pages = {
   privacy: { label: 'Privacy policy', url: 'https://sproutreadingai.com/privacy' },

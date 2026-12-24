@@ -37,6 +37,11 @@ export function terms(offer: Offer): string {
     + `To avoid the next charge, cancel at least 24 hours before the ${trial ? 'free time or the ' : ''}current period ends. You can cancel on this page, or in Settings under your name and Subscriptions.`;
 }
 
+/** Apple takes the payment, and it accepts more than Apple Pay. These are the ways it lists for the United States, where the plan is sold. */
+export const waysToPay = ['Credit or debit card', 'PayPal', 'Apple Pay', 'Apple gift card', 'Apple Cash'] as const;
+/** Apple's own page on adding a payment method to an Apple Account. */
+export const PAYMENT_HELP = 'https://support.apple.com/118429';
+
 /** Apple's standard agreement for apps. It covers this app until it has terms of its own. */
 export const APPLE_TERMS = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
