@@ -24,6 +24,6 @@ The current set includes 303 story pages and 3,911 additional cues in 165 tracks
 
 ## Web regression checks
 
-The browser lifecycle tests in `tests/web-playback.test.ts` simulate blocked and suspended playback, a stalled media clock, delayed network responses, cancellation and multi-clip questions. The exported web modules were also run with a real offline MP3 decoder, a simulated suspended context and a simulated media element. All 303 pages and 3,857 prompts produced a non-silent WAV. This checks the input to the media player. It cannot confirm browser speaker output.
+The browser lifecycle tests in `tests/web-playback.test.ts` simulate blocked and suspended playback, a stalled media clock, delayed network responses, cancellation and multi-clip questions. The exported web modules were also run with a real offline MP3 decoder, a simulated suspended context and a simulated media element. All 303 pages and the first 3,857 prompts produced a non-silent WAV. All 3,911 prompts were decoded again on December 23, 2026, and none is silent or cut off. This checks the input to the media player. It cannot confirm browser speaker output.
 
 On a real phone, use **Sound check**, **Hear welcome**, then a story and an exercise. Repeat after switching apps and navigating back to Sprout. If the sample timeline advances silently, check Bluetooth and media volume. If only the sample plays, record any error from the story control. No speech recognition or microphone permission is needed.
