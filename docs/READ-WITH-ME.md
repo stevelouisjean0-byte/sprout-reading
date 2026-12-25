@@ -16,7 +16,7 @@ A child reads a page aloud and the words follow the child's voice. It is on for 
 | The child taps any word | Sprout says it, then listening picks up at the same place. After several quick taps the microphone opens once. The place moves along with a finger that points at each word |
 | The page is finished | The microphone closes. On the next page Sprout reads first, then the microphone opens again |
 | No voice for 7 seconds after the microphone opens | The line says “I can’t hear you yet.” and **Let Sprout read** and **Try again** take the place of **Stop listening**, so the page keeps its size. Reading on makes both go away |
-| Silence for 20 seconds, a break, settings, or leaving the app | The microphone closes until the next page or until the child asks for it |
+| Silence for 40 seconds, a break, settings, or leaving the app | The microphone closes until the next page or until the child asks for it |
 | The microphone is denied | No message and no error. Sprout still reads each page, and **I read** gives the child a quiet turn |
 | The device can only recognize speech online | Listening stays off. **Listen to me** asks a grown-up for the PIN, because a child's voice would leave the device |
 
@@ -31,7 +31,7 @@ Soft-blue words join **Words to visit again** in Practice, each in its story lin
 - **No PIN on the device.** Listening that stays on the device needs no approval inside Sprout. The device's own permission still decides, and a refusal is respected without a word to the child.
 - **Listening changes nothing else.** It cannot block a page, a question or the next story. Practice words never reach story scores, stars from questions, the learning plan, the garden, groups, paper notes or the CSV.
 
-Five, seven and 20 seconds and the two-words-after rule are starting choices to adjust with real readers. They are not research claims.
+Five, seven and 40 seconds and the two-words-after rule are starting choices to adjust with real readers. They are not research claims.
 
 ## Verification
 
@@ -54,3 +54,11 @@ Node 24.24.0. `tests/word-sounds.test.ts`, `tests/read-with-me.test.ts` and `tes
 5. Read with VoiceOver on. Its voice may reach the microphone.
 
 The word list comes from the CMU Pronouncing Dictionary. Its notice is shown in Family settings under **Word list credit**. `tools/build-word-sounds.mjs` rebuilds the list when stories are added.
+
+## Changes from the December 25 student try-out
+
+- **Soft voices.** The microphone uses the iPhone's normal recording mode, which raises a quiet voice. The recognition package's own mode does not.
+- **It stays open.** An iPhone ends a turn after a few quiet seconds or a finished phrase. Sprout opens the microphone again by itself and keeps the page the same. It gives up after 40 quiet seconds, or if the microphone closes at once three times in a row.
+- **Yellow, then red.** The word to read is yellow. It turns red and underlined when another word is heard, when it is left out, or when nothing is recognized for 5 seconds inside a sentence. Reading it clears the red. Tapping it plays it. The owner asked for red on December 25, 2026. It replaces the earlier rule that no color marks a miss. Names turn red but are never collected for practice. Red is never saved, scored or able to stop a page.
+- **A grown-up is told why** when this device cannot listen: microphone or speech permission, or Dictation turned off.
+- **The first page explains itself** out loud: listen first, then it is your turn, and what a red word means.

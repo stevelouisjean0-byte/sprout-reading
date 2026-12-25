@@ -8,9 +8,10 @@ import { GameShelf, LearningGame } from './LearningGames';
 import type { Game } from './games';
 import { Icon } from './Artwork';
 import { Body, Button, C, F, Heading, IconButton, Label, R, shadow, styles, Text, TrioBadge } from './ui';
-import { coachFor, coachLines, praise } from './coach';
+import { coachFor, coachLines, praise, tryAgain, why } from './coach';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { useOpeningLine, useReadingVoice } from './useReadingVoice';
+import { exerciseLine } from './book-labels';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import {
   getPracticeQuestions, practiceActivities, practiceModel, sentenceAnswerMatches,
@@ -185,7 +186,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
   useOpeningLine(voice, ['intro', activity].join(), direction, speechRate, phase === 'intro' && !!activity);
   // A question says itself as it opens, and again after a try that needs one more look.
   const card = !question ? [] : question.kind === 'phonics' ? [question.prompt, question.word] : [spokenQuestion(question)];
-  const opening = help === 'clue' || help === 'show' ? [againLines[help], ...card] : card;
+  const opening = help === 'clue' && question ? [tryAgain, why[question.kind], ...card] : help === 'show' ? [againLines.show, ...card] : card;
   useOpeningLine(voice, [activity, phase, questionIndex, tries.missed.length].join(), opening, speechRate, phase === 'questions' && !!question && !found);
   useOpeningLine(voice, ['found', activity, questionIndex].join(), question ? [againLines.found, `${answerText(question)}. ${question.explanation}`] : '', speechRate, phase === 'questions' && !!question && found);
 
@@ -227,7 +228,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
             {availableWidth >= 760 && <TrioBadge size={96}/>}
           </View>
           {!narrow && pathCard}
-          <GameShelf history={history} open={id=>{voice.reset();setGame(id)}}/>
+          <GameShelf level={level} history={history} open={id=>{voice.reset();setGame(id)}}/>
           {narrow && pathCard}
           <WorkshopShelf history={history} open={setTopic}/>
           <View style={{ flexDirection: wide ? 'row' : 'column', alignItems: 'flex-start', gap: wide ? 38 : 30 }}>
@@ -243,6 +244,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
                       <Text style={{ fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 1.1, color: markTone[item.id].ink }}>{item.id === 'phonics' ? 'SOUNDS' : item.id === 'sentences' ? 'SENTENCES' : 'MEANING'}</Text>
                       <Text style={[s.display, { fontSize: narrow ? 21 : 24, lineHeight: narrow ? 27 : 30 }]}>{item.title}</Text>
                       <Body style={{ fontSize: 15, lineHeight: 22 }}>{item.subtitle}</Body>
+                      <Text style={{ fontSize: 13, lineHeight: 18, color: P.muted }}>{exerciseLine(item.id, level)}</Text>
                       <Text style={{ fontSize: 13, lineHeight: 19, fontWeight: '700', color: P.green, marginTop: 2 }}>{count} questions</Text>
                     </View>
                     <View style={s.rowArrow}><Icon name="chevron-right" size={20} color={P.green} weight={2.6}/></View>
@@ -279,7 +281,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
 
           {(help === 'clue' || help === 'show') && <View key={help + tries.missed.length} accessibilityLiveRegion="polite" onLayout={(event) => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 18), animated: false })} style={[s.feedback, { backgroundColor: C.sunTint }]}>
             <View style={[styles.row, { gap: 12 }]}><CoachFace coach={coachFor[question.kind]} size={60}/><Text accessibilityRole="header" style={[s.display, { fontSize: 25, lineHeight: 32, flex: 1 }]}>{againLines[help]}</Text></View>
-            <Body style={{ color: P.ink, fontSize: 18, lineHeight: 28 }}>{help === 'clue' ? nextTry[question.kind] : question.kind === 'sentences' ? 'Build this one to keep going: ' + question.answer : againLines.tap(answerText(question))}</Body>
+            <Body style={{ color: P.ink, fontSize: 18, lineHeight: 28 }}>{help === 'clue' ? why[question.kind] + ' ' + nextTry[question.kind] : question.kind === 'sentences' ? 'Build this one to keep going: ' + question.answer : againLines.tap(answerText(question))}</Body>
           </View>}
 
           {question.kind === 'phonics' && <>

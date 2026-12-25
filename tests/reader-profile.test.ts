@@ -38,7 +38,7 @@ test('a chosen grade is saved, reopened and cleared', () => {
 test('the grade is never worked out, and it changes nothing a child reads', () => {
   const src = new URL('../src/', import.meta.url);
   const users = readdirSync(src).filter(file => /\.tsx?$/.test(file) && /reader\.grade\b|\bgrade\s*[,}:]/.test(readFileSync(new URL(file, src), 'utf8'))).sort();
-  assert.deepEqual(users, ['ParentPanel.tsx', 'ReaderCards.tsx', 'data-schema.ts', 'reader-profile.ts', 'reading-report.ts']);
+  assert.deepEqual(users, ['ParentPanel.tsx', 'ReaderCards.tsx', 'book-labels.ts', 'data-schema.ts', 'reader-profile.ts', 'reading-report.ts']);
   assert.equal(read('src/ParentPanel.tsx').match(/<GradePicker reader=\{reader\} change=\{grade => updateReader\(\{ grade \}\)\}\/>/g)?.length, 1, 'only the picker sets it');
   assert.doesNotMatch(read('App.tsx'), /\.grade\b/);
   const story = catalog.filter(item => item.level === 'Growing');

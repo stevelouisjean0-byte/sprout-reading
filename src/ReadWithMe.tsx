@@ -27,10 +27,10 @@ export function TurnSwitch({ turn, change, palette, disabled, listens }: { turn:
   </View>;
 }
 
-/** How a word looks while a child reads. Words behind the reader are always full strength. */
+/** How a word looks while a child reads. The word to read now is yellow. A word read well goes back to the page's own color. */
 export function followStyle(index: number, view: FollowView, live: boolean, palette: Palette) {
-  const marked = view.marked.includes(index);
+  // Red comes first, so the reader sees which word needs another try. The underline says the same without colour.
+  if (view.missed.includes(index)) return { backgroundColor: palette.miss, color: palette.missInk, textDecorationLine: 'underline' as const, textDecorationColor: palette.missInk };
   if (live && index === view.at) return { backgroundColor: palette.spoken, color: palette.spokenInk };
-  if (marked) return { backgroundColor: palette.practice, color: palette.practiceInk };
   return { backgroundColor: 'transparent', color: live && index >= view.done ? palette.dim : palette.ink };
 }

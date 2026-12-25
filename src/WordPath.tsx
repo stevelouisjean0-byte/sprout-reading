@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AppState, View, ScrollView, Pressable, Platform, useWindowDimensions } from 'react-native';
 import { Body, Button, C, F, Heading, IconButton, Label, Text, R } from './ui';
-import { coachFor } from './coach';
+import { coachFor, tryAgain, why } from './coach';
 import { CoachBubble } from './CoachBubble';
 import { useOpeningLine, useReadingVoice, type ReadingVoice } from './useReadingVoice';
 import { recordedPrompt, recordedSound } from './spoken-library';
@@ -418,7 +418,7 @@ export function WordPath({
   const index = ['model', 'build', 'spell', 'read'].indexOf(step);
   const directions = es ? esp[step] : instructions[step];
   const help = helpFor(tries);
-  useOpeningLine(voice, key + tries.missed.length, tries.missed.length ? [help === 'show' ? againLines.show : againLines.clue, scene.passage] : step === 'read' || es ? instructions[step] : [instructions[step], word], rate, !finished && !browse && !(daily?.paused ?? false));
+  useOpeningLine(voice, key + tries.missed.length, tries.missed.length ? [...(help === 'show' ? [againLines.show] : [tryAgain, why.story]), scene.passage] : step === 'read' || es ? instructions[step] : [instructions[step], word], rate, !finished && !browse && !(daily?.paused ?? false));
   useOpeningLine(voice, 'found ' + key, againLines.found, rate, !!finished && !browse);
   const spelled = step === 'build' || step === 'spell';
   const full = d.tiles.length === target.split('.').length;
@@ -680,7 +680,7 @@ export function WordPath({
                     <Hear small quiet voice={voice} line={[scene.question, ...order.map((i) => scene.choices[i])]} rate={rate} label="Hear the question" />
                     {(help === 'clue' || help === 'show') && (
                       <Text accessibilityLiveRegion="polite" style={{ fontSize: 18, lineHeight: 26, fontWeight: '700', color: C.greenDark }}>
-                        {help === 'clue' ? 'Try again. Listen to the story once more.' : 'Try again. ' + againLines.tap(scene.choices[0])}
+                        {help === 'clue' ? tryAgain + ' ' + why.story + ' Listen once more.' : 'Try again. ' + againLines.tap(scene.choices[0])}
                       </Text>
                     )}
                     {order.map((i) => {

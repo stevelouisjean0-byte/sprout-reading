@@ -20,7 +20,7 @@ Run `npm ci`, `npm run typecheck`, `npm test` and the Expo exports. Verify the M
 
 On an iPhone, try media volume with the ring switch silent, Bluetooth disconnected, with and without microphone permission. Test rapid page switches, interruptions, blocked downloads, the three speeds and a second reader. Check **Water for the Little Plant**, a longer story, the alphabet, counting, an English and a Spanish prompt, and a custom passage. A browser export and an offline Web Audio render cannot establish physical speaker routing.
 
-The current set includes 303 story pages and 3,917 additional cues in 166 tracks. The spoken prompts add about 65 MiB. For a short speaker check, [play a sample](../public/sprout-listen.mp3) rendered from the greeting, the pilot story and the first alphabet exercise.
+The current set includes 303 story pages and 3,941 additional cues in 167 tracks. The spoken prompts add about 65 MiB. For a short speaker check, [play a sample](../public/sprout-listen.mp3) rendered from the greeting, the pilot story and the first alphabet exercise.
 
 ## Web regression checks
 

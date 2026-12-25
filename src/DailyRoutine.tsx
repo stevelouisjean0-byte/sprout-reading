@@ -1,9 +1,9 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Icon, TrioHomeBanner } from './Artwork';
 import { Body, Button, C, F, Heading, IconButton, Label, R, Text, shadow } from './ui';
-import { coachFor, coachLines } from './coach';
+import { coachFor, coachLines, guide } from './coach';
 import { CoachBubble } from './CoachBubble';
 import { useOpeningLine, useReadingVoice } from './useReadingVoice';
 import { Meadow } from './Garden';
@@ -41,12 +41,20 @@ function Steps({ run, dark = false }: { run: DailyReading; dark?: boolean }) {
   </View>;
 }
 
-export function RoutineCard({ run, lesson, name, width, storyTitle, resume, open, stars }: Props & {
-  name: string; stars?: React.ReactNode; width: number; storyTitle: string; resume: boolean; open: () => void;
+/** The first direction is said out loud once, when the app opens. */
+let greeted = false;
+
+export function RoutineCard({ run, lesson, name, width, storyTitle, resume, open, stars, rate, hush }: Props & {
+  rate: number; hush: boolean; name: string; stars?: React.ReactNode; width: number; storyTitle: string; resume: boolean; open: () => void;
 }) {
   const { fontScale } = useWindowDimensions();
   const wide = width >= 740 && fontScale < 1.4;
   const done = run.step === 'done';
+  const directs = !done && run.step !== 'paper';
+  const voice = useReadingVoice('home-' + run.step);
+  const [first] = useState(() => !greeted);
+  useOpeningLine(voice, 'home', guide.home, rate, first && directs && !hush);
+  useEffect(() => { if (!hush) greeted = true; else voice.reset(); }, [hush]);
   const description = run.step === 'paper' ? 'Bring a pencil and a partner for ' + lesson.title + '.'
     : run.step === 'story' ? 'Your word lesson is done. Pick up ' + storyTitle + '.'
     : lesson.title + ' · ' + storyTitle;
@@ -72,8 +80,13 @@ export function RoutineCard({ run, lesson, name, width, storyTitle, resume, open
         {!done && <Body style={{ color: C.white }}>{description}</Body>}
       </View>
       <Steps run={run} dark/>
+      {directs && <Pressable accessibilityRole="button" accessibilityLabel={voice.speaking ? 'Stop' : 'Hear what to do: ' + guide.home} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(guide.home, rate)}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, opacity: pressed ? .7 : 1 })}>
+        <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' }}><Icon name={voice.speaking ? 'pause' : 'volume'} size={17} color={C.greenDark} weight={2.6}/></View>
+        <Text style={{ flex: 1, fontFamily: F.display, fontSize: 18, lineHeight: 24, color: C.white }}>{guide.home}</Text>
+      </Pressable>}
       {!done && <Button sunny label={run.step === 'paper' ? 'Go to paper' : resume ? 'Continue my reading' : 'Start my reading'}
-        trailingIcon="chevron-right" onPress={open} style={{ alignSelf: wide ? 'flex-start' : 'stretch' }}/>}
+        trailingIcon="chevron-right" onPress={() => { voice.reset(); open(); }} style={{ alignSelf: wide ? 'flex-start' : 'stretch' }}/>}
     </View>
   </View>;
 }

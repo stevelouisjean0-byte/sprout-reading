@@ -17,7 +17,14 @@ type VoiceState = CaptureState & {
   spokenCharIndex: number | null;
   /** The recording that started last, so the button for that line can show that it is playing. */
   now?: Clip;
+  /** Why this device cannot listen, for a grown-up. */
+  trouble?: MicTrouble;
 };
+export type MicTrouble = 'access' | 'dictation';
+/** These do not go away by trying again. Everything else is a quiet moment or a hiccup. */
+const troubles: Record<string, MicTrouble> = { 'not-allowed': 'access', 'service-not-allowed': 'dictation', 'language-not-supported': 'dictation' };
+/** The shortest wait before the microphone opens again, and how many times in a row it may close at once. */
+const AGAIN_MS = 300, AT_ONCE_MS = 1_500, MOST_AT_ONCE = 3;
 
 /** `auto` is for sound a screen starts by itself: if the device stays silent, nothing is said about it. `ended` runs only when the recording plays to its end. */
 export type PlayOptions = { auto?: boolean; ended?: () => void };
@@ -141,7 +148,7 @@ function makeSession(
   callbacks: {
     started: () => void;
     result: (guesses: string[], final: boolean) => void;
-    error: () => void;
+    error: (code: string) => void;
     ended: () => void;
   },
   follow?: Follow | null,
@@ -168,9 +175,9 @@ function makeSession(
     const listeners = [
       native.addListener('start', () => { if (mayDeliver()) callbacks.started(); }),
       native.addListener('end', session.close),
-      native.addListener('error', () => { if (mayDeliver()) callbacks.error(); }),
+      native.addListener('error', event => { if (mayDeliver()) callbacks.error(event.error); }),
       // A quiet stretch is part of reading along. The page decides when it has been long enough.
-      native.addListener('nomatch', () => { if (!follow && mayDeliver()) callbacks.error(); }),
+      native.addListener('nomatch', () => { if (!follow && mayDeliver()) callbacks.error('no-match'); }),
       native.addListener('result', event => {
         if (mayDeliver()) callbacks.result(event.results.map(result => result.transcript), event.isFinal);
       }),
@@ -184,6 +191,9 @@ function makeSession(
         ...(follow ? { requiresOnDeviceRecognition: true, contextualStrings: follow.hints } : {}),
         continuous: Platform.OS !== 'android' || Number(Platform.Version) >= 33,
         addsPunctuation: false,
+        // The package's own setting turns off the iPhone's automatic volume, so a soft voice arrives too quiet to recognize.
+        iosCategory: { category: 'playAndRecord', categoryOptions: ['defaultToSpeaker', 'allowBluetooth'], mode: 'default' },
+        iosTaskHint: 'dictation',
         recordingOptions: { persist: false },
       }),
     };
@@ -197,7 +207,7 @@ function makeSession(
   recognition.continuous = true;
   recognition.maxAlternatives = follow ? 5 : 1;
   recognition.onstart = () => { if (mayDeliver()) callbacks.started(); };
-  recognition.onerror = () => { if (mayDeliver()) callbacks.error(); };
+  recognition.onerror = event => { if (mayDeliver()) callbacks.error(event.error); };
   recognition.onend = session.close;
   recognition.onresult = event => {
     if (!mayDeliver()) return;
@@ -287,11 +297,11 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
     clearTimeout(timer.current);
     const previous = sessionRef.current;
     if (previous) previous.accepting = false;
-    update({ ...quiet, status: 'requesting', error: '' });
-    const stopped = () => {
+    update({ ...quiet, status: 'requesting', error: '', trouble: undefined });
+    const stopped = (trouble?: MicTrouble) => {
       if (!current()) return;
       clearTimeout(timer.current);
-      update({ ...quiet, feedback: 'stopped' });
+      update({ ...quiet, feedback: 'stopped', trouble });
     };
     const native = nativeRecognizer();
     // Read With Me never falls back to a service that sends sound away.
@@ -300,10 +310,11 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
       if (previous && !(await serialized(() => finishListening(previous)))) return stopped();
       if (!current()) return;
       if (Platform.OS !== 'web') {
-        if (!native?.isRecognitionAvailable()) return stopped();
+        if (!native?.isRecognitionAvailable()) return stopped('dictation');
         const permission = await native.requestPermissionsAsync();
         if (!current()) return;
-        if (!permission.granted || AppState.currentState === 'inactive' || AppState.currentState === 'background') return stopped();
+        if (!permission.granted) return stopped('access');
+        if (AppState.currentState === 'inactive' || AppState.currentState === 'background') return stopped();
       }
       await serialized(async () => {
         if (!current()) return;
@@ -312,9 +323,13 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
         if (activePlayback) await activePlayback.cancel();
         if (!current()) return;
         const attempt = listeningAttempt(passage, Date.now());
-        const interrupt = () => {
+        // Set again each time the phone closes the microphone in the middle of a page.
+        let session: ListeningSession, begin: () => void, openedAt = 0, atOnce = 0, reopening: ListeningSession | undefined, over = false;
+        const interrupt = (trouble?: MicTrouble) => {
           if (!current() || !session.accepting) return;
-          stopped();
+          // Closed on purpose, so it stays closed.
+          over = true;
+          stopped(trouble);
           // Some platforms emit an error without a matching end event.
           void finishListening(session);
         };
@@ -342,19 +357,37 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
           clearTimeout(timer.current);
           timer.current = setTimeout(refresh, next - now);
         };
-        const { session, begin } = makeSession(native, {
-          started: () => { follow?.resume(Date.now()); refresh(); },
+        /** An iPhone ends a turn after a few quiet seconds or a finished phrase. A child is often still reading, so listen again. */
+        const again = (closing: ListeningSession) => {
+          if (reopening === closing) return true;
+          if (over || !follow?.steady || !current() || session !== closing || follow.view().at < 0) return false;
+          atOnce = Date.now() - openedAt < AT_ONCE_MS ? atOnce + 1 : 0;
+          if (atOnce >= MOST_AT_ONCE) return false;
+          reopening = closing;
+          closing.accepting = false;
+          clearTimeout(timer.current);
+          timer.current = setTimeout(() => void serialized(async () => {
+            if (!current() || session !== closing) return;
+            if (!(await finishListening(closing))) return stopped();
+            if (!current()) return;
+            open(true);
+          }).catch(() => stopped()), AGAIN_MS);
+          return true;
+        };
+        const open = (reopened: boolean) => {
+        const made = makeSession(native, {
+          started: () => { follow?.resume(Date.now(), reopened); refresh(); },
           result: (guesses, final) => {
             if (!current()) return;
             if (follow) follow.hear(guesses, final, Date.now());
             else attempt.receive(guesses[0] ?? '', final, Date.now());
             refresh();
           },
-          error: interrupt,
+          error: code => { if (troubles[code] || !again(made.session)) interrupt(troubles[code]); },
           ended: () => {
-            if (sessionRef.current !== session) return;
+            if (sessionRef.current !== made.session) return;
             sessionRef.current = null;
-            if (!current()) return;
+            if (!current() || over || again(made.session)) return;
             clearTimeout(timer.current);
             if (follow && follow.view().at < 0) return;
             if (stateRef.current.feedback === 'unsure' && attempt.snapshot(Date.now(), 'ended').state === 'unsure') {
@@ -362,11 +395,15 @@ export function useReadingVoice(contextKey: string): ReadingVoice {
             } else stopped();
           },
         }, follow);
+        ({ session, begin } = made);
+        openedAt = Date.now();
         sessionRef.current = session;
         activeSession = session;
         // A failed start can also arrive without any event at all.
-        timer.current = setTimeout(interrupt, SILENCE_MS);
+        timer.current = setTimeout(() => interrupt(), SILENCE_MS);
         try { begin(); } catch { session.close(); }
+        };
+        open(false);
       });
     } catch {
       stopped();

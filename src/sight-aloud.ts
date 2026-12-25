@@ -35,7 +35,7 @@ export function listenForWord(card: string, set: readonly string[] = [card]): Fo
     },
     resume(now) { opened = now; last = 0; },
     helped() { /* Hearing a word first is part of the game. */ },
-    view: () => ({ at: found ? -1 : 0, done: found ? 1 : 0, marked: [], waiting: false, silent: false, started: last > 0 }),
+    view: () => ({ at: found ? -1 : 0, done: found ? 1 : 0, marked: [], missed: [], waiting: false, silent: false, started: last > 0 }),
     practice: () => [],
     // The whole set, so the device does not lean toward the word on the card.
     hints: [...set],

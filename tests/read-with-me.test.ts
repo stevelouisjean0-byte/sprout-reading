@@ -46,14 +46,14 @@ const words = (follow: Follow) => follow.practice().map(item => item.word + ':' 
 test('the place follows the voice one word at a time on newer and older phones', () => {
   for (const older of [false, true]) {
     const follow = readWithMe(page);
-    assert.deepEqual(follow.view(), { at: 0, done: 0, marked: [], waiting: false, started: false, silent: false });
+    assert.deepEqual(follow.view(), { at: 0, done: 0, marked: [], missed: [], waiting: false, started: false, silent: false });
     const phone = device(follow);
     phone.say('the big', { older });
     assert.equal(follow.view().at, 2);
     phone.say('brown horse ran', { older });
     assert.equal(follow.view().at, 5);
     phone.say('to the old barn', { older }).say('it was a long way home', { older });
-    assert.deepEqual(follow.view(), { at: -1, done: 15, marked: [], waiting: false, started: true, silent: false });
+    assert.deepEqual(follow.view(), { at: -1, done: 15, marked: [], missed: [], waiting: false, started: true, silent: false });
     assert.deepEqual(follow.practice(), []);
   }
 });
@@ -316,4 +316,45 @@ test('a word missed just before the end of a page is still offered', () => {
   const phone = device(follow, 1000, 120);
   phone.say('rain fell on the garden path', { end: false });
   assert.deepEqual([follow.view().at, words(follow)], [-1, 'quiet:skipped']);
+});
+
+test('a word turns red when another word is heard or nothing is recognized, and clears when it is read', () => {
+  const text = 'Nico and his grandmother mend a bright red kite.', names = new Set(['nico']);
+  const right = readWithMe(text, names);
+  assert.deepEqual([right.view().at, right.view().missed], [0, []], 'it starts yellow');
+  device(right).say('nico and his grandmother').wait(1500);
+  assert.deepEqual([right.view().at, right.view().missed], [4, []], 'read well, it goes back to the page color');
+
+  const other = readWithMe(text, names), phone = device(other);
+  phone.say('table');
+  assert.deepEqual([other.view().at, other.view().missed], [0, [0]], 'a name turns red too');
+  phone.say('nico and his');
+  assert.deepEqual([other.view().at, other.view().missed, words(other)], [3, [], '']);
+
+  // The child reads on. The word stays red behind them, and a name is still never collected.
+  const past = readWithMe(text, names);
+  device(past).say('table and his grandmother mend').wait(1500);
+  assert.deepEqual([past.view().missed, words(past)], [[0], '']);
+
+  const quiet = readWithMe(text, names);
+  device(quiet).say('nico and his').wait(PAUSE_MS + 200);
+  assert.deepEqual(quiet.view().missed, [3], 'nothing was recognized');
+
+  // Half of a word is not a miss, and tapping the word to hear it gives a fresh try.
+  const part = readWithMe(text, names);
+  part.resume(0);
+  part.hear(['nico and his grand'], false, 1000); part.look(1300);
+  assert.deepEqual(part.view().missed, []);
+  other.helped(3);
+  assert.deepEqual(other.view().missed, []);
+});
+
+test('the microphone opening again by itself keeps the place, the red words and the quiet clock', () => {
+  const follow = readWithMe(page), phone = device(follow);
+  assert.equal(follow.steady, true);
+  phone.say('the big brown house ran to').wait(1500);
+  const before = follow.view();
+  follow.resume(phone.now + 4000, true);
+  assert.deepEqual([follow.view().at, follow.view().missed], [before.at, before.missed]);
+  assert.equal(follow.look(phone.now + QUIET_MS + 1), 0, 'opening again does not keep a silent room open for good');
 });
