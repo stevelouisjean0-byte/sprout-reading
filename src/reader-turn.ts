@@ -44,3 +44,38 @@ export function readerHint(moment: Moment, view?: FollowView): string {
     case 'listening': return view?.missed.includes(view.at) ? 'Try the red word, or tap it.' : view?.started ? 'I’m following along.' : 'Your turn! Read the yellow word.';
   }
 }
+
+/**
+ * Three ways to read a story page. Sprout reads it, the reader reads it, or Echo: one sentence at a time,
+ * Sprout first and then the reader with the same sentence. Echo uses the story's own recording and the
+ * same turn-taking as a whole page, so it needs no new sound.
+ */
+export type Way = 'sprout' | 'reader' | 'echo';
+export const ways: readonly { way: Way; label: string; says: string }[] = [
+  { way: 'sprout', label: 'Sprout reads', says: 'Sprout reads' },
+  { way: 'reader', label: 'I read', says: 'I read' },
+  { way: 'echo', label: 'Echo', says: 'Echo. Sprout reads one sentence, then I read it' },
+];
+
+/** One calm line for each moment of Echo Reading. None of them says a word was missed. */
+export function echoHint(moment: Moment, view?: FollowView): string {
+  switch (moment) {
+    case 'opening': case 'helping': return 'Listen to the sentence. Then you read it.';
+    case 'ready': return 'Your turn. Read the same sentence.';
+    case 'done': return 'You read the sentence. Tap Next sentence.';
+    default: return readerHint(moment, view);
+  }
+}
+
+/**
+ * Repeated Reading. A finished story can be read again in the same sitting. Only the readings are counted:
+ * no speed, no score from listening, and no second star. The questions are asked once, so first answers stay first.
+ */
+export const firstReading = (reading: number) => reading <= 1;
+/** Shown beside the page number from the second reading on. */
+export const readingLabel = (reading: number) => firstReading(reading) ? '' : ` · Reading ${reading}`;
+/** What the finish screen says after a story is read again. */
+export const readAgainLine = (title: string, reading: number) => `You read ${title} ${reading} times today.`;
+/** At the last page, a first reading goes to the questions and a later reading goes straight to the finish. */
+export const afterLastPage = (reading: number): 'quiz' | 'result' => firstReading(reading) ? 'quiz' : 'result';
+

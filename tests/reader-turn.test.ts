@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { readWithMe } from '../src/read-with-me.ts';
-import { readerHint, readerMoment, REOPEN_MS, type Moment } from '../src/reader-turn.ts';
+import { readerHint, readerMoment, REOPEN_MS, type Moment, afterLastPage, echoHint, firstReading, readAgainLine, readingLabel, ways } from '../src/reader-turn.ts';
 
 const follow = readWithMe('The cat ran home.');
 follow.resume(0);
@@ -47,4 +47,30 @@ test('several quick taps open the microphone once, and turning the page is never
   assert.match(page, /testID="next-page"[^>]*disabled=\{busy\}/);
   // The offer takes the place of the microphone's button, so the words on the page do not move.
   assert.match(page, /\{readerTurn && moment === 'silent' \? <>[\s\S]*label="Let Sprout read"[\s\S]*label="Try again"[\s\S]*<\/> : readerTurn && <ReaderControl label=\{moment === 'opening'/);
+});
+
+test('Echo is a third way to read, one sentence at a time, and its lines never say a word was missed', () => {
+  assert.deepEqual(ways.map(item => item.way), ['sprout', 'reader', 'echo']);
+  // The spoken name of each choice holds the words printed on it.
+  for (const { label, says } of ways) assert.ok(says.startsWith(label), label);
+  assert.equal(echoHint('opening'), 'Listen to the sentence. Then you read it.');
+  assert.equal(echoHint('helping'), echoHint('opening'));
+  assert.equal(echoHint('done'), 'You read the sentence. Tap Next sentence.');
+  assert.equal(echoHint('ready'), 'Your turn. Read the same sentence.');
+  // Every other moment keeps the line a whole page uses, so a quiet or stopped microphone reads the same.
+  for (const moment of ['silent', 'stopped', 'listening'] as const) assert.equal(echoHint(moment), readerHint(moment));
+  const lines = (['opening', 'listening', 'silent', 'helping', 'ready', 'stopped', 'done'] as const).map(moment => echoHint(moment)).join(' ');
+  assert.doesNotMatch(lines, /wrong|incorrect|mistake|missed|error|faster|slow|score|percent|per minute/i);
+});
+
+test('a story read again counts readings only: no second quiz, no second star line, no speed', () => {
+  assert.ok(firstReading(1));
+  assert.ok(!firstReading(2));
+  assert.equal(afterLastPage(1), 'quiz');
+  assert.equal(afterLastPage(2), 'result');
+  assert.equal(afterLastPage(5), 'result');
+  assert.equal(readingLabel(1), '');
+  assert.equal(readingLabel(3), ' · Reading 3');
+  assert.equal(readAgainLine('The Red Kite', 2), 'You read The Red Kite 2 times today.');
+  assert.doesNotMatch(readAgainLine('The Red Kite', 4) + readingLabel(4), /faster|slow|seconds|minute|score|percent|star/i);
 });
