@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { carryStatus } from '../src/carry-over.ts';
+import { copyAppData, createDefaultData, validateAppData } from '../src/data-schema.ts';
+import { garden } from '../src/growth.ts';
 import { instructionalProfile, patternOf } from '../src/instructional-profile.ts';
+import { buildLearningPlan } from '../src/learning-plan.ts';
+import { collectStars } from '../src/stars.ts';
+import { pathPlan } from '../src/word-path.ts';
 import type { PracticeWord } from '../src/practice-words.ts';
 import type { PracticeResult, Reader, SavedWord, Session, Story } from '../src/types.ts';
 
@@ -35,11 +41,8 @@ test('words heard across sessions are grouped by pattern, and a word marked know
   const p = profile({ practiceWords: [heard('ship', 3), heard('wish', 1), heard('rain', 2), heard('shell', 4, { known: true }), heard('meadow', 1)] });
   assert.deepEqual(p.heard.map(w => w.word), ['ship', 'rain', 'meadow', 'wish']);
   assert.deepEqual(p.patterns, [{ unit: 'sh', title: 'The sh sound', words: ['ship', 'wish'], times: 4 }]);
-  assert.equal(p.next.from, 'pattern');
-  assert.match(p.next.text, /The sh sound/);
-  assert.match(p.next.because, /ship and wish/);
-  assert.match(p.next.because, /can mishear/);
-  assert.doesNotMatch(JSON.stringify(p), /mistake[^s]|wrong|error|mispronounc/i);
+  assert.equal(p.next.from, 'start', 'Words the device heard are listed. They never choose the next step.');
+  assert.doesNotMatch(JSON.stringify(p), /mistake|wrong|error|mispronounc|accura|percent|per minute/i);
 });
 
 test('what a grown-up saw on paper and first answers come before words from listening', () => {
@@ -54,7 +57,6 @@ test('what a grown-up saw on paper and first answers come before words from list
   const rounds = profile(listening, [], [round(20, 2), round(21, 3)]);
   assert.equal(rounds.next.from, 'skill');
   assert.match(rounds.next.text, /Sight words/);
-  assert.equal(profile(listening).next.from, 'pattern');
 });
 
 test('story questions compare the latest stories with the ones before, for this reader only', () => {
@@ -77,4 +79,72 @@ test('saved words split into practicing and known, and the profile changes nothi
   assert.deepEqual(p.vocabulary, { practicing: ['gust', 'brim', 'pond', 'reed', 'drift'], known: 1 });
   assert.equal(p.next.from, 'vocabulary');
   assert.deepEqual(Object.keys(p).sort(), ['heard', 'lessons', 'next', 'patterns', 'questions', 'skills', 'vocabulary']);
+});
+
+
+test('whatever the device heard, the next step and every other finding stay the same', () => {
+  // A small fixed generator, so the same 300 cases run every time.
+  let seed = 20261226;
+  const pick = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+  const pool = ['ship', 'wish', 'rain', 'cat', 'hand', 'stop', 'sleep', 'duck', 'meadow', 'garden', 'boat', 'moon', 'chin', 'ring', 'slip', 'red', 'sun', 'pig', 'hop'];
+  const whys = ['skipped', 'changed', 'paused'] as const;
+  const histories: [Partial<Reader>, Session[], PracticeResult[], SavedWord[]][] = [
+    [{}, [], [], []],
+    [{ carry: [{ unit: 'a', task: 'read', word: 'jam', result: 'help', date: '2026-12-20' }] }, [], [], []],
+    [{}, [read(20, [1, 1, 0]), read(21, [2, 0, 1])], [], []],
+    [{}, [read(20, [0, 0, 0])], [round(20, 2), round(21, 3)], []],
+    [{}, [read(20, [0, 0, 0])], [round(20, 5)], ['gust', 'brim', 'pond', 'reed', 'drift'].map(w => ({ readerId: 'r1', storyId: 'pond', word: w, definition: 'A thing.', hint: 'Look.', mastered: false }))],
+  ];
+  for (const [patch, sessions, practices, words] of histories) {
+    const quiet = profile(patch, sessions, practices, words);
+    for (let n = 0; n < 60; n++) {
+      const practiceWords = Array.from({ length: pick(40) }, () => heard(pool[pick(pool.length)], 1 + pick(9), { why: whys[pick(3)], ...(pick(4) ? {} : { known: true }) }));
+      const loud = profile({ ...patch, practiceWords }, sessions, practices, words);
+      for (const part of ['next', 'questions', 'skills', 'lessons', 'vocabulary'] as const) assert.deepEqual(loud[part], quiet[part], `${part} changed after listening case ${n}`);
+    }
+  }
+});
+
+test('in English and in Spanish, words the device was unsure of change no score, mastery, placement or next lesson', () => {
+  const unsure = {
+    en: [heard('ship', 4), heard('wish', 3, { why: 'changed' }), heard('rain', 2, { why: 'paused' }), heard('chin', 5)],
+    es: [heard('chico', 4), heard('niño', 3, { why: 'changed' }), heard('árbol', 2, { why: 'paused' }), heard('lluvia', 5)],
+  };
+  const verified = {
+    sessions: [read(20, [0, 1, 0]), read(21, [0, 0, 0])],
+    practices: [round(20, 4), { id: 'p9', readerId: 'r1', activity: 'path', correct: 2, total: 2, completedAt: new Date(2026, 11, 22, 9).toISOString(),
+      attempts: [{ key: 'a.0.spell', right: true }, { key: 'a.0.meaning', right: true }] } as PracticeResult],
+    words: [{ readerId: 'r1', storyId: 'pond', word: 'gust', definition: 'A quick wind.', hint: 'A gust.', mastered: true } as SavedWord],
+    carry: [{ unit: 'a', task: 'read' as const, word: 'jam', result: 'alone' as const, date: '2026-12-21' }],
+  };
+  for (const language of ['en', 'es'] as const) for (const evidence of [false, true]) for (const spanishHelp of [false, true]) {
+    const base: Reader = { ...reader, level: 'Growing', spanish: spanishHelp, ...(evidence ? { carry: verified.carry } : {}) };
+    const sessions = evidence ? verified.sessions : [], practices = evidence ? verified.practices : [], words = evidence ? verified.words : [];
+    const save = (r: Reader) => ({ ...createDefaultData(), activeReaderId: 'r1', readers: [r], sessions, practices, words });
+    const before = save(base), after = save({ ...base, practiceWords: unsure[language] });
+    const label = `${language}, ${evidence ? 'with' : 'without'} other saved work`;
+    assert.ok(validateAppData(after), label);
+
+    // Score: first answers, stars and the garden.
+    assert.deepEqual(after.sessions, before.sessions, label);
+    assert.deepEqual(collectStars(after).readers[0].stars, collectStars(before).readers[0].stars, label);
+    assert.deepEqual(garden(after.sessions, after.practices, after.words), garden(before.sessions, before.practices, before.words), label);
+    // Mastery: word lessons on paper, practice skills and words marked known.
+    assert.deepEqual(carryStatus(after.practices, after.readers[0].carry, 'Growing', now), carryStatus(before.practices, before.readers[0].carry, 'Growing', now), label);
+    // Placement: the reading group a grown-up chose.
+    assert.equal(copyAppData(after).readers[0].level, 'Growing', label);
+    // The next lesson, the learning plan and the profile's next step.
+    assert.equal(pathPlan(after.practices, 'Growing', now).next.lesson.id, pathPlan(before.practices, 'Growing', now).next.lesson.id, label);
+    assert.equal(JSON.stringify(buildLearningPlan([story], 'Growing', after.sessions, after.practices)), JSON.stringify(buildLearningPlan([story], 'Growing', before.sessions, before.practices)), label);
+    const quiet = instructionalProfile(before.readers[0], sessions, practices, words, [story], now, language);
+    const loud = instructionalProfile(after.readers[0], sessions, practices, words, [story], now, language);
+    for (const part of ['next', 'questions', 'skills', 'lessons', 'vocabulary'] as const) assert.deepEqual(loud[part], quiet[part], `${label}: ${part}`);
+    if (!evidence) assert.equal(loud.next.from, 'start', label + ': heard words alone are not evidence');
+    // The words stay as optional practice, and a Spanish word is never sorted into an English lesson.
+    assert.equal(loud.heard.length, 4, label);
+    assert.equal(loud.patterns.length > 0, language === 'en', label);
+    // Verified work is kept exactly.
+    const kept = copyAppData(after);
+    assert.deepEqual([kept.sessions, kept.practices, kept.words, kept.readers[0].carry], [after.sessions, after.practices, after.words, after.readers[0].carry], label);
+  }
 });

@@ -28,15 +28,15 @@ One next step is shown with its reason. It is chosen in this order, and the firs
 2. A word lesson that carried over four or more weeks ago and is due for a fresh check.
 3. Story questions below the threshold.
 4. A practice activity below the threshold.
-5. A sound pattern shared by words from reading out loud.
-6. Three or more words to visit again.
-7. Five or more saved words still marked for practice.
-8. A first story, when nothing is saved yet.
-9. Otherwise, keep the daily reading going.
+5. Five or more saved words still marked for practice.
+6. A first story, when nothing is saved yet.
+7. Otherwise, keep the daily reading going.
 
-## Listening comes last
+## Listening never chooses
 
-Words from reading out loud come from what the device heard, and it can mishear a quiet voice, an accent or a home language. So they are kept apart, called words to visit again, and never called mistakes. They shape the next step only when no paper note, first answer or practice round points anywhere. This keeps the rule in [Read With Me](READ-WITH-ME.md): listening changes no score and penalizes no reader.
+Words from reading out loud come from what the device heard, and it can mishear a quiet voice, an accent or a home language. So they are listed apart, called words to visit again, and never called mistakes. **They never choose the next step.** A reader whose only saved work is a list of heard words is treated as a reader with nothing saved yet.
+
+A test runs 300 made-up listening histories against five saved-work histories. In every one, the next step, the story questions, the practice skills, the word lessons and the saved words come out the same as with no listening at all. The existing guard in `tests/practice-words.test.ts` still shows these words change no score, plan, garden, group or export.
 
 ## Checks
 

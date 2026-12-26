@@ -36,6 +36,6 @@ export function ProfileCard({ reader, sessions, practices, words, stories }: Pro
       <Text style={{ fontFamily: F.display, fontSize: 18, lineHeight: 24, color: C.forest }}>{title}</Text>
       <Text style={{ fontSize: 16, lineHeight: 23, color: C.ink }}>{text}</Text>
     </View>)}
-    {(p.heard.length > 0 || p.patterns.length > 0) && <Body style={{ color: C.muted }}>Words from reading out loud come from what this device heard. It can mishear a quiet voice, an accent or a home language, so they are words to try again, never mistakes.</Body>}
+    {(p.heard.length > 0 || p.patterns.length > 0) && <Body style={{ color: C.muted }}>Words from reading out loud come from what this device heard. It can mishear a quiet voice, an accent or a home language, so they are words to try again, never mistakes. They never choose the next step.</Body>}
   </View>;
 }

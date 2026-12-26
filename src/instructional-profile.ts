@@ -9,8 +9,9 @@ import type { PracticeResult, Reader, SavedWord, Session, Story } from './types'
  * Nothing new is saved and nothing here changes a score, a star, the plan or what a child sees.
  * It describes practice for a grown-up. It is not a reading level, a grade or a diagnosis.
  *
- * Words from reading out loud come from the device's hearing, which can be wrong. They are kept apart,
- * called words to visit again, and they shape the next step only when no other saved work points anywhere.
+ * Words from reading out loud come from the device's hearing, which can be wrong. They are listed apart
+ * as words to visit again and they never choose the next step: `next`, the story questions, the skills,
+ * the word lessons and the saved words are the same whatever the device heard. A test holds that.
  */
 export const PATTERN_WORDS = 2;   // a pattern is named when it holds this many words to visit again
 export const RECENT_STORIES = 5;  // first answers are read from this many finished stories
@@ -37,14 +38,13 @@ export type Profile = {
   skills: { name: string; correct: number; total: number; review: string[] }[];
   questions: Tally & { stories: number; earlier?: Tally; missed: { title: string; question: string }[] };
   vocabulary: { practicing: string[]; known: number };
-  next: { from: 'paper' | 'revisit' | 'questions' | 'skill' | 'pattern' | 'heard' | 'vocabulary' | 'start' | 'steady'; text: string; because: string };
+  next: { from: 'paper' | 'revisit' | 'questions' | 'skill' | 'vocabulary' | 'start' | 'steady'; text: string; because: string };
 };
 
 const share = ({ correct, total }: Tally) => total ? correct / total : 1;
-const list = (items: readonly string[]) => items.length < 2 ? items.join('') : items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
 
 export function instructionalProfile(reader: Reader, sessions: readonly Session[], practices: readonly PracticeResult[],
-  words: readonly SavedWord[], stories: readonly Story[], now = new Date()): Profile {
+  words: readonly SavedWord[], stories: readonly Story[], now = new Date(), language = 'en'): Profile {
   const mine = <T extends { readerId: string }>(rows: readonly T[]) => rows.filter(row => row.readerId === reader.id);
   const history = mine(practices), saved = mine(words);
   const finished = mine(sessions).filter(s => Date.parse(s.completedAt) <= now.getTime())
@@ -54,7 +54,8 @@ export function instructionalProfile(reader: Reader, sessions: readonly Session[
   const heard = toPractice(reader.practiceWords).map(({ word, times, why }) => ({ word, times, why }))
     .sort((a, b) => b.times - a.times || a.word.localeCompare(b.word));
   const byUnit = new Map<string, { words: string[]; times: number }>();
-  for (const { word, times } of heard) {
+  // The word lessons teach English spelling patterns, so a Spanish word is never sorted into one.
+  for (const { word, times } of language === 'en' ? heard : []) {
     const unit = patternOf(word);
     if (!unit) continue;
     const row = byUnit.get(unit) ?? { words: [], times: 0 };
@@ -89,7 +90,8 @@ export function instructionalProfile(reader: Reader, sessions: readonly Session[
 
   const vocabulary = { practicing: saved.filter(w => !w.mastered).map(w => w.word), known: saved.filter(w => w.mastered).length };
 
-  const quiet = !finished.length && !history.length && !heard.length && !saved.length && !(reader.carry ?? []).length;
+  // What the device heard is left out of this on purpose: it must not change the next step.
+  const quiet = !finished.length && !history.length && !saved.length && !(reader.carry ?? []).length;
   const next: Profile['next'] = helped
     ? { from: 'paper', text: `Try the ${helped.title} lesson on paper again.`, because: `On paper, “${helped.latest!.word}” was not yet read or spelled alone.` }
     : due
@@ -98,15 +100,11 @@ export function instructionalProfile(reader: Reader, sessions: readonly Session[
         ? { from: 'questions', text: 'Look back in the story together before choosing an answer.', because: `${questions.correct} of ${questions.total} first answers were right in the last ${questions.stories} ${questions.stories === 1 ? 'story' : 'stories'}.` }
         : skills.length
           ? { from: 'skill', text: `Play a round of ${skills[0].name}.`, because: `${skills[0].correct} of ${skills[0].total} first tries were right in the latest rounds.` }
-          : patterns.length
-            ? { from: 'pattern', text: `Open the ${patterns[0].title} word lesson.`, because: `${list(patterns[0].words.slice(0, 4))} share this pattern and came up when reading out loud. The device can mishear, so these are words to try again, not mistakes.` }
-            : heard.length >= 3
-              ? { from: 'heard', text: 'Visit the words to visit again in Practice.', because: `${heard.length} words are waiting there. The device can mishear, so these are words to try again, not mistakes.` }
-              : vocabulary.practicing.length >= ENOUGH_TRIES
-                ? { from: 'vocabulary', text: 'Take the saved word quiz.', because: `${vocabulary.practicing.length} saved words are still marked for practice.` }
-                : quiet
-                  ? { from: 'start', text: 'Read a first story together.', because: 'No finished work is saved for this reader yet.' }
-                  : { from: 'steady', text: 'Keep the daily reading going.', because: 'The saved work shows no difficulty that repeats.' };
+          : vocabulary.practicing.length >= ENOUGH_TRIES
+            ? { from: 'vocabulary', text: 'Take the saved word quiz.', because: `${vocabulary.practicing.length} saved words are still marked for practice.` }
+            : quiet
+              ? { from: 'start', text: 'Read a first story together.', because: 'No finished work is saved for this reader yet.' }
+              : { from: 'steady', text: 'Keep the daily reading going.', because: 'The saved work shows no difficulty that repeats.' };
 
   return { heard: heard.slice(0, 12), patterns, lessons: { carried: titles('carries-over'), learning: titles('learning'), revisit: titles('revisit') }, skills, questions, vocabulary, next };
 }
