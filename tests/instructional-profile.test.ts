@@ -140,9 +140,11 @@ test('in English and in Spanish, words the device was unsure of change no score,
     const loud = instructionalProfile(after.readers[0], sessions, practices, words, [story], now, language);
     for (const part of ['next', 'questions', 'skills', 'lessons', 'vocabulary'] as const) assert.deepEqual(loud[part], quiet[part], `${label}: ${part}`);
     if (!evidence) assert.equal(loud.next.from, 'start', label + ': heard words alone are not evidence');
-    // The words stay as optional practice, and a Spanish word is never sorted into an English lesson.
-    assert.equal(loud.heard.length, 4, label);
+    // The words stay as optional practice. A heard word has no language tag yet, so it counts as English:
+    // it is listed for English reading only, never sorted into a lesson for Spanish, and always stays saved.
+    assert.equal(loud.heard.length, language === 'en' ? 4 : 0, label);
     assert.equal(loud.patterns.length > 0, language === 'en', label);
+    assert.equal(after.readers[0].practiceWords?.length, 4, label);
     // Verified work is kept exactly.
     const kept = copyAppData(after);
     assert.deepEqual([kept.sessions, kept.practices, kept.words, kept.readers[0].carry], [after.sessions, after.practices, after.words, after.readers[0].carry], label);
@@ -170,3 +172,18 @@ test('one child has separate English and Spanish evidence, including legacy Engl
   assert.ok(es.skills.length > 0);
   assert.equal(instructionalProfile(reader, sessions.slice(0,1), [], [], [story], now, 'es').next.from, 'start');
 });
+
+test('English heard words are not listed in a Spanish profile, and they return with English', () => {
+  const practiceWords = [heard('ship', 3), heard('wish', 2), heard('meadow', 1)];
+  const english = instructionalProfile({ ...reader, practiceWords, languages: { reading: 'en' } }, [], [], [], [story], now);
+  const spanish = instructionalProfile({ ...reader, practiceWords, languages: { reading: 'es' } }, [], [], [], [story], now);
+  assert.deepEqual(english.heard.map(w => w.word), ['ship', 'wish', 'meadow']);
+  assert.equal(english.patterns.length, 1);
+  assert.deepEqual([spanish.heard, spanish.patterns], [[], []]);
+  // Spanish directions alone do not hide them: the reading language decides.
+  assert.equal(instructionalProfile({ ...reader, practiceWords, spanish: true }, [], [], [], [story], now).heard.length, 3);
+  // Nothing is removed from the save by looking at another language.
+  assert.equal(practiceWords.length, 3);
+  for (const part of ['next', 'questions', 'skills', 'lessons', 'vocabulary'] as const) assert.deepEqual(spanish[part], instructionalProfile({ ...reader, languages: { reading: 'es' } }, [], [], [], [story], now)[part], part);
+});
+
