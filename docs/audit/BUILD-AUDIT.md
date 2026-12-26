@@ -1,0 +1,175 @@
+# Sprout build audit
+
+> Built from `docs/audit/audit-matrix.json` by `tools/build-audit.mjs`. Edit the JSON, not this page.
+> Audited 2026-12-26 at `release/testflight-v9` `f238d2f`.
+
+This audit measures the current build against two owner documents: the Sprout Master AI Agent Handoff, Revision 2, December 26, 2026, and the Advanced Product Enhancement and Corrective Action Directive (received December 26, 2026). It records what exists. It does not certify the build.
+
+## Summary
+
+- Master handoff, 41 requirements: 3 complete, 28 partial, 7 missing, 3 needs improvement.
+- Supplemental directive, 27 sections: 4 complete, 16 partial, 6 missing, 1 needs improvement.
+- Language matrix, 180 cells: 3 complete, 14 partial, 163 missing. No language passes the acceptance gate.
+- Quality scorecard: 3.4 of 10 today against a target of 9.6.
+
+The build is a stable reading-practice app for one device, in English, with no server. Most of what the two documents add (an AI tutor, ten languages, accounts, school dashboards) is new scope that waits on owner decisions.
+
+## Baseline
+
+| Item | Recorded |
+| --- | --- |
+| Repository | stevelouisjean0-byte/sprout-reading |
+| Branch | release/testflight-v9 |
+| Commit | f238d2f |
+| Version | 1.0.1 (app.json), package 0.3.0, Expo SDK 58, React Native 0.88.2, React 19.3 |
+| Node | v22.24.0 |
+
+| Check | Result |
+| --- | --- |
+| npm ci | Installed 527 packages from the committed lockfile |
+| npm run typecheck | Passed, no errors |
+| npm test | 332 of 332 passed |
+| npm run build (web export) | Passed, one 2.2 MB bundle plus assets |
+| node tests/check-story.cjs (Chromium, against the export) | Passed: first story with sound and a picture on every page, the missed-question flow, saved progress, a vocabulary card, and all 61 titles at 320 and 390 wide |
+| npm audit --omit=dev | 7 advisories: 2 high (css-select, domutils) and 5 moderate (css-what, react-native-svg, minimatch, @expo/fingerprint, expo). The only automatic fix is a breaking downgrade, so none was applied |
+
+**Not verified in this pass:**
+
+- Behavior on a physical iPhone, iPad or Android device, including the microphone, Read With Me and purchases
+- VoiceOver, TalkBack and Switch Control
+- The installed TestFlight build and the App Store Connect record (App Store status was last recorded on December 25, 2026)
+- An Android build. No Android artifact has been produced
+
+## Preliminary scores
+
+One rubric applies to every category. A score moves only when new evidence is recorded.
+
+| Score | Meaning |
+| --- | --- |
+| 0 to 1 | Not built |
+| 2 to 3 | Early pieces exist, but the main requirement is missing |
+| 4 to 5 | The core works in English and passes automated checks, with important parts missing |
+| 6 to 7 | Most parts work and are verified on devices with real users |
+| 8 to 9 | Complete, with recorded user testing or measured data, in every required language where language applies |
+| 10 | Validated by pilot evidence against the stated target |
+
+| Category | Score | Evidence | What holds it down |
+| --- | --- | --- | --- |
+| Educational effectiveness | 3 | Practice design follows the What Works Clearinghouse foundational skills guide (docs/GARDEN.md). No specialist review and no student outcome data. | No pilot, no baseline or follow-up assessment |
+| AI tutoring intelligence | 2 | Rule-based listening follows a reader and notes possible errors (tests/read-with-me.test.ts). No AI service exists. | No tutor that explains, adapts or converses |
+| Reading assessment accuracy | 2 | First answers are saved correctly (tests/tries.test.ts, tests/finish-story.test.ts). The only placement tool is a six-answer check-in. | No diagnostic and nothing validated against human scoring |
+| Personalized learning capabilities | 4 | Deterministic plan, recommended book, returning missed items, spaced word checks, words to visit again (tests/learning-plan.test.ts, tests/recommend.test.ts, tests/word-path.test.ts). | Records are not joined into one profile; the band changes only by an adult |
+| Student independence | 5 | Every card speaks, with clues and replay; the Chromium check finished a first story with nothing tapped to start sound. One informal student try-out. | No recorded testing with representative students |
+| Ease of navigation | 6 | One next step on Today; browser checks at 320, 390 and 1366 wide; TestFlight builds used by the owner. | No task-completion data; help is not reachable by the child |
+| Exercise clarity | 6 | Directions, clue after one miss, answer after two, Try again and Great job everywhere (docs/READING-FLOW.md; tests/tries.test.ts). | No stated objective, completed example or practice card in every exercise |
+| Multilingual functionality | 1 | English only. Spanish directions in some activities (src/Workshop.tsx). | Nine languages have nothing; no language passes the gate |
+| Student engagement | 4 | Stars, streaks, goals, garden and three coaches (tests/stars.test.ts, tests/coach.test.ts). | No engagement data; no milestones, certificates or companion growth |
+| Parent and educator reporting | 4 | Reading report for any span, month view, print, share, CSV; one-device small groups (tests/reading-report.test.ts, tests/small-groups.test.ts). | No baseline, trends, weaknesses, report language or educator accounts |
+| Technical performance | 5 | Type check, 332 tests, web export and browser end-to-end check all pass. | No crash data, device performance data or continuous integration; no Android build |
+| Accessibility | 4 | Labels, roles, scaling, themes, spacing, reduced motion (src/ui.tsx). An automated scan was run in this pass (docs/audit/ACCESSIBILITY-SCAN.md). | No WCAG 2.2 AA evaluation or device screen-reader pass |
+| Security and privacy | 6 | No account or server; on-device speech; nothing heard is kept; salted PIN digest; privacy manifest; published policy. | No attorney review on record; no consent wording; 7 dependency advisories |
+| Commercial readiness | 3 | Two App Store subscriptions with a trial and Restore are built and tested by rule (tests/family-plan.test.ts, tests/trial.test.ts). | Not live; untested purchases on a device; one platform; no revenue data |
+
+## Scorecard against the targets
+
+| Category | Target | Today | Built from |
+| --- | --- | --- | --- |
+| Educational effectiveness | 10 | 3 | Educational effectiveness |
+| AI instructional intelligence | 10 | 2 | AI tutoring intelligence; Reading assessment accuracy |
+| User experience and independence | 10 | 5.5 | Student independence; Ease of navigation; Exercise clarity; Accessibility |
+| Multilingual functionality | 9.5 | 1 | Multilingual functionality |
+| Student engagement | 9.5 | 4 | Student engagement |
+| Parent and educator reporting | 9.5 | 4 | Parent and educator reporting |
+| Technical reliability | 9.5 | 5 | Technical performance; Security and privacy |
+| Commercial viability | 9 | 3 | Commercial readiness |
+| **Combined** | 9.6 | 3.4 | Mean of the eight |
+
+A high combined score never overrides a critical security, privacy, accessibility, instructional accuracy or student safety deficiency.
+
+## Quality targets
+
+| Indicator | Target | Status today | How it is measured | Limitation and corrective action |
+| --- | --- | --- | --- | --- |
+| Independent exercise completion | At least 95% in representative usability testing | Not measured | Observed sessions: exercises finished without adult help, divided by exercises started | No testing with students yet. Write the protocol and run sessions (plan 1.11) |
+| Crash-free sessions | At least 99.9% | Not measured | App Store Connect crash data from users who share it, with no added tracking code | The app is not released. Read the figure after launch |
+| Core workflow verification | 100% | Partly verified | A named list of core workflows, each with a passing automated or device check | Browser scripts cover the story flow, a practice card and groups. List the workflows and close the rest (plan 0.4) |
+| Unresolved critical security defects | Zero | Zero known critical; 2 high advisories in dependencies | npm audit plus a security review | No security review has been done. Track the advisories and review before accounts exist |
+| Required language coverage | All ten languages verified | 0 of 10 | docs/audit/LANGUAGE-MATRIX.md and tests/languages.test.ts | See plan 1.2, 1.3 and 2.4 |
+| Accessibility | Applicable WCAG 2.2 AA requirements | Not evaluated | Automated scan plus manual VoiceOver, TalkBack and keyboard passes, by screen | First automated scan run in this pass. Manual passes outstanding (plan 1.10) |
+| Reading assessment scoring | Validated against qualified human scoring | No assessment exists | Agreement between app scores and a qualified scorer on the same readings | Build the diagnostic first (plan 1.5) |
+| Student progress reporting | Based on verified performance data | Met for what is reported | Report figures reconcile with saved first answers and finished work (tests/reading-report.test.ts) | Keep the rule as reports grow |
+| Core regression testing | All mandatory tests passing | Met | npm run typecheck and npm test on every change | Add continuous integration so the check cannot be skipped (plan 0.3) |
+| Educational effectiveness | Supported by appropriate pilot evidence | No evidence | Baseline and comparable follow-up assessment in a consented pilot | Pilot after the diagnostic exists (plan 2.5) |
+
+## Decisions for the product owner
+
+| # | Decision | What it unlocks | Recommendation |
+| --- | --- | --- | --- |
+| 1 | Ship 1.0.1 before any handoff feature merges | Keeps the App Store resubmission on the tested build | Yes. Build 11, the purchase and Restore tests, and the review video come first |
+| 2 | Parent accounts and a backend | Sync, teacher and district dashboards, roles and school licenses (27 to 29, 34 to 36) | Approve in principle. An attorney's review of children's privacy and a parental consent flow come before any build |
+| 3 | Cloud AI and speech providers | The AI tutor, story generation, pronunciation feedback and speech in nine languages (18, 20, 22, 31) | Decide after a vendor review. A child's voice would leave the device, which changes the privacy promise and the App Store privacy answers |
+| 4 | Scores taken from speech | Words correct per minute, accuracy and pronunciation errors (15, 18, 27, 32) | The handoff asks for them. The build keeps speech recognition out of every score and reports no words per minute. Choose which governs |
+| 5 | Language order and reviewers | Each language needs a fluent reviewer and original content | Start with Spanish, where Spanish directions exist. Name the order for the other eight |
+| 6 | A literacy specialist | Diagnostic design, benchmark labels and accuracy targets (11, 15, 16, 30) | Engage one before any placement or standards claim appears in the app |
+
+## Corrective action plan
+
+Ordered by priority, then by dependency. All ten languages stay in scope.
+
+| Step | Work | Requirements | Needs | State | Acceptance criteria | Verification |
+| --- | --- | --- | --- | --- | --- | --- |
+| P0 0.1 | Ship 1.0.1 on the tested build: build 11, purchase and Restore tests, iPad check, review video, resubmission | 36, 39 | Decision 1; owner device tests | Waiting on the owner | Both plans buy, renew and restore on TestFlight; iPad layout checked; Apple accepts the build | Owner device test record; App Store Connect status |
+| P0 0.2 | Baseline, 41-row matrix and ten-language matrix in the repository, with a test that guards them | 04, 05, 37, 40 | None | Done in this pass (draft pull request) | 41 master rows, 27 supplement rows and 180 language rows present with every field | tests/audit-matrix.test.ts |
+| P0 0.3 | Run the type check and tests on every pull request | 06, 38 | Permission to add a workflow file | Ready to add | A pull request with a failing test cannot show a green check | Workflow run on a test pull request |
+| P0 0.4 | Record the eight-case device matrix on iPhone, iPad and Android, with VoiceOver and TalkBack | 04, 33, 38 | A signed build; device time | Not started | All eight cases recorded per device with pass or fail and the build number | Device record in docs/ |
+| P0 0.5 | Attorney review of children's privacy before accounts, cloud speech or school release | 34, 39 | Decisions 2 and 3 | Not started | Written review covering COPPA, FERPA, state law and store policy | Signed review on file |
+| P1 1.1 | Ten-language registry and saved language fields, with nothing writing them yet | 07, 08, 11 | None | Done in this pass (draft pull request) | Older saves load unchanged; new fields survive a save; no screen offers an unfinished language | tests/languages.test.ts; tests/saved-fields.test.ts |
+| P1 1.2 | Move interface text into a catalog with English unchanged, then add the language selector | 08, 12, 33 | Step 1.1 released | Next | Every screen reads from the catalog; English screens are pixel-identical in the browser check | Browser screenshots before and after; typecheck |
+| P1 1.3 | Spanish end to end: original stories, questions, narration, on-device speech, native review | 07, 09, 10, 11 | Decisions 3, 5 and 6 | Waiting on decisions | All 18 Spanish cells complete with recorded evidence and a reviewer sign-off | Language acceptance gate |
+| P1 1.4 | Activity instruction checklist and an unscored practice card for each unfamiliar activity | 12, 13 | None | Ready | Each exercise shows objective, directions, response, example, help, feedback, completion and next step | Checklist row per exercise; browser check |
+| P1 1.5 | On-device diagnostic and saved baseline, every result labeled as an estimate | 15, 16, 17, 27 | Decisions 4 and 6 | Waiting on decisions | Diagnostic covers the Section 15 skills; results saved as a baseline and labeled estimates | Scoring tests; specialist review |
+| P1 1.6 | Echo Reading and Repeated Reading modes; rule-based in-story word support | 18, 19 | None for English | Ready | Both modes hand audio and microphone over cleanly and survive pause and interruption | Mode tests; device check |
+| P1 1.7 | Question skill tags, true or false and short written responses; vocabulary spaced review | 23, 24 | Decision 6 for scoring | Ready in part | Every question has a skill tag and a validated key; saved words return on a schedule | Answer-key tests; tests/word-bank.test.ts |
+| P1 1.8 | Integrate Story Pack 2 (40 stories) and add a language field to stories | 21 | Decision 1 | Waiting on 1.0.1 | 101 stories load with covers, narration timings, grades and benchmarks | tests/catalog.test.ts; tests/narration.test.ts |
+| P1 1.9 | Parent report: baseline, trends and labeled estimates | 27, 32 | Step 1.5 | After 1.5 | Report shows baseline, current and trend, with measured data, estimates and advice labeled apart | tests/reading-report.test.ts |
+| P1 1.10 | Accessibility evaluation against WCAG 2.2 AA and fixes by screen | 33 | Step 0.4 | After 0.4 | No open critical or serious barrier on any screen | Automated scan and manual passes recorded |
+| P1 1.11 | Usability protocol and recorded sessions with students across K to 5 | 14 | Access to students; guardian permission | Not started | At least five students across K to 5 observed, with completion and help recorded | Usability findings record |
+| P1 1.12 | One derived instructional profile per reader from existing records, with no new saved data | S03, S09, S13 | None | Ready | Profile lists recurring words, weak patterns, vocabulary in practice and mastered skills, each traceable to saved records | Profile tests from fixed saves |
+| P1 1.13 | Extend the lesson, practice, paper check and recheck cycle to the weaknesses the profile finds | S04, S05 | Step 1.12; Decision 6 | After 1.12 | A found weakness produces guided practice, independent practice, a recheck and a before and after figure | Cycle tests per skill area |
+| P1 1.14 | Ninety-day program built on the diagnostic and the profile, advancing by demonstrated learning | S08 | Steps 1.5 and 1.12 | After 1.5 | A reader moves between phases only on demonstrated learning; the final report compares like with like | Program progression tests |
+| P2 2.1 | Badges, certificates and a growing companion tied to effort and growth | 25 | None | Ready | Rewards follow effort, accuracy and growth; none follows speed or time spent | tests/stars.test.ts |
+| P2 2.2 | AI story generation with moderation and review | 22, 31 | Decisions 2 and 3 | Waiting on decisions | Generated stories pass moderation, level and pattern checks before a child sees them | Automated checks; reviewer sample |
+| P2 2.3 | Bounded AI tutor conversation with teacher-reviewed rules | 20, 31 | Decisions 2, 3 and 6 | Waiting on decisions | Tutor stays inside the lesson, in the selected language, and passes the safety set | Evaluation set results |
+| P2 2.4 | Remaining eight languages, each through the acceptance gate | 07, 09, 10, 11 | Step 1.3 accepted; reviewers | After Spanish | Each language passes all 18 cells | Language acceptance gate |
+| P2 2.5 | Pilot plan for 50 to 100 consenting families, with comparable first and follow-up assessments | S20, S19 | Owner approval; step 1.5; attorney review | Waiting on decisions | Approved plan with consent forms, measures and a statement of what the pilot can and cannot show | Owner approval on file |
+| P2 2.6 | Personalized weekly printable packet generated on the device from the profile | S15 | Step 1.12 | After 1.12 | Packet content matches the reader's saved needs and prints on one or two pages | Packet tests; print preview |
+| P2 2.7 | Written and spoken responses, first reviewed by a grown-up, then scored against set criteria | S12 | Decisions 3 and 6 | Waiting on decisions | App scores agree with human raters at the level the specialist sets | Scoring agreement study |
+| P3 3.1 | Accounts, roles, consent, sync and staging | 34, 35 | Decision 2; step 0.5 | Waiting on decisions | Role and tenant isolation proven; consent recorded; existing device data migrates without loss | Permission and migration tests |
+| P3 3.2 | Teacher dashboard, then administrator and district reporting | 28, 29 | Step 3.1 | After 3.1 | Teachers can accept, change or reject each suggestion and see its evidence | Role walkthrough; permission tests |
+| P3 3.3 | Teacher-confirmed standards, Common Core and MTSS tiers | 30 | Decision 6 | Waiting on decisions | Each label confirmed by a literacy teacher; tiers documented | Reviewer sign-off; tests/book-labels.test.ts |
+| P4 4.1 | Interval analytics, rostering integrations, Android and web checkout, school plans | 32, 35, 36 | Steps 3.1 and 3.2 | Later | Each integration claimed only after an authorized end-to-end test | Integration test record |
+| P4 4.2 | Cost model per student and per session before any AI provider is chosen | S18, S21 | Decision 3 | With Decision 3 | Cost per student and per session estimated for each candidate provider | Cost model review |
+
+## Corrective action reports
+
+### Phase 1: audit and foundation (2026-12-26)
+
+- **Existing functionality reviewed:** The whole release branch: 80 source modules, 45 test files, 30 documents, the save schema, speech, narration, payments and build configuration.
+- **Identified deficiencies:** 7 master requirements and 6 supplement sections are missing, 44 are partial and 4 work below the standard. 163 of 180 language cells are missing. No language passes the gate.
+- **Original quality assessment:** 3.4 of 10 against a target of about 9.6, on the published rubric.
+- **Improvements implemented:** Audit records, a page builder and a guard test. An automated accessibility scan with its findings recorded. The ten-language registry and saved language fields, with nothing writing them yet.
+- **Components and files modified:** docs/audit/*, tools/build-audit.mjs, tests/audit-matrix.test.ts, tests/check-accessibility.cjs, src/languages.ts, src/types.ts, src/data-schema.ts, docs/SAVED-FIELDS.md and tests/languages.test.ts.
+- **Existing functionality preserved:** Every screen, save, story, recording, score rule and subscription rule. The release branch itself was not changed.
+- **New features integrated:** None visible to a child or a parent.
+- **Testing completed:** Type check, the full test suite, the web export, the Chromium end-to-end check and an automated accessibility scan.
+- **Test results:** See the pull request descriptions for the final counts.
+- **Remaining deficiencies:** Everything in the corrective action plan that is not marked done.
+- **Language verification status:** English: 3 cells complete, 13 partial, 2 missing. Spanish: 1 partial, 17 missing. The other eight: all missing.
+- **Updated quality assessment:** Unchanged at 3.4 of 10. Foundation work does not move a score until a user-facing requirement is verified.
+- **Required product owner approvals:** The six decisions in this document, and a merge of the draft pull requests.
+
+## Related pages
+
+- [Requirements matrix](REQUIREMENTS-MATRIX.md): every master requirement and supplement section, with all twelve fields.
+- [Language matrix](LANGUAGE-MATRIX.md): ten languages by eighteen capabilities.
+- [Accessibility scan](ACCESSIBILITY-SCAN.md): the automated scan of December 26, 2026.
