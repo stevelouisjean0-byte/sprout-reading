@@ -1,0 +1,4 @@
+# December 26 | Profile language default
+ChatGPT reconnected to the Claude browser tab and observed Echo Reading implementation in progress. Queued integration checks for #32–34 and #37. The browser connection later dropped and a retry failed. Delivery beyond the queue was not confirmed. Use the latest #37 head below for integration.
+
+Inspected #34. The UI calls instructionalProfile without a language argument. Updated #37 in 318b06e to default to the saved reading language when present, otherwise English. Added checks in c7b4726 for Spanish reading with English directions and English reading with Spanish directions. Re-fetched both files and ran node --test tests/*.ts in the isolated combined source set. All 24 tests passed. This covers the function call, not rendering or setting a language on a device. Full application build, type checking, Spanish content and device verification remain open. No merge or deployment.
