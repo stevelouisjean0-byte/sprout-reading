@@ -3,6 +3,7 @@ import {copyCarry,validCarry} from './carry-over.ts';
 import {copyPracticeWords,validPracticeWords} from './practice-words.ts';
 import {copySightSets,validSightSets} from './sight-sets.ts';
 import {copyStars,validStars} from './stars.ts';
+import {copyChoices,isLanguage,validChoices} from './languages.ts';
 import type { AppData, Bookmark, Reader, ReadingComfort, SavedWord, Session } from './types';
 
 export function createDefaultData(): AppData {
@@ -61,6 +62,7 @@ export function validateAppData(value: unknown): value is AppData {
     && (r.practiceWords===undefined||validPracticeWords(r.practiceWords))
     && (r.sightSets===undefined||validSightSets(r.sightSets))
     && (r.stars===undefined||validStars(r.stars))
+    && (r.languages===undefined||validChoices(r.languages))
     && [r.quiet,r.spanish,r.groupShelf,r.readWithMe].every(v=>v===undefined||typeof v==='boolean'))) return false;
   const readerIds = new Set(readers.map(r => r.id));
   if (readerIds.size !== readers.length || !readerIds.has(value.activeReaderId as string)) return false;
@@ -69,11 +71,11 @@ export function validateAppData(value: unknown): value is AppData {
     && text(s.completedAt, 48) && Number.isFinite(Date.parse(s.completedAt as string))
     && number(s.seconds, 0, 86_400) && integer(s.total, 1, 100) && integer(s.correct, 0, s.total as number)
     && array(s.answers, 100) && s.answers.length === s.total && s.answers.every(a => integer(a, 0, 20))
-    && typeof s.usedListening === 'boolean')) return false;
+    && typeof s.usedListening === 'boolean' && (s.language === undefined || isLanguage(s.language)))) return false;
   if (!value.words.every((w): w is SavedWord => record(w) && typeof w.readerId === 'string' && readerIds.has(w.readerId)
     && text(w.storyId, 100) && text(w.word, 80) && prose(w.definition, 1_000) && prose(w.hint, 1_000)
     && (w.sentence === undefined || prose(w.sentence, 1_000)) && (w.own === undefined || typeof w.own === 'boolean')
-    && typeof w.mastered === 'boolean')) return false;
+    && typeof w.mastered === 'boolean' && (w.language === undefined || isLanguage(w.language)))) return false;
   if (!value.bookmarks.every((b): b is Bookmark => record(b) && typeof b.readerId === 'string'
     && readerIds.has(b.readerId) && text(b.storyId, 100) && integer(b.page, 0, 500)
     && (b.sentence === undefined || integer(b.sentence, 0, 10000))
@@ -87,6 +89,7 @@ export function validateAppData(value: unknown): value is AppData {
     && (p.attempts === undefined || (array(p.attempts, 5) && p.attempts.length === p.total
       && p.attempts.every(a => record(a) && text(a.key, 104) && typeof a.right === 'boolean')
       && p.attempts.filter(a => record(a) && a.right).length === p.correct))
+    && (p.language === undefined || isLanguage(p.language))
     && integer(p.total, 1, 100) && integer(p.correct, 0, p.total as number) && text(p.completedAt, 48) && Number.isFinite(Date.parse(p.completedAt as string))))) return false;
   if (value.favorites !== undefined && (!array(value.favorites, 1000) || !value.favorites.every(f => record(f) && typeof f.readerId === 'string'
     && readerIds.has(f.readerId) && text(f.storyId, 100)))) return false;
@@ -104,16 +107,16 @@ function copyComfort(value: ReadingComfort): ReadingComfort {
 export function copyAppData(data: AppData): AppData {
   return {
     schema: 1, activeReaderId: data.activeReaderId,
-    readers: data.readers.map(({ id, name, level, goal, avatar, comfort, quiet, spanish, groupShelf, path, paper, carry, minutes, paperSteps, grade, readWithMe, practiceWords, sightSets, stars }) =>
-      ({ id, name, level, goal, avatar, ...(paper?{paper:paper.map(({unit,independent,date})=>({unit,independent,date}))}:{}), ...(carry?{carry:copyCarry(carry)}:{}), ...(minutes!==undefined?{minutes}:{}), ...(paperSteps!==undefined?{paperSteps}:{}), ...(path?{path:copyDraft(path)}:{}), ...(quiet!==undefined?{quiet}:{}), ...(spanish!==undefined?{spanish}:{}), ...(groupShelf!==undefined?{groupShelf}:{}), ...(grade!==undefined?{grade}:{}), ...(readWithMe!==undefined?{readWithMe}:{}), ...(practiceWords?{practiceWords:copyPracticeWords(practiceWords)}:{}), ...(sightSets?{sightSets:copySightSets(sightSets)}:{}), ...(stars?{stars:copyStars(stars)}:{}), ...(comfort ? { comfort: copyComfort(comfort) } : {}) })),
-    sessions: data.sessions.map(({ id, readerId, storyId, completedAt, seconds, correct, total, answers, usedListening }) =>
-      ({ id, readerId, storyId, completedAt, seconds, correct, total, answers: [...answers], usedListening })),
-    words: data.words.map(({ readerId, storyId, word, definition, hint, mastered, sentence, own }) =>
-      ({ readerId, storyId, word, definition, hint, mastered, ...(sentence !== undefined ? { sentence } : {}), ...(own !== undefined ? { own } : {}) })),
+    readers: data.readers.map(({ id, name, level, goal, avatar, comfort, quiet, spanish, groupShelf, path, paper, carry, minutes, paperSteps, grade, readWithMe, practiceWords, sightSets, stars, languages }) =>
+      ({ id, name, level, goal, avatar, ...(paper?{paper:paper.map(({unit,independent,date})=>({unit,independent,date}))}:{}), ...(carry?{carry:copyCarry(carry)}:{}), ...(minutes!==undefined?{minutes}:{}), ...(paperSteps!==undefined?{paperSteps}:{}), ...(path?{path:copyDraft(path)}:{}), ...(quiet!==undefined?{quiet}:{}), ...(spanish!==undefined?{spanish}:{}), ...(groupShelf!==undefined?{groupShelf}:{}), ...(grade!==undefined?{grade}:{}), ...(readWithMe!==undefined?{readWithMe}:{}), ...(practiceWords?{practiceWords:copyPracticeWords(practiceWords)}:{}), ...(sightSets?{sightSets:copySightSets(sightSets)}:{}), ...(stars?{stars:copyStars(stars)}:{}), ...(languages?{languages:copyChoices(languages)}:{}), ...(comfort ? { comfort: copyComfort(comfort) } : {}) })),
+    sessions: data.sessions.map(({ id, readerId, storyId, completedAt, seconds, correct, total, answers, usedListening, language }) =>
+      ({ id, readerId, storyId, completedAt, seconds, correct, total, answers: [...answers], usedListening, ...(language !== undefined ? { language } : {}) })),
+    words: data.words.map(({ readerId, storyId, word, definition, hint, mastered, sentence, own, language }) =>
+      ({ readerId, storyId, word, definition, hint, mastered, ...(sentence !== undefined ? { sentence } : {}), ...(own !== undefined ? { own } : {}), ...(language !== undefined ? { language } : {}) })),
     bookmarks: data.bookmarks.map(({ readerId, storyId, page, sentence, seconds }) => ({ readerId, storyId, page, ...(sentence !== undefined ? { sentence } : {}), seconds: seconds ?? 0 })),
     settings: { textSize: data.settings.textSize, voiceEnabled: data.settings.voiceEnabled, speechRate: data.settings.speechRate },
     ...(data.parentLock ? { parentLock: { salt: data.parentLock.salt, hash: data.parentLock.hash } } : {}),
-    practices: (data.practices ?? []).map(({ id, readerId, activity, correct, total, completedAt, attempts }) => ({ id, readerId, activity, correct, total, completedAt, ...(attempts ? { attempts: attempts.map(({key,right}) => ({key,right})) } : {}) })),
+    practices: (data.practices ?? []).map(({ id, readerId, activity, correct, total, completedAt, attempts, language }) => ({ id, readerId, activity, correct, total, completedAt, ...(attempts ? { attempts: attempts.map(({key,right}) => ({key,right})) } : {}), ...(language !== undefined ? { language } : {}) })),
     favorites: (data.favorites ?? []).map(({ readerId, storyId }) => ({ readerId, storyId })),
     customStories: (data.customStories ?? []).map(({ id, title, subtitle, level, category, readingMinutes, themeColor, paragraphs, vocabulary, questions, wordCount }) =>
       ({ id, title, subtitle, level, category, readingMinutes, themeColor, paragraphs: [...paragraphs],
