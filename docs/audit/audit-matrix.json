@@ -612,7 +612,7 @@
    "status": "PARTIAL",
    "priority": "P0",
    "existing": "332 unit and rule tests, a type check, a web export, and browser scripts for the story flow, groups and the web preview.",
-   "evidence": "tests/ (45 test files, 3 browser scripts); /docs/VERIFICATION*.md",
+   "evidence": "tests/ (test files and browser scripts); docs/VERIFICATION*.md",
    "files": "tests/",
    "gap": "No continuous integration, no device automation, and no accessibility, security, performance or speech test suites.",
    "planned": "Add continuous integration, then an automated accessibility pass on the web export.",
@@ -4670,19 +4670,19 @@
   {
    "phase": "Phase 1: audit and foundation",
    "date": "2026-12-26",
-   "reviewed": "The whole release branch: 80 source modules, 45 test files, 30 documents, the save schema, speech, narration, payments and build configuration.",
-   "deficiencies": "7 master requirements and 6 supplement sections are missing, 44 are partial and 4 work below the standard. 163 of 180 language cells are missing. No language passes the gate.",
+   "reviewed": "The whole release branch: 109 source modules, 42 test files, 28 documents, the save schema, speech, narration, payments and build configuration.",
+   "deficiencies": "Of 68 requirements and sections, 13 are missing, 44 are partial and 4 work below the standard. 163 of 180 language cells are missing. No language passes the gate. One accessibility rule fails on ten controls.",
    "originalAssessment": "3.4 of 10 against a target of about 9.6, on the published rubric.",
    "implemented": "Audit records, a page builder and a guard test. An automated accessibility scan with its findings recorded. The ten-language registry and saved language fields, with nothing writing them yet.",
    "filesModified": "docs/audit/*, tools/build-audit.mjs, tests/audit-matrix.test.ts, tests/check-accessibility.cjs, src/languages.ts, src/types.ts, src/data-schema.ts, docs/SAVED-FIELDS.md and tests/languages.test.ts.",
    "preserved": "Every screen, save, story, recording, score rule and subscription rule. The release branch itself was not changed.",
    "newFeatures": "None visible to a child or a parent.",
    "testing": "Type check, the full test suite, the web export, the Chromium end-to-end check and an automated accessibility scan.",
-   "results": "See the pull request descriptions for the final counts.",
-   "remaining": "Everything in the corrective action plan that is not marked done.",
+   "results": "Type check passed. 344 of 344 tests passed: the 332 baseline tests and 12 new ones. The web export built. The Chromium story check passed on the changed build.",
+   "remaining": "Every plan step not marked done, including the ten accessibility findings in ACCESSIBILITY-SCAN.md.",
    "languageStatus": "English: 3 cells complete, 13 partial, 2 missing. Spanish: 1 partial, 17 missing. The other eight: all missing.",
    "updatedAssessment": "Unchanged at 3.4 of 10. Foundation work does not move a score until a user-facing requirement is verified.",
-   "approvals": "The six decisions in this document, and a merge of the draft pull requests."
+   "approvals": "The six decisions in this document, and a merge of the draft pull request."
   }
  ]
 }

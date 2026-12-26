@@ -154,19 +154,19 @@ Ordered by priority, then by dependency. All ten languages stay in scope.
 
 ### Phase 1: audit and foundation (2026-12-26)
 
-- **Existing functionality reviewed:** The whole release branch: 80 source modules, 45 test files, 30 documents, the save schema, speech, narration, payments and build configuration.
-- **Identified deficiencies:** 7 master requirements and 6 supplement sections are missing, 44 are partial and 4 work below the standard. 163 of 180 language cells are missing. No language passes the gate.
+- **Existing functionality reviewed:** The whole release branch: 109 source modules, 42 test files, 28 documents, the save schema, speech, narration, payments and build configuration.
+- **Identified deficiencies:** Of 68 requirements and sections, 13 are missing, 44 are partial and 4 work below the standard. 163 of 180 language cells are missing. No language passes the gate. One accessibility rule fails on ten controls.
 - **Original quality assessment:** 3.4 of 10 against a target of about 9.6, on the published rubric.
 - **Improvements implemented:** Audit records, a page builder and a guard test. An automated accessibility scan with its findings recorded. The ten-language registry and saved language fields, with nothing writing them yet.
 - **Components and files modified:** docs/audit/*, tools/build-audit.mjs, tests/audit-matrix.test.ts, tests/check-accessibility.cjs, src/languages.ts, src/types.ts, src/data-schema.ts, docs/SAVED-FIELDS.md and tests/languages.test.ts.
 - **Existing functionality preserved:** Every screen, save, story, recording, score rule and subscription rule. The release branch itself was not changed.
 - **New features integrated:** None visible to a child or a parent.
 - **Testing completed:** Type check, the full test suite, the web export, the Chromium end-to-end check and an automated accessibility scan.
-- **Test results:** See the pull request descriptions for the final counts.
-- **Remaining deficiencies:** Everything in the corrective action plan that is not marked done.
+- **Test results:** Type check passed. 344 of 344 tests passed: the 332 baseline tests and 12 new ones. The web export built. The Chromium story check passed on the changed build.
+- **Remaining deficiencies:** Every plan step not marked done, including the ten accessibility findings in ACCESSIBILITY-SCAN.md.
 - **Language verification status:** English: 3 cells complete, 13 partial, 2 missing. Spanish: 1 partial, 17 missing. The other eight: all missing.
 - **Updated quality assessment:** Unchanged at 3.4 of 10. Foundation work does not move a score until a user-facing requirement is verified.
-- **Required product owner approvals:** The six decisions in this document, and a merge of the draft pull requests.
+- **Required product owner approvals:** The six decisions in this document, and a merge of the draft pull request.
 
 ## Related pages
 

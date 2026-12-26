@@ -571,7 +571,7 @@ Status key: COMPLETE, PARTIAL, NONFUNCTIONAL, MISSING, NEEDS IMPROVEMENT, BLOCKE
 **PARTIAL** · P0 · Verification and release
 
 - **Existing implementation:** 332 unit and rule tests, a type check, a web export, and browser scripts for the story flow, groups and the web preview.
-- **Evidence:** tests/ (45 test files, 3 browser scripts); /docs/VERIFICATION*.md
+- **Evidence:** tests/ (test files and browser scripts); docs/VERIFICATION*.md
 - **Affected files or services:** tests/
 - **Gap:** No continuous integration, no device automation, and no accessibility, security, performance or speech test suites.
 - **Planned change:** Add continuous integration, then an automated accessibility pass on the web export.
