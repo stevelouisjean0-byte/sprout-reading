@@ -9,7 +9,8 @@ This audit measures the current build against two owner documents: the Sprout Ma
 
 - Master handoff, 41 requirements: 3 complete, 28 partial, 7 missing, 3 needs improvement.
 - Supplemental directive, 27 sections: 4 complete, 16 partial, 6 missing, 1 needs improvement.
-- Language matrix, 180 cells: 3 complete, 14 partial, 163 missing. No language passes the acceptance gate.
+- Language matrix, current scope (English and Spanish), 36 cells: 3 complete, 14 partial, 19 missing. Neither passes the acceptance gate.
+- Eight more languages (144 cells) are deferred by the owner. Their registry entries, saved fields and gate are kept.
 - Quality scorecard: 3.4 of 10 today against a target of 9.6.
 
 The build is a stable reading-practice app for one device, in English, with no server. Most of what the two documents add (an AI tutor, ten languages, accounts, school dashboards) is new scope that waits on owner decisions.
@@ -94,7 +95,7 @@ A high combined score never overrides a critical security, privacy, accessibilit
 | Crash-free sessions | At least 99.9% | Not measured | App Store Connect crash data from users who share it, with no added tracking code | The app is not released. Read the figure after launch |
 | Core workflow verification | 100% | Partly verified | A named list of core workflows, each with a passing automated or device check | Browser scripts cover the story flow, a practice card and groups. List the workflows and close the rest (plan 0.4) |
 | Unresolved critical security defects | Zero | Zero known critical; 2 high advisories in dependencies | npm audit plus a security review | No security review has been done. Track the advisories and review before accounts exist |
-| Required language coverage | All ten languages verified | 0 of 10 | docs/audit/LANGUAGE-MATRIX.md and tests/languages.test.ts | See plan 1.2, 1.3 and 2.4 |
+| Required language coverage | English and Spanish verified now; eight more deferred | 0 of 2 | docs/audit/LANGUAGE-MATRIX.md and tests/languages.test.ts | See plan 1.2, 1.3 and 2.4 |
 | Accessibility | Applicable WCAG 2.2 AA requirements | Not evaluated | Automated scan plus manual VoiceOver, TalkBack and keyboard passes, by screen | First automated scan run in this pass. Manual passes outstanding (plan 1.10) |
 | Reading assessment scoring | Validated against qualified human scoring | No assessment exists | Agreement between app scores and a qualified scorer on the same readings | Build the diagnostic first (plan 1.5) |
 | Student progress reporting | Based on verified performance data | Met for what is reported | Report figures reconcile with saved first answers and finished work (tests/reading-report.test.ts) | Keep the rule as reports grow |
@@ -109,7 +110,7 @@ A high combined score never overrides a critical security, privacy, accessibilit
 | 2 | Parent accounts and a backend | Sync, teacher and district dashboards, roles and school licenses (27 to 29, 34 to 36) | Approve in principle. An attorney's review of children's privacy and a parental consent flow come before any build | Approved for architecture planning and controlled development. Architecture, migration, security assessment and monthly cost come before any production infrastructure |
 | 3 | Cloud AI and speech providers | The AI tutor, story generation, pronunciation feedback and speech in nine languages (18, 20, 22, 31) | Decide after a vendor review. A child's voice would leave the device, which changes the privacy promise and the App Store privacy answers | Approved for research and development with synthetic or authorized test data. No child's voice or personal information goes to a provider until privacy, consent and security are reviewed and approved |
 | 4 | Scores taken from speech | Words correct per minute, accuracy and pronunciation errors (15, 18, 27, 32) | The handoff asks for them. The build keeps speech recognition out of every score and reports no words per minute. Choose which governs | Approved for controlled development and validation. No speech-based score is shown until it is checked against qualified human scoring |
-| 5 | Language order and reviewers | Each language needs a fluent reviewer and original content | Start with Spanish, where Spanish directions exist. Name the order for the other eight | All ten, in this order: English, Spanish, Haitian Creole, Portuguese, French, Arabic, Mandarin Chinese, Vietnamese, Hindi, Tagalog. The gate stays |
+| 5 | Language order and reviewers | Each language needs a fluent reviewer and original content | Start with Spanish, where Spanish directions exist. Name the order for the other eight | Narrowed the same day to English and Spanish only for active work and acceptance. The other eight are deferred in the earlier order (Haitian Creole, Portuguese, French, Arabic, Mandarin Chinese, Vietnamese, Hindi, Tagalog). The registry and the gate stay |
 | 6 | A literacy specialist | Diagnostic design, benchmark labels and accuracy targets (11, 15, 16, 30) | Engage one before any placement or standards claim appears in the app | Approved for planning and for identifying reviewers. No hiring, agreement or expense without separate authorization |
 
 ## Development phases set by the owner
@@ -122,7 +123,7 @@ A high combined score never overrides a critical security, privacy, accessibilit
 | 4 | Parent accounts and backend infrastructure | Approved for planning |
 | 5 | Advanced AI tutoring and speech recognition | Approved for research with synthetic or authorized data |
 | 6 | Validated reading assessment and progress monitoring | Approved for controlled development |
-| 7 | Complete multilingual functionality | Order set by the owner |
+| 7 | Complete multilingual functionality | Narrowed to English and Spanish. The other eight are deferred |
 | 8 | Parent reporting and personalized intervention | Not started |
 | 9 | Commercial readiness and family pilot testing | Not started |
 | 10 | Teacher, school and district functionality | Not started |
@@ -148,14 +149,14 @@ Ordered by priority, then by dependency. All ten languages stay in scope.
 | P1 1.8 | Integrate Story Pack 2 (40 stories) and add a language field to stories | 21 | Decision 1 | Waiting on 1.0.1 | 101 stories load with covers, narration timings, grades and benchmarks | tests/catalog.test.ts; tests/narration.test.ts |
 | P1 1.9 | Parent report: baseline, trends and labeled estimates | 27, 32 | Step 1.5 | After 1.5 | Report shows baseline, current and trend, with measured data, estimates and advice labeled apart | tests/reading-report.test.ts |
 | P1 1.10 | Accessibility evaluation against WCAG 2.2 AA and fixes by screen | 33 | Step 0.4 | Ten scanned controls fixed in draft pull request 33. Full evaluation after 0.4 | No open critical or serious barrier on any screen | Automated scan and manual passes recorded |
-| P1 1.11 | Usability protocol and recorded sessions with students across K to 5 | 14 | Access to students; guardian permission | Not started | At least five students across K to 5 observed, with completion and help recorded | Usability findings record |
+| P1 1.11 | Usability protocol and recorded sessions with students across K to 5 | 14 | Access to students; guardian permission | Protocol and observation tool for 40 English and Spanish tasks are in draft pull request 35, from another session. No sessions with students yet | At least five students across K to 5 observed, with completion and help recorded | Usability findings record |
 | P1 1.12 | One derived instructional profile per reader from existing records, with no new saved data | S03, S09, S13 | None | Done, in draft pull request 34 | Profile lists recurring words, weak patterns, vocabulary in practice and mastered skills, each traceable to saved records | Profile tests from fixed saves |
 | P1 1.13 | Extend the lesson, practice, paper check and recheck cycle to the weaknesses the profile finds | S04, S05 | Step 1.12; Decision 6 | After 1.12 | A found weakness produces guided practice, independent practice, a recheck and a before and after figure | Cycle tests per skill area |
 | P1 1.14 | Ninety-day program built on the diagnostic and the profile, advancing by demonstrated learning | S08 | Steps 1.5 and 1.12 | After 1.5 | A reader moves between phases only on demonstrated learning; the final report compares like with like | Program progression tests |
 | P2 2.1 | Badges, certificates and a growing companion tied to effort and growth | 25 | None | Ready | Rewards follow effort, accuracy and growth; none follows speed or time spent | tests/stars.test.ts |
 | P2 2.2 | AI story generation with moderation and review | 22, 31 | Decisions 2 and 3 | Waiting on decisions | Generated stories pass moderation, level and pattern checks before a child sees them | Automated checks; reviewer sample |
 | P2 2.3 | Bounded AI tutor conversation with teacher-reviewed rules | 20, 31 | Decisions 2, 3 and 6 | Waiting on decisions | Tutor stays inside the lesson, in the selected language, and passes the safety set | Evaluation set results |
-| P2 2.4 | Remaining eight languages, each through the acceptance gate | 07, 09, 10, 11 | Step 1.3 accepted; reviewers | After Spanish | Each language passes all 18 cells | Language acceptance gate |
+| P2 2.4 | Remaining eight languages, each through the acceptance gate | 07, 09, 10, 11 | An owner decision to bring a language into scope | Deferred by the owner on December 26. The registry, saved fields and gate are kept | Each language passes all 18 cells | Language acceptance gate |
 | P2 2.5 | Pilot plan for 50 to 100 consenting families, with comparable first and follow-up assessments | S20, S19 | Owner approval; step 1.5; attorney review | Waiting on decisions | Approved plan with consent forms, measures and a statement of what the pilot can and cannot show | Owner approval on file |
 | P2 2.6 | Personalized weekly printable packet generated on the device from the profile | S15 | Step 1.12 | After 1.12 | Packet content matches the reader's saved needs and prints on one or two pages | Packet tests; print preview |
 | P2 2.7 | Written and spoken responses, first reviewed by a grown-up, then scored against set criteria | S12 | Decisions 3 and 6 | Waiting on decisions | App scores agree with human raters at the level the specialist sets | Scoring agreement study |

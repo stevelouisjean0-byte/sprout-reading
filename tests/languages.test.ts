@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
 import { copyAppData, createDefaultData, validateAppData } from '../src/data-schema.ts';
-import { BASE, copyChoices, isLanguage, languageOf, languages, offered, validChoices, type LanguageChoices } from '../src/languages.ts';
+import { BASE, copyChoices, inScope, isLanguage, languageOf, languages, offered, validChoices, type LanguageChoices } from '../src/languages.ts';
 import type { AppData, PracticeResult, Reader, SavedWord, Session } from '../src/types.ts';
 
-type Cell = { language: string; capability: string; status: string };
+type Cell = { language: string; capability: string; status: string; scope: string };
 const matrix = JSON.parse(fs.readFileSync(new URL('../docs/audit/audit-matrix.json', import.meta.url), 'utf8')) as
-  { languages: { code: string }[]; capabilities: { key: string }[]; cells: Cell[] };
+  { languages: { code: string; scope: string }[]; capabilities: { key: string }[]; cells: Cell[] };
 
 const session: Session = { id: 's1', readerId: 'reader-1', storyId: 'the-red-kite', completedAt: '2026-12-26T15:00:00.000Z', seconds: 90, correct: 2, total: 3, answers: [0, 1, 2], usedListening: false };
 const word: SavedWord = { readerId: 'reader-1', storyId: 'the-red-kite', word: 'gust', definition: 'A quick wind.', hint: 'A gust took it.', mastered: false };
@@ -36,6 +36,7 @@ test('the registry holds the ten required languages, each under its own name', (
 
 test('a language is offered only when every capability in its matrix row is complete', () => {
   assert.equal(offered[0], BASE, 'English is the language Sprout teaches today.');
+  for (const code of offered) assert.ok(inScope(code), `${code} is deferred by the owner and cannot be offered.`);
   for (const code of offered.filter(item => item !== BASE)) {
     const row = languageOf(code).row;
     const open = matrix.cells.filter(cell => cell.language === row && cell.status !== 'COMPLETE').map(cell => cell.capability);
@@ -79,4 +80,13 @@ test('extra keys inside the choices never reach the saved copy', () => {
   const data = save({ languages: { ...choices, heard: 'hola' } as never });
   assert.ok(validateAppData(data));
   assert.doesNotMatch(JSON.stringify(copyAppData(data)), /heard|hola/);
+});
+
+test('English and Spanish are in scope now, and the other eight are kept for later', () => {
+  assert.deepEqual(languages.filter(item => item.scope === 'current').map(item => item.code), ['en', 'es']);
+  assert.deepEqual(matrix.languages.filter(item => item.scope === 'current').map(item => item.code), ['en', 'es']);
+  assert.equal(languages.filter(item => item.scope === 'future').length, 9, 'Eight languages, with two Chinese scripts.');
+  // A deferred language is still a valid saved choice, so nothing a family saved is lost when it returns.
+  assert.ok(validateAppData(save({ languages: { reading: 'ht', home: 'pt' } }, { session: { language: 'fr' } })));
+  for (const cell of matrix.cells) assert.equal(cell.scope, ['en', 'es'].includes(cell.language) ? 'current' : 'future', cell.language);
 });

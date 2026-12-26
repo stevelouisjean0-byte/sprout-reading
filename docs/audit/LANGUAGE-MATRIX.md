@@ -3,7 +3,9 @@
 > Built from `docs/audit/audit-matrix.json` by `tools/build-audit.mjs`. Edit the JSON, not this page.
 > Audited 2026-12-26 at `release/testflight-v9` `f238d2f`.
 
-Ten required languages by eighteen capabilities. A language is offered to families only when every one of its cells is COMPLETE. `tests/languages.test.ts` enforces that.
+**Current scope: English and Spanish.** On December 26, 2026 the owner narrowed active work and acceptance to these two. The other eight required languages are deferred, not removed: their registry entries, saved fields and gate stay in place.
+
+A language is offered to families only when it is in scope and every one of its eighteen cells is COMPLETE. `tests/languages.test.ts` enforces both.
 
 Key: C = COMPLETE, P = PARTIAL, N = NONFUNCTIONAL, M = MISSING, I = NEEDS IMPROVEMENT, B = BLOCKED.
 
@@ -28,18 +30,18 @@ Key: C = COMPLETE, P = PARTIAL, N = NONFUNCTIONAL, M = MISSING, I = NEEDS IMPROV
 | Reporting | P | M | M | M | M | M | M | M | M | M |
 | Privacy | P | M | M | M | M | M | M | M | M | M |
 
-| Language | Complete | Partial | Missing | Passes the gate | Note |
-| --- | --- | --- | --- | --- | --- |
-| English | 3 | 13 | 2 | No | The only language with instruction. It does not yet pass the gate. |
-| Spanish | 0 | 1 | 17 | No | Spanish directions exist. Stories, questions and scoring are English. |
-| French | 0 | 0 | 18 | No | Needs a regional choice and review. |
-| Haitian Creole | 0 | 0 | 18 | No | Needs spelling, pronunciation and regional review. Device speech support is unconfirmed. |
-| Portuguese | 0 | 0 | 18 | No | Needs a regional choice and review. |
-| Mandarin Chinese (Simplified and Traditional) | 0 | 0 | 18 | No | Needs Simplified and Traditional scripts, word segmentation and tone-aware support. |
-| Arabic | 0 | 0 | 18 | No | Needs right-to-left layout and mixed-direction text. |
-| Vietnamese | 0 | 0 | 18 | No | Needs accurate tone marks in text, search and matching. |
-| Hindi | 0 | 0 | 18 | No | Needs legible Devanagari rendering and line wrapping. |
-| Tagalog (Filipino) | 0 | 0 | 18 | No | Needs spelling and regional review, with Filipino locale support. |
+| Language | Scope | Complete | Partial | Missing | Passes the gate | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| English | Current | 3 | 13 | 2 | No | The only language with instruction. It does not yet pass the gate. |
+| Spanish | Current | 0 | 1 | 17 | No | Spanish directions exist. Stories, questions and scoring are English. |
+| French | Deferred | 0 | 0 | 18 | No | Needs a regional choice and review. |
+| Haitian Creole | Deferred | 0 | 0 | 18 | No | Needs spelling, pronunciation and regional review. Device speech support is unconfirmed. |
+| Portuguese | Deferred | 0 | 0 | 18 | No | Needs a regional choice and review. |
+| Mandarin Chinese (Simplified and Traditional) | Deferred | 0 | 0 | 18 | No | Needs Simplified and Traditional scripts, word segmentation and tone-aware support. |
+| Arabic | Deferred | 0 | 0 | 18 | No | Needs right-to-left layout and mixed-direction text. |
+| Vietnamese | Deferred | 0 | 0 | 18 | No | Needs accurate tone marks in text, search and matching. |
+| Hindi | Deferred | 0 | 0 | 18 | No | Needs legible Devanagari rendering and line wrapping. |
+| Tagalog (Filipino) | Deferred | 0 | 0 | 18 | No | Needs spelling and regional review, with Filipino locale support. |
 
 ## English in detail
 
@@ -87,6 +89,6 @@ Key: C = COMPLETE, P = PARTIAL, N = NONFUNCTIONAL, M = MISSING, I = NEEDS IMPROV
 | Reporting | MISSING | None | Not built. Spanish directions exist. Stories, questions and scoring are English. |
 | Privacy | MISSING | None | Not built. Spanish directions exist. Stories, questions and scoring are English. |
 
-## The other eight languages
+## The eight deferred languages
 
-Every cell is MISSING. Each of the 144 rows is in `audit-matrix.json` with the same twelve fields. They share one finding: the repository holds no content, audio or speech setting for the language.
+Deferred by the owner on December 26, 2026. Every cell is MISSING. Each of the 144 rows is in `audit-matrix.json` with the same twelve fields. They share one finding: the repository holds no content, audio or speech setting for the language.

@@ -23,7 +23,7 @@ export function render(m) {
     `# Sprout build audit`, head,
     `This audit measures the current build against two owner documents: the ${meta.handoff}, and the ${m.supplementTitle}. It records what exists. It does not certify the build.`,
     `## Summary`,
-    `- Master handoff, 41 requirements: ${tallyLine(m.requirements, m.statuses)}.\n- Supplemental directive, 27 sections: ${tallyLine(m.supplement, m.statuses)}.\n- Language matrix, 180 cells: ${tallyLine(m.cells, m.statuses)}. No language passes the acceptance gate.\n- Quality scorecard: ${mean(m.scorecard, 'score')} of 10 today against a target of ${mean(m.scorecard, 'target')}.`,
+    `- Master handoff, 41 requirements: ${tallyLine(m.requirements, m.statuses)}.\n- Supplemental directive, 27 sections: ${tallyLine(m.supplement, m.statuses)}.\n- Language matrix, current scope (English and Spanish), 36 cells: ${tallyLine(m.cells.filter((c) => c.scope === 'current'), m.statuses)}. Neither passes the acceptance gate.\n- Eight more languages (144 cells) are deferred by the owner. Their registry entries, saved fields and gate are kept.\n- Quality scorecard: ${mean(m.scorecard, 'score')} of 10 today against a target of ${mean(m.scorecard, 'target')}.`,
     `The build is a stable reading-practice app for one device, in English, with no server. Most of what the two documents add (an AI tutor, ten languages, accounts, school dashboards) is new scope that waits on owner decisions.`,
     `## Baseline`,
     table(['Item', 'Recorded'], [['Repository', meta.repository], ['Branch', meta.branch], ['Commit', meta.commit], ['Version', meta.version], ['Node', meta.node]]),
@@ -69,13 +69,14 @@ export function render(m) {
   const byLanguage = (code) => m.cells.filter((c) => c.language === code);
   const languages = [
     `# Language matrix`, head,
-    `Ten required languages by eighteen capabilities. A language is offered to families only when every one of its cells is COMPLETE. \`tests/languages.test.ts\` enforces that.`,
+    `**Current scope: English and Spanish.** On December 26, 2026 the owner narrowed active work and acceptance to these two. The other eight required languages are deferred, not removed: their registry entries, saved fields and gate stay in place.`,
+    `A language is offered to families only when it is in scope and every one of its eighteen cells is COMPLETE. \`tests/languages.test.ts\` enforces both.`,
     `Key: ${Object.entries(short).map(([k, v]) => `${v} = ${k}`).join(', ')}.`,
     table(['Capability', ...m.languages.map((l) => l.code)], m.capabilities.map((cap) => [cap.label, ...m.languages.map((l) => short[m.cells.find((c) => c.language === l.code && c.capability === cap.key).status])])),
-    table(['Language', 'Complete', 'Partial', 'Missing', 'Passes the gate', 'Note'], m.languages.map((l) => { const t = tally(byLanguage(l.code)); return [l.name, t.COMPLETE ?? 0, t.PARTIAL ?? 0, t.MISSING ?? 0, t.COMPLETE === m.capabilities.length ? 'Yes' : 'No', l.note]; })),
+    table(['Language', 'Scope', 'Complete', 'Partial', 'Missing', 'Passes the gate', 'Note'], m.languages.map((l) => { const t = tally(byLanguage(l.code)); return [l.name, l.scope === 'current' ? 'Current' : 'Deferred', t.COMPLETE ?? 0, t.PARTIAL ?? 0, t.MISSING ?? 0, t.COMPLETE === m.capabilities.length ? 'Yes' : 'No', l.note]; })),
     ...['en', 'es'].map((code) => `## ${m.languages.find((l) => l.code === code).name} in detail\n\n` + table(['Capability', 'Status', 'What exists', 'Gap'], byLanguage(code).map((c) => [c.feature.split(': ')[1], c.status, c.existing, c.gap]))),
-    `## The other eight languages`,
-    `Every cell is MISSING. Each of the 144 rows is in \`audit-matrix.json\` with the same twelve fields. They share one finding: the repository holds no content, audio or speech setting for the language.`,
+    `## The eight deferred languages`,
+    `Deferred by the owner on December 26, 2026. Every cell is MISSING. Each of the 144 rows is in \`audit-matrix.json\` with the same twelve fields. They share one finding: the repository holds no content, audio or speech setting for the language.`,
   ].join('\n\n') + '\n';
 
   return { 'BUILD-AUDIT.md': overview, 'REQUIREMENTS-MATRIX.md': matrix, 'LANGUAGE-MATRIX.md': languages };
