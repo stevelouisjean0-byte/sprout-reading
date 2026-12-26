@@ -427,7 +427,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
           <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 18, fontWeight: '700', color: palette.muted }}>{mode === 'reading' ? `${daily ? 'Story · ' : ''}Page ${page + 1} of ${story.paragraphs.length}` : mode === 'quiz' ? `Story question ${questionIndex + 1} of ${story.questions.length}` : 'Story complete'}</Text>
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel="Make reading comfortable" accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { setComfortOpen(true); void voice.stop(); }} style={({ pressed }) => ({ width: 52, minHeight: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.soft, opacity: busy ? .35 : pressed ? .65 : 1 })}>
-          <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 21, lineHeight: 27, color: palette.accent }}>Aa</Text>
+          <Text aria-hidden style={{ fontFamily: F.display, fontWeight: '600', fontSize: 21, lineHeight: 27, color: palette.accent }}>Aa</Text>
         </Pressable>
         <ReaderControl icon="parent" accessibilityLabel="Open parent area" palette={palette} onPress={onParent} style={{ width: 44, minHeight: 44, paddingHorizontal: 0 }}/>
       </View>
@@ -595,7 +595,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             </View>}
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9, justifyContent: 'space-between' }}>
               <ReaderControl label={wideToolbar ? previous.label : undefined} accessibilityLabel={previous.label} icon="chevron-left" palette={palette} disabled={previous.disabled || busy} onPress={() => void move(previous)} style={{ minWidth: 44, paddingHorizontal: wideToolbar ? 10 : 0 }}/>
-              <ReaderControl label="Pause" accessibilityLabel="Take a break" icon="pause" small palette={palette} disabled={busy} onPress={takeBreak} style={{ paddingHorizontal: 5 }}/>
+              <ReaderControl label="Pause" accessibilityLabel="Pause and take a break" icon="pause" small palette={palette} disabled={busy} onPress={takeBreak} style={{ paddingHorizontal: 5 }}/>
               <ReaderControl testID="next-page" label={nextLabel} variant="primary" palette={palette} disabled={busy} onPress={() => void move(nextStep)} style={{ flex: wideToolbar ? undefined : 1, maxWidth: 230, minWidth: wideToolbar ? 148 : undefined, paddingHorizontal: compact ? 13 : 20 }}/>
             </View>
           </View>)}

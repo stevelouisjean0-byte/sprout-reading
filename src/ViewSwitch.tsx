@@ -3,14 +3,17 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Icon } from './Artwork';
 import { C, F, R, Text } from './ui';
 
-/** Reader and Grown-up views, in the same corner of both. A tap anywhere on it changes the view. */
+/**
+ * Reader and Grown-up views, in the same corner of both. A tap anywhere on it changes the view.
+ * The spoken name starts with the printed words, so someone using voice control can say what they see.
+ */
 export function ViewSwitch({ name, grownUp = false, open, onSwitch }: { name: string; grownUp?: boolean; open?: boolean; onSwitch: () => void }) {
   const initial = Array.from(name.trim())[0]?.toUpperCase() ?? 'R';
   return <Pressable accessibilityRole="button" onPress={onSwitch}
-    accessibilityLabel={grownUp ? 'Switch to reader view for ' + name : 'Open grown-up area for ' + name + (open ? ', no PIN needed now' : '')}
+    accessibilityLabel={name + ', Grown-up. ' + (grownUp ? 'Switch to reader view' : 'Open grown-up area' + (open ? ', no PIN needed now' : ''))}
     style={({ pressed }) => [v.track, { opacity: pressed ? .7 : 1 }]}>
     <View style={[v.side, v.reader, !grownUp && v.on]}>
-      <View style={[v.initial, { backgroundColor: grownUp ? C.muted : C.green }]}><Text maxFontSizeMultiplier={1.2} style={v.letter}>{initial}</Text></View>
+      <View aria-hidden style={[v.initial, { backgroundColor: grownUp ? C.muted : C.green }]}><Text maxFontSizeMultiplier={1.2} style={v.letter}>{initial}</Text></View>
       <Text numberOfLines={1} maxFontSizeMultiplier={1.4} style={[v.label, { flexShrink: 1, minWidth: 0 }, !grownUp && v.labelOn]}>{name}</Text>
     </View>
     <View style={[v.side, grownUp && v.on]}>

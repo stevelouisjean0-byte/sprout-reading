@@ -60,7 +60,7 @@ export function BookCard({story,width,onPress,completed,favorite,onFavorite,badg
       </Pressable>
       {badge}
     </View>
-    <Pressable accessibilityRole="button" accessibilityLabel={'Read '+story.title} onPress={onPress} style={({pressed})=>({gap:5,paddingHorizontal:2,opacity:pressed?.65:1})}>
+    <Pressable accessibilityRole="button" accessibilityLabel={story.title+'. '+story.level+', '+story.wordCount+' words. '+(gradeOf(story)?shortGrade(gradeOf(story)!)+'. '+benchmarksOf(story).join(', ')+'. ':'')+'Read'} onPress={onPress} style={({pressed})=>({gap:5,paddingHorizontal:2,opacity:pressed?.65:1})}>
       <Text maxFontSizeMultiplier={wholeWords(story.title,width-4,small?17:19)} style={{fontFamily:F.display,fontSize:small?17:19,lineHeight:small?22:25,color:C.ink,minHeight:small?44:50}}>{story.title}</Text>
       <LevelMeta story={story}/>
       <BookLabels story={story}/>
@@ -101,7 +101,7 @@ export function FeaturedStory({story,width,resumePage,onRead,favorite,onFavorite
         <Heading style={{fontSize:wide?40:30,lineHeight:wide?47:36,fontWeight:'600',color:C.white,maxWidth:570}}>{story.title}</Heading>
         <Text style={{fontFamily:F.ui,fontSize:16,lineHeight:23,color:'#EEF3EE',maxWidth:500}}>{resuming?'Page '+resumePage+' of '+story.paragraphs.length:story.subtitle}</Text>
         <View style={{flexDirection:'row',alignItems:'center',marginTop:8}}>
-          <Pressable accessibilityRole="button" accessibilityLabel={(resuming?'Continue ':'Read ')+story.title+', '+story.level+', '+story.wordCount+' words'} onPress={onRead}
+          <Pressable accessibilityRole="button" accessibilityLabel={(resuming?'Continue ':'Read ')+story.title+', '+story.level+', '+story.wordCount+' words. '+(resuming?'Keep reading':'Read story')} onPress={onRead}
             style={({pressed})=>({flex:wide?undefined:1,minHeight:54,paddingVertical:11,paddingHorizontal:wide?30:18,borderRadius:R.md,flexDirection:'row',gap:9,alignItems:'center',justifyContent:'center',backgroundColor:C.white,borderBottomWidth:4,borderBottomColor:C.mintDeep,transform:[{translateY:pressed?2:0}],opacity:pressed?.94:1})}>
             <Icon name="book" color={C.greenDark} size={20} weight={2.4}/><Text style={{fontFamily:F.display,fontSize:18,lineHeight:24,fontWeight:'600',color:C.greenDark,flexShrink:1}}>{resuming?'Keep reading':'Read story'}</Text>
           </Pressable>
@@ -177,7 +177,7 @@ const LANDS: Record<Level,{name:string;invite:string;bg:string;ink:string}> = {
 /** A reading level presented as a storybook land to explore, with one of its own story covers as the postcard. */
 export function LevelLandCard({level,count,coverId,onPress}:{level:Level;count:number;coverId?:string;onPress:()=>void}) {
   const land=LANDS[level];
-  return <Pressable accessibilityRole="button" accessibilityLabel={'Explore '+land.name+', '+level+', '+count+(count===1?' story':' stories')} onPress={onPress}
+  return <Pressable accessibilityRole="button" accessibilityLabel={level+'. '+land.name+'. '+land.invite+' '+count+(count===1?' story':' stories')+'. Explore'} onPress={onPress}
     style={({pressed})=>({minHeight:118,borderRadius:R.lg,backgroundColor:land.bg,padding:12,flexDirection:'row',gap:13,alignItems:'center',boxShadow:shadow.card,opacity:pressed?.86:1,transform:[{scale:pressed?.99:1}]})}>
     {coverId&&<View style={{width:74,height:94,borderRadius:R.md,overflow:'hidden',backgroundColor:C.white}}><StoryArt id={coverId} width={74} height={94}/></View>}
     <View style={{flex:1,gap:4}}>
