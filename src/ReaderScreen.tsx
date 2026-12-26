@@ -595,7 +595,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             </View>}
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9, justifyContent: 'space-between' }}>
               <ReaderControl label={wideToolbar ? previous.label : undefined} accessibilityLabel={previous.label} icon="chevron-left" palette={palette} disabled={previous.disabled || busy} onPress={() => void move(previous)} style={{ minWidth: 44, paddingHorizontal: wideToolbar ? 10 : 0 }}/>
-              <ReaderControl label="Pause" accessibilityLabel="Take a break" icon="pause" small palette={palette} disabled={busy} onPress={takeBreak} style={{ paddingHorizontal: 5 }}/>
+              <ReaderControl label="Pause" accessibilityLabel="Pause and take a break" icon="pause" small palette={palette} disabled={busy} onPress={takeBreak} style={{ paddingHorizontal: 5 }}/>
               <ReaderControl testID="next-page" label={nextLabel} variant="primary" palette={palette} disabled={busy} onPress={() => void move(nextStep)} style={{ flex: wideToolbar ? undefined : 1, maxWidth: 230, minWidth: wideToolbar ? 148 : undefined, paddingHorizontal: compact ? 13 : 20 }}/>
             </View>
           </View>)}

@@ -320,7 +320,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
           <Text style={{fontFamily:F.display,fontSize:18,lineHeight:24,color:C.ink,textAlign:'center'}}>A world in every story.</Text>
           <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:19,color:C.muted,textAlign:'center'}}>Made for curious minds.</Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Open grown-up area" onPress={openParent} style={({pressed})=>({flexDirection:'row',alignItems:'center',gap:11,paddingHorizontal:28,minHeight:60,borderTopWidth:1,borderColor:C.line,opacity:pressed?.6:1})}><Icon name="parent" size={20} color={C.muted}/><Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'700',color:C.muted}}>For grown-ups</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="For grown-ups. Open grown-up area" onPress={openParent} style={({pressed})=>({flexDirection:'row',alignItems:'center',gap:11,paddingHorizontal:28,minHeight:60,borderTopWidth:1,borderColor:C.line,opacity:pressed?.6:1})}><Icon name="parent" size={20} color={C.muted}/><Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'700',color:C.muted}}>For grown-ups</Text></Pressable>
       </ScrollView></View>}
       <View style={{flex:1,minWidth:0}}>
         {!immersive&&<View style={[styles.between,{minHeight:desktop?76:64,paddingHorizontal:horizontalPadding,gap:16,backgroundColor:C.paper}]}>

@@ -170,28 +170,25 @@ export function PathCard({ reader, history, open }: { open: () => void } & Input
   const { next, waiting } = pathPlan(history, reader.level);
   const lesson = lessons.find((l) => l.id === reader.path?.unit) ?? next.lesson;
   const resume = !!reader.path;
+  // The spoken name is the printed words in their order, so the two never drift apart.
+  const top = resume ? 'Pick up where you left off' : waiting ? 'Extra practice' : next.ready ? 'Ready to revisit' : 'Today’s word lesson';
+  const action = resume ? 'Continue lesson' : waiting ? 'Choose a lesson' : 'Start lesson';
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={resume ? 'Resume word lesson' : 'Open word lesson'}
+      accessibilityLabel={`${top}. ${lesson.title}. Build a word. Read a story. ${action}`}
       onPress={open}
       style={({ pressed }) => ({ ...panel, backgroundColor: C.forest, opacity: pressed ? 0.86 : 1, gap: 12 })}
     >
       <Label style={{ color: C.mintDeep }}>
-        {resume
-          ? 'PICK UP WHERE YOU LEFT OFF'
-          : waiting
-            ? 'EXTRA PRACTICE'
-            : next.ready
-              ? 'READY TO REVISIT'
-              : 'TODAY’S WORD LESSON'}
+        {top.toUpperCase()}
       </Label>
       <View style={{ ...row, justifyContent: 'space-between', gap: 14 }}>
         <View style={{ flex: 1, minWidth: 148, gap: 5 }}>
           <Heading style={{ ...title, color: C.white }}>{lesson.title}</Heading>
           <Text style={{ color: C.mint, fontSize: 16, lineHeight: 22 }}>Build a word. Read a story.</Text>
         </View>
-        <View style={{ ...row, gap: 4 }}>
+        <View aria-hidden style={{ ...row, gap: 4 }}>
           {lesson.model.split('.').map((v, i) => (
             <View
               key={i}
@@ -209,7 +206,7 @@ export function PathCard({ reader, history, open }: { open: () => void } & Input
         </View>
       </View>
       <Text style={{ fontFamily: F.display, fontSize: 18, lineHeight: 24, color: C.sun }}>
-        {resume ? 'Continue lesson' : waiting ? 'Choose a lesson' : 'Start lesson'} →
+        {action} <Text aria-hidden style={{ fontFamily: F.display, fontSize: 18, lineHeight: 24, color: C.sun }}>→</Text>
       </Text>
     </Pressable>
   );

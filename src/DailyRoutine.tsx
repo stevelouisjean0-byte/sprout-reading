@@ -80,7 +80,7 @@ export function RoutineCard({ run, lesson, name, width, storyTitle, resume, open
         {!done && <Body style={{ color: C.white }}>{description}</Body>}
       </View>
       <Steps run={run} dark/>
-      {directs && <Pressable accessibilityRole="button" accessibilityLabel={voice.speaking ? 'Stop' : 'Hear what to do: ' + guide.home} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(guide.home, rate)}
+      {directs && <Pressable accessibilityRole="button" accessibilityLabel={(voice.speaking ? 'Stop: ' : 'Hear what to do: ') + guide.home} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(guide.home, rate)}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, opacity: pressed ? .7 : 1 })}>
         <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' }}><Icon name={voice.speaking ? 'pause' : 'volume'} size={17} color={C.greenDark} weight={2.6}/></View>
         <Text style={{ flex: 1, fontFamily: F.display, fontSize: 18, lineHeight: 24, color: C.white }}>{guide.home}</Text>

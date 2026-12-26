@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { letterArt } from '../src/letter-art.ts';
 import { vocabularyChoices } from '../src/vocabulary-choices.ts';
-import { games, lessons, nextRound, progress, gap, type Game } from '../src/games.ts';
+import { cardName, games, lessons, nextRound, progress, gap, type Game } from '../src/games.ts';
 import { createDefaultData, validateAppData, copyAppData } from '../src/data-schema.ts';
 import type { Story, PracticeResult } from '../src/types.ts';
 
@@ -146,4 +146,17 @@ test('ambiguous pairs stay apart in both directions', () => {
       assert.ok(!groups.get(a)?.includes(b) && !groups.get(b)?.includes(a));
     }
   }
+});
+
+test('a game card says the words printed on it, in their order, before its stars', () => {
+  const words = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  for (const key of Object.keys(games) as Game[]) {
+    const { title, hint } = games[key];
+    const line = 'Kindergarten · ELA.K.F.1.3';
+    const name = cardName(games[key], line, 0);
+    // The card prints the title, the hint and the grade line. The wider card prints Play as well.
+    assert.ok(words(name).includes(words(`${title} ${hint} ${line} Play`)), name);
+    assert.match(name, /0 stars\.$/);
+  }
+  assert.match(cardName(games.alphabet, 'Kindergarten', 1), /1 star\.$/);
 });

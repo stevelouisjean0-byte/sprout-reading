@@ -212,3 +212,10 @@ export function nextRound(pool: Lesson[], history: PracticeResult[], game: Game,
 export function gap(lesson: Lesson) {
   return lesson.example.replace(new RegExp('\\b' + lesson.word + '\\b', 'i'), '____');
 }
+
+/**
+ * A game card's spoken name: its printed words in their order, then the stars.
+ * Someone using voice control can say what they see, and a screen reader hears the grade line too.
+ */
+export const cardName = ({ title, hint }: { title: string; hint: string }, line: string, stars: number) =>
+  `${title}. ${hint} ${line}. Play. ${stars} ${stars === 1 ? 'star' : 'stars'}.`;
