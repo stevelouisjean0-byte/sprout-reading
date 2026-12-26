@@ -42,7 +42,7 @@ const markTone = {
 
 function ActivityMark({ activity, compact = false }: { activity: PracticeActivity; compact?: boolean }) {
   const tone = markTone[activity];
-  return <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+  return <View aria-hidden accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
     style={[s.activityMark, { width: compact ? 76 : 112, height: compact ? 84 : 116, backgroundColor: tone.bg }]}>
     {activity === 'phonics' ? <>
       <Text style={[s.markLetters, { fontSize: compact ? 36 : 54, lineHeight: compact ? 42 : 62, color: tone.ink }]}>at</Text>
@@ -237,7 +237,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
               <View style={{ gap: 12 }}>
                 {practiceActivities.map((item) => {
                   const count = getPracticeQuestions(item.id, level).length;
-                  return <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={`${item.title}. ${item.subtitle} ${count} questions. Begin activity.`}
+                  return <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={`${item.id === 'phonics' ? 'Sounds' : item.id === 'sentences' ? 'Sentences' : 'Meaning'}. ${item.title}. ${item.subtitle} ${exerciseLine(item.id, level)}. ${count} questions. Begin activity.`}
                     onPress={() => chooseActivity(item.id)} style={({ pressed }) => [s.activityRow, { gap: narrow ? 14 : 20, backgroundColor: pressed ? P.sage : P.white, transform: [{ scale: pressed ? .99 : 1 }] }]}>
                     <ActivityMark activity={item.id} compact={narrow || wide}/>
                     <View style={{ flex: 1, gap: 3 }}>

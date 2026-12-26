@@ -261,7 +261,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     </View>
   </View>;
 
-  const practiceCard=<Pressable accessibilityRole="button" accessibilityLabel={'Open '+(suggested?.title??'a little')+' practice'} onPress={()=>openPractice(plan.practiceActivity as PracticeActivity)}
+  const practiceCard=<Pressable accessibilityRole="button" accessibilityLabel={'A little practice. '+(suggested?.title??'A little practice')+'. '+(suggested?.subtitle??'')+' Five questions, at your pace. Start a practice'} onPress={()=>openPractice(plan.practiceActivity as PracticeActivity)}
     style={({pressed})=>({padding:20,gap:11,borderRadius:R.lg,backgroundColor:C.sunTint,borderWidth:1,borderColor:'#F4DC9C',opacity:pressed?.86:1,transform:[{scale:pressed?.99:1}]})}>
     <View style={[styles.row,{gap:13}]}>
       <View style={{width:48,height:48,borderRadius:R.md,backgroundColor:C.sun,alignItems:'center',justifyContent:'center'}}><Icon name="star" size={25} color={C.sunInk} fill={C.sunInk}/></View>
@@ -369,7 +369,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
               <View style={{gap:16}}><SectionHeading title="A world of stories" detail="Different places. So much to discover."/>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:14,paddingBottom:6}}>{collections.map((collection,index)=>{
                   const tint=collectionTints[index%collectionTints.length];const count=stories.filter(s=>s.region===collection.region).length;
-                  return <Pressable key={collection.region} accessibilityRole="button" accessibilityLabel={'Explore '+collection.title.toLowerCase()} onPress={()=>openCollection(collection.region)}
+                  return <Pressable key={collection.region} accessibilityRole="button" accessibilityLabel={collection.title+'. '+collection.detail+(count>0?' '+count+(count===1?' story':' stories'):'')+'. Explore'} onPress={()=>openCollection(collection.region)}
                     style={({pressed})=>({width:compact?284:Math.max(290,(contentWidth-28)/3),minHeight:128,flexDirection:'row',alignItems:'center',gap:14,padding:12,borderRadius:R.lg,backgroundColor:tint.bg,opacity:pressed?.85:1,transform:[{scale:pressed?.99:1}]})}>
                     <View style={{width:92,height:104,borderRadius:R.md,overflow:'hidden',backgroundColor:C.white}}><StoryArt id={collection.cover} width={92} height={104}/></View>
                     <View style={{flex:1,gap:4}}><Text style={{fontFamily:F.display,fontSize:19,lineHeight:24,color:C.ink}}>{collection.title}</Text><Text style={{fontFamily:F.ui,fontSize:13,lineHeight:19,color:tint.ink}}>{collection.detail}</Text>{count>0&&<Text style={{fontFamily:F.ui,fontSize:13,lineHeight:19,fontWeight:'800',color:tint.ink}}>{count} {count===1?'story':'stories'}</Text>}</View>
