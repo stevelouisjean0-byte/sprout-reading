@@ -4559,7 +4559,7 @@
   {
    "phase": "2",
    "objective": "Accessibility, exercise clarity and instructional profiles",
-   "state": "Controls fixed (33), profiles built (34, with 37 and 39 keeping languages apart), learning lines on ten screens (40), all in draft. Eight start pages and five worked examples remain"
+   "state": "Controls fixed (33), profiles built (34, with 37 and 39 keeping languages apart), learning lines on all 18 activities and five worked examples (40), all in draft. Recordings, a fluent Spanish review and device checks remain"
   },
   {
    "phase": "3",
@@ -4689,7 +4689,7 @@
    "work": "Activity instruction checklist and an unscored practice card for each unfamiliar activity",
    "requirements": "12, 13",
    "needs": "None",
-   "state": "Checklist done. Learning lines are written for all 18 activities and shown on ten screens in draft pull request 40, text only. Eight start pages, five worked examples and all recordings remain",
+   "state": "Checklist done. In draft pull request 40 every one of the 18 activities shows its learning line and the five missing worked examples are written, text only. The four games leave the line out on a short phone. Recordings and a fluent Spanish review remain",
    "acceptance": "Each exercise shows objective, directions, response, example, help, feedback, completion and next step",
    "verification": "Checklist row per exercise; browser check"
   },
@@ -4958,13 +4958,13 @@
    "reviewed": "The two reading modes, the first of the seven student questions on every activity, how the drafts behave when combined, and the four planning topics the owner approved.",
    "deficiencies": "No Echo Reading or Repeated Reading. No activity said what the child is learning. Words to visit again had no ending. Combined, the profile listed words heard in English under a Spanish profile. No architecture, provider, cost or review documents existed.",
    "originalAssessment": "3.4 of 10.",
-   "implemented": "Pull request 38: Echo Reading and Repeated Reading in English. Pull request 39: heard words stay with the language they were heard in. Pull request 40: a learning line and a next step at home for all 18 activities, shown on ten screens, and an ending for Words to visit again. Pull request 32: four planning documents and the scope narrowed to English and Spanish.",
-   "filesModified": "Pull request 38: reader-turn.ts, ReadWithMe.tsx, ReaderScreen.tsx, two test files and a document. Pull request 39: instructional-profile.ts and its test. Pull request 40: activity-guide.ts, LearningGoal.tsx, Workshop.tsx, PracticeScreen.tsx, ParentPanel.tsx, SightAloud.tsx, PracticeWords.tsx, two test files and a document. Pull request 32: docs/planning and the audit files.",
+   "implemented": "Pull request 38: Echo Reading and Repeated Reading in English. Pull request 39: heard words stay with the language they were heard in. Pull request 40: a learning line and a next step at home for all 18 activities, shown on every activity, a worked example in words for the five activities that had none, and an ending for Words to visit again. Pull request 32: four planning documents and the scope narrowed to English and Spanish.",
+   "filesModified": "Pull request 38: reader-turn.ts, ReadWithMe.tsx, ReaderScreen.tsx, two test files and a document. Pull request 39: instructional-profile.ts and its test. Pull request 40: activity-guide.ts, LearningGoal.tsx, Workshop.tsx, PracticeScreen.tsx, ParentPanel.tsx, SightAloud.tsx, PracticeWords.tsx, ReaderScreen.tsx, WordPath.tsx, LearningGames.tsx, two test files and a document. Pull request 32: docs/planning and the audit files.",
    "preserved": "Every save, score rule, story, recording and price. Reading again adds no session, star, bookmark or practice round. The release branch is unchanged and nothing was merged.",
-   "newFeatures": "A third choice, Echo, beside Sprout reads and I read. Read it again after a story. A learning line on ten screens. What each activity teaches, in the grown-up area.",
+   "newFeatures": "A third choice, Echo, beside Sprout reads and I read. Read it again after a story. A learning line on every activity. A worked example the reader can close and open again on five activities. What each activity teaches, in the grown-up area.",
    "testing": "Each pull request alone: type check, full test suite, web export and the browser checks. Then all drafts combined in a local worktree that was never pushed: pull requests 32, 33, 34, 37, 38, 39 and 40.",
-   "results": "Alone: 38 passed 334 of 334, 39 passed 342 of 342, 40 passed 336 of 336, 32 passed 345 of 345. Combined: clean merges, type check passed, 368 of 368 tests including six cross-draft tests, and six browser checks passed. One cross-draft test failed first (heard words crossed languages) and passes with pull request 39.",
-   "remaining": "The learning line on eight start pages. Worked examples for five activities. Recordings of 18 English lines. A fluent review of 54 Spanish lines. In-story word support. Every device check. Spanish stories, narration and questions, which do not exist.",
+   "results": "Alone: 38 passed 334 of 334, 39 passed 342 of 342, 40 passed 337 of 337, 32 passed 345 of 345. Combined: clean merges, type check passed, 369 of 369 tests including six cross-draft tests, and six browser checks passed. One cross-draft test failed first (heard words crossed languages) and passes with pull request 39. One browser check failed first when combined, because pull request 33 renames a control the check looked for. The check was corrected and the app was not changed.",
+   "remaining": "Recordings of 18 English learning lines and five worked examples. A fluent review of 64 Spanish lines. The games line on a phone shorter than 700 points. In-story word support. Every device check. Spanish stories, narration and questions, which do not exist.",
    "languageStatus": "Current scope, English and Spanish, 36 cells: 3 complete, 14 partial, 19 missing. The other eight languages, 144 cells, are deferred. Spanish stays closed: no language but English passes the gate.",
    "updatedAssessment": "Unchanged at 3.4 of 10. Everything new is in draft and unverified on a device.",
    "approvals": "Merge or decline pull requests 32, 33, 34, 37, 38, 39 and 40. A fluent Spanish reviewer. Recordings in the coaches' voice. An attorney before any account or cloud speech.",
