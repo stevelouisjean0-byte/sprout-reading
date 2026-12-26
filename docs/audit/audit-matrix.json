@@ -4559,22 +4559,22 @@
   {
    "phase": "2",
    "objective": "Accessibility, exercise clarity and instructional profiles",
-   "state": "Ten controls fixed (33) and profiles built (34), both in draft. Checklist done. Learning lines and practice cards remain"
+   "state": "Controls fixed (33), profiles built (34, with 37 and 39 keeping languages apart), learning lines on ten screens (40), all in draft. Eight start pages and five worked examples remain"
   },
   {
    "phase": "3",
    "objective": "Reading modes and adaptive instruction",
-   "state": "Next: Echo Reading and Repeated Reading"
+   "state": "Echo Reading and Repeated Reading built in draft pull request 38. Adaptive instruction not started"
   },
   {
    "phase": "4",
    "objective": "Parent accounts and backend infrastructure",
-   "state": "Approved for planning"
+   "state": "Architecture, migration, security assessment and cost are in docs/planning. Nothing is built"
   },
   {
    "phase": "5",
    "objective": "Advanced AI tutoring and speech recognition",
-   "state": "Approved for research with synthetic or authorized data"
+   "state": "Provider comparison and cost projections are in docs/planning. No provider was called"
   },
   {
    "phase": "6",
@@ -4689,7 +4689,7 @@
    "work": "Activity instruction checklist and an unscored practice card for each unfamiliar activity",
    "requirements": "12, 13",
    "needs": "None",
-   "state": "Checklist done. Learning lines and practice cards next, with new recordings",
+   "state": "Checklist done. Learning lines are written for all 18 activities and shown on ten screens in draft pull request 40, text only. Eight start pages, five worked examples and all recordings remain",
    "acceptance": "Each exercise shows objective, directions, response, example, help, feedback, completion and next step",
    "verification": "Checklist row per exercise; browser check"
   },
@@ -4709,7 +4709,7 @@
    "work": "Echo Reading and Repeated Reading modes; rule-based in-story word support",
    "requirements": "18, 19",
    "needs": "None for English",
-   "state": "Next, as owner phase 3",
+   "state": "Echo Reading and Repeated Reading are built in English in draft pull request 38. Not checked on a device. In-story word support is not started",
    "acceptance": "Both modes hand audio and microphone over cleanly and survive pause and interruption",
    "verification": "Mode tests; device check"
   },
@@ -4749,7 +4749,7 @@
    "work": "Accessibility evaluation against WCAG 2.2 AA and fixes by screen",
    "requirements": "33",
    "needs": "Step 0.4",
-   "state": "Ten scanned controls fixed in draft pull request 33. Full evaluation after 0.4",
+   "state": "Ten scanned controls and the other controls found on the same six screens are fixed in draft pull request 33. Full evaluation after 0.4",
    "acceptance": "No open critical or serious barrier on any screen",
    "verification": "Automated scan and manual passes recorded"
   },
@@ -4951,6 +4951,26 @@
    "accessibility": "The ten controls pass a check that reads their printed parts with spaces. The automated scanner still flags multi-part cards because it joins their parts without spaces. No screen-reader pass on a device.",
    "operatingCost": "The current build has no AI, speech, hosting or database cost per subscriber: everything runs on the device. Projections for 100 to 10,000 subscribers depend on the provider comparison and are not estimated yet.",
    "risks": "Unverified on physical devices. New spoken lines need recordings in the coaches' voice. The profile's thresholds are starting choices, not validated ones. The planning price of 14.99 dollars a month differs from the 6.99 dollar plan set up in App Store Connect."
+  },
+  {
+   "phase": "Phase 2 continued and phase 3: reading modes, activity guide and planning",
+   "date": "2026-12-26",
+   "reviewed": "The two reading modes, the first of the seven student questions on every activity, how the drafts behave when combined, and the four planning topics the owner approved.",
+   "deficiencies": "No Echo Reading or Repeated Reading. No activity said what the child is learning. Words to visit again had no ending. Combined, the profile listed words heard in English under a Spanish profile. No architecture, provider, cost or review documents existed.",
+   "originalAssessment": "3.4 of 10.",
+   "implemented": "Pull request 38: Echo Reading and Repeated Reading in English. Pull request 39: heard words stay with the language they were heard in. Pull request 40: a learning line and a next step at home for all 18 activities, shown on ten screens, and an ending for Words to visit again. Pull request 32: four planning documents and the scope narrowed to English and Spanish.",
+   "filesModified": "Pull request 38: reader-turn.ts, ReadWithMe.tsx, ReaderScreen.tsx, two test files and a document. Pull request 39: instructional-profile.ts and its test. Pull request 40: activity-guide.ts, LearningGoal.tsx, Workshop.tsx, PracticeScreen.tsx, ParentPanel.tsx, SightAloud.tsx, PracticeWords.tsx, two test files and a document. Pull request 32: docs/planning and the audit files.",
+   "preserved": "Every save, score rule, story, recording and price. Reading again adds no session, star, bookmark or practice round. The release branch is unchanged and nothing was merged.",
+   "newFeatures": "A third choice, Echo, beside Sprout reads and I read. Read it again after a story. A learning line on ten screens. What each activity teaches, in the grown-up area.",
+   "testing": "Each pull request alone: type check, full test suite, web export and the browser checks. Then all drafts combined in a local worktree that was never pushed: pull requests 32, 33, 34, 37, 38, 39 and 40.",
+   "results": "Alone: 38 passed 334 of 334, 39 passed 342 of 342, 40 passed 336 of 336, 32 passed 345 of 345. Combined: clean merges, type check passed, 368 of 368 tests including six cross-draft tests, and six browser checks passed. One cross-draft test failed first (heard words crossed languages) and passes with pull request 39.",
+   "remaining": "The learning line on eight start pages. Worked examples for five activities. Recordings of 18 English lines. A fluent review of 54 Spanish lines. In-story word support. Every device check. Spanish stories, narration and questions, which do not exist.",
+   "languageStatus": "Current scope, English and Spanish, 36 cells: 3 complete, 14 partial, 19 missing. The other eight languages, 144 cells, are deferred. Spanish stays closed: no language but English passes the gate.",
+   "updatedAssessment": "Unchanged at 3.4 of 10. Everything new is in draft and unverified on a device.",
+   "approvals": "Merge or decline pull requests 32, 33, 34, 37, 38, 39 and 40. A fluent Spanish reviewer. Recordings in the coaches' voice. An attorney before any account or cloud speech.",
+   "accessibility": "The new controls have spoken names that contain their printed words, and the names check finds none that do not on the six scanned screens. The Echo choice fits one row at 320 wide. No screen-reader pass on a device.",
+   "operatingCost": "The current build still costs nothing per subscriber. Projected AI and speech cost per paying family is 0.55 dollars a month with speech on the device and 2.50 dollars with cloud speech for read-aloud, both under the 3 dollar target. See docs/planning/COST-PROJECTIONS.md. The speech price is not confirmed.",
+   "risks": "Unverified on physical devices. The cost projections rest on assumed usage. The cloud speech case has little room under the target. The planning price of 14.99 dollars differs from the 6.99 dollar plan in App Store Connect."
   }
  ]
 }
