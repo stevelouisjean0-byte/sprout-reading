@@ -94,3 +94,7 @@ Cloud workspace and headless Chromium. None is a device result.
 2. Device pass on that build before anything is submitted for review.
 3. Update the audit pages for the merge.
 4. A design pass on the practice first page and the word lesson first step.
+
+## Correction, same session
+
+One figure above was measured before the last change to the practice first page. In the merged build at 390 by 844 the practice first page scrolls 76 to 105 points, not 140 to 169. The release build scrolled 97 to 126 there, with **Start** below the fold on one of the three activities. **Start** is now on screen on all three.
