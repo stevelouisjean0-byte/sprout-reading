@@ -3,6 +3,7 @@ import { AppState, View, ScrollView, Pressable, Platform, useWindowDimensions } 
 import { Body, Button, C, F, Heading, IconButton, Label, Text, R } from './ui';
 import { coachFor, tryAgain, why } from './coach';
 import { CoachBubble } from './CoachBubble';
+import { LearningGoal } from './LearningGoal';
 import { useOpeningLine, useReadingVoice, type ReadingVoice } from './useReadingVoice';
 import { recordedPrompt, recordedSound } from './spoken-library';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
@@ -602,6 +603,8 @@ export function WordPath({
                 ))}
               </View>
               <View style={panel} onLayout={(event) => { spot.current.panel = event.nativeEvent.layout.y + 6; }}>
+                {/* This step already fills a phone, so the line waits for a taller window. */}
+                {step === 'model' && <LearningGoal id="path" language={es ? 'es' : 'en'} min={900} />}
                 {/* On a short phone the coach's line says it, and the boxes need the room. */}
                 {!(step === 'spell' && phone && height < 700) && <Heading style={title}>
                   {step === 'model'
@@ -814,6 +817,7 @@ export function FamilyPath({ reader, history, save }: Inputs & { save: (notes: P
   return (
     <View style={{ gap: 14 }}>
       <Heading style={title}>Reading beyond the screen</Heading>
+      <LearningGoal id="paper" />
       <Body>
         {active.length
           ? active.length +

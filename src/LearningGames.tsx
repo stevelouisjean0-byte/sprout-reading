@@ -10,6 +10,7 @@ import { exerciseLine } from './book-labels';
 import { recordedPrompt } from './spoken-library';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import { CoachBubble, CoachFace } from './CoachBubble';
+import { LearningGoal, ROOM_OPEN } from './LearningGoal';
 import { storyCatalog } from './catalog';
 import { useOpeningLine, useReadingVoice } from './useReadingVoice';
 import type { Level, PracticeResult } from './types';
@@ -162,7 +163,9 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
       : sight
         ? item.example
         : item.word + ' — ' + item.hint;
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  /** A short phone: the card is drawn a little tighter, so it fits without scrolling. */
+  const short = height < 700;
   const compact = width < 500;
   const textSize = title.length <= 3 ? 68 : title.length <= 11 ? 41 : 28;
   const back = () => {
@@ -256,8 +259,8 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
           </View>
         </View>
       </View>
-      <ScrollView ref={scroll} contentContainerStyle={{ padding: compact ? 16 : 30, paddingBottom: 40 }}>
-        <View style={{ maxWidth: 640, width: '100%', alignSelf: 'center', gap: 16 }}>
+      <ScrollView ref={scroll} contentContainerStyle={{ padding: compact ? 16 : 30, paddingTop: short ? 10 : compact ? 16 : 30, paddingBottom: short ? 12 : 24 }}>
+        <View style={{ maxWidth: 640, width: '100%', alignSelf: 'center', gap: short ? 10 : 16 }}>
           {done ? (
             <View style={{ gap: 18, alignItems: 'center', paddingTop: 18 }}>
               <HappyBuddy still={quiet}><CoachFace coach={coach} size={124} /></HappyBuddy>
@@ -320,8 +323,9 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                 </View>
               ) : (
                 <>
+                  {i === 0 && !challenge && <LearningGoal id={game} language={spanish ? 'es' : 'en'} color={g.ink} min={ROOM_OPEN} />}
                   {/* One direction at a time, so every answer fits on a phone. */}
-                  {!(says && help === 'ask') && <CoachBubble coach={coach} {...line} voice={voice} rate={speechRate} />}
+                  {!(says && help === 'ask') && <CoachBubble coach={coach} {...line} voice={voice} rate={speechRate} compact={height < 600} />}
                   {help === 'ask' && <Pressable accessibilityRole="button" accessibilityLabel={'Hear what to do: ' + todo} onPress={() => say(says ? [todo, ...choices] : todo)}
                     style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, paddingHorizontal: 14, borderRadius: R.lg, backgroundColor: C.sunTint, borderWidth: 1.5, borderColor: C.sun, opacity: pressed ? .75 : 1 })}>
                     <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: C.sun, alignItems: 'center', justifyContent: 'center' }}><Icon name="volume" size={19} color={C.sunInk} weight={2.6}/></View>
@@ -332,13 +336,13 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                     style={{
                       backgroundColor: g.color,
                       borderRadius: R.xl,
-                      padding: compact ? 18 : 26,
-                      gap: 12,
+                      padding: short ? 12 : compact ? 18 : 26,
+                      gap: short ? 8 : 12,
                       alignItems: 'center',
                     }}
                   >
                     {alphabet && !challenge && (
-                      <LetterPicture word={item.example} size={compact ? 106 : 134}/>
+                      <LetterPicture word={item.example} size={short ? 72 : compact ? 106 : 134}/>
                     )}
                     {(!challenge || !counting) && (
                       <Text
@@ -424,24 +428,6 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                   )}
                 </>
               )}
-              {!challenge && (
-                <Button
-                  label="Try it"
-                  icon="play"
-                  onPress={() => {
-                    mark([]);
-                    show(true);
-                    voice.reset();
-                  }}
-                />
-              )}
-              {answered && (
-                <Button
-                  label={i + 1 === round.length ? 'See my stars' : 'Next card'}
-                  trailingIcon="chevron-right"
-                  onPress={advance}
-                />
-              )}
             </>
           )}
           {!!voice.error && (
@@ -451,6 +437,31 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
           )}
         </View>
       </ScrollView>
+      {/* The way forward stays at the foot of the screen, so no one scrolls to find it. */}
+      {!done && (!challenge || answered) && (
+        <View style={{ paddingHorizontal: compact ? 16 : 30, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderColor: C.line, backgroundColor: C.paper }}>
+          <View style={{ maxWidth: 640, width: '100%', alignSelf: 'center', gap: 10 }}>
+            {!challenge && (
+              <Button
+                label="Try it"
+                icon="play"
+                onPress={() => {
+                  mark([]);
+                  show(true);
+                  voice.reset();
+                }}
+              />
+            )}
+            {answered && (
+              <Button
+                label={i + 1 === round.length ? 'See my stars' : 'Next card'}
+                trailingIcon="chevron-right"
+                onPress={advance}
+              />
+            )}
+          </View>
+        </View>
+      )}
     </View>
   );
 }

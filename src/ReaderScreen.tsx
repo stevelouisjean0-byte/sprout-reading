@@ -17,6 +17,7 @@ import { spokenQuestion } from './story-questions';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import { praise, guide, tryAgain as againLine, why as whyNot } from './coach';
 import { HappyBuddy } from './Garden';
+import { LearningGoal, ROOM_OPEN, WorkedExample } from './LearningGoal';
 import { holdStyle, KeptWord, useHold, type Kept } from './WordBank';
 import { Icon, StoryArt } from './Artwork';
 import { pictureSize, readingSentences, readingStep, pagePosition, sentenceAt, readingClockRuns, currentWordIndex, storyScore } from './reading-flow';
@@ -536,8 +537,10 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>LET’S THINK ABOUT IT</Text>
             {recording && <ReaderControl icon={voice.speaking ? "pause" : "volume"} accessibilityLabel={voice.speaking ? 'Stop audio' : 'Hear this question and choices'} palette={palette} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(spokenQuestion(question), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>}
           </View>
+          {questionIndex === 0 && <LearningGoal id="questions" color={palette.accent} min={ROOM_OPEN} style={{ marginBottom: 12 }}/>}
           <Text accessibilityRole="header" style={{ fontFamily, fontSize: compact ? Math.max(24, quizSize) : 32, lineHeight: compact ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{question.question}</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, marginTop: 8, marginBottom: 16 }}>Choose the answer that fits the story.</Text>
+          {questionIndex === 0 && <WorkedExample id="questions" color={palette.accent} min={ROOM_OPEN} style={{ marginBottom: 16 }}/>}
           {(help === 'clue' || help === 'show') && <View key={help} accessibilityLiveRegion="polite"
             onLayout={event => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 12), animated: false })}
             style={{ marginBottom: 15, gap: 10, padding: 16, borderRadius: R.lg, backgroundColor: palette.soft }}>
