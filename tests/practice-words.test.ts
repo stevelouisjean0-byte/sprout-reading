@@ -81,8 +81,9 @@ test('practice words change no score, plan, garden, group or export', () => {
   const offered = { ...earned, readers: earned.readers.map((r, i) => i ? r : { ...r, practiceWords: collectWords(r.practiceWords, [{ word: 'gust', why: 'skipped' }], place) }) };
   assert.equal(collectStars(offered), offered);
 
-  // Only the page, the list, the report, the stars and the save may know about these words.
-  const allowed = ['ParentPanel.tsx', 'PracticeWords.tsx', 'ReaderScreen.tsx', 'data-schema.ts', 'practice-words.ts', 'stars.ts', 'types.ts'];
+  // Only the page, the list, the report, the grown-up profile, the stars and the save may know about these words.
+  // The profile reads them for a grown-up and keeps them last: see docs/INSTRUCTIONAL-PROFILE.md.
+  const allowed = ['ParentPanel.tsx', 'PracticeWords.tsx', 'ReaderScreen.tsx', 'data-schema.ts', 'instructional-profile.ts', 'practice-words.ts', 'stars.ts', 'types.ts'];
   for (const file of readdirSync(new URL('../src/', import.meta.url)).filter(name => /\.tsx?$/.test(name) && !allowed.includes(name))) {
     assert.doesNotMatch(source('src/' + file), /practiceWords|collectWords|onPracticeWords/, file);
   }
