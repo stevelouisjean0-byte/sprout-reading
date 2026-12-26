@@ -110,8 +110,8 @@ const button = (page, name) => page.getByRole('button', { name, exact: typeof na
   await lesson.goto(url);
   await button(lesson, 'Start Reading').click();
   await button(lesson, 'Practice').last().click();
-  // Matched loosely: draft 33 gives this control a longer spoken name that still ends with these words.
-  await button(lesson, /Open word lesson/).first().click();
+  // Two names: Open word lesson here, and with draft 33 a longer spoken name that ends in Start lesson.
+  await button(lesson, /Open word lesson|Start lesson$/).first().click();
   await lesson.getByText(/^You are learning/).first().waitFor();
   const build = button(lesson, 'Build with me');
   await build.scrollIntoViewIfNeeded();
