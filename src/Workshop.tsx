@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { LearningGoal } from './LearningGoal';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Body, Button, C, Chip, F, Heading, IconButton, Label, R, Text, styles } from './ui';
 import { HappyBuddy } from './Garden';
@@ -266,6 +267,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
               {!showList && (
                 <View style={{ gap: 16, paddingVertical: 12 }}>
                   <Heading>{blend ? 'A story in a word' : title}</Heading>
+                  <LearningGoal id={topic} language={es ? 'es' : 'en'} />
                   {eligible ? (
                     <CoachBubble coach={coach} voice={voice} rate={rate} language={es ? 'es-US' : undefined}
                       text={es ? ayuda[topic] : startLine} />

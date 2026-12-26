@@ -3,6 +3,7 @@ import { Platform, Pressable, ScrollView, View, useWindowDimensions } from 'reac
 import { Icon } from './Artwork';
 import { coachFor, coachLines, praise, right } from './coach';
 import { CoachBubble, CoachFace } from './CoachBubble';
+import { LearningGoal } from './LearningGoal';
 import { listeningAllowed } from './listening-state';
 import type { Follow } from './read-with-me';
 import { listenForWord } from './sight-aloud';
@@ -108,6 +109,7 @@ export function SightAloud({ words, owned, rate, saveError, finish, more, close 
           {saveError && <Body style={{ textAlign: 'center' }}>Progress may not save on this device.</Body>}
           <View style={{ width: '100%', gap: 12 }}><Button label={`Read ${SET_SIZE} more words`} icon="play" onPress={more}/><Button secondary label="Back to Practice" onPress={leave}/></View>
         </View> : <>
+          {index === 0 && <LearningGoal id="aloud"/>}
           <View style={[styles.between, { gap: 10 }]}>
             <Label>WORD {index + 1} OF {words.length}</Label>
             <View accessibilityRole="progressbar" accessibilityLabel="Words in this set" accessibilityValue={{ min: 0, max: words.length, now: index }} style={{ flexDirection: 'row', gap: 6 }}>

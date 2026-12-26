@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LearningGoal } from './LearningGoal';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { Level, PracticeResult as SavedResult } from './types';
 import { Workshop,WorkshopShelf } from './Workshop';
@@ -262,6 +263,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
             <ActivityMark activity={activity} compact={narrow}/>
             <View style={{ flex: 1, gap: 10 }}><Label style={{ color: P.muted, fontSize: 13 }}>{level.toUpperCase()} GROUP · {questions.length} QUESTIONS</Label><Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 31 : 43, lineHeight: narrow ? 38 : 50 }]}>{model.title}</Text></View>
           </View>
+          <LearningGoal id={activity} color={P.green}/>
           <View style={s.example}>
             <View style={[styles.between, { gap: 12 }]}><Label style={{ color: P.green, fontSize: 13 }}>FIRST, AN EXAMPLE</Label><IconButton name="volume" label="Hear the worked example" disabled={busy} onPress={() => say(`${model.example}. ${model.explanation}`)} style={s.audioButton}/></View>
             <Text style={[s.display, { fontSize: narrow ? 28 : 36, lineHeight: narrow ? 40 : 48 }]}>{model.example}</Text>

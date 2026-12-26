@@ -13,6 +13,7 @@ import { Icon } from './Artwork';
 import { buildLearningPlan } from './learning-plan';
 import { ReadingDashboard, ReportPage, type RangeChoice } from './ReadingDashboard';
 import { GradePicker, ReaderCards } from './ReaderCards';
+import { ActivityGuide } from './LearningGoal';
 import { familyActivity } from './family-activity';
 import { listeningAllowed } from './listening-state';
 import { OfflineManager } from './OfflineBooks';
@@ -183,6 +184,9 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
           </View>
           <View style={s.section}>
             <ReadingDashboard reader={reader} sessions={data.sessions} practices={data.practices ?? []} stories={stories} range={range} setRange={setRange} openReport={() => setReport('open')} returning={report === 'returned'}/>
+          </View>
+          <View style={s.section}>
+            <ActivityGuide/>
           </View>
           <View style={s.section}>
             <SkillReport history={readerPractices.filter(p=>p.activity!=='path')} stories={stories}/>
