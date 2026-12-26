@@ -156,6 +156,10 @@ test('one child has separate English and Spanish evidence, including legacy Engl
   const practices = [{ ...round(1, 0), language: 'es' as const }];
   const profile = (lang: string) => instructionalProfile(reader, sessions, practices, words, [story], now, lang);
   const en = profile('en'), es = profile('es');
+  const bilingual = { ...reader, languages: { reading: 'es', screen: 'en', report: 'en' } as const };
+  const directionsOnly = { ...reader, spanish: true, languages: { screen: 'es', report: 'es' } as const };
+  assert.deepEqual(instructionalProfile(bilingual, sessions, practices, words, [story]), es);
+  assert.deepEqual(instructionalProfile(directionsOnly, sessions, practices, words, [story]), en);
   assert.deepEqual(en.vocabulary.practicing, ['pond']);
   assert.deepEqual(es.vocabulary.practicing, ['lago']);
   assert.equal(en.questions.stories, 1);
