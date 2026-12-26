@@ -37,7 +37,7 @@ A language is offered only when its matrix row is complete, and a row cannot be 
 
 | Material | Lines | State |
 | --- | --- | --- |
-| Activity guide: titles, learning lines, next steps | 54 | Written, hidden, waiting for review |
+| Activity guide: titles, learning lines, next steps, and the five worked examples | 64 | Written, hidden, waiting for review |
 | Spanish directions already in the app (word lessons, rounds, games) | Not counted in this pass | Shown today. No review is on record |
 | Story screen wording, grown-up area, reports | Not written | Waiting for the text catalog |
 | Spanish stories, questions, vocabulary and narration | None exist | Original writing, not translation |
