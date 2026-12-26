@@ -28,7 +28,7 @@ export const activityGuide: Record<ActivityId, Activity> = {
     { en: 'Ask your reader to tell you what happened first, next and last.', es: 'Pídale que le cuente qué pasó primero, después y al final.' }),
   questions: row({ en: 'Story questions', es: 'Preguntas del cuento' },
     { en: 'You are learning to find answers in the story.', es: 'Estás aprendiendo a encontrar respuestas en el cuento.' },
-    { en: 'After a missed answer, look back in the story together and point to the words that show it.', es: 'Cuando una respuesta no sea la correcta, vuelvan juntos al cuento y señalen las palabras que la muestran.' }, false),
+    { en: 'After a missed answer, look back in the story together and point to the words that show it.', es: 'Cuando una respuesta no sea la correcta, vuelvan juntos al cuento y señalen las palabras que la muestran.' }),
   alphabet: row({ en: 'ABCs', es: 'Abecedario' },
     { en: 'You are learning letter names, and big and little letters.', es: 'Estás aprendiendo los nombres de las letras, mayúsculas y minúsculas.' },
     { en: 'Point to letters on a box or a sign and name them together.', es: 'Señalen letras en una caja o en un letrero y nómbrenlas juntos.' }),
@@ -46,16 +46,16 @@ export const activityGuide: Record<ActivityId, Activity> = {
     { en: 'Say a short word slowly and ask for the middle sound.', es: 'Diga una palabra corta despacio y pregunte por el sonido del medio.' }),
   tens: row({ en: 'Count to 20', es: 'Contar hasta 20' },
     { en: 'You are learning to count to twenty.', es: 'Estás aprendiendo a contar hasta veinte.' },
-    { en: 'Count to twenty together while you walk or wait.', es: 'Cuenten juntos hasta veinte mientras caminan o esperan.' }, false),
+    { en: 'Count to twenty together while you walk or wait.', es: 'Cuenten juntos hasta veinte mientras caminan o esperan.' }),
   patterns: row({ en: 'Number patterns', es: 'Patrones de números' },
     { en: 'You are learning to find the next number in a pattern.', es: 'Estás aprendiendo a encontrar el número que sigue en un patrón.' },
-    { en: 'Count by twos or by fives together, and stop to ask what comes next.', es: 'Cuenten de dos en dos o de cinco en cinco, y pregunte qué número sigue.' }, false),
+    { en: 'Count by twos or by fives together, and stop to ask what comes next.', es: 'Cuenten de dos en dos o de cinco en cinco, y pregunte qué número sigue.' }),
   sums: row({ en: 'Add to 10', es: 'Sumar hasta 10' },
     { en: 'You are learning to add two groups, up to ten.', es: 'Estás aprendiendo a sumar dos grupos, hasta diez.' },
-    { en: 'Put two small groups of things together and count them all.', es: 'Junten dos grupos pequeños de cosas y cuéntenlas todas.' }, false),
+    { en: 'Put two small groups of things together and count them all.', es: 'Junten dos grupos pequeños de cosas y cuéntenlas todas.' }),
   review: row({ en: 'My word quiz', es: 'Mi prueba de palabras' },
     { en: 'You are learning to use the words you saved.', es: 'Estás aprendiendo a usar las palabras que guardaste.' },
-    { en: 'Ask your reader to teach you one saved word.', es: 'Pídale que le enseñe una de sus palabras guardadas.' }, false),
+    { en: 'Ask your reader to teach you one saved word.', es: 'Pídale que le enseñe una de sus palabras guardadas.' }),
   phonics: row({ en: 'Word families', es: 'Familias de palabras' },
     { en: 'You are learning words that end with the same sounds.', es: 'Estás aprendiendo palabras que terminan con los mismos sonidos.' },
     { en: 'Think of two more words that end the same way.', es: 'Piensen en dos palabras más que terminen igual.' }),
@@ -80,8 +80,41 @@ export const activityGuide: Record<ActivityId, Activity> = {
 };
 export const activityIds = Object.keys(activityGuide) as ActivityId[];
 
+/**
+ * A worked example in words for the five activities that had none. Each uses numbers or words that no round asks,
+ * so it shows the thinking without giving an answer away. Text only: none is recorded yet.
+ */
+export type Worked = { show: Two; why: Two };
+export const workedExamples: Partial<Record<ActivityId, Worked>> = {
+  questions: {
+    show: { en: 'Story: Sam fed the cat.\nQuestion: Who fed the cat?\nAnswer: Sam.', es: 'Cuento: Sam le dio de comer al gato.\nPregunta: ¿Quién le dio de comer al gato?\nRespuesta: Sam.' },
+    why: { en: 'The story tells you the answer. Look back at the page to find it.', es: 'El cuento te dice la respuesta. Vuelve a la página para encontrarla.' },
+  },
+  tens: {
+    show: { en: 'A full frame is 10.', es: 'Un marco lleno son 10.' },
+    why: { en: 'Start at 10. Then count the other seeds one by one.', es: 'Empieza en 10. Luego cuenta las otras semillas una por una.' },
+  },
+  patterns: {
+    show: { en: '2   4   6   8', es: '2   4   6   8' },
+    why: { en: 'Each number is 2 more than the one before. After 6 comes 8.', es: 'Cada número es 2 más que el anterior. Después del 6 viene el 8.' },
+  },
+  sums: {
+    show: { en: '2 + 2 = 4', es: '2 + 2 = 4' },
+    why: { en: 'Start at 2. Count on 2 more: 3, 4.', es: 'Empieza en 2. Cuenta 2 más: 3, 4.' },
+  },
+  review: {
+    show: { en: 'The frog can ___.   jump', es: 'La rana puede ___.   saltar' },
+    why: { en: 'Try each word in the blank. Jump makes sense, so jump fits.', es: 'Prueba cada palabra en el espacio. Saltar tiene sentido, así que saltar es la que va.' },
+  },
+};
+
 /** May this language's lines be shown? English always. Spanish only after a fluent review. */
 export const shown = (language: GuideLanguage) => language === 'en' || SPANISH_REVIEWED;
 /** The line a screen may show, or nothing. It never answers in another language than the one asked for. */
 export const learningLine = (id: ActivityId, language: GuideLanguage = 'en') => shown(language) ? activityGuide[id].learning[language] : undefined;
 export const homeLine = (id: ActivityId, language: GuideLanguage = 'en') => shown(language) ? activityGuide[id].home[language] : undefined;
+/** The worked example a screen may show, or nothing. Like the lines, it never answers in another language. */
+export const exampleFor = (id: ActivityId, language: GuideLanguage = 'en') => {
+  const example = workedExamples[id];
+  return example && shown(language) ? { show: example.show[language], why: example.why[language] } : undefined;
+};

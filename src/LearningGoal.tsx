@@ -1,6 +1,6 @@
-import React from 'react';
-import { View } from 'react-native';
-import { activityGuide, activityIds, homeLine, learningLine, type ActivityId, type GuideLanguage } from './activity-guide';
+import React, { useState } from 'react';
+import { Pressable, View } from 'react-native';
+import { activityGuide, activityIds, exampleFor, homeLine, learningLine, type ActivityId, type GuideLanguage } from './activity-guide';
 import { Icon } from './Artwork';
 import { Body, C, F, Heading, R, Text } from './ui';
 
@@ -11,6 +11,28 @@ export function LearningGoal({ id, language = 'en', color = C.forest }: { id: Ac
   return <View accessible accessibilityRole="text" accessibilityLabel={line} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
     <View aria-hidden style={{ marginTop: 3 }}><Icon name="leaf" size={18} color={color} weight={2.4}/></View>
     <Text style={{ flex: 1, fontFamily: F.ui, fontSize: 16, lineHeight: 23, fontWeight: '700', color }}>{line}</Text>
+  </View>;
+}
+
+/**
+ * A worked example the reader can open, close and open again. `open` starts it showing, for a start page with room.
+ * In the middle of an activity it starts closed, so the question and its answers keep their place.
+ */
+export function WorkedExample({ id, language = 'en', open: first = false, color = C.forest }: { id: ActivityId; language?: GuideLanguage; open?: boolean; color?: string }) {
+  const example = exampleFor(id, language);
+  const [open, setOpen] = useState(first);
+  if (!example) return null;
+  const label = open ? 'Hide the example' : 'See an example';
+  return <View style={{ gap: 8 }}>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)}
+      style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', paddingHorizontal: 14, borderRadius: R.lg, borderWidth: 1.5, borderColor: color, opacity: pressed ? .75 : 1 })}>
+      <View aria-hidden><Icon name="leaf" size={16} color={color} weight={2.4}/></View>
+      <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 22, fontWeight: '700', color }}>{label}</Text>
+    </Pressable>
+    {open && <View accessibilityLiveRegion="polite" style={{ gap: 6, padding: 14, borderRadius: R.md, backgroundColor: C.paper, borderWidth: 1, borderColor: C.sand }}>
+      <Text style={{ fontFamily: F.display, fontSize: 22, lineHeight: 31, color: C.ink }}>{example.show}</Text>
+      <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 26, color: C.ink }}>{example.why}</Text>
+    </View>}
   </View>;
 }
 

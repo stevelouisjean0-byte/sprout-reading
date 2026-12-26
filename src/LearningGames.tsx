@@ -10,6 +10,7 @@ import { exerciseLine } from './book-labels';
 import { recordedPrompt } from './spoken-library';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import { CoachBubble, CoachFace } from './CoachBubble';
+import { LearningGoal } from './LearningGoal';
 import { storyCatalog } from './catalog';
 import { useOpeningLine, useReadingVoice } from './useReadingVoice';
 import type { Level, PracticeResult } from './types';
@@ -162,7 +163,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
       : sight
         ? item.example
         : item.word + ' — ' + item.hint;
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const compact = width < 500;
   const textSize = title.length <= 3 ? 68 : title.length <= 11 ? 41 : 28;
   const back = () => {
@@ -320,6 +321,8 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                 </View>
               ) : (
                 <>
+                  {/* Only where there is room: on a short phone the line would push Try it off the first card. */}
+                  {i === 0 && height >= 700 && <LearningGoal id={game} language={spanish ? 'es' : 'en'} color={g.ink} />}
                   {/* One direction at a time, so every answer fits on a phone. */}
                   {!(says && help === 'ask') && <CoachBubble coach={coach} {...line} voice={voice} rate={speechRate} />}
                   {help === 'ask' && <Pressable accessibilityRole="button" accessibilityLabel={'Hear what to do: ' + todo} onPress={() => say(says ? [todo, ...choices] : todo)}

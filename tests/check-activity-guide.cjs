@@ -1,4 +1,4 @@
-// Optional check against a running web export: the learning line on four screens at the smallest phone size, and the end of Words to visit again.
+// Optional check against a running web export: the learning line and worked examples at the smallest phone size, and the end of Words to visit again.
 // Needs Playwright.  node tests/check-activity-guide.cjs http://127.0.0.1:8081/
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
@@ -18,6 +18,12 @@ const button = (page, name) => page.getByRole('button', { name, exact: typeof na
   await button(page, /^Count to 20/).click();
   const line = page.getByText('You are learning to count to twenty.', { exact: true });
   await line.waitFor();
+  // The worked example shows, closes and opens again, and it gives no round answer away.
+  await page.getByText('A full frame is 10.', { exact: true }).waitFor();
+  await button(page, 'Hide the example').click();
+  assert.equal(await page.getByText('A full frame is 10.', { exact: true }).count(), 0, 'The example closes.');
+  await button(page, 'See an example').click();
+  await page.getByText('A full frame is 10.', { exact: true }).waitFor();
   const start = button(page, 'Start a round');
   await start.scrollIntoViewIfNeeded();
   const box = await start.boundingBox();
@@ -28,6 +34,7 @@ const button = (page, name) => page.getByRole('button', { name, exact: typeof na
   await button(page, 'Empezar').waitFor();
   assert.equal(await page.getByText(/^You are learning/).count(), 0, 'No English learning line under Spanish directions.');
   assert.equal(await page.getByText(/^Estás aprendiendo/).count(), 0, 'No unreviewed Spanish line either.');
+  assert.equal(await button(page, /example/i).count(), 0, 'No English example under Spanish directions.');
   await button(page, 'Back to practice activities').click();
 
   // A practice activity: the line sits above the worked example.
@@ -69,6 +76,65 @@ const button = (page, name) => page.getByRole('button', { name, exact: typeof na
   const saved = JSON.parse(await second.evaluate(key => localStorage.getItem(key), 'sprout-reading-v1'));
   assert.equal(saved.readers[0].practiceWords[0].known, true, 'The word is saved as one the reader can read.');
   assert.deepEqual([saved.sessions.length, saved.practices.length], [0, 0], 'Marking a word adds no session and no practice round.');
-  console.log('Activity guide passed: the learning line shows on a number round, a practice activity, Say sight words and Words to visit again at 320 by 568. No line shows under Spanish directions. Words to visit again ends with a finish and a way back.');
+  await second.close();
+
+  // A story: the line shows on the first page only, and the first question offers an example that opens and closes.
+  const third = await (await browser.newContext({ viewport: { width: 320, height: 568 } })).newPage();
+  third.setDefaultTimeout(8000);
+  await third.goto(url);
+  await button(third, 'Start Reading').click();
+  const story = require('../src/stories-starting.json')[0];
+  await button(third, 'Library').last().click();
+  await third.getByLabel('Search stories').fill(story.title);
+  await button(third, new RegExp('^Read ' + story.title + ',')).click();
+  const storyLine = third.getByText('You are learning to read a story and follow what happens.', { exact: true });
+  await storyLine.waitFor();
+  const picture = await third.getByTestId('page-picture').boundingBox();
+  assert.ok(picture && picture.y < 568, 'The first picture still starts on screen at 320 by 568.');
+  for (let n = 1; n <= story.paragraphs.length; n++) {
+    await third.getByText(`Page ${n} of ${story.paragraphs.length}`, { exact: true }).waitFor();
+    if (n > 1) assert.equal(await storyLine.count(), 0, 'The line is on the first page only.');
+    await third.getByTestId('next-page').click();
+  }
+  await third.getByText('You are learning to find answers in the story.', { exact: true }).waitFor();
+  assert.equal(await third.getByText('Answer: Sam.', { exact: false }).count(), 0, 'The example starts closed, so the question keeps its place.');
+  await button(third, 'See an example').click();
+  await third.getByText(/Answer: Sam\./).waitFor();
+  await button(third, 'Hide the example').click();
+  assert.equal(await third.getByText(/Answer: Sam\./).count(), 0, 'The example closes again.');
+  await third.close();
+
+  // The word lesson: the line shows on the first step, and Build with me can still be reached.
+  const lesson = await (await browser.newContext({ viewport: { width: 320, height: 568 } })).newPage();
+  lesson.setDefaultTimeout(8000);
+  await lesson.goto(url);
+  await button(lesson, 'Start Reading').click();
+  await button(lesson, 'Practice').last().click();
+  await button(lesson, 'Open word lesson').click();
+  await lesson.getByText(/^You are learning/).first().waitFor();
+  const build = button(lesson, 'Build with me');
+  await build.scrollIntoViewIfNeeded();
+  const reach = await build.boundingBox();
+  assert.ok(reach && reach.y >= 0 && reach.y + reach.height <= 568, 'Build with me is on screen at 320 by 568.');
+  await build.click();
+  assert.equal(await lesson.getByText(/^You are learning/).count(), 0, 'The line is on the first step only.');
+  await lesson.close();
+
+  // A game: on a phone with room the line shows on the first card and Try it stays on screen. On the smallest phone the card is left as it was.
+  for (const [width, height, shows] of [[390, 844, 1], [320, 568, 0]]) {
+    const game = await (await browser.newContext({ viewport: { width, height } })).newPage();
+    game.setDefaultTimeout(8000);
+    await game.goto(url);
+    await button(game, 'Start Reading').click();
+    await button(game, 'Practice').last().click();
+    await button(game, /^Sight words\./).first().click();
+    const tryIt = button(game, 'Try it');
+    await tryIt.waitFor();
+    assert.equal(await game.getByText(/^You are learning/).count(), shows, `Sight words at ${width} by ${height}`);
+    const spot = await tryIt.boundingBox();
+    assert.ok(spot && spot.y + spot.height <= height, `Try it is on screen at ${width} by ${height} without scrolling.`);
+    await game.close();
+  }
+  console.log('Activity guide passed: the learning line shows on a number round, a practice activity, Say sight words, Words to visit again, the first story page, the first story question and the first step of the word lesson at 320 by 568, and on a game where there is room. Worked examples open, close and open again. No line or example shows under Spanish directions. Words to visit again ends with a finish and a way back.');
   await browser.close();
 })().catch(error => { console.error(error); process.exit(1); });
