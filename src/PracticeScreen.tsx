@@ -217,7 +217,7 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
       </View>
     </View>}
 
-    <ScrollView ref={scroll} contentContainerStyle={{ paddingHorizontal: narrow ? 16 : 38, paddingTop: narrow ? 12 : 32, paddingBottom: 46 }}>
+    <ScrollView ref={scroll} contentContainerStyle={{ paddingHorizontal: narrow ? 16 : 38, paddingTop: narrow ? 12 : 32, paddingBottom: phase === 'intro' ? 20 : 46 }}>
       <View style={{ width: '100%', maxWidth: phase === 'picker' ? 1120 : 740, alignSelf: 'center', gap: narrow ? 18 : 26 }}>
         {phase === 'picker' && <>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 20 }}>
@@ -263,7 +263,8 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
             <ActivityMark activity={activity} compact={narrow}/>
             <View style={{ flex: 1, gap: 10 }}><Label style={{ color: P.muted, fontSize: 13 }}>{level.toUpperCase()} GROUP · {questions.length} QUESTIONS</Label><Text accessibilityRole="header" style={[s.display, { fontSize: narrow ? 31 : 43, lineHeight: narrow ? 38 : 50 }]}>{model.title}</Text></View>
           </View>
-          <LearningGoal id={activity} color={P.green}/>
+          {/* This page already fills a phone, so the line waits for a taller window. */}
+          <LearningGoal id={activity} color={P.green} min={900}/>
           <View style={s.example}>
             <View style={[styles.between, { gap: 12 }]}><Label style={{ color: P.green, fontSize: 13 }}>FIRST, AN EXAMPLE</Label><IconButton name="volume" label="Hear the worked example" disabled={busy} onPress={() => say(`${model.example}. ${model.explanation}`)} style={s.audioButton}/></View>
             <Text style={[s.display, { fontSize: narrow ? 28 : 36, lineHeight: narrow ? 40 : 48 }]}>{model.example}</Text>
@@ -272,7 +273,6 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
           <View style={{ gap: 10 }}><Text style={{ fontSize: 17, fontWeight: '600', color: P.ink }}>Now it’s your turn.</Text>
             <CoachBubble coach={coachFor[activity]} text={direction} voice={voice} rate={speechRate}/>
           </View>
-          <Button label={`Start ${questions.length} questions`} trailingIcon="chevron-right" disabled={busy} onPress={() => { voice.reset(); setPhase('questions'); }} style={{ minHeight: 54 }}/>
         </>}
 
         {phase === 'questions' && question && metadata && <>
@@ -373,6 +373,10 @@ export function PracticeScreen({ pathCard,words=[],quiet,spanish,initialWorkshop
         {playbackError !== '' && <Text accessibilityLiveRegion="polite" style={{ fontSize: 16, lineHeight: 26, color: P.ink }}>{playbackError} You can keep practicing without audio.</Text>}
       </View>
     </ScrollView>
+    {/* The way forward stays at the foot of the screen, so no one scrolls past the example to find it. */}
+    {phase === 'intro' && activity && metadata && model && <View style={{ backgroundColor: P.white, borderTopWidth: 1, borderColor: P.line, paddingHorizontal: narrow ? 16 : 38, paddingTop: 10, paddingBottom: 12 }}>
+      <View style={{ width: '100%', maxWidth: 740, alignSelf: 'center' }}><Button label={`Start ${questions.length} questions`} trailingIcon="chevron-right" disabled={busy} onPress={() => { voice.reset(); setPhase('questions'); }} style={{ minHeight: 54 }}/></View>
+    </View>}
     {voice.speaking && <View style={{ backgroundColor: P.white, borderTopWidth: 1, borderColor: P.line, paddingHorizontal: narrow ? 16 : 38, paddingVertical: 8 }}><View accessibilityLiveRegion="polite" style={[styles.between, { maxWidth: 740, width: '100%', alignSelf: 'center', gap: 14 }]}><View style={[styles.row, { gap: 11, flex: 1 }]}><Icon name="volume" color={P.green} size={21}/><Text style={{ fontSize: 16, lineHeight: 25, color: P.green, flex: 1 }}>Voice help is playing</Text></View><Button quiet label="Stop" icon="pause" onPress={() => void voice.stop()} style={{ minHeight: 48, paddingHorizontal: 13 }}/></View></View>}
   </View>;
 }

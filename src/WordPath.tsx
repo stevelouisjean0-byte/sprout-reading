@@ -606,7 +606,8 @@ export function WordPath({
                 ))}
               </View>
               <View style={panel} onLayout={(event) => { spot.current.panel = event.nativeEvent.layout.y + 6; }}>
-                {step === 'model' && <LearningGoal id="path" language={es ? 'es' : 'en'} />}
+                {/* This step already fills a phone, so the line waits for a taller window. */}
+                {step === 'model' && <LearningGoal id="path" language={es ? 'es' : 'en'} min={900} />}
                 {/* On a short phone the coach's line says it, and the boxes need the room. */}
                 {!(step === 'spell' && phone && height < 700) && <Heading style={title}>
                   {step === 'model'
