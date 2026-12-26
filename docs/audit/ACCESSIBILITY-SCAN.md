@@ -36,3 +36,10 @@ The scanner could not decide these:
 ## Not covered
 
 The grown-up area, games and word lessons in play, word help, reading comfort, the family plan page, the native iPhone, iPad and Android builds, VoiceOver, TalkBack, Switch Control, keyboard-only use and large text.
+
+## Follow-up, the same day
+
+- **Pull request 33 fixes the ten controls.** Each spoken name now contains the printed words in their order. "Say sight words" needed no change: its name already held them.
+- **Why the scanner still flags some of them.** axe-core joins a control's separately printed parts with no space between them, so "Reader" beside "Grown-up" becomes one word that no sensible name can contain. Any control built from several text elements fails that rule for this reason. A check that reads the parts with spaces passes all ten.
+- **That stricter check found about 16 more controls of the same kind** on the same six screens: story cards and the three reading lands, the region shelves, the smaller practice tiles (Little books, Count to 20, Number patterns, Add to 10, My word quiz), the three practice activities, Who reads, and Make reading comfortable. They are not changed yet and belong to plan step 1.10.
+- **Effect on the 1.0.1 release.** None of these blocks a story, a practice round, a purchase or Restore. Every control has a spoken name and works with a screen reader. The defect is that a person using voice control may need to say a different word from the one printed. This is an assessment from the code and the browser, not from a device.

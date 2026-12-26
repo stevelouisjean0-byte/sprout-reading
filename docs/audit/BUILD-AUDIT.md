@@ -103,14 +103,29 @@ A high combined score never overrides a critical security, privacy, accessibilit
 
 ## Decisions for the product owner
 
-| # | Decision | What it unlocks | Recommendation |
-| --- | --- | --- | --- |
-| 1 | Ship 1.0.1 before any handoff feature merges | Keeps the App Store resubmission on the tested build | Yes. Build 11, the purchase and Restore tests, and the review video come first |
-| 2 | Parent accounts and a backend | Sync, teacher and district dashboards, roles and school licenses (27 to 29, 34 to 36) | Approve in principle. An attorney's review of children's privacy and a parental consent flow come before any build |
-| 3 | Cloud AI and speech providers | The AI tutor, story generation, pronunciation feedback and speech in nine languages (18, 20, 22, 31) | Decide after a vendor review. A child's voice would leave the device, which changes the privacy promise and the App Store privacy answers |
-| 4 | Scores taken from speech | Words correct per minute, accuracy and pronunciation errors (15, 18, 27, 32) | The handoff asks for them. The build keeps speech recognition out of every score and reports no words per minute. Choose which governs |
-| 5 | Language order and reviewers | Each language needs a fluent reviewer and original content | Start with Spanish, where Spanish directions exist. Name the order for the other eight |
-| 6 | A literacy specialist | Diagnostic design, benchmark labels and accuracy targets (11, 15, 16, 30) | Engage one before any placement or standards claim appears in the app |
+| # | Decision | What it unlocks | Recommendation | Owner's decision, December 26 |
+| --- | --- | --- | --- | --- |
+| 1 | Ship 1.0.1 before any handoff feature merges | Keeps the App Store resubmission on the tested build | Yes. Build 11, the purchase and Restore tests, and the review video come first | Prepare 1.0.1 separately from the expanded work. A release readiness report comes before publication |
+| 2 | Parent accounts and a backend | Sync, teacher and district dashboards, roles and school licenses (27 to 29, 34 to 36) | Approve in principle. An attorney's review of children's privacy and a parental consent flow come before any build | Approved for architecture planning and controlled development. Architecture, migration, security assessment and monthly cost come before any production infrastructure |
+| 3 | Cloud AI and speech providers | The AI tutor, story generation, pronunciation feedback and speech in nine languages (18, 20, 22, 31) | Decide after a vendor review. A child's voice would leave the device, which changes the privacy promise and the App Store privacy answers | Approved for research and development with synthetic or authorized test data. No child's voice or personal information goes to a provider until privacy, consent and security are reviewed and approved |
+| 4 | Scores taken from speech | Words correct per minute, accuracy and pronunciation errors (15, 18, 27, 32) | The handoff asks for them. The build keeps speech recognition out of every score and reports no words per minute. Choose which governs | Approved for controlled development and validation. No speech-based score is shown until it is checked against qualified human scoring |
+| 5 | Language order and reviewers | Each language needs a fluent reviewer and original content | Start with Spanish, where Spanish directions exist. Name the order for the other eight | All ten, in this order: English, Spanish, Haitian Creole, Portuguese, French, Arabic, Mandarin Chinese, Vietnamese, Hindi, Tagalog. The gate stays |
+| 6 | A literacy specialist | Diagnostic design, benchmark labels and accuracy targets (11, 15, 16, 30) | Engage one before any placement or standards claim appears in the app | Approved for planning and for identifying reviewers. No hiring, agreement or expense without separate authorization |
+
+## Development phases set by the owner
+
+| Phase | Objective | State |
+| --- | --- | --- |
+| 1 | Current build audit and language foundation | Done, in draft pull request 32 |
+| 2 | Accessibility, exercise clarity and instructional profiles | Ten controls fixed (33) and profiles built (34), both in draft. Checklist done. Learning lines and practice cards remain |
+| 3 | Reading modes and adaptive instruction | Next: Echo Reading and Repeated Reading |
+| 4 | Parent accounts and backend infrastructure | Approved for planning |
+| 5 | Advanced AI tutoring and speech recognition | Approved for research with synthetic or authorized data |
+| 6 | Validated reading assessment and progress monitoring | Approved for controlled development |
+| 7 | Complete multilingual functionality | Order set by the owner |
+| 8 | Parent reporting and personalized intervention | Not started |
+| 9 | Commercial readiness and family pilot testing | Not started |
+| 10 | Teacher, school and district functionality | Not started |
 
 ## Corrective action plan
 
@@ -119,22 +134,22 @@ Ordered by priority, then by dependency. All ten languages stay in scope.
 | Step | Work | Requirements | Needs | State | Acceptance criteria | Verification |
 | --- | --- | --- | --- | --- | --- | --- |
 | P0 0.1 | Ship 1.0.1 on the tested build: build 11, purchase and Restore tests, iPad check, review video, resubmission | 36, 39 | Decision 1; owner device tests | Waiting on the owner | Both plans buy, renew and restore on TestFlight; iPad layout checked; Apple accepts the build | Owner device test record; App Store Connect status |
-| P0 0.2 | Baseline, 41-row matrix and ten-language matrix in the repository, with a test that guards them | 04, 05, 37, 40 | None | Done in this pass (draft pull request) | 41 master rows, 27 supplement rows and 180 language rows present with every field | tests/audit-matrix.test.ts |
+| P0 0.2 | Baseline, 41-row matrix and ten-language matrix in the repository, with a test that guards them | 04, 05, 37, 40 | None | Done, in draft pull request 32 | 41 master rows, 27 supplement rows and 180 language rows present with every field | tests/audit-matrix.test.ts |
 | P0 0.3 | Run the type check and tests on every pull request | 06, 38 | Permission to add a workflow file | Ready to add | A pull request with a failing test cannot show a green check | Workflow run on a test pull request |
 | P0 0.4 | Record the eight-case device matrix on iPhone, iPad and Android, with VoiceOver and TalkBack | 04, 33, 38 | A signed build; device time | Not started | All eight cases recorded per device with pass or fail and the build number | Device record in docs/ |
 | P0 0.5 | Attorney review of children's privacy before accounts, cloud speech or school release | 34, 39 | Decisions 2 and 3 | Not started | Written review covering COPPA, FERPA, state law and store policy | Signed review on file |
-| P1 1.1 | Ten-language registry and saved language fields, with nothing writing them yet | 07, 08, 11 | None | Done in this pass (draft pull request) | Older saves load unchanged; new fields survive a save; no screen offers an unfinished language | tests/languages.test.ts; tests/saved-fields.test.ts |
+| P1 1.1 | Ten-language registry and saved language fields, with nothing writing them yet | 07, 08, 11 | None | Done, in draft pull request 32 | Older saves load unchanged; new fields survive a save; no screen offers an unfinished language | tests/languages.test.ts; tests/saved-fields.test.ts |
 | P1 1.2 | Move interface text into a catalog with English unchanged, then add the language selector | 08, 12, 33 | Step 1.1 released | Next | Every screen reads from the catalog; English screens are pixel-identical in the browser check | Browser screenshots before and after; typecheck |
-| P1 1.3 | Spanish end to end: original stories, questions, narration, on-device speech, native review | 07, 09, 10, 11 | Decisions 3, 5 and 6 | Waiting on decisions | All 18 Spanish cells complete with recorded evidence and a reviewer sign-off | Language acceptance gate |
-| P1 1.4 | Activity instruction checklist and an unscored practice card for each unfamiliar activity | 12, 13 | None | Ready | Each exercise shows objective, directions, response, example, help, feedback, completion and next step | Checklist row per exercise; browser check |
-| P1 1.5 | On-device diagnostic and saved baseline, every result labeled as an estimate | 15, 16, 17, 27 | Decisions 4 and 6 | Waiting on decisions | Diagnostic covers the Section 15 skills; results saved as a baseline and labeled estimates | Scoring tests; specialist review |
-| P1 1.6 | Echo Reading and Repeated Reading modes; rule-based in-story word support | 18, 19 | None for English | Ready | Both modes hand audio and microphone over cleanly and survive pause and interruption | Mode tests; device check |
+| P1 1.3 | Spanish end to end: original stories, questions, narration, on-device speech, native review | 07, 09, 10, 11 | A fluent Spanish reviewer | Approved. Second in the owner's order | All 18 Spanish cells complete with recorded evidence and a reviewer sign-off | Language acceptance gate |
+| P1 1.4 | Activity instruction checklist and an unscored practice card for each unfamiliar activity | 12, 13 | None | Checklist done. Learning lines and practice cards next, with new recordings | Each exercise shows objective, directions, response, example, help, feedback, completion and next step | Checklist row per exercise; browser check |
+| P1 1.5 | On-device diagnostic and saved baseline, every result labeled as an estimate | 15, 16, 17, 27 | A literacy reviewer for the design | Approved for controlled development | Diagnostic covers the Section 15 skills; results saved as a baseline and labeled estimates | Scoring tests; specialist review |
+| P1 1.6 | Echo Reading and Repeated Reading modes; rule-based in-story word support | 18, 19 | None for English | Next, as owner phase 3 | Both modes hand audio and microphone over cleanly and survive pause and interruption | Mode tests; device check |
 | P1 1.7 | Question skill tags, true or false and short written responses; vocabulary spaced review | 23, 24 | Decision 6 for scoring | Ready in part | Every question has a skill tag and a validated key; saved words return on a schedule | Answer-key tests; tests/word-bank.test.ts |
 | P1 1.8 | Integrate Story Pack 2 (40 stories) and add a language field to stories | 21 | Decision 1 | Waiting on 1.0.1 | 101 stories load with covers, narration timings, grades and benchmarks | tests/catalog.test.ts; tests/narration.test.ts |
 | P1 1.9 | Parent report: baseline, trends and labeled estimates | 27, 32 | Step 1.5 | After 1.5 | Report shows baseline, current and trend, with measured data, estimates and advice labeled apart | tests/reading-report.test.ts |
-| P1 1.10 | Accessibility evaluation against WCAG 2.2 AA and fixes by screen | 33 | Step 0.4 | After 0.4 | No open critical or serious barrier on any screen | Automated scan and manual passes recorded |
+| P1 1.10 | Accessibility evaluation against WCAG 2.2 AA and fixes by screen | 33 | Step 0.4 | Ten scanned controls fixed in draft pull request 33. Full evaluation after 0.4 | No open critical or serious barrier on any screen | Automated scan and manual passes recorded |
 | P1 1.11 | Usability protocol and recorded sessions with students across K to 5 | 14 | Access to students; guardian permission | Not started | At least five students across K to 5 observed, with completion and help recorded | Usability findings record |
-| P1 1.12 | One derived instructional profile per reader from existing records, with no new saved data | S03, S09, S13 | None | Ready | Profile lists recurring words, weak patterns, vocabulary in practice and mastered skills, each traceable to saved records | Profile tests from fixed saves |
+| P1 1.12 | One derived instructional profile per reader from existing records, with no new saved data | S03, S09, S13 | None | Done, in draft pull request 34 | Profile lists recurring words, weak patterns, vocabulary in practice and mastered skills, each traceable to saved records | Profile tests from fixed saves |
 | P1 1.13 | Extend the lesson, practice, paper check and recheck cycle to the weaknesses the profile finds | S04, S05 | Step 1.12; Decision 6 | After 1.12 | A found weakness produces guided practice, independent practice, a recheck and a before and after figure | Cycle tests per skill area |
 | P1 1.14 | Ninety-day program built on the diagnostic and the profile, advancing by demonstrated learning | S08 | Steps 1.5 and 1.12 | After 1.5 | A reader moves between phases only on demonstrated learning; the final report compares like with like | Program progression tests |
 | P2 2.1 | Badges, certificates and a growing companion tied to effort and growth | 25 | None | Ready | Rewards follow effort, accuracy and growth; none follows speed or time spent | tests/stars.test.ts |
@@ -144,7 +159,7 @@ Ordered by priority, then by dependency. All ten languages stay in scope.
 | P2 2.5 | Pilot plan for 50 to 100 consenting families, with comparable first and follow-up assessments | S20, S19 | Owner approval; step 1.5; attorney review | Waiting on decisions | Approved plan with consent forms, measures and a statement of what the pilot can and cannot show | Owner approval on file |
 | P2 2.6 | Personalized weekly printable packet generated on the device from the profile | S15 | Step 1.12 | After 1.12 | Packet content matches the reader's saved needs and prints on one or two pages | Packet tests; print preview |
 | P2 2.7 | Written and spoken responses, first reviewed by a grown-up, then scored against set criteria | S12 | Decisions 3 and 6 | Waiting on decisions | App scores agree with human raters at the level the specialist sets | Scoring agreement study |
-| P3 3.1 | Accounts, roles, consent, sync and staging | 34, 35 | Decision 2; step 0.5 | Waiting on decisions | Role and tenant isolation proven; consent recorded; existing device data migrates without loss | Permission and migration tests |
+| P3 3.1 | Accounts, roles, consent, sync and staging | 34, 35 | Step 0.5 before production | Approved for planning and a controlled environment | Role and tenant isolation proven; consent recorded; existing device data migrates without loss | Permission and migration tests |
 | P3 3.2 | Teacher dashboard, then administrator and district reporting | 28, 29 | Step 3.1 | After 3.1 | Teachers can accept, change or reject each suggestion and see its evidence | Role walkthrough; permission tests |
 | P3 3.3 | Teacher-confirmed standards, Common Core and MTSS tiers | 30 | Decision 6 | Waiting on decisions | Each label confirmed by a literacy teacher; tiers documented | Reviewer sign-off; tests/book-labels.test.ts |
 | P4 4.1 | Interval analytics, rostering integrations, Android and web checkout, school plans | 32, 35, 36 | Steps 3.1 and 3.2 | Later | Each integration claimed only after an authorized end-to-end test | Integration test record |
@@ -168,8 +183,28 @@ Ordered by priority, then by dependency. All ten languages stay in scope.
 - **Updated quality assessment:** Unchanged at 3.4 of 10. Foundation work does not move a score until a user-facing requirement is verified.
 - **Required product owner approvals:** The six decisions in this document, and a merge of the draft pull request.
 
+### Phase 2: accessibility, exercise clarity and instructional profiles (2026-12-26)
+
+- **Existing functionality reviewed:** The ten scanned controls, every exercise against the owner's seven questions, and the saved records a profile can be built from.
+- **Identified deficiencies:** Ten controls whose spoken name left out printed words. No joined profile of a reader. No exercise says out loud what the child is learning, and five have no worked example. A stricter check found about 16 more controls of the same kind as the ten.
+- **Original quality assessment:** 3.4 of 10.
+- **Improvements implemented:** Pull request 33: the ten controls say their printed words. Pull request 34: one profile per reader with a next step and its reason. EXERCISE-CHECKLIST.md: eighteen exercises against seven questions.
+- **Components and files modified:** Pull request 33: App.tsx, WelcomeScreen, ViewSwitch, DailyRoutine, LearningGames, games.ts, WordPath, ReaderScreen and two test files. Pull request 34: instructional-profile.ts, ProfileCard.tsx, ParentPanel.tsx, two test files and a document.
+- **Existing functionality preserved:** Every screen a child sees, every save, score rule, story and recording. The release branch is unchanged.
+- **New features integrated:** A reading profile card in the grown-up area (pull request 34).
+- **Testing completed:** For each pull request: type check, the full test suite, the web export, and the story and groups browser checks, compared with the baseline.
+- **Test results:** Pull request 33: 333 of 333 tests, 12 of 12 groups checks. Pull request 34: 338 of 338 tests, 12 of 12 groups checks. No failures remain. One existing guard test failed on the first commit of pull request 34 and was resolved in the second.
+- **Remaining deficiencies:** Learning lines and practice cards (plan 1.4). Echo Reading and Repeated Reading (plan 1.6). The planning documents the owner approved: architecture, provider comparison, cost projections, reviewer process and literacy review framework. About 16 more control names.
+- **Language verification status:** Unchanged. English: 3 cells complete, 13 partial, 2 missing. No language passes the gate.
+- **Updated quality assessment:** Unchanged at 3.4 of 10. The work is in draft pull requests and has not been verified on a device, so no score moves yet.
+- **Accessibility results:** The ten controls pass a check that reads their printed parts with spaces. The automated scanner still flags multi-part cards because it joins their parts without spaces. No screen-reader pass on a device.
+- **Estimated operating expenses:** The current build has no AI, speech, hosting or database cost per subscriber: everything runs on the device. Projections for 100 to 10,000 subscribers depend on the provider comparison and are not estimated yet.
+- **Remaining technical risks:** Unverified on physical devices. New spoken lines need recordings in the coaches' voice. The profile's thresholds are starting choices, not validated ones. The planning price of 14.99 dollars a month differs from the 6.99 dollar plan set up in App Store Connect.
+- **Required product owner approvals:** Merge or decline pull requests 32, 33 and 34. On 34, accept or decline the profile's place on the list of files that may read words from reading out loud.
+
 ## Related pages
 
 - [Requirements matrix](REQUIREMENTS-MATRIX.md): every master requirement and supplement section, with all twelve fields.
 - [Language matrix](LANGUAGE-MATRIX.md): ten languages by eighteen capabilities.
 - [Accessibility scan](ACCESSIBILITY-SCAN.md): the automated scan of December 26, 2026.
+- [Exercise checklist](EXERCISE-CHECKLIST.md): eighteen exercises against the owner's seven questions.

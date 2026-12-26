@@ -39,7 +39,9 @@ export function render(m) {
     `## Quality targets`,
     table(['Indicator', 'Target', 'Status today', 'How it is measured', 'Limitation and corrective action'], m.targets.map((r) => [r.indicator, r.target, r.status, r.method, r.action])),
     `## Decisions for the product owner`,
-    table(['#', 'Decision', 'What it unlocks', 'Recommendation'], m.decisions.map((r) => [r.n, r.decision, r.unlocks, r.recommendation])),
+    table(['#', 'Decision', 'What it unlocks', 'Recommendation', 'Owner\'s decision, December 26'], m.decisions.map((r) => [r.n, r.decision, r.unlocks, r.recommendation, r.decided])),
+    `## Development phases set by the owner`,
+    table(['Phase', 'Objective', 'State'], m.ownerPhases.map((r) => [r.phase, r.objective, r.state])),
     `## Corrective action plan`,
     `Ordered by priority, then by dependency. All ten languages stay in scope.`,
     table(['Step', 'Work', 'Requirements', 'Needs', 'State', 'Acceptance criteria', 'Verification'], m.plan.map((r) => [`${r.priority} ${r.step}`, r.work, r.requirements, r.needs, r.state, r.acceptance, r.verification])),
@@ -47,9 +49,10 @@ export function render(m) {
     ...m.phases.map((p) => `### ${p.phase} (${p.date})\n\n` + [['Existing functionality reviewed', 'reviewed'], ['Identified deficiencies', 'deficiencies'], ['Original quality assessment', 'originalAssessment'],
       ['Improvements implemented', 'implemented'], ['Components and files modified', 'filesModified'], ['Existing functionality preserved', 'preserved'], ['New features integrated', 'newFeatures'],
       ['Testing completed', 'testing'], ['Test results', 'results'], ['Remaining deficiencies', 'remaining'], ['Language verification status', 'languageStatus'],
-      ['Updated quality assessment', 'updatedAssessment'], ['Required product owner approvals', 'approvals']].map(([label, key]) => `- **${label}:** ${p[key]}`).join('\n')),
+      ['Updated quality assessment', 'updatedAssessment'], ['Accessibility results', 'accessibility'], ['Estimated operating expenses', 'operatingCost'],
+      ['Remaining technical risks', 'risks'], ['Required product owner approvals', 'approvals']].filter(([, key]) => p[key]).map(([label, key]) => `- **${label}:** ${p[key]}`).join('\n')),
     `## Related pages`,
-    `- [Requirements matrix](REQUIREMENTS-MATRIX.md): every master requirement and supplement section, with all twelve fields.\n- [Language matrix](LANGUAGE-MATRIX.md): ten languages by eighteen capabilities.\n- [Accessibility scan](ACCESSIBILITY-SCAN.md): the automated scan of December 26, 2026.`,
+    `- [Requirements matrix](REQUIREMENTS-MATRIX.md): every master requirement and supplement section, with all twelve fields.\n- [Language matrix](LANGUAGE-MATRIX.md): ten languages by eighteen capabilities.\n- [Accessibility scan](ACCESSIBILITY-SCAN.md): the automated scan of December 26, 2026.\n- [Exercise checklist](EXERCISE-CHECKLIST.md): eighteen exercises against the owner's seven questions.`,
   ].join('\n\n') + '\n';
 
   const matrix = [
