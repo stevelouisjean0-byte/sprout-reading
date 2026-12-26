@@ -45,8 +45,10 @@ const WelcomeFilm = Platform.OS === 'web' ? BrowserWelcomeFilm : NativeWelcomeFi
  * storybook park. The looping welcome film plays over the painted hero art,
  * which stays on screen as the poster if the film cannot play.
  */
-export function WelcomeScreen({ onStart, onParent, quiet, storageWarning }: {
+export function WelcomeScreen({ onStart, onParent, onPlan, quiet, storageWarning }: {
   quiet?: boolean; storageWarning?: boolean; onStart: () => void; onParent?: () => void;
+  /** Where the plan is sold and not on yet. */
+  onPlan?: () => void;
 }) {
   const { width, height } = useWindowDimensions();
   const wide = width > height;
@@ -125,6 +127,10 @@ export function WelcomeScreen({ onStart, onParent, quiet, storageWarning }: {
           {onParent && <Pressable accessibilityRole="button" accessibilityLabel="Open grown-up area" onPress={() => { voice.reset(); onParent(); }}
             style={({ pressed }) => ({ minHeight: 46, paddingHorizontal: smallButtons ? 7 : 12, borderRadius: R.pill, backgroundColor: C.forest, alignItems: 'center', justifyContent: 'center', opacity: pressed ? .65 : 1 })}>
             <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: '#FFE9B0' }}>For grown-ups</Text>
+          </Pressable>}
+          {onPlan && <Pressable accessibilityRole="button" accessibilityLabel="Parents, start here. How to open every story" onPress={() => { voice.reset(); onPlan(); }}
+            style={({ pressed }) => ({ flexDirection: 'row', gap: 7, minHeight: 46, paddingHorizontal: smallButtons ? 10 : 14, borderRadius: R.pill, backgroundColor: C.sunTint, alignItems: 'center', justifyContent: 'center', opacity: pressed ? .75 : 1 })}>
+            <Icon name="parent" size={18} color={C.sunInk} weight={2.4}/><Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '800', color: C.sunInk }}>Parents, start here</Text>
           </Pressable>}
         </View>
         {!!voice.error && <Text accessibilityRole="alert" style={{color:C.white, backgroundColor:C.forest, padding:8}}>{voice.error}</Text>}

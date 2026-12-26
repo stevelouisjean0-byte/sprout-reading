@@ -204,8 +204,9 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const updateComfort=(patch:ReadingComfort)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===reader.id?{...r,comfort:{...r.comfort,...patch}}:r)}));
   const toggleFavorite=(id:string)=>setData(d=>{const list=d.favorites??[];return {...d,favorites:list.some(f=>f.readerId===reader.id&&f.storyId===id)?list.filter(f=>!(f.readerId===reader.id&&f.storyId===id)):[...list,{readerId:reader.id,storyId:id}].slice(-1000)};});
   const savePractice=(result:ActivityResult)=>setData(d=>({...d,practices:[{...result,id:'practice-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),readerId:reader.id},...(d.practices??[])].slice(0,5000)}));
-  // Shown only where the plan is sold, once the App Store has said it is not on.
-  const planCard=family.selling&&family.active===false&&<PlanCard open={()=>{setWanted(null);setPlanDoor(true);}}/>;
+  // Shown only where the plan is sold: the way in when it is not on, and the timer during the free days.
+  const openPlan=()=>{setWanted(null);setPlanDoor(true);};
+  const planCard=family.selling&&(family.active===false||family.timer)&&<PlanCard total={storyCatalog.length} timer={family.timer} open={openPlan}/>;
   const renderBook=(s:Story,w:number)=><BookCard key={s.id} story={s} width={w} completed={completed.has(s.id)} favorite={favorites.has(s.id)} onFavorite={()=>toggleFavorite(s.id)} onPress={()=>startStory(s.id)} waits={waits(s)} badge={waits(s)?<PlanBadge/>:<OfflineBadge story={s} offline={offline}/>}/>;
   const resetLibrary=(all=false)=>{setShortOnly(false);setSearch('');setFilter(all||!reader.groupShelf?'All':reader.level);setShelf('All');setGenre('All');setRegion('Everywhere');setLibraryPage(0);};
   const openCollection=(value:string)=>{resetLibrary();setRegion(value);setFiltersOpen(false);navigate('library');};
@@ -292,7 +293,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       paused={covered} daily={dailyStory?daily.controls:undefined}
       onExit={dailyStory?daily.pause:()=>{setStoryId(null);setTab(readerReturnTab);}}
       onBookmark={saveBookmark} onFinish={onFinish} onWord={(word,s,curated,sentence)=>setWordModal({word,story:s,curated,sentence})} onKeep={(token,sentence)=>bankWord(token,sentence,story)} onUnkeep={forgetWord} onParent={openParent} onAskToListen={()=>setParentGate('listening')} star={<StarEarned stars={reader.stars}/>}/>
-    :!welcomed?<WelcomeScreen quiet={reader.quiet} storageWarning={saveError === BROWSER_WARNING} onStart={()=>setWelcomed(true)} onParent={openParent}/>
+    :!welcomed?<WelcomeScreen quiet={reader.quiet} storageWarning={saveError === BROWSER_WARNING} onStart={()=>setWelcomed(true)} onParent={openParent} onPlan={family.selling&&family.active===false?openPlan:undefined}/>
     :<View style={{flex:1,flexDirection:'row',backgroundColor:C.paper}}>
       {desktop&&!immersive&&<View style={{width:224,backgroundColor:C.white,borderRightWidth:1,borderColor:C.line}}><ScrollView contentContainerStyle={{flexGrow:1,paddingTop:30}} showsVerticalScrollIndicator={false}>
         <View style={{paddingHorizontal:24,marginBottom:34}}>{wordmark(36)}</View>

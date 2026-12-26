@@ -6,6 +6,7 @@ import { Icon, StoryArt } from './Artwork';
 import { APPLE_TERMS, FAMILY_PLAN, PAYMENT_HELP, bothPrices, freeCount, planKinds, planLabel, priceLine, terms, trialLine, waysToPay, type PlanKind } from './family-plan';
 import { GrownUpQuestion, openPage } from './GrownUpQuestion';
 import { useArrival } from './GroupsToday';
+import { trialFacts } from './trial';
 import type { Story } from './types';
 import { Button, C, F, Heading, IconButton, R, Text } from './ui';
 import type { FamilyPlan } from './useFamilyPlan';
@@ -34,19 +35,29 @@ export function FamilyPlanLink({ plan, total, open, returning }: { plan: FamilyP
     <View style={s.linkIcon}><Icon name={plan.active ? 'check' : 'book'} size={23} color={C.sunInk}/></View>
     <View style={{ flex: 1, gap: 2 }}>
       <Text style={s.linkTitle}>{FAMILY_PLAN.name}</Text>
-      <Text style={s.small}>{plan.active ? `On. All ${total} stories are open.` : `Unlock all ${total} stories.${prices ? ` ${prices}.` : ''}`}</Text>
+      <Text style={s.small}>{plan.active ? `${plan.timer ? plan.timer.text : 'On'}. All ${total} stories are open.` : `Unlock all ${total} stories.${prices ? ` ${prices}.` : ''}`}</Text>
     </View>
     <Icon name="chevron-right" size={20} color={C.sunInk}/>
   </Pressable>;
 }
 
-/** A signpost for a grown-up on Today and in the Library. It says nothing about buying, and it leads only to the grown-up question. */
-export function PlanCard({ open }: { open: () => void }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel={'For grown-ups. ' + FAMILY_PLAN.name} onPress={open} style={({ pressed }) => [s.link, s.card, pressed && { opacity: .75 }]}>
-    <View style={s.linkIcon}><Icon name="book" size={23} color={C.sunInk}/></View>
+/**
+ * The way in for a parent: first on Today and in the Library, and on the welcome page. During the free days it is a small,
+ * quiet timer. It never shows a price, and it leads only to the grown-up question.
+ */
+export function PlanCard({ total, timer, open }: { total: number; timer?: FamilyPlan['timer']; open: () => void }) {
+  if (timer && !timer.ended) return <Pressable accessibilityRole="button" accessibilityLabel={`${timer.text}. For grown-ups: see the plan`} onPress={open}
+    style={({ pressed }) => [s.timer, timer.soon && { backgroundColor: C.sunTint, borderColor: '#F4DC9C' }, pressed && { opacity: .7 }]}>
+    <Icon name="clock" size={17} color={timer.soon ? C.sunInk : C.muted} weight={2.4}/>
+    <Text style={[s.timerText, timer.soon && { color: C.sunInk, fontWeight: '800' }]}>{timer.text}</Text>
+    <Icon name="chevron-right" size={15} color={timer.soon ? C.sunInk : C.muted} weight={2.6}/>
+  </Pressable>;
+  const top = timer?.ended ? timer.text + '. Parents:' : 'Parents, start here', title = `Open all ${total} stories`;
+  return <Pressable accessibilityRole="button" accessibilityLabel={`${top.replace(':', '')}. ${title}`} onPress={open} style={({ pressed }) => [s.link, s.card, pressed && { opacity: .75 }]}>
+    <View style={s.linkIcon}><Icon name={timer?.ended ? 'lock' : 'book'} size={23} color={C.sunInk}/></View>
     <View style={{ flex: 1, gap: 1 }}>
-      <Text style={s.overline}>For grown-ups</Text>
-      <Text style={s.linkTitle}>{FAMILY_PLAN.name}</Text>
+      <Text style={s.overline}>{top}</Text>
+      <Text style={s.linkTitle}>{title}</Text>
     </View>
     <Icon name="chevron-right" size={22} color={C.sunInk} weight={2.8}/>
   </Pressable>;
@@ -93,6 +104,13 @@ function Point({ children }: { children: React.ReactNode }) {
   return <View style={{ flexDirection: 'row', gap: 11, alignItems: 'flex-start' }}><View style={{ paddingTop: 3 }}><Icon name="check" size={18} color={C.green} weight={3}/></View><Text style={[s.body, { flex: 1 }]}>{children}</Text></View>;
 }
 
+function Step({ n, children }: { n: number; children: string }) {
+  return <View accessible accessibilityLabel={`Step ${n}. ${children}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+    <View style={{ width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: C.green }}><Text maxFontSizeMultiplier={1.2} style={{ fontFamily: F.display, fontSize: 16, lineHeight: 21, fontWeight: '600', color: C.white }}>{n}</Text></View>
+    <Text style={[s.strong, { flex: 1, fontSize: 18, lineHeight: 25 }]}>{children}</Text>
+  </View>;
+}
+
 type Next = { from: 'plan' | 'links'; action: string; go: () => string | void | Promise<string | void> };
 
 /** Everything about the plan in one place, inside the parent area: what it opens, its price and terms, and how to start, restore or cancel it. */
@@ -111,6 +129,7 @@ export function FamilyPlanPage({ plan, total, close, back = 'Back to family sett
   const go = async (chosen: Next) => { setNext(undefined); setProblem(await chosen.go() ?? ''); };
   const ask = (chosen: Next) => { setProblem(''); if (passed) void go(chosen); else setNext(chosen); };
   const question = (from: Next['from']) => next?.from === from && <GrownUpQuestion key={next.action} action={next.action} cancel={() => setNext(undefined)} pass={() => { setPassed(true); void go(next); }}/>;
+  const facts = plan.status && trialFacts(plan.status, plan.current && offers[plan.current] && priceLine(offers[plan.current]!), freeCount, plan.now);
   const trial = offer && trialLine(offer), waiting = step !== 'idle', note = plan.note || problem;
   return <View style={{ flex: 1, backgroundColor: C.paper }}>
     <View style={s.header}>
@@ -118,19 +137,21 @@ export function FamilyPlanPage({ plan, total, close, back = 'Back to family sett
       <View ref={title} accessible accessibilityRole="header" accessibilityLabel={FAMILY_PLAN.name} tabIndex={-1} style={{ flex: 1, ...(Platform.OS === 'web' ? { outlineStyle: 'none' } as object : {}) }}><Text style={s.pageTitle}>{FAMILY_PLAN.name}</Text></View>
     </View>
     <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 36 }} keyboardShouldPersistTaps="handled"><View style={{ width: '100%', maxWidth: 520, alignSelf: 'center', gap: 20 }}>
-      {active ? <View style={[s.panel, { backgroundColor: C.mint, borderColor: C.mint }]}>
+      {facts && <View style={[s.panel, { gap: 10, backgroundColor: C.sunTint, borderColor: '#F4DC9C' }]}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Icon name="clock" size={22} color={C.sunInk} weight={2.4}/><Heading style={{ flex: 1, fontSize: 22, lineHeight: 28, color: C.sunInk }}>{facts.title}</Heading></View>
+        <Text style={s.body}>{facts.text}</Text>
+        {active && (plan.reminding ? <Text style={s.strong}>Reminders are on. This device tells you 3 days and 2 days before it ends.</Text>
+          : <Button secondary label="Remind me before it ends" onPress={() => void plan.remind()}/>)}
+      </View>}
+      {active && <View style={[s.panel, { backgroundColor: C.mint, borderColor: C.mint }]}>
         <Heading style={s.panelTitle}>Your plan is on</Heading>
         <Text style={s.body}>All {total} stories are open for every reader on this device, and on other iPhones and iPads that use the same Apple Account.</Text>
-      </View> : <View style={{ gap: 12 }}>
-        <Heading style={s.panelTitle}>Open every story</Heading>
-        <Point>All {total} stories, in all three reading groups</Point>
-        <Point>New stories while you subscribe</Point>
-        <Point>Every reader on this device</Point>
-        <Point>Your family too, with Apple Family Sharing</Point>
       </View>}
+      {!active && !facts && <View style={{ gap: 4 }}><Heading style={s.panelTitle}>Open all {total} stories</Heading><Text style={s.body}>Three short steps. Sprout needs no account.</Text></View>}
 
       {!active && <View style={s.panel}>
         {offer ? <>
+          <Step n={1}>Choose a plan</Step>
           <View accessibilityRole="radiogroup" accessibilityLabel="Choose a plan" style={{ gap: 10 }}>{planKinds.map(item => {
             const one = offers[item], free = one && trialLine(one), on = item === kind;
             return one && <Pressable key={item} accessibilityRole="radio" aria-checked={on} accessibilityState={{ checked: on }} accessibilityLabel={`${planLabel[item]}. ${free ? free + ', then ' : ''}${priceLine(one)}`} disabled={waiting} onPress={() => setPicked(item)}
@@ -139,7 +160,10 @@ export function FamilyPlanPage({ plan, total, close, back = 'Back to family sett
               <View style={{ flex: 1 }}><Text style={s.strong}>{planLabel[item]}</Text><Text style={s.price}>{priceLine(one)}</Text>{free && <Text style={s.strong}>{free} first</Text>}</View>
             </Pressable>;
           })}</View>
+          <Step n={2}>Tap the yellow button</Step>
           {question('plan') || <Button sunny label={step === 'buying' ? 'Opening the App Store…' : trial ? `Start ${trial}` : 'Subscribe'} disabled={waiting} onPress={() => ask({ from: 'plan', action: 'Continue', go: () => plan.buy(kind) })} style={{ minHeight: 56 }}/>}
+          <Step n={3}>Confirm on Apple’s screen</Step>
+          <Text style={s.body}>Use Face ID, Touch ID or your Apple password. {trial ? 'You pay nothing today.' : ''}</Text>
           <View style={{ gap: 8 }}>
             <Text style={s.strong}>Ways to pay</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{waysToPay.map(way => <View key={way} style={s.way}><Text style={s.wayText}>{way}</Text></View>)}</View>
@@ -149,6 +173,14 @@ export function FamilyPlanPage({ plan, total, close, back = 'Back to family sett
           <Text style={s.small}>{terms(offer)}</Text>
         </> : step === 'loading' ? <View accessible accessibilityLabel="Asking the App Store for the price" style={{ alignItems: 'center', padding: 14, gap: 10 }}><ActivityIndicator color={C.green}/><Text style={s.small}>Asking the App Store for the price…</Text></View>
           : <Button secondary label="Try again" icon="refresh" disabled={waiting} onPress={() => void load()}/>}
+      </View>}
+
+      {!active && <View style={{ gap: 12 }}>
+        <Text style={s.strong}>What you get</Text>
+        <Point>All {total} stories, in all three reading groups</Point>
+        <Point>New stories while you subscribe</Point>
+        <Point>Every reader on this device</Point>
+        <Point>Your family too, with Apple Family Sharing</Point>
       </View>}
 
       <View accessibilityLiveRegion="polite">{note !== '' && <Text style={s.strong}>{note}</Text>}</View>
@@ -184,6 +216,8 @@ const s = StyleSheet.create({
   small: { fontFamily: F.ui, fontSize: 14, lineHeight: 21, color: C.muted },
   strong: { fontFamily: F.ui, fontSize: 16, lineHeight: 24, fontWeight: '800', color: C.ink },
   webLink: { fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '800', color: C.green, textDecorationLine: 'underline' },
+  timer: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, minHeight: 44, paddingHorizontal: 14, borderRadius: R.pill, borderWidth: 1, borderColor: C.line, backgroundColor: C.white },
+  timerText: { fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: C.muted, flexShrink: 1 },
   card: { paddingVertical: 11, borderWidth: 1, borderColor: '#F4DC9C' },
   choice: { flexDirection: 'row', alignItems: 'center', gap: 13, paddingVertical: 11, paddingHorizontal: 14, borderRadius: R.md, borderWidth: 2, borderColor: C.line, backgroundColor: C.white },
   chosen: { borderColor: C.green, backgroundColor: C.mint },

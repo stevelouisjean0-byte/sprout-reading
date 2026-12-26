@@ -587,7 +587,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             </View>
           </View>)}
         {mode === 'quiz' && <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 18, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
-          <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{{ ask: 'Choose one answer.', clue: 'Try again with the clue.', show: 'Tap the answer to keep going.', found: 'That’s right!' }[help]}</Text>
+          <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{{ ask: 'Choose one answer.', clue: 'Try again with the clue.', show: 'Try again. Tap the answer.', found: againLines.found }[help]}</Text>
           <ReaderControl label={questionIndex === story.questions.length - 1 ? 'Finish my story' : 'Next question'} variant="primary" palette={palette} onPress={() => void nextQuestion()} disabled={!tries.found || busy} style={{ flexShrink: 1, maxWidth: compact ? 180 : 240, paddingHorizontal: 12 }}/>
         </View>}
         {mode === 'result' && <ReaderControl label={daily ? 'Go to paper' : 'Close story'} icon="leaf" variant="primary" palette={palette} disabled={busy}

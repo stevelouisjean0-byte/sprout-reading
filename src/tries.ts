@@ -22,11 +22,11 @@ export const helpFor = ({ found, missed }: Tries<unknown>): 'ask' | 'clue' | 'sh
 export const canTry = <T>(tries: Tries<T>, choice: T, answer: T): boolean =>
   !tries.found && !tries.missed.includes(choice) && (helpFor(tries) !== 'show' || choice === answer);
 
-/** Shown beside every question that is being tried again. */
+/** The same words everywhere: Try again after a miss, Great job once the answer is found, however many tries it took. */
 export const againLines = {
-  found: 'You found it!',
+  found: 'Great job!',
   clue: 'Try again. Here is a clue.',
-  show: 'Let’s find it together.',
+  show: 'Try again. Let’s find it together.',
   tried: 'You tried this one',
   tap: (answer: string) => `Here is the answer: ${answer.replace(/[.!?]+$/u, '')}. Tap it to keep going.`,
 };

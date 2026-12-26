@@ -73,8 +73,9 @@ test('A check keeps the tiles that fit, treating sh as one sound and st as two',
 test('The first miss asks for one sound, and only the second shows the letters', () => {
   assert.equal(afterCheck({ ok: false, keep: 0 }, 1), 'first');
   assert.equal(afterCheck({ ok: false, keep: 1 }, 1), 'next');
-  assert.equal(afterCheck({ ok: false, keep: 1 }, 2), 'together');
+  assert.equal(afterCheck({ ok: false, keep: 1 }, 2), 'again');
   assert.equal(afterCheck({ ok: true, keep: 3 }, 2), 'right');
+  assert.match(readFileSync(new URL('../src/WordPath.tsx', import.meta.url), 'utf8'), /if \(line === 'again'\) showLetters\(true\)/);
   for (const line of Object.values(buildLines)) assert.doesNotMatch(line, /wrong|incorrect|fail|sorry/i);
 });
 test('Independent spelling, reading with help and incorrect answers remain distinct', () => {

@@ -127,11 +127,11 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
     sight = game === 'sight';
   const coach = coachFor[game];
   const intro = gameLine(game, item, prompt, 'learn');
-  const line = help === 'clue' ? clueLine(game, item, harder) : help === 'show' ? { text: againLines.tap(answer), spoken: intro.spoken }
+  const line = help === 'clue' ? clueLine(game, item, harder) : help === 'show' ? { text: 'Try again. ' + againLines.tap(answer), spoken: [againLines.show, intro.spoken].flat() }
     : challenge ? gameLine(game, item, prompt, 'try', harder) : intro;
   // Every card says its own line as it opens. The end of a round says its words once more.
   useOpeningLine(voice, [i, challenge, tries.missed.length, answered, done].join(), done ? [praise.round, ...round.map((x) => x.item.word)]
-    : answered ? [correct ? praise.star : againLines.found, intro.spoken].flat() : line.spoken, speechRate);
+    : answered ? [againLines.found, correct ? praise.star : [], intro.spoken].flat(2) : line.spoken, speechRate);
   const directions=alphabet?(harder?'Busca la mayúscula.':'Busca la minúscula.'):counting?'Cuenta las estrellas.':sight?'¿Qué palabra falta?':harder?'¿Qué palabra significa esto?':'Elige el significado de la palabra.';
   const title = alphabet
     ? challenge
@@ -304,7 +304,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                     {correct && <Icon name="star" color={C.sunDark} fill={C.sun} size={34} />}
                   </View>
                   <Heading style={{ color: g.ink }}>
-                    {correct ? praise.star : againLines.found}
+                    {againLines.found}{correct ? ' ' + praise.star : ''}
                   </Heading>
                   <Text style={{ fontSize: 22, lineHeight: 32, color: g.ink }}>{explain}</Text>
                   <Button secondary label="Hear the answer" icon="volume" onPress={() => say(intro.spoken)} />

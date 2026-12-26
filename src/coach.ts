@@ -21,17 +21,18 @@ export const coachLines = {
   paper: 'Find a grown-up or a reading partner.',
   aloud: 'Tap the microphone. Then read the word.',
   aloudQuiet: 'Read the word out loud.',
-  aloudAgain: 'I didn’t catch that one. What would you like to do?',
+  aloudAgain: 'Try again. I didn’t catch that one. What would you like to do?',
 };
 
-/** Shown and said out loud when something goes well. */
-export const praise = {
-  star: 'You earned a star!', story: 'A story well read.', round: 'Round complete!', worked: 'You worked it out.',
-  got: 'You got it!', finished: 'You finished the round!', read: 'You read it!', set: 'You finished the set!',
-} as const;
-/** Said before the clue on a card that is tried again. */
+/** One line for every right answer and one for every try that misses, in every story, lesson and game. */
+export const right = 'Great job!';
 export const tryAgain = 'Try again.';
 
+/** Shown and said out loud when something is finished or earned. */
+export const praise = {
+  star: 'You earned a star!', story: 'A story well read.', round: 'Round complete!',
+  finished: 'You finished the round!', set: 'You finished the set!',
+} as const;
 /** What the coach shows and says at the start of a number or word round. */
 export const roundLines = { tens: 'How many seeds?', patterns: 'Which number comes next?', sums: 'How many in all?', review: 'Which saved word fits?' };
 

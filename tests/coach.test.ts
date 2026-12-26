@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import test from 'node:test';
-import { coachFor, gameLine, roundLines, coachLines, praise, tryAgain } from '../src/coach.ts';
+import { clueLine, coachFor, gameLine, roundLines, coachLines, praise, right, tryAgain } from '../src/coach.ts';
 import { soundKey } from '../src/letter-sounds.ts';
 import { againLines } from '../src/tries.ts';
 import { buildLines, lessons as path, trayFor } from '../src/word-path.ts';
@@ -75,8 +75,26 @@ test('every clue, cheer and finish can be heard, in kind words', () => {
     assert.doesNotMatch(line, /wrong|incorrect|fail|mistake|missed|oops|sorry|bad/i);
   }
   // A finish screen says its line instead of ending in silence.
-  for (const [file, line] of [['LearningGames', 'praise.round'], ['PracticeScreen', 'praise.worked'], ['Workshop', 'praise.finished'], ['SightAloud', 'praise.set'], ['ReaderScreen', 'praise.story'], ['StarCards', 'praise.star'], ['WordPath', 'againLines.found']])
+  for (const [file, line] of [['LearningGames', 'praise.round'], ['PracticeScreen', 'againLines.found'], ['Workshop', 'praise.finished'], ['SightAloud', 'praise.set'], ['ReaderScreen', 'praise.story'], ['StarCards', 'praise.star'], ['WordPath', 'againLines.found']])
     assert.ok(read(`src/${file}.tsx`).includes(line), file);
+});
+
+test('a miss always says Try again, and a right answer always says Great job', () => {
+  assert.equal(right, 'Great job!');
+  assert.equal(againLines.found, right); assert.equal(buildLines.right, right);
+  for (const line of [againLines.clue, againLines.show, buildLines.first, buildLines.next, buildLines.again, coachLines.aloudAgain]) assert.match(line, /^Try again\. /);
+  for (const game of ['alphabet', 'counting', 'sight', 'builder'] as const) for (const item of lessons(game, catalog, 'Starting')) for (const harder of [false, true]) {
+    const clue = clueLine(game, item, harder);
+    assert.match(clue.text, /^Try again\. /); assert.equal([clue.spoken].flat()[0], tryAgain);
+  }
+  // Both are spoken, not only shown, in every place that asks a question.
+  assert.match(read('src/ReaderScreen.tsx'), /say\(againLines\[helpFor\(next\) === 'show' \? 'show' : 'clue'\], clue\(\)\)/);
+  assert.match(read('src/ReaderScreen.tsx'), /say\(againLines\.found, clue\(\)\)/);
+  assert.match(read('src/LearningGames.tsx'), /answered \? \[againLines\.found,/);
+  assert.match(read('src/PracticeScreen.tsx'), /\[againLines\.found, `/);
+  assert.match(read('src/Workshop.tsx'), /const cheer = againLines\.found;/);
+  assert.match(read('src/WordPath.tsx'), /'found ' \+ key, againLines\.found/);
+  assert.match(read('src/SightAloud.tsx'), /moment === 'heard' \? right/);
 });
 
 test('every letter tile and sound box in the word lessons has its own sound', () => {

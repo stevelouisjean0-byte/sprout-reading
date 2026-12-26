@@ -9,7 +9,7 @@ export const FIRST_MS = 7_000, AFTER_MS = 1_800;
 /**
  * Family and community pronunciations count, so "wif" is "with" and "tree" is "three".
  * Another word from the list does not, because "was" on the card may have been read as "were".
- * That is not a wrong answer. It only means Sprout cannot say "You read it!"
+ * That is not a wrong answer. It only means Sprout cannot say "Great job!"
  */
 export const saidWord = (card: string, heard: string) => sameSound(card, heard) || (!everySightWord.has(heard) && soundsLike(card, heard));
 

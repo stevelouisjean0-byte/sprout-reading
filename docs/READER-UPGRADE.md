@@ -111,7 +111,7 @@ The speaker plays only recordings with the same words as the bubble. Every quest
 
 | Moment | What the child sees |
 | --- | --- |
-| Sprout hears the word | "You read it!" and one more match |
+| Sprout hears the word | "Great job!" and one more match |
 | Sprout cannot confirm it | "I didn’t catch that one." **Try again**, **Hear the word** and **Keep going** have the same size and color |
 | Microphone refused, missing or in the browser | "Read the word out loud." with **Hear the word** and **Keep going** |
 | The set is finished | A star for all five words, matched or not. A repeated set adds none |

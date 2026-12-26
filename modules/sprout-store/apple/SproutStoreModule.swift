@@ -1,9 +1,11 @@
 import ExpoModulesCore
+import Foundation
 import StoreKit
 import UIKit
+import UserNotifications
 
 /**
- The App Store subscription, and nothing else. Apple's own sheet takes the payment, and Apple keeps the receipt on
+ The App Store subscription, and the notices that its free days are ending. Nothing else. Apple's own sheet takes the payment, and Apple keeps the receipt on
  this device. There is no Sprout account or server here, and nothing about a reader is ever passed in.
  */
 public final class SproutStoreModule: Module {
@@ -48,14 +50,22 @@ public final class SproutStoreModule: Module {
       return offer
     }
 
-    /// True while the plan is paid for, including Apple's grace period. It works without the internet.
-    AsyncFunction("active") { (id: String) async -> Bool in
+    /// Whether the plan is on, including its free days and Apple's grace period, and when that ends.
+    /// A plan that is over says when it ended. Nothing comes back for a plan that was never chosen. It works without the internet.
+    AsyncFunction("active") { (id: String) async -> [String: Any]? in
       for await result in StoreKit.Transaction.currentEntitlements {
         if case .verified(let transaction) = result, transaction.productID == id, transaction.revocationDate == nil {
-          return true
+          var status = SproutStoreModule.status(of: transaction, on: true)
+          if let subscription = await transaction.subscriptionStatus, case .verified(let renewal) = subscription.renewalInfo {
+            status["renews"] = renewal.willAutoRenew
+          }
+          return status
         }
       }
-      return false
+      if case .verified(let last)? = await StoreKit.Transaction.latest(for: id) {
+        return SproutStoreModule.status(of: last, on: false)
+      }
+      return nil
     }
 
     AsyncFunction("buy") { (id: String) async throws -> String in
@@ -99,6 +109,52 @@ public final class SproutStoreModule: Module {
       try await AppStore.showManageSubscriptions(in: scene)
       return true
     }
+
+    /// Notices on this device that the free days are ending. They replace any set before, and an empty list only clears them.
+    /// The permission question appears only when `ask` is true, which happens only after a grown-up starts a plan.
+    AsyncFunction("remind") { (items: [[String: String]], ask: Bool) async throws -> Bool in
+      let center = UNUserNotificationCenter.current()
+      let names = (0..<4).map { "sprout-trial-\($0)" }
+      center.removePendingNotificationRequests(withIdentifiers: names)
+      center.removeDeliveredNotifications(withIdentifiers: names)
+      if items.isEmpty {
+        return false
+      }
+      let allowed: Bool
+      if ask {
+        allowed = try await center.requestAuthorization(options: [.alert, .sound])
+      } else {
+        allowed = await center.notificationSettings().authorizationStatus == .authorized
+      }
+      guard allowed else {
+        return false
+      }
+      for (name, item) in zip(names, items) {
+        guard let time = Double(item["at"] ?? ""), time / 1000 > Date().timeIntervalSince1970 else {
+          continue
+        }
+        let content = UNMutableNotificationContent()
+        content.title = item["title"] ?? ""
+        content.body = item["body"] ?? ""
+        content.sound = .default
+        let wait = time / 1000 - Date().timeIntervalSince1970
+        try await center.add(UNNotificationRequest(
+          identifier: name,
+          content: content,
+          trigger: UNTimeIntervalNotificationTrigger(timeInterval: max(wait, 1), repeats: false)
+        ))
+      }
+      return true
+    }
+  }
+
+  private static func status(of transaction: StoreKit.Transaction, on: Bool) -> [String: Any] {
+    // The free week is the only introductory offer these plans have.
+    var status: [String: Any] = ["on": on, "trial": transaction.offerType == .introductory]
+    if let ends = transaction.revocationDate ?? transaction.expirationDate {
+      status["ends"] = ends.timeIntervalSince1970 * 1000
+    }
+    return status
   }
 
   private static func name(of unit: StoreKit.Product.SubscriptionPeriod.Unit) -> String {
