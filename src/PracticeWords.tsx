@@ -4,6 +4,7 @@ import { Icon } from './Artwork';
 import { findRange } from './audio-plan';
 import { coachFor, coachLines } from './coach';
 import { CoachBubble } from './CoachBubble';
+import { LearningGoal } from './LearningGoal';
 import { lineFor, reasonText, toPractice, type PracticeWord } from './practice-words';
 import { normalize } from './reading-engine';
 import { recordedWord } from './spoken-library';
@@ -51,6 +52,7 @@ export function PracticeWordsScreen({ words, stories, rate, saveError, mark, clo
     </View>
     <ScrollView contentContainerStyle={{ padding: compact ? 16 : 30, paddingBottom: 40 }}>
       <View style={{ width: '100%', maxWidth: 760, alignSelf: 'center', gap: 14 }}>
+        {list.length > 0 && <LearningGoal id="words" color={C.skyInk}/>}
         <CoachBubble coach={coachFor.words} text={coachLines.words} voice={voice} rate={rate}/>
         {saveError && <Body>Progress may not save on this device.</Body>}
         {!!voice.error && <Text accessibilityLiveRegion="polite" style={styles.body}>{voice.error}</Text>}
@@ -79,6 +81,10 @@ export function PracticeWordsScreen({ words, stories, rate, saveError, mark, clo
               <Text accessibilityLiveRegion="polite" style={{ flexShrink: 1, fontWeight: '800', fontSize: 16, color: C.green }}>You worked on that one. It earned a star.</Text></View>}
           </View>;
         })}
+        {list.length > 0 && list.every(item => item.known) && <View accessibilityLiveRegion="polite" style={[styles.card, { padding: compact ? 18 : 22, gap: 12, backgroundColor: C.mint }]}>
+          <Heading style={{ fontSize: 22, lineHeight: 28 }}>Every word on your list has a star.</Heading>
+          <Button label="Back to Practice" onPress={() => { voice.reset(); close(); }}/>
+        </View>}
         {!list.length && <Body>No words are waiting. Read a story and come back any time.</Body>}
       </View>
     </ScrollView>
