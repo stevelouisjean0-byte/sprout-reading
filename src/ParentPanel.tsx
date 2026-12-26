@@ -18,6 +18,7 @@ import { listeningAllowed } from './listening-state';
 import { OfflineManager } from './OfflineBooks';
 import type { OfflineBooks } from './useOfflineBooks';
 import { PracticeWordsReport, ReadWithMeSetting } from './PracticeWords';
+import { ProfileCard } from './ProfileCard';
 import { removeWord } from './practice-words';
 import { readsAloud } from './reading-aloud';
 import { FAMILY_PLAN } from './family-plan';
@@ -175,6 +176,9 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
             {data.readers.length < 8 ? <View style={s.field}><Text style={s.fieldLabel}>Add another reader</Text><View style={s.inputRow}><TextInput accessibilityLabel="New reader nickname" value={newName} maxLength={30} onChangeText={(value) => setNewName(cleanName(value))} placeholder="New nickname" placeholderTextColor={C.muted} style={[s.input, { flex: 1 }]} onSubmitEditing={addReader} /><Button label="Add" disabled={!newName.trim()} onPress={addReader} style={s.compactButton} /></View></View> : <Text style={s.caption}>All eight local reader profiles are in use.</Text>}
           </View>
 
+          <View style={s.section}>
+            <ProfileCard key={reader.id} reader={reader} sessions={data.sessions} practices={readerPractices} words={data.words} stories={stories}/>
+          </View>
           <View style={s.section}>
             <CheckIn key={reader.id} apply={level=>updateReader({level})}/>
           </View>
