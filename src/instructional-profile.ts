@@ -54,11 +54,13 @@ export function instructionalProfile(reader: Reader & { languages?: { reading?: 
     .sort((a, b) => b.completedAt.localeCompare(a.completedAt));
 
   // Reading out loud: words still on the list, most often first.
-  const heard = toPractice(reader.practiceWords).map(({ word, times, why }) => ({ word, times, why }))
+  // A heard word carries no language tag yet. Every story with a recording is English, so the words are English
+  // and stay out of a profile for another reading language. They are still saved and return with English.
+  const heard = (language === 'en' ? toPractice(reader.practiceWords) : []).map(({ word, times, why }) => ({ word, times, why }))
     .sort((a, b) => b.times - a.times || a.word.localeCompare(b.word));
   const byUnit = new Map<string, { words: string[]; times: number }>();
   // The word lessons teach English spelling patterns, so a Spanish word is never sorted into one.
-  for (const { word, times } of language === 'en' ? heard : []) {
+  for (const { word, times } of heard) {
     const unit = patternOf(word);
     if (!unit) continue;
     const row = byUnit.get(unit) ?? { words: [], times: 0 };
