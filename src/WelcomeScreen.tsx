@@ -124,7 +124,7 @@ export function WelcomeScreen({ onStart, onParent, onPlan, quiet, storageWarning
             <Icon name={voice.speaking ? 'pause' : 'volume'} size={19} color={C.greenDark}/>
             <Text style={{fontFamily:F.ui, fontSize:16, fontWeight:'700', color:C.greenDark, flexShrink:1}}>{voice.speaking ? 'Stop welcome' : 'Hear welcome'}</Text>
           </Pressable>
-          {onParent && <Pressable accessibilityRole="button" accessibilityLabel="Open grown-up area" onPress={() => { voice.reset(); onParent(); }}
+          {onParent && <Pressable accessibilityRole="button" accessibilityLabel="For grown-ups. Open grown-up area" onPress={() => { voice.reset(); onParent(); }}
             style={({ pressed }) => ({ minHeight: 46, paddingHorizontal: smallButtons ? 7 : 12, borderRadius: R.pill, backgroundColor: C.forest, alignItems: 'center', justifyContent: 'center', opacity: pressed ? .65 : 1 })}>
             <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: '#FFE9B0' }}>For grown-ups</Text>
           </Pressable>}

@@ -31,7 +31,7 @@ export function WorkshopShelf({ open, history }: { open: (topic: Topic) => void;
           <Pressable
             key={id}
             accessibilityRole="button"
-            accessibilityLabel={topics[id]}
+            accessibilityLabel={`${topics[id]}. ${exerciseLine(id)}. ${detail}${id === 'blend' && seen.size > 0 ? ` ${seen.size} of 20 explored.` : ''}`}
             onPress={() => open(id)}
             style={({ pressed }) => ({
               backgroundColor: bg,
@@ -53,7 +53,7 @@ export function WorkshopShelf({ open, history }: { open: (topic: Topic) => void;
                 justifyContent: 'center',
               }}
             >
-              <Text style={{ fontFamily: F.display, fontSize: 26, color, fontWeight: '600' }}>{mark}</Text>
+              <Text aria-hidden style={{ fontFamily: F.display, fontSize: 26, color, fontWeight: '600' }}>{mark}</Text>
             </View>
             <View style={{ flex: 1, gap: 3 }}>
               <Text style={{ fontFamily: F.display, color, fontSize: 21, fontWeight: '600' }}>{topics[id]}</Text>

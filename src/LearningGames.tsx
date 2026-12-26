@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, View, Pressable, useWindowDimensions } from 'react-native';
-import { soundTip, games, lessons, nextRound, progress, gap, type Game, type Attempt } from './games';
+import { cardName, soundTip, games, lessons, nextRound, progress, gap, type Game, type Attempt } from './games';
 import { HappyBuddy } from './Garden';
 import { LetterPicture } from './LetterPicture';
 import { Icon } from './Artwork';
@@ -33,18 +33,18 @@ export function GameShelf({ history, level, open }: { history: PracticeResult[];
       {(Object.keys(games) as Game[]).map(key => {
         const g = games[key], {stars} = progress(history, key);
         return <Pressable key={key} accessibilityRole="button"
-          accessibilityLabel={g.title + '. ' + g.hint + ' ' + stars + ' stars. Play.'}
+          accessibilityLabel={cardName(g, exerciseLine(key, level), stars)}
           onPress={() => open(key)}
           style={({pressed}) => ({flexDirection:'row', alignItems:'center', gap:10, backgroundColor:g.color,
             borderRadius:R.lg, paddingVertical:12, paddingHorizontal:12, minHeight:74, opacity:pressed ? .78 : 1})}>
-          {!large && <View style={{width:48, minHeight:48, paddingVertical:6, borderRadius:16,
+          {!large && <View aria-hidden style={{width:48, minHeight:48, paddingVertical:6, borderRadius:16,
             alignItems:'center', justifyContent:'center', backgroundColor:C.white}}>
             <Text style={{fontFamily:F.display, fontSize:20, fontWeight:'600', color:g.ink}}>{g.mark}</Text>
           </View>}
           <View style={{flex:1, gap:2}}>
             <View style={{flexDirection:'row', alignItems:'center', flexWrap:'wrap', gap:6}}>
               <Text style={{fontFamily:F.display, fontWeight:'600', fontSize:19, lineHeight:24, color:g.ink}}>{g.title}</Text>
-              {stars > 0 && <View style={[styles.row, {gap:3}]}>
+              {stars > 0 && <View aria-hidden style={[styles.row, {gap:3}]}>
                 <Icon name="star" size={14} color={g.ink} fill={g.ink}/>
                 <Text style={{fontSize:14, fontWeight:'800', color:g.ink}}>{stars}</Text>
               </View>}
@@ -68,7 +68,7 @@ export function GameShelf({ history, level, open }: { history: PracticeResult[];
           <Pressable
             key={key}
             accessibilityRole="button"
-            accessibilityLabel={g.title + '. ' + g.hint + ' ' + stars + ' stars. Play.'}
+            accessibilityLabel={cardName(g, exerciseLine(key, level), stars)}
             onPress={() => open(key)}
             style={({ pressed }) => ({
               flexBasis: width >= 1000 ? '22%' : '46%',
@@ -83,10 +83,10 @@ export function GameShelf({ history, level, open }: { history: PracticeResult[];
             })}
           >
             <View style={[styles.between, { marginBottom: 4 }]}>
-              <View style={{ minWidth: 58, height: 52, paddingHorizontal: 10, borderRadius: R.md, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' }}>
+              <View aria-hidden style={{ minWidth: 58, height: 52, paddingHorizontal: 10, borderRadius: R.md, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 25, lineHeight: 31, color: g.ink }}>{g.mark}</Text>
               </View>
-              <View style={[styles.row, { gap: 4, paddingHorizontal: 9, height: 28, borderRadius: 14, backgroundColor: '#FFFFFFB3' }]}>
+              <View aria-hidden style={[styles.row, { gap: 4, paddingHorizontal: 9, height: 28, borderRadius: 14, backgroundColor: '#FFFFFFB3' }]}>
                 <Icon name="star" size={14} color={g.ink} fill={stars > 0 ? g.ink : 'none'} weight={2.4} />
                 <Text style={{ fontSize: 14, lineHeight: 19, fontWeight: '800', color: g.ink }}>{stars}</Text>
               </View>
