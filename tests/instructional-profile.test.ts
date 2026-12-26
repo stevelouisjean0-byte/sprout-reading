@@ -148,3 +148,25 @@ test('in English and in Spanish, words the device was unsure of change no score,
     assert.deepEqual([kept.sessions, kept.practices, kept.words, kept.readers[0].carry], [after.sessions, after.practices, after.words, after.readers[0].carry], label);
   }
 });
+
+test('one child has separate English and Spanish evidence, including legacy English work', () => {
+  const word = (text: string) => ({ readerId: 'r1', storyId: 'pond', word: text, definition: 'Example', hint: 'Look', mastered: false });
+  const sessions = [read(1, [0,0,0]), { ...read(2, [1,1,1]), language: 'es' as const }];
+  const words = [word('pond'), { ...word('lago'), language: 'es' as const }];
+  const practices = [{ ...round(1, 0), language: 'es' as const }];
+  const profile = (lang: string) => instructionalProfile(reader, sessions, practices, words, [story], now, lang);
+  const en = profile('en'), es = profile('es');
+  const bilingual = { ...reader, languages: { reading: 'es', screen: 'en', report: 'en' } as const };
+  const directionsOnly = { ...reader, spanish: true, languages: { screen: 'es', report: 'es' } as const };
+  assert.deepEqual(instructionalProfile(bilingual, sessions, practices, words, [story]), es);
+  assert.deepEqual(instructionalProfile(directionsOnly, sessions, practices, words, [story]), en);
+  assert.deepEqual(en.vocabulary.practicing, ['pond']);
+  assert.deepEqual(es.vocabulary.practicing, ['lago']);
+  assert.equal(en.questions.stories, 1);
+  assert.equal(es.questions.stories, 1);
+  assert.equal(en.questions.correct, 3);
+  assert.equal(es.questions.correct, 0);
+  assert.deepEqual(en.skills, []);
+  assert.ok(es.skills.length > 0);
+  assert.equal(instructionalProfile(reader, sessions.slice(0,1), [], [], [story], now, 'es').next.from, 'start');
+});
