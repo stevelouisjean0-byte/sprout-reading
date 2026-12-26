@@ -18,6 +18,7 @@ import { listeningAllowed } from './listening-state';
 import { OfflineManager } from './OfflineBooks';
 import type { OfflineBooks } from './useOfflineBooks';
 import { PracticeWordsReport, ReadWithMeSetting } from './PracticeWords';
+import { ActivityGuide } from './LearningGoal';
 import { removeWord } from './practice-words';
 import { readsAloud } from './reading-aloud';
 import { FAMILY_PLAN } from './family-plan';
@@ -183,6 +184,9 @@ export function ParentPanel({ askPin, toReader, edge, offline, data, setData, cl
           </View>
           <View style={s.section}>
             <ReadingDashboard reader={reader} sessions={data.sessions} practices={data.practices ?? []} stories={stories} range={range} setRange={setRange} openReport={() => setReport('open')} returning={report === 'returned'}/>
+          </View>
+          <View style={s.section}>
+            <ActivityGuide/>
           </View>
           <View style={s.section}>
             <SkillReport history={readerPractices.filter(p=>p.activity!=='path')} stories={stories}/>
