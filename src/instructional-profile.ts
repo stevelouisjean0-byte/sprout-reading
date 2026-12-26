@@ -43,8 +43,8 @@ export type Profile = {
 
 const share = ({ correct, total }: Tally) => total ? correct / total : 1;
 
-export function instructionalProfile(reader: Reader, sessions: readonly Session[], practices: readonly PracticeResult[],
-  words: readonly SavedWord[], stories: readonly Story[], now = new Date(), language = 'en'): Profile {
+export function instructionalProfile(reader: Reader & { languages?: { reading?: string; screen?: string; report?: string; home?: string } }, sessions: readonly Session[], practices: readonly PracticeResult[],
+  words: readonly SavedWord[], stories: readonly Story[], now = new Date(), language: string = reader.languages?.reading ?? 'en'): Profile {
   // Before language tags, all scored reading work was in English, even with Spanish directions.
   const mine = <T extends { readerId: string; language?: string }>(rows: readonly T[]) =>
     rows.filter(row => row.readerId === reader.id && (row.language ?? 'en') === language);
