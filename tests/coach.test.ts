@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import test from 'node:test';
-import { clueLine, coachFor, gameLine, roundLines, coachLines, praise, right, tryAgain } from '../src/coach.ts';
+import { clueLine, coachFor, gameLine, roundLines, coachLines, praise, right, tryAgain, why, guide, steps } from '../src/coach.ts';
 import { soundKey } from '../src/letter-sounds.ts';
 import { againLines } from '../src/tries.ts';
 import { buildLines, lessons as path, trayFor } from '../src/word-path.ts';
@@ -88,7 +88,7 @@ test('a miss always says Try again, and a right answer always says Great job', (
     assert.match(clue.text, /^Try again\. /); assert.equal([clue.spoken].flat()[0], tryAgain);
   }
   // Both are spoken, not only shown, in every place that asks a question.
-  assert.match(read('src/ReaderScreen.tsx'), /say\(againLines\[helpFor\(next\) === 'show' \? 'show' : 'clue'\], clue\(\)\)/);
+  assert.match(read('src/ReaderScreen.tsx'), /say\(helpFor\(next\) === 'show' \? againLines\.show : \[againLine, whyNot\.story\], clue\(\)\)/);
   assert.match(read('src/ReaderScreen.tsx'), /say\(againLines\.found, clue\(\)\)/);
   assert.match(read('src/LearningGames.tsx'), /answered \? \[againLines\.found,/);
   assert.match(read('src/PracticeScreen.tsx'), /\[againLines\.found, `/);
@@ -116,4 +116,14 @@ test('the plant stays in the garden and never coaches', () => {
     assert.doesNotMatch(read('src/' + file), /<HappyBuddy[^>]*\/>/, file);
     if (file !== 'ui.tsx') assert.doesNotMatch(read('src/' + file), /<BuddyBadge/, file);
   }
+});
+
+test('a child working alone hears what to do and why a choice does not fit', () => {
+  for (const line of [...Object.values(why), ...Object.values(guide), ...Object.values(steps).flatMap(step => Object.values(step))]) assert.ok(recorded(line), line);
+  for (const line of Object.values(why)) assert.doesNotMatch(line, /\b(wrong|incorrect|mistake|fail)/i);
+  for (const game of Object.keys(games) as Game[]) assert.ok(steps[game], game);
+  for (const topic of Object.keys(topics) as Topic[]) assert.ok(why[topic], topic);
+  // Every answer in the vocabulary game can be heard, for a child who cannot read it yet.
+  for (const level of ['Starting', 'Growing', 'Stretching'] as const) for (let i = 0; i < 40; i++)
+    for (const card of nextRound(lessons('builder', catalog, level), [], 'builder', Math.random)) for (const option of card.choices) assert.ok(recorded(option), option);
 });

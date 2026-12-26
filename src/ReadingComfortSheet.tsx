@@ -6,9 +6,9 @@ import { Icon } from './Artwork';
 import { Button, C, F, R, IconButton, Text } from './ui';
 
 export function readerPalette(theme: ReadingComfort['theme'] = 'paper') {
-  if (theme === 'night') return { canvas: '#10221B', surface: '#19302A', ink: '#F2F3EA', muted: '#B4C6BB', line: '#2F4A3E', soft: '#234035', accent: '#9EDDB5', lip: '#6FB58B', matched: '#2F5A45', matchText: '#EAF7EE', spoken: '#FFD566', spokenInk: '#1D2924', notice: '#4C372A', noticeInk: '#F3D7BC', dim: '#85998D', practice: '#2B4257', practiceInk: '#E3EEF8' };
-  if (theme === 'cream') return { canvas: '#F6EDD8', surface: '#FFF9EA', ink: '#3A3426', muted: '#62583F', line: '#E4D8BD', soft: '#EDE3C8', accent: '#3F6B3A', lip: '#2C4F29', matched: '#DCE7C6', matchText: '#2C4F29', spoken: '#F6D77E', spokenInk: '#3D3213', notice: '#F5DEC8', noticeInk: '#74452B', dim: '#706951', practice: '#D9E3EA', practiceInk: '#2A4559' };
-  return { canvas: '#FBF8F1', surface: '#FFFFFF', ink: '#1C2B24', muted: '#55645B', line: '#E9E0CE', soft: '#DDF3E5', accent: '#1B7850', lip: '#145A3D', matched: '#CFEBD9', matchText: '#145A3D', spoken: '#FFE08A', spokenInk: '#3D2C00', notice: '#FDE4DA', noticeInk: '#96391B', dim: '#69746D', practice: '#DCE9F8', practiceInk: '#1F4468' };
+  if (theme === 'night') return { canvas: '#10221B', surface: '#19302A', ink: '#F2F3EA', muted: '#B4C6BB', line: '#2F4A3E', soft: '#234035', accent: '#9EDDB5', lip: '#6FB58B', matched: '#2F5A45', matchText: '#EAF7EE', spoken: '#FFD566', spokenInk: '#1D2924', notice: '#4C372A', noticeInk: '#F3D7BC', dim: '#85998D', miss: '#6B2320', missInk: '#FFE1DC' };
+  if (theme === 'cream') return { canvas: '#F6EDD8', surface: '#FFF9EA', ink: '#3A3426', muted: '#62583F', line: '#E4D8BD', soft: '#EDE3C8', accent: '#3F6B3A', lip: '#2C4F29', matched: '#DCE7C6', matchText: '#2C4F29', spoken: '#F6D77E', spokenInk: '#3D3213', notice: '#F5DEC8', noticeInk: '#74452B', dim: '#706951', miss: '#F6C9BF', missInk: '#8A1A14' };
+  return { canvas: '#FBF8F1', surface: '#FFFFFF', ink: '#1C2B24', muted: '#55645B', line: '#E9E0CE', soft: '#DDF3E5', accent: '#1B7850', lip: '#145A3D', matched: '#CFEBD9', matchText: '#145A3D', spoken: '#FFE08A', spokenInk: '#3D2C00', notice: '#FDE4DA', noticeInk: '#96391B', dim: '#69746D', miss: '#FBCBC6', missInk: '#94130F' };
 }
 
 export function readerFontFamily(font: ReadingComfort['font'] = 'book') {

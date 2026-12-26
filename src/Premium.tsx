@@ -1,4 +1,5 @@
 import React,{useState} from 'react';
+import { benchmarksOf, gradeOf, shortGrade } from './book-labels';
 import {Pressable,View,StyleSheet} from 'react-native';
 import Svg,{Circle,Defs,LinearGradient,Rect,Stop} from 'react-native-svg';
 import {Icon,StoryArt,TrioHomeBanner} from './Artwork';
@@ -24,7 +25,16 @@ export function SectionHeading({title,detail,action,onAction}:{title:string;deta
 export function LevelMeta({story,light=false}:{story:Story;light?:boolean}) {
   return <View style={[styles.row,{gap:7}]}>
     <View style={{width:9,height:9,borderRadius:5,backgroundColor:LEVEL[story.level].dot,borderWidth:light?1:0,borderColor:'#FFFFFFAA'}}/>
-    <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:19,color:light?'#EEF3EE':C.muted,flexShrink:1}}>{story.level} · {story.wordCount} words{story.gradeLevel ? ` · ${story.gradeLevel}` : ''}</Text>
+    <Text style={{fontFamily:F.ui,fontSize:13,lineHeight:19,color:light?'#EEF3EE':C.muted,flexShrink:1}}>{story.level} · {story.wordCount} words</Text>
+  </View>;
+}
+/** For grown-ups: the grade a book reads at and the Florida standards it connects to. */
+export function BookLabels({story,codes=true,light=false}:{story:Story;codes?:boolean;light?:boolean}) {
+  const grade=gradeOf(story),standards=benchmarksOf(story);
+  if(!grade)return null;
+  return <View style={{gap:3}}>
+    <View style={{alignSelf:'flex-start',paddingHorizontal:9,paddingVertical:3,borderRadius:R.pill,backgroundColor:light?C.white:C.mint}}><Text style={{fontFamily:F.ui,fontSize:14,lineHeight:19,fontWeight:'800',color:C.greenDark}}>{shortGrade(grade)}</Text></View>
+    {codes&&<Text accessibilityLabel={'Florida standards '+standards.join(', ')} style={{fontFamily:F.ui,fontSize:12,lineHeight:17,color:light?'#EEF3EE':C.muted}}>{standards.join(' · ')}</Text>}
   </View>;
 }
 
@@ -35,7 +45,7 @@ export function BookCard({story,width,onPress,completed,favorite,onFavorite,badg
   const small=width<190;
   return <View style={{width,gap:10}}>
     <View style={{height,borderRadius:R.lg,backgroundColor:story.themeColor,boxShadow:shadow.card}}>
-      <Pressable accessibilityRole="button" accessibilityLabel={'Read '+story.title+', '+story.level+', '+story.wordCount+' words'+(completed?', completed before':'')+(waits?', a grown-up can open this one':'')} onPress={onPress}
+      <Pressable accessibilityRole="button" accessibilityLabel={'Read '+story.title+', '+(gradeOf(story)?shortGrade(gradeOf(story)!)+', ':'')+story.level+', '+story.wordCount+' words'+(completed?', completed before':'')+(waits?', a grown-up can open this one':'')} onPress={onPress}
         style={({pressed})=>({height,borderRadius:R.lg,overflow:'hidden',opacity:pressed?.86:1,transform:[{scale:pressed?.98:1}]})}>
         <StoryArt id={story.id} width={width} height={height}/>
       </Pressable>
@@ -53,6 +63,7 @@ export function BookCard({story,width,onPress,completed,favorite,onFavorite,badg
     <Pressable accessibilityRole="button" accessibilityLabel={'Read '+story.title} onPress={onPress} style={({pressed})=>({gap:5,paddingHorizontal:2,opacity:pressed?.65:1})}>
       <Text maxFontSizeMultiplier={wholeWords(story.title,width-4,small?17:19)} style={{fontFamily:F.display,fontSize:small?17:19,lineHeight:small?22:25,color:C.ink,minHeight:small?44:50}}>{story.title}</Text>
       <LevelMeta story={story}/>
+      <BookLabels story={story}/>
     </Pressable>
   </View>;
 }

@@ -5,7 +5,9 @@ import { HappyBuddy } from './Garden';
 import { LetterPicture } from './LetterPicture';
 import { Icon } from './Artwork';
 import { C, F, R, Heading, Body, Button, IconButton, Label, styles, Text, wholeWords } from './ui';
-import { clueLine, coachFor, gameLine, praise } from './coach';
+import { clueLine, coachFor, gameLine, praise, steps } from './coach';
+import { exerciseLine } from './book-labels';
+import { recordedPrompt } from './spoken-library';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { storyCatalog } from './catalog';
@@ -22,7 +24,7 @@ type Props = {
   onComplete: (result: Omit<PracticeResult, 'id' | 'readerId'>) => void;
 };
 
-export function GameShelf({ history, open }: { history: PracticeResult[]; open: (game: Game) => void }) {
+export function GameShelf({ history, level, open }: { history: PracticeResult[]; level: Level; open: (game: Game) => void }) {
   const { width, fontScale } = useWindowDimensions();
   // Compact rows keep the four games together, ahead of the learning path.
   if (width < 600 || width / fontScale < 440) {
@@ -48,6 +50,7 @@ export function GameShelf({ history, open }: { history: PracticeResult[]; open: 
               </View>}
             </View>
             <Text style={{fontSize:15, lineHeight:20, color:g.ink}}>{g.hint}</Text>
+            <Text style={{fontSize:12, lineHeight:17, color:g.ink}}>{exerciseLine(key, level)}</Text>
           </View>
           <View style={{width:34, height:34, borderRadius:17, backgroundColor:g.ink, alignItems:'center', justifyContent:'center'}}>
             <Icon name="play" size={15} color={C.white} fill={C.white}/>
@@ -90,6 +93,7 @@ export function GameShelf({ history, open }: { history: PracticeResult[]; open: 
             </View>
             <Text style={{ fontFamily: F.display, fontSize: 20, lineHeight: 26, fontWeight: '600', color: g.ink }}>{g.title}</Text>
             <Body style={{ fontSize: 15, lineHeight: 21, color: g.ink, flexGrow: 1 }}>{g.hint}</Body>
+            <Text style={{ fontSize: 13, lineHeight: 18, color: g.ink }}>{exerciseLine(key, level)}</Text>
             <View style={[styles.row, { alignSelf: 'flex-start', gap: 6, height: 36, paddingLeft: 12, paddingRight: 15, marginTop: 6, borderRadius: 18, backgroundColor: g.ink }]}>
               <Icon name="play" size={13} color={C.white} fill={C.white} />
               <Text style={{ fontFamily: F.display, color: C.white, fontWeight: '600', fontSize: 15, lineHeight: 20 }}>Play</Text>
@@ -129,9 +133,14 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
   const intro = gameLine(game, item, prompt, 'learn');
   const line = help === 'clue' ? clueLine(game, item, harder) : help === 'show' ? { text: 'Try again. ' + againLines.tap(answer), spoken: [againLines.show, intro.spoken].flat() }
     : challenge ? gameLine(game, item, prompt, 'try', harder) : intro;
+  const todo = steps[game][!challenge ? 'learn' : harder ? 'harder' : 'try'];
+  // A child who cannot read the answers yet hears each one, and can hear any of them again.
+  const says = challenge && game === 'builder' && choices.every(option => recordedPrompt(option).length > 0);
+  const opening = help === 'show' ? line.spoken
+    : [help === 'clue' ? line.spoken : says ? [todo, harder ? item.hint : item.word] : [line.spoken, todo], says ? [...choices] : []].flat(3);
   // Every card says its own line as it opens. The end of a round says its words once more.
   useOpeningLine(voice, [i, challenge, tries.missed.length, answered, done].join(), done ? [praise.round, ...round.map((x) => x.item.word)]
-    : answered ? [againLines.found, correct ? praise.star : [], intro.spoken].flat(2) : line.spoken, speechRate);
+    : answered ? [againLines.found, correct ? praise.star : [], intro.spoken].flat(2) : opening, speechRate);
   const directions=alphabet?(harder?'Busca la mayúscula.':'Busca la minúscula.'):counting?'Cuenta las estrellas.':sight?'¿Qué palabra falta?':harder?'¿Qué palabra significa esto?':'Elige el significado de la palabra.';
   const title = alphabet
     ? challenge
@@ -311,7 +320,13 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                 </View>
               ) : (
                 <>
-                  <CoachBubble coach={coach} {...line} voice={voice} rate={speechRate} />
+                  {/* One direction at a time, so every answer fits on a phone. */}
+                  {!(says && help === 'ask') && <CoachBubble coach={coach} {...line} voice={voice} rate={speechRate} />}
+                  {help === 'ask' && <Pressable accessibilityRole="button" accessibilityLabel={'Hear what to do: ' + todo} onPress={() => say(says ? [todo, ...choices] : todo)}
+                    style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, paddingHorizontal: 14, borderRadius: R.lg, backgroundColor: C.sunTint, borderWidth: 1.5, borderColor: C.sun, opacity: pressed ? .75 : 1 })}>
+                    <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: C.sun, alignItems: 'center', justifyContent: 'center' }}><Icon name="volume" size={19} color={C.sunInk} weight={2.6}/></View>
+                    <View style={{ flex: 1 }}><Label style={{ color: C.sunInk }}>WHAT TO DO</Label><Text style={{ fontFamily: F.display, fontSize: 19, lineHeight: 26, color: C.sunInk }}>{todo}</Text></View>
+                  </Pressable>}
                   {spanish&&<Button secondary small icon="volume" label={directions} onPress={()=>void voice.speak(directions,speechRate,'es-US')}/>}
                   <View
                     style={{
@@ -358,7 +373,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                       {choices.map((option) => {
                         const tried = tries.missed.includes(option), off = !canTry(tries, option, answer);
                         const shown = help === 'show' && option === answer;
-                        return (
+                        const choice = (
                         <Pressable
                           accessibilityRole="button"
                           accessibilityLabel={option + (tried ? ', ' + againLines.tried.toLowerCase() : shown ? ', tap this one' : '')}
@@ -403,6 +418,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                           )}
                         </Pressable>
                         );
+                        return says ? <View key={option} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><View style={{ flex: 1 }}>{choice}</View><IconButton name="volume" label={'Hear: ' + option} onPress={() => say(option)}/></View> : choice;
                       })}
                     </View>
                   )}

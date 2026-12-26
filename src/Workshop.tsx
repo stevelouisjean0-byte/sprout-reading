@@ -2,11 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Body, Button, C, Chip, F, Heading, IconButton, Label, R, Text, styles } from './ui';
 import { HappyBuddy } from './Garden';
-import { coachFor, roundLines, coachLines, praise, tryAgain } from './coach';
+import { coachFor, roundLines, coachLines, praise, tryAgain, why } from './coach';
 import { CoachBubble, CoachFace } from './CoachBubble';
 import { activities, littleBooks, selectRound, topics, type Topic, type Challenge, firstClue } from './growth';
 import type { PracticeResult, SavedWord } from './types';
 import { useOpeningLine, useReadingVoice } from './useReadingVoice';
+import { exerciseLine } from './book-labels';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import { Icon } from './Artwork';
 import { recordedPrompt, wordClips } from './spoken-library';
@@ -56,6 +57,7 @@ export function WorkshopShelf({ open, history }: { open: (topic: Topic) => void;
             </View>
             <View style={{ flex: 1, gap: 3 }}>
               <Text style={{ fontFamily: F.display, color, fontSize: 21, fontWeight: '600' }}>{topics[id]}</Text>
+              <Text style={{ fontSize: 13, lineHeight: 18, color }}>{exerciseLine(id)}</Text>
               <Body style={{ fontSize: 16, color, lineHeight: 22 }}>{detail}</Body>
               {id === 'blend' && seen.size > 0 && (
                 <Text style={{ color, fontSize: 15 }}>{seen.size} of 20 explored</Text>
@@ -211,14 +213,14 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
     : q.prompt + ' ' + q.display.replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/   /g, ', ');
   const title = topics[topic], coach = coachFor[topic];
   const again = !q || (help !== 'clue' && help !== 'show') ? undefined
-    : help === 'clue' ? (es ? 'Inténtalo otra vez. Aquí tienes una pista.' : 'Try again. ' + firstClue(q))
+    : help === 'clue' ? (es ? 'Inténtalo otra vez. Aquí tienes una pista.' : 'Try again. ' + why[topic] + ' ' + firstClue(q))
       : es ? 'Inténtalo otra vez. La respuesta es ' + q.answer + '. Tócala para seguir.' : 'Try again. ' + againLines.tap(q.answer);
   // The coach says the direction as the start page opens.
   const startLine = topic === 'blend' ? coachLines.blendStart : roundLines[topic];
   useOpeningLine(voice, 'start', startLine, rate, !q && eligible && !showList && !es);
   // A little book is heard as its word and its story, so the sound is there to find.
   const card = book ? [coachLines.blend, book.word + '. ' + book.text] : [question].flat();
-  const opening = help === 'clue' ? [tryAgain, ...card] : help === 'show' ? [againLines.show, ...card] : card;
+  const opening = help === 'clue' ? [tryAgain, why[topic], ...card] : help === 'show' ? [againLines.show, ...card] : card;
   useOpeningLine(voice, [index, tries.missed.length, done, !!q].join(), opening, rate, !!q && !done && !found && !es);
   // The word, then its sentence from the story's own narration.
   const ownClips = q?.own ? wordClips(q.answer, q.own.storyId, q.own.sentence) : [];

@@ -17,7 +17,9 @@ export type Follow = {
   /** Notices time passing. Returns when to look again, or 0 after a long silence. */
   look(now: number): number;
   /** The microphone opened again. Its first moments can miss a word. */
-  resume(now: number): void;
+  resume(now: number, again?: boolean): void;
+  /** A phone may end a turn after a quiet moment. True means the microphone opens again by itself and the page stays the same. */
+  steady?: boolean;
   /** The child asked to hear this word, so it is not collected for practice. When it is just ahead, they are there now. */
   helped(index: number): void;
   view(): FollowView;
@@ -32,6 +34,8 @@ export type FollowView = {
   /** Every word before this place shows at full strength, heard or not. */
   done: number;
   marked: number[];
+  /** Words shown in red: heard as something else, left out, or not recognized. Reading the word again clears it. Nothing here is saved. */
+  missed: number[];
   /** True after a long quiet moment in the middle of a sentence. */
   waiting: boolean;
   started: boolean;
@@ -40,7 +44,7 @@ export type FollowView = {
 };
 
 export const PAUSE_MS = 5_000;
-export const QUIET_MS = 20_000;
+export const QUIET_MS = 40_000;
 export const SILENT_MS = 7_000;
 const SETTLE_MS = 1_200;
 /** A longer gap is a lost line or a lost signal, not a list of hard words. */
@@ -174,6 +178,10 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
   /** Words from this page heard at least once, so a word read right anywhere is not collected. */
   const known = new Set<string>();
   const gaps = new Map<number, { why: Why; since: number }>();
+  /** Names turn red too, but a device rarely knows them, so they are never collected for practice. */
+  const off = new Set<number>();
+  /** The word the reader is on, once something else was heard in its place. */
+  let stuck = -1, triedAt = 0;
   let phraseStart = 0, place = 0, finished = '';
   let opened = Infinity; // the first word heard since the microphone opened
   let lastSpeech = 0, tried = 0, waiting = false, started = false;
@@ -182,8 +190,14 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
   const mayMark = (n: number) => !small.has(page[n]) && !spared.has(n) && !heard.has(n) && !known.has(page[n]);
 
   function settle(now: number, final: boolean) {
-    for (const [n, gap] of gaps) if (mayMark(n) && (final || now - gap.since >= SETTLE_MS)) marks.set(n, marks.get(n) ?? gap.why);
+    for (const [n, gap] of gaps) if (mayMark(n) && (final || now - gap.since >= SETTLE_MS)) {
+      if (names.has(page[n])) off.add(n); else marks.set(n, marks.get(n) ?? gap.why);
+    }
     for (const n of marks.keys()) if (!mayMark(n)) marks.delete(n);
+    for (const n of off) if (!mayMark(n)) off.delete(n);
+    // A half-heard word often becomes the right one a moment later, so red waits until the device has settled.
+    if (tried && place < page.length && (final || now - triedAt >= SETTLE_MS)) stuck = place;
+    else if (stuck !== place) stuck = -1;
   }
 
   function hear(guesses: string[], final: boolean, now: number) {
@@ -199,7 +213,9 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
     waiting = false;
     const lines = phrases.map(words => lay(page, phraseStart, words, match));
     const line = lines.reduce((best, other) => other.heard.length > best.heard.length ? other : best);
+    if (!tried && line.tried) triedAt = now;
     tried = line.tried;
+    const before = place;
     place = phraseStart;
     if (line.heard.length) {
       started = true;
@@ -210,6 +226,7 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
     // Keep a word that an earlier guess had heard, even if the device now changes its mind.
     while (heard.has(place)) place++;
     for (const n of heard) if (n >= place) heard.delete(n);
+    if (place !== before) triedAt = now;
     for (const words of phrases) for (const word of words) if (page.includes(word)) known.add(word);
 
     // Short gaps, with words heard on both sides since the microphone opened.
@@ -222,12 +239,17 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
       let after = 0;
       for (let k = end; k < place; k++) after += Number(heard.has(k));
       if (after >= 2 && missed.length <= LONGEST_GAP) for (const k of missed) {
-        if (names.has(page[k])) continue;
         current.add(k);
         const why = line.changed.has(k) ? 'changed' : gaps.get(k)?.why ?? 'skipped';
         gaps.set(k, { why, since: gaps.get(k)?.since ?? now });
       }
       n = end;
+    }
+    // Another word said at the very start is not a clipped start. It shows red once the reader is two words further on.
+    for (const k of line.changed) if (k < opened && !small.has(page[k])) {
+      let after = 0;
+      for (let n = k + 1; n < place; n++) after += Number(heard.has(n));
+      if (after >= 2) off.add(k);
     }
     for (const n of gaps.keys()) if (!current.has(n) && n >= phraseStart) gaps.delete(n);
     settle(now, final || place >= page.length);
@@ -238,14 +260,14 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
     settle(now, false);
     if (now >= lastSpeech + QUIET_MS) return 0;
     if (!spoke && !started && now >= openedAt + SILENT_MS) silent = true;
-    const next = [lastSpeech + QUIET_MS, ...(spoke || started ? [] : [openedAt + SILENT_MS]), ...[...gaps].filter(([n]) => mayMark(n) && !marks.has(n)).map(([, gap]) => gap.since + SETTLE_MS)];
+    const next = [lastSpeech + QUIET_MS, ...(spoke || started ? [] : [openedAt + SILENT_MS]), ...[...gaps].filter(([n]) => mayMark(n) && !marks.has(n)).map(([, gap]) => gap.since + SETTLE_MS), ...(tried && stuck !== place ? [triedAt + SETTLE_MS] : [])];
     // The end of a sentence is a natural breath. A stop after another try is not a pause.
     // The last word on a page may have been read softly before the child looked up.
     if (started && place < page.length - 1 && !opensSentence[place] && !tried) {
       if (now >= lastSpeech + PAUSE_MS) {
         waiting = true;
         const target = small.has(page[place]) && !opensSentence[place + 1] ? place + 1 : place;
-        if (mayMark(target)) marks.set(target, 'paused');
+        if (mayMark(target) && !names.has(page[target])) marks.set(target, 'paused');
       } else next.push(lastSpeech + PAUSE_MS);
     }
     return Math.min(...next.filter(time => time > now));
@@ -254,19 +276,27 @@ export function readWithMe(passage: string, names: ReadonlySet<string> = new Set
   return {
     hear, look,
     hints: [...new Set(page)].filter(word => word.length > 2).slice(0, 100),
-    resume(now) { match.forget(); phraseStart = place; opened = Infinity; lastSpeech = openedAt = now; spoke = silent = false; finished = ''; tried = 0; waiting = false; },
+    steady: true,
+    resume(now, again = false) {
+      match.forget(); phraseStart = place; opened = Infinity; finished = ''; tried = 0;
+      if (!again) { lastSpeech = openedAt = now; spoke = silent = waiting = false; }
+    },
     helped(index) {
       const n = places.indexOf(index);
       // A child who points at each word moves the place along with their finger. A word far ahead is only a question.
       if (n > place && n - place <= LONGEST_GAP) { phraseStart = place = n; finished = ''; tried = 0; waiting = false; }
+      // Hearing the word gives a fresh try.
+      if (n === place) { stuck = -1; tried = 0; waiting = false; }
       if (n < 0 || marks.get(n) === 'paused') return;
       spared.add(n);
       marks.delete(n);
+      off.delete(n);
     },
     view: () => ({
       at: places[place] ?? -1,
       done: places[place] ?? printed.length,
       marked: [...marks.keys()].map(n => places[n]),
+      missed: [...new Set([...[...marks.keys()].filter(n => n < place), ...off, ...(place < page.length && (stuck === place || waiting) ? [place] : [])])].sort((a, b) => a - b).map(n => places[n]),
       waiting, started, silent,
     }),
     practice: () => [...marks].sort(([a], [b]) => a - b)

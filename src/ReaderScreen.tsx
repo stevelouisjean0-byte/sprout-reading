@@ -7,14 +7,15 @@ import { askForMicrophone, microphoneAccess, useOpeningLine, useReadingVoice, ty
 import { useKeepInView } from './useKeepInView';
 import { readWithMe, storyNames, type Follow } from './read-with-me';
 import { followStyle, TurnSwitch, type Turn } from './ReadWithMe';
-import { readerHint, readerMoment, REOPEN_MS } from './reader-turn';
+import { readerHint, readerMoment, REOPEN_MS, micHelp } from './reader-turn';
 import type { Why } from './practice-words';
 import { STORY_NARRATION } from './story-audio';
 import { findRange, storyRange, type Clip } from './audio-plan';
+import { benchmarksOf, gradeOf, shortGrade } from './book-labels';
 import { recordedPrompt, recordedWord } from './spoken-library';
 import { spokenQuestion } from './story-questions';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
-import { praise } from './coach';
+import { praise, guide, tryAgain as againLine, why as whyNot } from './coach';
 import { HappyBuddy } from './Garden';
 import { holdStyle, KeptWord, useHold, type Kept } from './WordBank';
 import { Icon, StoryArt } from './Artwork';
@@ -61,6 +62,8 @@ function ReaderControl({ label, accessibilityLabel, icon, trailingIcon, onPress,
 
 /** Readers who chose "I read" start every page themselves, until the app closes. For everyone else Sprout reads first. */
 const readingAlone = new Set<string>();
+/** Readers who have heard how a page works since the app opened. */
+const shown = new Set<string>();
 
 export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onKeep, onUnkeep, onParent, onAskToListen, onComfortChange, withMe = false, online = false, onPracticeWords, star }: Props) {
   const { width, height, fontScale } = useWindowDimensions();
@@ -72,6 +75,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [tries, setTries] = useState(noTries<number>);
+  const [lastTry, setLastTry] = useState(-1);
   const [seconds, setSeconds] = useState(Math.max(0, Math.min(86400, initialSeconds)));
   const [active, setActive] = useState(() => Platform.OS === 'web' && typeof document !== 'undefined' ? !document.hidden : AppState.currentState !== 'background' && AppState.currentState !== 'inactive');
   const windowFocused = useRef(true);
@@ -168,7 +172,8 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const cue = !anySpeaking && following ? finger : -1;
   const matched = new Set(voice.highlights);
   const feedback = readerTurn ? 'following' : canListen ? voice.feedback : 'off';
-  const hint = chosenTurn === 'reader' && !hears && !canListen && !anySpeaking ? 'Your turn. Tap a word for help.' : readerTurn ? (unrecorded ? 'That word has no recording yet. Try it together.' : readerHint(moment, place)) : listeningMessage[feedback] || (voice.status === 'listening' ? 'Read at your own pace.' : readingAloud ? 'Tap a word to hear it from there.'
+  const cannotHear = together && chosenTurn === 'reader' && !anySpeaking ? (mic === 'blocked' || mic === 'ask' ? 'access' as const : moment === 'stopped' ? voice.trouble : undefined) : undefined;
+  const hint = cannotHear ? micHelp[cannotHear] : chosenTurn === 'reader' && !hears && !canListen && !anySpeaking ? 'Your turn. Tap a word for help.' : readerTurn ? (unrecorded ? 'That word has no recording yet. Try it together.' : readerHint(moment, place)) : listeningMessage[feedback] || (voice.status === 'listening' ? 'Read at your own pace.' : readingAloud ? 'Tap a word to hear it from there.'
     : voice.speaking ? 'Listen, then give it a try.' : 'Tap a word for help. Hold it to save it.');
   const narratedWord = currentWordIndex(words, anySpeaking ? voice.spokenCharIndex : null);
   const correct = storyScore(story.questions, answers);
@@ -308,12 +313,12 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const clue = () => recording && findRange(recording, question.evidence, cluePage);
   const hearClue = () => play(clue());
   /** One spoken line for the moment, then the sentence from the story that shows it. */
-  const say = (line: string, after?: Clip) => void voice.playRecording([...recordedPrompt(line), ...(after ? [after] : [])], settings.speechRate, { auto: true });
+  const say = (line: string | string[], after?: Clip) => void voice.playRecording([...recordedPrompt(line), ...(after ? [after] : [])], settings.speechRate, { auto: true });
   const chooseAnswer = (choice: number) => {
     const next = tryAnswer(tries, choice, question.correctIndex);
     if (busy || next === tries) return;
     setTries(next);
-    if (!next.found) { say(againLines[helpFor(next) === 'show' ? 'show' : 'clue'], clue()); return; }
+    if (!next.found) { setLastTry(choice); say(helpFor(next) === 'show' ? againLines.show : [againLine, whyNot.story], clue()); return; }
     say(againLines.found, clue());
     setLookBack(false);
     const firstTries = [...answers, next.first ?? choice];
@@ -334,7 +339,15 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const readFrom = (char = 0, auto = false) => {
     setFinger(null);
     const first = focus ? sentences.slice(0, focusedIndex).reduce((n, line) => n + line.split(/\s+/u).length, 0) : 0;
-    play(recording && storyRange(recording, page, readingText, first, char), { auto, ended: () => setHeard(count => count + 1) });
+    const clip = recording && storyRange(recording, page, readingText, first, char);
+    const ended = () => setHeard(count => count + 1);
+    // The first page says how it works: listen, then it is your turn, and what a red word means.
+    if (clip && auto && hears && !shown.has(readerId)) {
+      if (suspended || busy) return;
+      shown.add(readerId);
+      return void voice.playRecording([...recordedPrompt(guide.page), clip, ...recordedPrompt(guide.turn)], settings.speechRate, { auto, ended });
+    }
+    play(clip, { auto, ended });
   };
   const hearText = () => {
     if (voice.speaking) void voice.stop();
@@ -433,11 +446,10 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             <Text style={{ fontFamily: F.ui, fontSize: 18, lineHeight: 28, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>Take a breath, stretch, or come back when you’re ready.</Text>
             <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>The practice timer is paused.{showListening && ' Listening stays off until you choose it.'}</Text>
           </View> : <>
-            {opening && (story.narrator || story.gradeLevel || story.benchmarks?.length) ? (
+            {opening && (story.narrator || gradeOf(story)) ? (
               <View style={{ width: '100%', maxWidth: showSpread ? 1040 : 680, alignSelf: 'center', marginBottom: 12, gap: 3 }}>
                 {story.narrator && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: palette.accent }}>Narrated by {story.narrator}</Text>}
-                {story.gradeLevel && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, color: palette.muted }}>{story.level} · {story.gradeLevel}</Text>}
-                {!!story.benchmarks?.length && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, color: palette.muted }}>Practices {story.benchmarks.join(' · ')}</Text>}
+                {gradeOf(story) && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, color: palette.muted }}>{shortGrade(gradeOf(story)!)} · {story.level} · {benchmarksOf(story).join(' · ')}</Text>}
               </View>
             ) : null}
             <View style={{ flexDirection: showSpread ? 'row' : 'column', gap: showSpread ? 48 : compact ? 12 : 18, width: '100%', maxWidth: showSpread ? 1040 : 680, alignSelf: 'center' }}>
@@ -492,6 +504,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             onLayout={event => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 12), animated: false })}
             style={{ marginBottom: 15, gap: 10, padding: 16, borderRadius: R.lg, backgroundColor: palette.soft }}>
             <Text style={{ fontFamily: F.display, fontSize: 23, lineHeight: 30, color: palette.ink }}>{againLines[help]}</Text>
+            {help === 'clue' && <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{(question.options[lastTry] ?? '').replace(/[.!?]+$/u, '')}” doesn’t fit this part of the story:</Text>}
             {help === 'show' && <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{againLines.tap(question.options[question.correctIndex])}</Text>}
             <View style={{ borderLeftWidth: 4, borderColor: palette.accent, borderRadius: 2, paddingLeft: 16, gap: 4 }}>
               <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{question.evidence}”</Text>

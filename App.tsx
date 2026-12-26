@@ -11,13 +11,13 @@ import {StatusBar} from 'expo-status-bar';
 import {useFonts} from 'expo-font';
 import {formatMinutes as minutesLabel,readingTime} from './src/reading-flow';
 import {storyCatalog} from './src/catalog';
-import {AppData,Level,Reader,Session,Story,Vocabulary,ReadingComfort} from './src/types';
+import {AppData,Grade,Level,Reader,Session,Story,Vocabulary,ReadingComfort} from './src/types';
 import {useAppData} from './src/useAppData';
 import {BROWSER_WARNING} from './src/progress-storage';
 import {addStory,computeStreak,localDateKey,normalize,storyMatches} from './src/reading-engine';
 import {Icon,SproutLogo,StoryArt} from './src/Artwork';
 import {Body,BuddyBadge,Button,C,F,R,LEVEL,Chip,Empty,Heading,IconButton,Label,Stat,Text,TrioBadge,fontFiles,fontState,shadow,styles} from './src/ui';
-import {BookCard,FeaturedStory,RecommendedBook,LevelLandCard,LevelMeta,ProgressRing,ReadingWeek,SectionHeading,ShelfTabs,TextLink} from './src/Premium';
+import {BookCard,BookLabels,FeaturedStory,RecommendedBook,LevelLandCard,LevelMeta,ProgressRing,ReadingWeek,SectionHeading,ShelfTabs,TextLink} from './src/Premium';
 import {WelcomeScreen} from './src/WelcomeScreen';
 import {ReaderScreen} from './src/ReaderScreen';
 import {ParentPanel} from './src/ParentPanel';
@@ -44,6 +44,7 @@ import {isLocked} from './src/family-plan';
 import {PlanBadge,PlanCard,PlanDoor} from './src/FamilyPlanPage';
 import {useFamilyPlan} from './src/useFamilyPlan';
 import {askForMicrophone,listensOnDevice} from './src/useReadingVoice';
+import {allGrades,gradeOf,shortGrade,topicOf,topicOrder,type BookTopic} from './src/book-labels';
 import {emptyShelf,shelfStories,shelves,type Shelf} from './src/shelves';
 import {buildLearningPlan,getWeeklySummary} from './src/learning-plan';
 import {practiceActivities,type PracticeActivity,type PracticeResult as ActivityResult} from './src/phonics-content';
@@ -87,6 +88,8 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const [workshop,setWorkshop]=useState<Topic|undefined>();
   const [practiceActive,setPracticeActive]=useState(false);
   const [shelf,setShelf]=useState<Shelf>('All');
+  const [bookGrade,setBookGrade]=useState<Grade|'All'>('All');
+  const [topic,setTopic]=useState<BookTopic|'All'>('All');
   const [genre,setGenre]=useState<'All'|'Fiction'|'Nonfiction'>('All');
   const [region,setRegion]=useState('Everywhere');
   const [shortOnly,setShortOnly]=useState(false);
@@ -180,14 +183,17 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   };
   const updateReader=(id:string,change:(r:Reader)=>Partial<Reader>)=>setData(d=>({...d,readers:d.readers.map(r=>r.id===id?{...r,...change(r)}:r)}));
   const saveBookmark=(page:number,seconds:number,sentence:number)=>setData(d=>({...d,bookmarks:[...d.bookmarks.filter(b=>b.readerId!==reader.id),{readerId:reader.id,storyId:story!.id,page,seconds,sentence}]}));
-  const visibleStories=shelfStories(stories,shelf,sessions,favorites).filter(s=>(!shortOnly||s.wordCount<=100)&&(filter==='All'||s.level===filter)&&(genre==='All'||s.genre===genre)&&(region==='Everywhere'||s.region===region)&&storyMatches(s,search));
-  // Stories that can be opened now come first. Finished stories keep their own order, the newest first.
-  if(shelf!=='Read')visibleStories.sort((a,b)=>Number(waits(a))-Number(waits(b)));
-  const filtering=shortOnly||!!search.trim()||filter!=='All'||region!=='Everywhere'||genre!=='All';
+  const visibleStories=shelfStories(stories,shelf,sessions,favorites).filter(s=>(!shortOnly||s.wordCount<=100)&&(filter==='All'||s.level===filter)&&(bookGrade==='All'||gradeOf(s)===bookGrade)&&(topic==='All'||topicOf(s)===topic)&&(genre==='All'||s.genre===genre)&&(region==='Everywhere'||s.region===region)&&storyMatches(s,search));
+  // The library is kept by topic, with the easier grades first. While some stories wait for the family plan, the open ones have the first shelf. Finished stories keep their own order, the newest first.
+  const byTopic=shelf!=='Read';
+  if(byTopic)visibleStories.sort((a,b)=>Number(waits(a))-Number(waits(b))||topicOrder.indexOf(topicOf(a))-topicOrder.indexOf(topicOf(b))||allGrades.indexOf(gradeOf(a)??'5')-allGrades.indexOf(gradeOf(b)??'5'));
+  const filtering=shortOnly||!!search.trim()||filter!=='All'||region!=='Everywhere'||genre!=='All'||bookGrade!=='All'||topic!=='All';
   const pageCount=Math.max(1,Math.ceil(visibleStories.length/12));
   const safePage=Math.min(libraryPage,pageCount-1);
   const pageStories=visibleStories.slice(safePage*12,safePage*12+12);
-  useEffect(()=>setLibraryPage(0),[filter,search,genre,region,shelf,shortOnly,reader.id]);
+  const someWait=visibleStories.some(waits),shelfOf=(s:Story)=>someWait&&!waits(s)?'Ready to read':topicOf(s);
+  const pageTopics=byTopic?['Ready to read',...topicOrder].map(name=>({name,books:pageStories.filter(s=>shelfOf(s)===name)})).filter(group=>group.books.length):[{name:'',books:pageStories}];
+  useEffect(()=>setLibraryPage(0),[bookGrade,topic,filter,search,genre,region,shelf,shortOnly,reader.id]);
   const navigate=(id:Tab)=>{if(id==='library'&&tab!=='library'&&reader.groupShelf)setFilter(reader.level);setWorkshop(undefined);setInitialActivity(undefined);setPracticeActive(false);setTab(id);};
   const aloud=readsAloud(reader);
   /** Only for a device that recognizes speech online. Everywhere else the microphone is already on. */
@@ -208,7 +214,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
   const openPlan=()=>{setWanted(null);setPlanDoor(true);};
   const planCard=family.selling&&(family.active===false||family.timer)&&<PlanCard total={storyCatalog.length} timer={family.timer} open={openPlan}/>;
   const renderBook=(s:Story,w:number)=><BookCard key={s.id} story={s} width={w} completed={completed.has(s.id)} favorite={favorites.has(s.id)} onFavorite={()=>toggleFavorite(s.id)} onPress={()=>startStory(s.id)} waits={waits(s)} badge={waits(s)?<PlanBadge/>:<OfflineBadge story={s} offline={offline}/>}/>;
-  const resetLibrary=(all=false)=>{setShortOnly(false);setSearch('');setFilter(all||!reader.groupShelf?'All':reader.level);setShelf('All');setGenre('All');setRegion('Everywhere');setLibraryPage(0);};
+  const resetLibrary=(all=false)=>{setShortOnly(false);setSearch('');setFilter(all||!reader.groupShelf?'All':reader.level);setShelf('All');setGenre('All');setRegion('Everywhere');setBookGrade('All');setTopic('All');setLibraryPage(0);};
   const openCollection=(value:string)=>{resetLibrary();setRegion(value);setFiltersOpen(false);navigate('library');};
   const filteredWords=savedWords.filter(w=>wordFilter==='All'||(wordFilter==='Known'?w.mastered:!w.mastered));
 
@@ -265,6 +271,11 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
     <View style={[styles.row,{gap:5}]}><Text style={{fontFamily:F.display,fontSize:16,lineHeight:22,fontWeight:'600',color:C.sunInk}}>Start a practice</Text><Icon name="chevron-right" size={16} color={C.sunInk} weight={2.8}/></View>
   </Pressable>;
 
+  const levelChips=<View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
+                  {(['All','Starting','Growing','Stretching'] as const).map(l=><Chip key={l} tight={compact} label={l==='All'?'All levels':l} dot={l==='All'?undefined:LEVEL[l].dot} selected={filter===l} onPress={()=>setFilter(l)}/>)}
+                  <Chip tight={compact} label="100 words or fewer" selected={shortOnly} onPress={()=>setShortOnly(v=>!v)}/>
+                  {!compact&&surpriseMe}
+  </View>;
   if(!ready||!fontsSettled)return <View style={{flex:1,alignItems:'center',justifyContent:'center',gap:18,backgroundColor:C.paper}}><SproutLogo size={56}/><ActivityIndicator color={C.green}/><Text style={styles.body}>Opening your reading room…</Text></View>;
   return <>
     {daily.screen==='done'?<RoutineDone star={<StarEarned stars={reader.stars}/>} growth={stats.growth} quiet={reader.quiet} saveError={!!saveError} explore={daily.pause}/>
@@ -324,13 +335,13 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
 
             {tab==='home'&&<>
               {planCard}
-              <RoutineCard name={reader.name} width={contentWidth} run={daily.run} lesson={daily.lesson}
+              <RoutineCard rate={settings.speechRate} hush={covered} name={reader.name} width={contentWidth} run={daily.run} lesson={daily.lesson}
                 storyTitle={routineStory.title} resume={daily.resume} open={daily.open} stars={<StarBalance stars={reader.stars} onPress={()=>navigate('progress')}/>}/>
               <View style={{flexDirection:splitHero?'row':'column',gap:splitHero?28:18,alignItems:'stretch'}}>
                 <View style={{width:heroWidth,gap:6}}>
                   <FeaturedStory story={continueStory} width={heroWidth} resumePage={hasBookmark?Math.min(bookmark!.page+1,continueStory.paragraphs.length):undefined} onRead={()=>startStory(continueStory.id)} favorite={favorites.has(continueStory.id)} onFavorite={()=>toggleFavorite(continueStory.id)}/>
                   <View style={{paddingHorizontal:4,gap:4}}>
-                    <LevelMeta story={continueStory}/>
+                    <LevelMeta story={continueStory}/><BookLabels story={continueStory}/>
                     <Text style={{fontFamily:F.ui,fontSize:15,lineHeight:22,color:C.ink}}>{hasBookmark?'This is the story you last left open.':nextBook?.reason}</Text>
                     {plan.readyToExploreNextBand&&<TextLink arrow label="Explore reading groups with a grown-up" onPress={openParent}/>}
                   </View>
@@ -372,19 +383,24 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
               <View style={[styles.between,{gap:8,flexWrap:'wrap'}]}><Heading style={pageTitle}>Library</Heading>
               <Button secondary small label="Little books" icon="book" onPress={()=>openWorkshop('blend')}/></View>
               {planCard}
-              <View style={{gap:compact?12:16}}>
+              <View style={{gap:compact&&width>=380?8:16}}>
                 <View style={[styles.row,{gap:10,backgroundColor:C.white,borderWidth:1.5,borderColor:C.line,borderRadius:R.lg,paddingLeft:16,paddingRight:6,minHeight:56}]}>
                   <Icon name="search" size={21} color={C.muted} weight={2.3}/><TextInput accessibilityLabel="Search stories" placeholder="Story, topic or place" placeholderTextColor={C.muted} value={search} onChangeText={setSearch} style={{flex:1,minWidth:0,fontFamily:F.ui,fontSize:16,color:C.ink,paddingVertical:15}}/>
                   {search!==''&&<IconButton name="close" label="Clear story search" onPress={()=>setSearch('')} style={{width:44,height:44,borderWidth:0,backgroundColor:'transparent'}}/>}
                   <Pressable accessibilityRole="button" accessibilityLabel="Filter stories" accessibilityState={{expanded:filtersOpen}} onPress={()=>setFiltersOpen(x=>!x)} style={({pressed})=>({width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:14,backgroundColor:filtersOpen?C.green:C.mint,opacity:pressed?.7:1})}><Icon name="filter" size={21} color={filtersOpen?C.white:C.greenDark} weight={2.3}/></Pressable>
                 </View>
                 <ShelfTabs items={shelves.map(id=>({id,label:id}))} value={shelf} onChange={setShelf}/>
-                <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
-                  {(['All','Starting','Growing','Stretching'] as const).map(l=><Chip key={l} tight={compact} label={l==='All'?'All levels':l} dot={l==='All'?undefined:LEVEL[l].dot} selected={filter===l} onPress={()=>setFilter(l)}/>)}
-                  <Chip tight={compact} label="100 words or fewer" selected={shortOnly} onPress={()=>setShortOnly(v=>!v)}/>
-                  {!compact&&surpriseMe}
-                </View>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8,alignItems:'center'}}>
+                  <Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'800',color:C.ink}}>Grade</Text>
+                  {(['All',...allGrades] as const).map(g=><Chip key={g} tight label={g==='All'?'All':g} accessibilityLabel={g==='All'?'All grades':shortGrade(g)} selected={bookGrade===g} onPress={()=>setBookGrade(g)}/>)}
+                </ScrollView>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8,alignItems:'center'}}>
+                  <Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'800',color:C.ink}}>Topic</Text>
+                  {(['All',...topicOrder.filter(name=>stories.some(s=>topicOf(s)===name))] as const).map(name=><Chip key={name} tight label={name} accessibilityLabel={name==='All'?'All topics':name} selected={topic===name} onPress={()=>setTopic(name)}/>)}
+                </ScrollView>
+                {!compact&&levelChips}
                 {filtersOpen&&<View style={[styles.card,{gap:17,padding:18}]}>
+                  {compact&&<View style={{gap:10}}><Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'800',color:C.ink}}>Reading group</Text>{levelChips}</View>}
                   <View style={{gap:10}}><Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'800',color:C.ink}}>Kind of story</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['All','Fiction','Nonfiction'] as const).map(x=><Chip key={x} label={x==='All'?'All kinds':x} selected={genre===x} onPress={()=>setGenre(x)}/>)}</View></View>
                   <View style={{gap:10}}><Text style={{fontFamily:F.ui,fontSize:14,fontWeight:'800',color:C.ink}}>Explore a place</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{['Everywhere',...new Set(stories.map(s=>s.region).filter((x):x is string=>!!x))].map(x=><Chip key={x} label={x} selected={region===x} onPress={()=>setRegion(x)}/>)}</View></View>
                 </View>}
@@ -392,7 +408,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
               </View>
               <OfflineNotice offline={offline}/>
               {visibleStories.length===0?<Empty {...emptyShelf[filtering?'All':shelf]}><Button secondary label="Show all stories" onPress={()=>resetLibrary(true)}/></Empty>
-                :<View style={{flexDirection:'row',flexWrap:'wrap',columnGap:gap,rowGap:26}}>{pageStories.map(s=>renderBook(s,bookWidth))}</View>}
+                :<View style={{gap:26}}>{pageTopics.map(group=><View key={group.name} style={{gap:14}}>{!!group.name&&<Heading style={{fontSize:22,lineHeight:28}}>{group.name}</Heading>}<View style={{flexDirection:'row',flexWrap:'wrap',columnGap:gap,rowGap:26}}>{group.books.map(s=>renderBook(s,bookWidth))}</View></View>)}</View>}
               {visibleStories.length>12&&<View style={{gap:12,paddingTop:8}}>
                 <Text style={[styles.small,{textAlign:'center',fontWeight:'700'}]}>Page {safePage+1} of {pageCount}</Text>
                 <View style={{flexDirection:'row',gap:12,justifyContent:'center'}}><Button secondary style={{flex:1,maxWidth:230}} label="Previous" accessibilityLabel="Previous stories" icon="chevron-left" disabled={safePage===0} onPress={()=>setLibraryPage(safePage-1)}/><Button secondary style={{flex:1,maxWidth:230}} label="Next" accessibilityLabel="Next stories" trailingIcon="chevron-right" disabled={safePage===pageCount-1} onPress={()=>setLibraryPage(safePage+1)}/></View>
