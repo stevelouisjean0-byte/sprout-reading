@@ -43,9 +43,12 @@ export type Profile = {
 
 const share = ({ correct, total }: Tally) => total ? correct / total : 1;
 
-export function instructionalProfile(reader: Reader, sessions: readonly Session[], practices: readonly PracticeResult[],
-  words: readonly SavedWord[], stories: readonly Story[], now = new Date(), language = 'en'): Profile {
-  const mine = <T extends { readerId: string }>(rows: readonly T[]) => rows.filter(row => row.readerId === reader.id);
+export function instructionalProfile(reader: Reader & { languages?: { reading?: string; screen?: string; report?: string; home?: string } }, sessions: readonly Session[], practices: readonly PracticeResult[],
+  words: readonly SavedWord[], stories: readonly Story[], now = new Date(), language: string = reader.languages?.reading ?? 'en'): Profile {
+  // Before language tags, all scored reading work was in English, even with Spanish directions.
+  const mine = <T extends { readerId: string; language?: string }>(rows: readonly T[]) =>
+    rows.filter(row => row.readerId === reader.id && (row.language ?? 'en') === language);
+  const paperNotes = language === 'en' ? reader.carry : undefined;
   const history = mine(practices), saved = mine(words);
   const finished = mine(sessions).filter(s => Date.parse(s.completedAt) <= now.getTime())
     .sort((a, b) => b.completedAt.localeCompare(a.completedAt));
@@ -67,7 +70,7 @@ export function instructionalProfile(reader: Reader, sessions: readonly Session[
     .map(l => ({ unit: l.id, title: l.title, ...byUnit.get(l.id)! })).sort((a, b) => b.times - a.times);
 
   // Word lessons: what a grown-up saw on paper.
-  const carry = carryStatus(history, reader.carry, reader.level, now);
+  const carry = carryStatus(history, paperNotes, reader.level, now);
   const titles = (status: string) => carry.filter(row => row.status === status).map(row => row.title);
   const helped = carry.find(row => row.latest && row.latest.result !== 'alone');
   const due = carry.find(row => row.status === 'revisit');
@@ -91,7 +94,7 @@ export function instructionalProfile(reader: Reader, sessions: readonly Session[
   const vocabulary = { practicing: saved.filter(w => !w.mastered).map(w => w.word), known: saved.filter(w => w.mastered).length };
 
   // What the device heard is left out of this on purpose: it must not change the next step.
-  const quiet = !finished.length && !history.length && !saved.length && !(reader.carry ?? []).length;
+  const quiet = !finished.length && !history.length && !saved.length && !(paperNotes ?? []).length;
   const next: Profile['next'] = helped
     ? { from: 'paper', text: `Try the ${helped.title} lesson on paper again.`, because: `On paper, “${helped.latest!.word}” was not yet read or spelled alone.` }
     : due
