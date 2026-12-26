@@ -14,7 +14,7 @@ Planning only. No provider was called, no account was opened and no child's voic
 | Option | English | Spanish | Children's speech | Pronunciation scoring | Data leaves the device | Price found |
 | --- | --- | --- | --- | --- | --- | --- |
 | Apple on-device speech (in use) | Yes | Offered by Apple. **Not tested here**, and on-device support varies by device | Not tuned for children | No | No | None |
-| Azure AI Speech | Yes | Yes | Not child-specific | Yes, billed under standard speech to text | Yes | About $1 an audio hour by a Microsoft community answer of November 2025. **Not confirmed on the price page**, which showed no figures when read |
+| Azure AI Speech | Yes | Yes | Not child-specific | Yes, billed under standard speech to text | Yes | About $1.32 an audio hour, from a Microsoft Q&A answer of November 2025. **Not confirmed on the price page**, which showed no figures when read |
 | SoapBox Labs | Yes | A multilingual platform is described | Built for ages 2 to 12 and for homes and classrooms | Yes | Yes | Not published. Curriculum Associates acquired the company in 2023, so licensing to another product is **not confirmed** |
 | Google Cloud Speech-to-Text, Deepgram, AssemblyAI, OpenAI transcription | Not researched in this pass | | | | | |
 
