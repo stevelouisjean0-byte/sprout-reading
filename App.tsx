@@ -325,7 +325,7 @@ function AppContent({fontsSettled}:{fontsSettled:boolean}){
       <View style={{flex:1,minWidth:0}}>
         {!immersive&&<View style={[styles.between,{minHeight:desktop?76:64,paddingHorizontal:horizontalPadding,gap:16,backgroundColor:C.paper}]}>
           {desktop?<View style={[styles.row,{gap:9}]}><Text style={{fontFamily:F.ui,fontSize:14,color:C.muted}}>Your reading room</Text><Icon name="chevron-right" size={13} color={C.lineDark} weight={2.6}/><Text style={{fontFamily:F.ui,fontSize:14,color:C.ink,fontWeight:'800'}}>{titleFor(tab)}</Text></View>
-            :wordmark(32,width<370||fontScale>1.15)}
+            :wordmark(32,width<390||fontScale>1.15)}
           <ViewSwitch name={reader.name} open={grownUp.state==='open'} onSwitch={openParent}/>
         </View>}
         {tab==='practice'?<PracticeScreen pathCard={<View style={{gap:12}}><PathCard reader={reader} history={practices} open={()=>setPathReader(reader.id)}/><PracticeWordsCard words={reader.practiceWords} open={()=>setWordsReader(reader.id)}/>{aloud&&<SightAloudCard sets={reader.sightSets} open={sayWords}/>}</View>} initialWorkshop={workshop} words={savedWords} quiet={reader.quiet} spanish={reader.spanish} key={reader.id} history={practices} embedded level={reader.level} speechRate={settings.speechRate} initialActivity={initialActivity} onComplete={savePractice} onClose={()=>navigate('home')} onWords={()=>navigate('words')} savedWordCount={savedWords.length} onActivityChange={handlePracticeActivityChange}/>
