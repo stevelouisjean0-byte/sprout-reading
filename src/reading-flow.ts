@@ -92,17 +92,19 @@ export function currentWordIndex(words: {start: number; end: number}[], char: nu
 
 /** Every story picture is drawn at this shape and shown whole. */
 export const PICTURE_SHAPE = 3 / 2;
-/** Header, progress bar, padding and the controls under a story page. */
-const AROUND_THE_PAGE = 372;
+/** Header, progress bar, padding, the hint row under the words and the controls under a story page. */
+const AROUND_THE_PAGE = 384;
 /**
  * The picture for every page of a story. It gives way to the words: a story with long pages gets a smaller
  * picture, never a stretched or cropped one.
  */
-export function pictureSize({ width, height, lines, lineHeight }: { width: number; height: number; lines: number; lineHeight: number }) {
+export function pictureSize({ width, height, lines, lineHeight, above = 0 }: { width: number; height: number; lines: number; lineHeight: number;
+  /** Points the page needs besides its words, such as the labels over a story's first page. */ above?: number }) {
   const room = Math.max(180, height - AROUND_THE_PAGE);
   const largest = Math.min(width / PICTURE_SHAPE, room * .56);
-  const smallest = Math.min(largest, Math.max(88, room * .3));
-  const tall = Math.round(Math.max(smallest, Math.min(largest, room - Math.ceil(lines) * lineHeight)));
+  // On a phone a long page keeps a small picture and still fits. A tablet has the room for a larger one.
+  const smallest = Math.min(largest, room < 500 ? 80 : Math.max(88, room * .3));
+  const tall = Math.round(Math.max(smallest, Math.min(largest, room - Math.ceil(lines) * lineHeight - above)));
   return { width: Math.round(tall * PICTURE_SHAPE), height: tall };
 }
 

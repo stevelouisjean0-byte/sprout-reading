@@ -6,19 +6,19 @@
 
 ## What is on screen now
 
-A line or an example shows only where the window has room for it. Where it does not, the screen keeps the layout it had, so nothing a child needs is pushed off it.
+A line or an example shows only where the window has room for it. Where it does not, the screen keeps the layout it had, so nothing a child needs is pushed off it. Since December 27, 2026 the height in this table is the room the app draws in, with the status bar, the notch and the home bar taken off (`src/useRoom.ts`). An iPhone 14 gives the app 763 points, not 844.
 
 | Where | What shows | From this window height |
 | --- | --- | --- |
 | Start page of Little books, Count to 20, Number patterns, Add to 10 and My word quiz | The learning line under the title. On the last four, a worked example: open from 700 points, closed under **See an example** below that | 600 points |
 | Words to visit again | The learning line above the list. When every word is marked, a finish line and **Back to Practice** | 600 points |
 | Say sight words, first word | The learning line above the word | 660 points |
-| Story questions, first question | The learning line above the question and **See an example** under it, closed | 700 points |
-| ABCs, Counting, Sight words and Vocabulary builder, first card while it teaches | The learning line above the coach | 700 points |
+| Story questions, first question | The learning line above the question and **See an example** under it, closed. Both leave once an answer is tried, to make room for the clue | 700 points on a phone, 760 on a tablet |
+| ABCs, Counting, Sight words and Vocabulary builder, first card while it teaches | The learning line above the coach | 820 points: an iPhone Plus or Max, and every iPad held upright |
 | Word families, Sentence studio and Word detective, first page | The learning line above the worked example | 900 points |
 | Word lesson, first step | The learning line above the heading | 900 points |
 | Paper activity, **Reading beyond the screen** | The learning line under the heading | 600 points |
-| Grown-up area, **What each activity teaches** | All eighteen activities: the learning line and a next step at home | Always |
+| Grown-up area, **What each activity teaches** | All eighteen activities: the learning line and a next step at home | Always, behind **Show all 18 activities**, so the settings under it stay within reach |
 
 Story pages carry no line. A story page is the picture and the words, and a line there made the first page scroll on a 390 by 844 phone. The story line is in the grown-up area.
 
@@ -34,7 +34,7 @@ Three changes keep a child from scrolling to find the next step.
 | Word families, Sentence studio and Word detective | **Start N questions** sits at the foot of the screen | In the release build it was below the fold at 375 by 667 and, for one activity, at 390 by 844. Now it is on screen at every size |
 | Round start pages | The example starts closed on a window shorter than 700 points | No scrolling at any size measured |
 
-Still longer than the window, as in the release build: the practice first page (its example and coach line scroll), the first step of the word lesson, and a story page on a 375 by 667 phone or smaller. The way forward is on screen on each. Making those pages fit whole is a design change that needs a look on a device.
+The three pages that were still longer than the window on December 26, the practice first page, the first step of the word lesson and a story page on a small phone, now fit. So do the question, clue, explanation and finish pages behind them. [FITS-THE-WINDOW.md](FITS-THE-WINDOW.md) has the rules and the measurements, and `tests/check-fits-whole.cjs` holds them.
 
 ## Worked examples
 

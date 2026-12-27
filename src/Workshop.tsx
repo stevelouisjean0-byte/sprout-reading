@@ -12,6 +12,7 @@ import { exerciseLine } from './book-labels';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import { Icon } from './Artwork';
 import { recordedPrompt, wordClips } from './spoken-library';
+import { useRoom } from './useRoom';
 
 const cards = [
   ['blend', 'Aa', 'Read 20 tiny tales and build words.', C.mint, C.greenDark],
@@ -213,6 +214,8 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
   const question = !q ? '' : q.own ? q.prompt : topic === 'review' ? [q.prompt, q.display]
     : q.prompt + ' ' + q.display.replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/   /g, ', ');
   const title = topics[topic], coach = coachFor[topic];
+  // A short phone: the finish page is drawn closer, and its buttons sit under the page.
+  const room = useRoom().height, short = room < 740;
   const again = !q || (help !== 'clue' && help !== 'show') ? undefined
     : help === 'clue' ? (es ? 'Inténtalo otra vez. Aquí tienes una pista.' : 'Try again. ' + why[topic] + ' ' + firstClue(q))
       : es ? 'Inténtalo otra vez. La respuesta es ' + q.answer + '. Tócala para seguir.' : 'Try again. ' + againLines.tap(q.answer);
@@ -260,7 +263,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
           }}
         />
       </View>
-      <ScrollView ref={scroller} contentContainerStyle={{ padding: 16, paddingBottom: 48 }}>
+      <ScrollView ref={scroller} contentContainerStyle={{ padding: 16, paddingBottom: q && (done || found) ? 16 : 48 }}>
         <View style={{ width: '100%', maxWidth: 600, alignSelf: 'center', gap: 14 }}>
           {!q ? (
             <>
@@ -310,36 +313,25 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
               )}
             </>
           ) : done ? (
-            <View style={{ gap: 16, alignItems: 'stretch', paddingVertical: 20 }}>
+            <View style={{ gap: short ? 12 : 16, alignItems: 'stretch', paddingVertical: short ? 6 : 20 }}>
               <View style={{ alignSelf: 'center' }}>
-                <HappyBuddy still={quiet}><CoachFace coach={coach} size={118} /></HappyBuddy>
+                <HappyBuddy still={quiet}><CoachFace coach={coach} size={short ? 84 : 118} /></HappyBuddy>
               </View>
               <Heading style={{ textAlign: 'center' }}>{es ? '¡Lo lograste!' : praise.finished}</Heading>
               <Body style={{ textAlign: 'center' }}>
                 {right} of {log.length} right on the first try.{!quiet ? ' Your garden grew one step.' : ''}
               </Body>
               {log.some((x) => !x.right) && (
-                <View style={[styles.card, { padding: 15, gap: 8 }]}>
+                <View style={[styles.card, { padding: room < 800 ? 13 : 15, gap: room < 800 ? 6 : 8 }]}>
                   <Label>TRY TOGETHER</Label>
                   {round
                     .filter((_, i) => !log[i].right)
                     .map((c) => (
-                      <Body key={c.key}>{c.clue}</Body>
+                      <Body key={c.key} style={room < 800 ? { fontSize: 15, lineHeight: 21, color: C.ink } : undefined}>{c.clue}</Body>
                     ))}
                 </View>
               )}
-              <Button label="Play another round" onPress={() => start()} />
-              {blend && (
-                <Button
-                  secondary
-                  label="Choose a little book"
-                  onPress={() => {
-                    setRound([]);
-                    browse(true);
-                  }}
-                />
-              )}
-              <Button quiet label="Back to Practice" onPress={close} />
+              <Button quiet small={short} label="Back to Practice" onPress={close} />
             </View>
           ) : (
             <>
@@ -361,7 +353,8 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                   ))}
                 </View>
               </View>
-              {!found && <CoachBubble coach={coach} text={again ?? prompt} spoken={es || book ? prompt : question} voice={voice} rate={rate} language={es ? 'es-US' : undefined} />}
+              {/* A clue is longer than a question, so on a phone it is set closer and the answers keep their place. */}
+              {!found && <CoachBubble coach={coach} text={again ?? prompt} spoken={es || book ? prompt : question} voice={voice} rate={rate} language={es ? 'es-US' : undefined} compact={!!again && room < 800} />}
               <View style={[styles.card, { padding: 18, gap: 14 }]}>
                 {!found ? (
                   <>
@@ -499,7 +492,6 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                         else say(answerLine);
                       }}
                     />}
-                    <Button label={index + 1 === round.length ? 'Finish round' : 'Next card'} onPress={advance} />
                   </>
                 )}
                 {!!voice.error && <Body>{voice.error}</Body>}
@@ -508,6 +500,32 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
           )}
         </View>
       </ScrollView>
+      {/* The way forward stays at the foot of the screen, so no one scrolls past the answer or the review to find it. */}
+      {!!q && !done && found && (
+        <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderColor: C.line, backgroundColor: C.paper }}>
+          <View style={{ width: '100%', maxWidth: 600, alignSelf: 'center' }}>
+            <Button label={index + 1 === round.length ? 'Finish round' : 'Next card'} onPress={advance} />
+          </View>
+        </View>
+      )}
+      {!!q && done && (
+        <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderColor: C.line, backgroundColor: C.paper }}>
+          <View style={{ width: '100%', maxWidth: 600, alignSelf: 'center', flexDirection: 'row', gap: 10 }}>
+            {blend && (
+              <Button
+                secondary
+                label="Choose a little book"
+                style={{ flex: 1, paddingHorizontal: 10 }}
+                onPress={() => {
+                  setRound([]);
+                  browse(true);
+                }}
+              />
+            )}
+            <Button label="Play another round" style={{ flex: 1, paddingHorizontal: 10 }} onPress={() => start()} />
+          </View>
+        </View>
+      )}
     </View>
   );
 }
