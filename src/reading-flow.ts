@@ -102,7 +102,8 @@ export function pictureSize({ width, height, lines, lineHeight, above = 0 }: { w
   /** Points the page needs besides its words, such as the labels over a story's first page. */ above?: number }) {
   const room = Math.max(180, height - AROUND_THE_PAGE);
   const largest = Math.min(width / PICTURE_SHAPE, room * .56);
-  const smallest = Math.min(largest, Math.max(88, room * .3));
+  // On a phone a long page keeps a small picture and still fits. A tablet has the room for a larger one.
+  const smallest = Math.min(largest, room < 500 ? 80 : Math.max(88, room * .3));
   const tall = Math.round(Math.max(smallest, Math.min(largest, room - Math.ceil(lines) * lineHeight - above)));
   return { width: Math.round(tall * PICTURE_SHAPE), height: tall };
 }

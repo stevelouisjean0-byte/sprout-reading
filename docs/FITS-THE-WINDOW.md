@@ -37,11 +37,12 @@ The earlier layout pass measured in a browser at the size of the whole phone, 39
 | Word families, Sentence studio, Word detective | First page, questions, clues, found answers and finish page fit. The question count moved into the header over a thin progress line. Long sentences get smaller tiles. Hear my sentence and Start again are round buttons beside **Your sentence** |
 | Word lesson | All four steps and the finish fit. Español sits beside the four steps. Clear sits beside Undo. Show me sits beside Hear word and Slower. The tip is its own speaker. Read it with me and Hear the question are round speakers |
 | ABCs, Counting, Sight words, Vocabulary builder | The short card is used up to 740 points. The learning line waits for 820. A clue is set closer. The finish page's two buttons sit under the page |
-| Count to 20, Number patterns, Add to 10, Little books, My word quiz | The finish page's button sits under the page, and its review list is set closer |
-| Story pages | Fit on every device measured, while Sprout reads, after it stops, and with the word guide on. On an iPhone SE the narrator's name gives way and the grade and standards line stays |
+| Count to 20, Number patterns, Add to 10, Little books, My word quiz | **Next card** and the finish page's button sit under the page. The review list and a clue are set closer |
+| Story pages | A page fits when its words do, while Sprout reads, after it stops, and with the word guide on. On a phone a long page keeps a small picture (80 points tall) in place of a larger one and a scroll. The narrator's name gives way on an iPhone SE, and on any phone whose first page is five lines or more. The grade and standards line stays |
 | Story questions | The speaker sits beside the question. The line, the helper and the example leave once an answer is tried. The clue and the explanation carry their own speaker |
 | Story finish page | The words to take along sit side by side, and Read it again and Close story share a row |
 | Today | On a short phone the picture gives way, so the yellow button the coach names is on screen under the parent card |
+| Paper activity | **We did it** sits under the page. Print this page and Use any paper share a row. The page fits an iPhone SE |
 | Family settings | **What each activity teaches** opens on request. Its eighteen cards were 3,116 of the page's 11,296 points on a phone |
 
 A tablet held upright keeps the roomy layout it had.
@@ -53,15 +54,34 @@ A tablet held upright keeps the roomy layout it had.
 - Fifteen start screens on nine devices (iPhone SE, mini, 14, 16, Pro Max; iPad mini, iPad, iPad Pro; an iPad on its side): none scrolls.
 - On an iPhone SE, an iPhone mini, an iPhone 14 and an iPad on its side: each practice activity from its first page to its finish, with two misses on the first question; the word lesson through all four steps with misses; and a story through every page, question, explanation and its finish page. None scrolls, and the way forward is on screen.
 
-The three practice activities were also walked at all three reading groups on an iPhone SE, mini and 14, with no page longer than its window.
+Walked by hand-written scripts that are not in the repository, on the same build:
+
+- The three practice activities at all three reading groups on an iPhone SE, mini and 14: 27 walks, no page longer than its window.
+- Every page of every story, at the default text size:
+
+| Reading group | iPhone SE | iPhone mini | iPhone 14 | iPhone Pro Max | iPad (820 by 1136) |
+| --- | --- | --- | --- | --- | --- |
+| Starting, 21 stories, 88 pages | 80 fit. 8 are up to 31 points longer | all fit | all fit | all fit | not run |
+| Growing, 20 stories, 98 pages | not run | not run | 84 fit. 14 are up to 46 points longer | not run | all fit |
+| Stretching, 20 stories, 117 pages | not run | not run | 13 fit. 104 are up to 174 points longer | not run | all fit |
+
+- Today's reading from the yellow button to the finish (word lesson, story, paper, done) on an iPhone SE, mini, 14, an iPad mini and an iPad on its side: every page fits, except the story's five-line first page on an iPhone SE (13 points).
+- The four games and three number rounds tapped through to their finish pages on an iPhone SE and 14: every state fits.
+
+The seven browser checks that were already in `tests/` pass on this build, and `npm test` passes 363 of 363.
 
 ## Still longer than the window
 
 | Where | How much | Why it stays |
 | --- | --- | --- |
 | Story question after a miss, with the clue showing | 63 points on an iPhone SE, 30 on a mini, none from an iPhone 14 up | The clue quotes the story in the reader's own text size and line spacing, and Look back in the story stays in reach. The page moves to the clue by itself |
-| Story question after two misses | 111 on an SE, 78 on a mini, 43 on an iPhone 14, none on a Pro Max | The same, with the answer written out |
+| Story question after two misses | 111 on an SE, 78 on a mini, 43 on an iPhone 14, 6 on an iPad on its side, none on a Pro Max | The same, with the answer written out |
 | Look back in the story, opened | The whole story page opens inside the question | It opens only when the reader asks |
+| A Stretching story's pages on a phone | 104 of 117 pages on an iPhone 14, up to 174 points | The pages are nine to twelve lines at the reader's text size. The picture is already at its smallest, and the page follows the narration by itself. Every one fits on an iPad |
+| A Growing story's longest pages on a phone | 14 of 98 pages on an iPhone 14, up to 46 points | The same |
+| A Starting story's longest pages on an iPhone SE | 8 of 88 pages, up to 31 points | Five lines on a first page, or six on any page, with the picture at its smallest |
+| Little books, after an answer, on an iPhone SE | 91 points | The little story sits under the answer. **Next card** is on screen. It fits from an iPhone 14 up |
+| Paper activity with **Use any paper** opened, on an iPhone SE | 64 points | The three written steps open only when asked |
 | Today, Library, Practice and Progress | Several screens long | They are shelves to browse, not one task |
 | Family settings | About 8,000 points on a phone | A grown-up's settings list. Sections that open one at a time would be the next step |
 | An iPhone turned on its side | Not designed for | The app allows it. A child's page there scrolls |

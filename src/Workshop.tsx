@@ -263,7 +263,7 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
           }}
         />
       </View>
-      <ScrollView ref={scroller} contentContainerStyle={{ padding: 16, paddingBottom: q && done ? 16 : 48 }}>
+      <ScrollView ref={scroller} contentContainerStyle={{ padding: 16, paddingBottom: q && (done || found) ? 16 : 48 }}>
         <View style={{ width: '100%', maxWidth: 600, alignSelf: 'center', gap: 14 }}>
           {!q ? (
             <>
@@ -492,7 +492,6 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
                         else say(answerLine);
                       }}
                     />}
-                    <Button label={index + 1 === round.length ? 'Finish round' : 'Next card'} onPress={advance} />
                   </>
                 )}
                 {!!voice.error && <Body>{voice.error}</Body>}
@@ -501,7 +500,14 @@ export function Workshop({ topic, history, words, close, rate, quiet, spanish, o
           )}
         </View>
       </ScrollView>
-      {/* The way forward stays at the foot of the screen, so no one scrolls past the review to find it. */}
+      {/* The way forward stays at the foot of the screen, so no one scrolls past the answer or the review to find it. */}
+      {!!q && !done && found && (
+        <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderColor: C.line, backgroundColor: C.paper }}>
+          <View style={{ width: '100%', maxWidth: 600, alignSelf: 'center' }}>
+            <Button label={index + 1 === round.length ? 'Finish round' : 'Next card'} onPress={advance} />
+          </View>
+        </View>
+      )}
       {!!q && done && (
         <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderColor: C.line, backgroundColor: C.paper }}>
           <View style={{ width: '100%', maxWidth: 600, alignSelf: 'center', flexDirection: 'row', gap: 10 }}>

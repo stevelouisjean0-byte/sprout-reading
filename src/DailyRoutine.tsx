@@ -103,7 +103,7 @@ export function PaperActivity({ lesson, timed, close, finish, saveError, rate }:
   const [plain, setPlain] = useState(false);
   const [printHelp, setPrintHelp] = useState(false);
   const printing = useRef(false);
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale, snug, tight } = useRoom();
   const narrow = width < 520 || fontScale > 1.2;
   const page = paperPage(lesson.id);
   const word = spelling(lesson.extra);
@@ -114,17 +114,17 @@ export function PaperActivity({ lesson, timed, close, finish, saveError, rate }:
     catch { setPrintHelp(true); }
     finally { printing.current = false; }
   }
-  return <ScrollView style={{ flex: 1, backgroundColor: C.paper }} contentContainerStyle={s.center}>
-    <View style={{ width: '100%', maxWidth: 600, gap: 18 }}>
+  return <View style={{ flex: 1, backgroundColor: C.paper }}><ScrollView style={{ flex: 1 }} contentContainerStyle={[s.center, snug && { padding: 16, paddingTop: tight ? 6 : 12, paddingBottom: 12 }]}>
+    <View style={{ width: '100%', maxWidth: 600, gap: tight ? 10 : snug ? 14 : 18 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <Label style={{ flexShrink: 1 }}>PAPER · 3 OF 3</Label>
         <IconButton name="close" label="Close paper activity" onPress={close}/>
       </View>
       <View style={{ gap: 8 }}>
-        <Heading style={s.heading}>{timed ? "Great stopping place. Let's take it to paper." : "Let's take it to paper."}</Heading>
-        <CoachBubble coach={coachFor.paper} text={coachLines.paper} voice={voice} rate={rate}/>
+        <Heading style={[s.heading, snug && { fontSize: 26, lineHeight: 32 }]}>{timed ? "Great stopping place. Let's take it to paper." : "Let's take it to paper."}</Heading>
+        <CoachBubble coach={coachFor.paper} text={coachLines.paper} voice={voice} rate={rate} compact={snug}/>
       </View>
-      <View style={s.sheet}>
+      <View style={[s.sheet, snug && { gap: 12, padding: 16 }]}>
         <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
           <View style={{ flexGrow: 1, flexShrink: 1, gap: 4 }}>
             <Label>YOUR PATTERN</Label>
@@ -133,9 +133,9 @@ export function PaperActivity({ lesson, timed, close, finish, saveError, rate }:
           <Pressable accessibilityRole="button" accessibilityLabel={hidden ? 'Show word' : 'Hide word, ' + word}
             onPress={() => setHidden(value => !value)}
             style={({ pressed }) => ({ backgroundColor: C.sunTint, borderRadius: R.md, flexShrink: 1, minWidth: 132,
-              paddingHorizontal: 18, paddingVertical: 10, gap: 2, alignItems: 'center', opacity: pressed ? .75 : 1 })}>
+              paddingHorizontal: 18, paddingVertical: snug ? 6 : 10, gap: snug ? 0 : 2, alignItems: 'center', opacity: pressed ? .75 : 1 })}>
             <Label style={{ color: C.sunInk }}>NEW WORD</Label>
-            <Text style={{ color: C.sunInk, fontFamily: F.display, fontSize: 38, lineHeight: 46 }}>{hidden ? '•••' : word}</Text>
+            <Text style={{ color: C.sunInk, fontFamily: F.display, fontSize: snug ? 32 : 38, lineHeight: snug ? 38 : 46 }}>{hidden ? '•••' : word}</Text>
             <Text style={{ color: C.sunInk, fontFamily: F.ui, fontWeight: '800', fontSize: 15, lineHeight: 20, textDecorationLine: 'underline' }}>
               {hidden ? 'Show word' : 'Hide word'}
             </Text>
@@ -148,18 +148,24 @@ export function PaperActivity({ lesson, timed, close, finish, saveError, rate }:
           <Body>2. Say each sound. Write the word on paper.</Body>
           <Body>3. Read it together. Circle today’s pattern.</Body>
         </View> : <Body>Have your partner say the word. Hide it, write it on paper, then read it together.</Body>}
-        <View style={{ flexDirection: narrow ? 'column' : 'row', gap: 10 }}>
-          {page !== undefined && <Button secondary icon="download" label="Print this page" onPress={() => void print()} style={narrow ? undefined : { flex: 1 }}/>}
-          <Button secondary label={plain ? 'Hide directions' : 'Use any paper'} onPress={() => setPlain(!plain)} style={narrow ? undefined : { flex: 1 }}/>
+        {/* On a phone the two ways to do it share a row, so the page and its button fit together. */}
+        <View style={{ flexDirection: narrow && !snug ? 'column' : 'row', gap: 10 }}>
+          {page !== undefined && <Button secondary small={snug} icon="download" label="Print this page" onPress={() => void print()} style={narrow && !snug ? undefined : { flex: 1, paddingHorizontal: 8 }}/>}
+          <Button secondary small={snug} label={plain ? 'Hide directions' : 'Use any paper'} onPress={() => setPlain(!plain)} style={narrow && !snug ? undefined : { flex: 1, paddingHorizontal: 8 }}/>
         </View>
         {printHelp ? <Text accessibilityRole="alert" style={s.note}>No printout? Use any paper to finish together.</Text>
           : page !== undefined && Platform.OS === 'web' && <Text style={s.note}>In the PDF, print only page {page}.</Text>}
       </View>
       {saveError && <Text style={s.note}>Progress may not save on this device.</Text>}
-      <Button label="We did it" icon="check" onPress={finish}/>
     </View>
-  </ScrollView>;
+  </ScrollView>
+    {/* The way forward stays at the foot of the screen. */}
+    <View style={{ paddingHorizontal: snug ? 16 : 20, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderColor: C.line, backgroundColor: C.paper }}>
+      <View style={{ width: '100%', maxWidth: 600, alignSelf: 'center' }}><Button label="We did it" icon="check" onPress={finish}/></View>
+    </View>
+  </View>;
 }
+
 
 export function RoutineDone({ growth, quiet, explore, saveError, star }: {
   star?: React.ReactNode; growth: number; quiet?: boolean; explore: () => void; saveError: boolean;

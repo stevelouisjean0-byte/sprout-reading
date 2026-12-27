@@ -200,7 +200,10 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const contentWidth = Math.min(width - gutter * 2, 1040);
   // The whole story shares one picture size, chosen so every page still has room for its words. The first page
   // also carries the narrator and grade lines, and on a tablet the title, so they are counted with its words.
-  const showNarrator = !!story.narrator && !(tight && !!gradeOf(story));
+  // The narrator's name gives way on the shortest phone, and on any phone whose first page is five lines or more.
+  // The grade and standards line stays.
+  const firstLines = Math.ceil((pages[0] ?? []).join(' ').length * settings.textSize * .5 / Math.min(contentWidth, 680));
+  const showNarrator = !!story.narrator && !(compact && !!gradeOf(story) && (tight || firstLines >= 5));
   const labels = (showNarrator ? 21 : 0) + (gradeOf(story) ? 20 : 0);
   const overFirstPage = (labels ? labels + 3 + (tight ? 6 : 12) : 0) + (compact ? 0 : 126);
   // A tablet has wider margins, and one line under the words that says how to hear the page again.
@@ -535,7 +538,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
                       style={{ ...holdStyle, textDecorationLine:cue===i?'underline':'none', textDecorationColor:palette.accent, backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink, ...following }}>{word.text}</Text>{i === words.length - 1 ? '' : ' '}</React.Fragment>;
                   })}
                 </Text></View>
-                <View style={{ marginTop: tight ? 12 : 22, gap: tight ? 8 : 12 }}>
+                <View style={{ marginTop: tight ? 8 : 22, gap: tight ? 8 : 12 }}>
                   {!pinHint && readingHint}
                   {/* On a phone the buttons under the page already say how to hear it again, so the page keeps the room. */}
                   {!canListen && chosenTurn === 'sprout' && !following && !anySpeaking && (!recording || !compact) && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>{!recording ? 'This is a family story. Try reading it together.' : hears ? `Tap I read to read out loud, or ${focus ? 'Hear sentence' : 'Read to me'} to listen.` : `Tap ${focus ? 'Hear sentence' : 'Read to me'} to hear it again.`}</Text>}
@@ -641,7 +644,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
       </View>
     </ScrollView>
 
-    <View style={{ backgroundColor: palette.surface, borderTopWidth: 1, borderColor: palette.line, paddingHorizontal: compact ? 12 : 28, paddingTop: 10, paddingBottom: 10 }}>
+    <View style={{ backgroundColor: palette.surface, borderTopWidth: 1, borderColor: palette.line, paddingHorizontal: compact ? 12 : 28, paddingTop: tight ? 8 : 10, paddingBottom: tight ? 8 : 10 }}>
       <View style={{ width: '100%', maxWidth: 1040, alignSelf: 'center' }}>
         {mode === 'reading' && !takingBreak && kept && <KeptWord kept={kept} done={() => setKept(undefined)} undo={() => { onUnkeep(kept.word); setKept(undefined); }} ink={palette.ink} accent={palette.accent} background={palette.soft}/>}
         {mode === 'reading' && !takingBreak && pinHint && <View style={{ gap: 8, marginBottom: 10 }}>{readingHint}</View>}
