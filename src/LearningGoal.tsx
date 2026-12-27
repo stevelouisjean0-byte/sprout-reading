@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { Pressable, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import { Pressable, View, type ViewStyle } from 'react-native';
 import { activityGuide, activityIds, exampleFor, homeLine, learningLine, type ActivityId, type GuideLanguage } from './activity-guide';
 import { Icon } from './Artwork';
 import { Body, C, F, Heading, R, Text } from './ui';
+import { useRoom } from './useRoom';
 
 /**
  * The shortest window, in points, that has room for a line or an example. On a shorter one the screen keeps the
  * layout it had, so nothing a child needs is pushed off it. A screen with less room to spare passes a larger `min`.
+ * The height is the room the app draws in, with the status bar, the notch and the home bar already taken off.
  */
 export const ROOM = 600;
 /** A window this tall has room for an example that starts open. */
@@ -14,7 +16,7 @@ export const ROOM_OPEN = 700;
 
 /** One line on an activity's start page that says what the child is learning. Nothing is shown when the line may not be, or when there is no room. */
 export function LearningGoal({ id, language = 'en', color = C.forest, min = ROOM, style }: { id: ActivityId; language?: GuideLanguage; color?: string; min?: number; style?: ViewStyle }) {
-  const { height } = useWindowDimensions();
+  const { height } = useRoom();
   const line = learningLine(id, language);
   if (!line || height < min) return null;
   return <View accessible accessibilityRole="text" accessibilityLabel={line} style={[{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }, style]}>
@@ -28,7 +30,7 @@ export function LearningGoal({ id, language = 'en', color = C.forest, min = ROOM
  * In the middle of an activity it starts closed, so the question and its answers keep their place.
  */
 export function WorkedExample({ id, language = 'en', open: first = false, color = C.forest, min = ROOM, style }: { id: ActivityId; language?: GuideLanguage; open?: boolean; color?: string; min?: number; style?: ViewStyle }) {
-  const { height } = useWindowDimensions();
+  const { height } = useRoom();
   const example = exampleFor(id, language);
   const [open, setOpen] = useState(first && height >= ROOM_OPEN);
   if (!example || height < min) return null;

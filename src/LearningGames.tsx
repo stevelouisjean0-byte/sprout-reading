@@ -10,7 +10,8 @@ import { exerciseLine } from './book-labels';
 import { recordedPrompt } from './spoken-library';
 import { againLines, canTry, helpFor, noTries, tryAnswer } from './tries';
 import { CoachBubble, CoachFace } from './CoachBubble';
-import { LearningGoal, ROOM_OPEN } from './LearningGoal';
+import { LearningGoal } from './LearningGoal';
+import { useRoom } from './useRoom';
 import { storyCatalog } from './catalog';
 import { useOpeningLine, useReadingVoice } from './useReadingVoice';
 import type { Level, PracticeResult } from './types';
@@ -163,9 +164,10 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
       : sight
         ? item.example
         : item.word + ' — ' + item.hint;
-  const { width, height } = useWindowDimensions();
+  // The room the app draws in, so a phone with a notch is not taken for a taller one.
+  const { width, height } = useRoom();
   /** A short phone: the card is drawn a little tighter, so it fits without scrolling. */
-  const short = height < 700;
+  const short = height < 740;
   const compact = width < 500;
   const textSize = title.length <= 3 ? 68 : title.length <= 11 ? 41 : 28;
   const back = () => {
@@ -259,7 +261,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
           </View>
         </View>
       </View>
-      <ScrollView ref={scroll} contentContainerStyle={{ padding: compact ? 16 : 30, paddingTop: short ? 10 : compact ? 16 : 30, paddingBottom: short ? 12 : 24 }}>
+      <ScrollView ref={scroll} contentContainerStyle={{ padding: compact ? 16 : 30, paddingTop: short ? 10 : compact || height < 800 ? 16 : 30, paddingBottom: short ? 8 : height < 800 ? 16 : 24 }}>
         <View style={{ maxWidth: 640, width: '100%', alignSelf: 'center', gap: short ? 10 : 16 }}>
           {done ? (
             <View style={{ gap: 18, alignItems: 'center', paddingTop: 18 }}>
@@ -323,9 +325,10 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                 </View>
               ) : (
                 <>
-                  {i === 0 && !challenge && <LearningGoal id={game} language={spanish ? 'es' : 'en'} color={g.ink} min={ROOM_OPEN} />}
+                  {/* The first card with its picture fills a phone, so the line waits for a taller window. */}
+                  {i === 0 && !challenge && <LearningGoal id={game} language={spanish ? 'es' : 'en'} color={g.ink} min={820} />}
                   {/* One direction at a time, so every answer fits on a phone. */}
-                  {!(says && help === 'ask') && <CoachBubble coach={coach} {...line} voice={voice} rate={speechRate} compact={height < 600} />}
+                  {!(says && help === 'ask') && <CoachBubble coach={coach} {...line} voice={voice} rate={speechRate} compact={height < 660} />}
                   {help === 'ask' && <Pressable accessibilityRole="button" accessibilityLabel={'Hear what to do: ' + todo} onPress={() => say(says ? [todo, ...choices] : todo)}
                     style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, paddingHorizontal: 14, borderRadius: R.lg, backgroundColor: C.sunTint, borderWidth: 1.5, borderColor: C.sun, opacity: pressed ? .75 : 1 })}>
                     <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: C.sun, alignItems: 'center', justifyContent: 'center' }}><Icon name="volume" size={19} color={C.sunInk} weight={2.6}/></View>

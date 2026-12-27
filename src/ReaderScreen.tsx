@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Platform, Pressable, ScrollView, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+import { AppState, Platform, Pressable, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { Story, Settings, Session, Vocabulary, ReadingComfort } from './types';
 import { helpWord, listeningAllowed, listeningMessage } from './listening-state';
 import { normalize } from './reading-engine';
@@ -22,6 +22,7 @@ import { holdStyle, KeptWord, useHold, type Kept } from './WordBank';
 import { Icon, StoryArt } from './Artwork';
 import { pictureSize, readingSentences, readingStep, pagePosition, sentenceAt, readingClockRuns, currentWordIndex, storyScore } from './reading-flow';
 import { C, F, R, Text, TrioBadge } from './ui';
+import { useRoom } from './useRoom';
 import { ReadingComfortSheet, readerFontFamily, readerPalette } from './ReadingComfortSheet';
 
 type Props = {
@@ -67,7 +68,8 @@ const readingAlone = new Set<string>();
 const shown = new Set<string>();
 
 export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onKeep, onUnkeep, onParent, onAskToListen, onComfortChange, withMe = false, online = false, onPracticeWords, star }: Props) {
-  const { width, height, fontScale } = useWindowDimensions();
+  // The room the app draws in: a phone with a notch is shorter than its window says.
+  const { width, height, fontScale, tight } = useRoom();
   const palette = readerPalette(settings.theme);
   const fontFamily = readerFontFamily(settings.font);
   const [page, setPage] = useState(Math.max(0, Math.min(story.paragraphs.length - 1, initialPage)));
@@ -194,10 +196,16 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const quizLine = Math.round(quizSize * Math.min(1.85, settings.lineSpacing ?? 1.7));
   const gutter = compact ? 18 : 36;
   const contentWidth = Math.min(width - gutter * 2, 1040);
-  // The whole story shares one picture size, chosen so its longest page still has room for the words.
-  const picture = spread ? { width: 340, height: Math.round(340 / 1.5) } : pictureSize({ width: Math.min(contentWidth, 680), height,
-    lines: Math.max(...pages.map(lines => (focus ? Math.max(...lines.map(line => line.length)) : lines.join(' ').length))) * settings.textSize * .5 / Math.min(contentWidth, 680),
-    lineHeight: settings.textSize * (settings.lineSpacing ?? 1.7) });
+  // The whole story shares one picture size, chosen so every page still has room for its words. The first page
+  // also carries the narrator and grade lines, and on a tablet the title, so they are counted with its words.
+  const showNarrator = !!story.narrator && !(tight && !!gradeOf(story));
+  const labels = (showNarrator ? 21 : 0) + (gradeOf(story) ? 20 : 0);
+  const overFirstPage = (labels ? labels + 3 + (tight ? 6 : 12) : 0) + (compact ? 0 : 126);
+  // A tablet has wider margins, and one line under the words that says how to hear the page again.
+  const underWords = compact ? 0 : 75;
+  const picture = spread ? { width: 340, height: Math.round(340 / 1.5) } : pages.map((lines, n) => pictureSize({ width: Math.min(contentWidth, 680), height,
+    lines: (focus ? Math.max(...lines.map(line => line.length)) : lines.join(' ').length) * settings.textSize * .5 / Math.min(contentWidth, 680),
+    lineHeight: settings.textSize * (settings.lineSpacing ?? 1.7), above: underWords + (n === 0 ? overFirstPage : 0) })).reduce((least, size) => size.height < least.height ? size : least);
   const question = story.questions[questionIndex];
   const help = helpFor(tries);
   const stageProgress = mode === 'quiz' ? (questionIndex + Number(tries.found)) / story.questions.length : progress;
@@ -440,12 +448,20 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   // short landscape screen, the panel scrolls with the story instead.
   const stackHelp = width < 360 || fontScale > 1.3;
   const pinHint = (hears || feedback !== 'off') && height >= 600 && fontScale <= 1.3;
+  // The word guide lives in the hint's own row, so starting it or stepping through it never adds a row to the page.
+  const canGuide = nextWord >= 0 && !live && feedback !== 'unsure' && !anySpeaking && voice.status !== 'listening' && voice.status !== 'requesting';
   const readingHint = <>
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.soft, borderRadius: R.md, paddingVertical: 9, paddingLeft: 12, paddingRight: 14 }}>
+    {following ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: palette.soft, borderRadius: R.md, paddingHorizontal: 6 }}>
+      {cue >= 0 && <ReaderControl label="Help" accessibilityLabel={'Help with “' + words[cue].text + '”'} icon="volume" palette={palette} small disabled={busy}
+        onPress={() => { play(recordedWord(words[cue].text, story.id)); }} style={{ flexGrow: 1, paddingHorizontal: 6 }}/>}
+      {nextWord >= 0 && <ReaderControl label="Next word" trailingIcon="chevron-right" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(nextWord); }} style={{ flexGrow: 1, paddingHorizontal: 6 }}/>}
+      <ReaderControl label="Stop guide" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(null); }} style={{ flexGrow: 1, paddingHorizontal: 6 }}/>
+    </View> : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.soft, borderRadius: R.md, paddingVertical: canGuide ? 3 : 9, paddingLeft: 12, paddingRight: canGuide ? 4 : 14, minHeight: 50 }}>
       <Icon name={readerTurn && live ? (moment === 'helping' ? 'volume' : 'mic') : voice.status === 'listening' ? 'mic' : anySpeaking ? 'volume' : 'book'} color={palette.accent} size={18} weight={2.3}/>
       <Text accessibilityLiveRegion="polite" style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 21, fontWeight: '700', color: palette.ink, flex: 1 }}>{hint}</Text>
       <Text accessibilityLabel={`${Math.floor(seconds / 60)} minutes ${seconds % 60} seconds of reading practice`} style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', color: palette.accent }}>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</Text>
-    </View>
+      {canGuide && <ReaderControl label="Guide me" icon="book" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(nextWord); }} style={{ minHeight: 44, paddingHorizontal: 8 }}/>}
+    </View>}
     {feedback === 'unsure' && <View style={{ flexDirection: stackHelp ? 'column' : 'row', gap: 8 }}>
       {[
         { label: 'Try again', action: () => void voice.start(readingText) },
@@ -476,7 +492,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
       <View style={{ height: 6, width: `${stageProgress * 100}%`, backgroundColor: palette.accent, borderTopRightRadius: 3, borderBottomRightRadius: 3 }}/>
     </View>
 
-    <ScrollView ref={scroll} style={{ flex: 1 }} {...inView.scrollProps} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: gutter, paddingTop: compact ? 14 : 32, paddingBottom: compact ? 22 : 36 }}>
+    <ScrollView ref={scroll} style={{ flex: 1 }} {...inView.scrollProps} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: gutter, paddingTop: tight ? 8 : compact ? 14 : 32, paddingBottom: tight ? 8 : compact ? 22 : 36 }}>
       <View ref={inView.body} onLayout={inView.onBody} style={{ width: '100%', maxWidth: 1040, alignSelf: 'center', flexGrow: 1 }}>
         {mode === 'reading' && <>
           {takingBreak ? <View style={{ flex: 1, minHeight: 340, justifyContent: 'center', alignItems: 'center', paddingVertical: 26, gap: 20 }}>
@@ -486,8 +502,9 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, textAlign: 'center', maxWidth: 430 }}>The practice timer is paused.{showListening && ' Listening stays off until you choose it.'}</Text>
           </View> : <>
             {opening && (story.narrator || gradeOf(story)) ? (
-              <View style={{ width: '100%', maxWidth: showSpread ? 1040 : 680, alignSelf: 'center', marginBottom: 12, gap: 3 }}>
-                {story.narrator && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: palette.accent }}>Narrated by {story.narrator}</Text>}
+              <View style={{ width: '100%', maxWidth: showSpread ? 1040 : 680, alignSelf: 'center', marginBottom: tight ? 6 : 12, gap: 3 }}>
+                {/* On the shortest phone the grade and standards keep their line, and the picture keeps its size. */}
+                {showNarrator && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 21, fontWeight: '700', color: palette.accent }}>Narrated by {story.narrator}</Text>}
                 {gradeOf(story) && <Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, color: palette.muted }}>{shortGrade(gradeOf(story)!)} · {story.level} · {benchmarksOf(story).join(' · ')}</Text>}
               </View>
             ) : null}
@@ -516,16 +533,10 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
                       style={{ ...holdStyle, textDecorationLine:cue===i?'underline':'none', textDecorationColor:palette.accent, backgroundColor: narrated ? palette.spoken : recognized ? palette.matched : 'transparent', color: narrated ? palette.spokenInk : recognized ? palette.matchText : palette.ink, ...following }}>{word.text}</Text>{i === words.length - 1 ? '' : ' '}</React.Fragment>;
                   })}
                 </Text></View>
-                <View style={{ marginTop: 22, gap: 12 }}>
+                <View style={{ marginTop: tight ? 12 : 22, gap: tight ? 8 : 12 }}>
                   {!pinHint && readingHint}
-                  {cue>=0&&<ReaderControl label={'Help with “'+words[cue].text+'”'} icon="volume" palette={palette} small disabled={busy}
-                    onPress={()=>{play(recordedWord(words[cue].text, story.id))}}/>}
-                  {following ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-                    {nextWord >= 0 && <ReaderControl label="Next word" icon="chevron-right" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(nextWord); }}/>}
-                    <ReaderControl label="Stop guide" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(null); }}/>
-                  </View> : nextWord >= 0 && !live && feedback !== 'unsure' && !anySpeaking && voice.status !== 'listening' && voice.status !== 'requesting' &&
-                    <ReaderControl label="Guide me" icon="book" palette={palette} small disabled={busy} onPress={() => { void voice.stop(); setFinger(nextWord); }}/>}
-                  {!canListen && chosenTurn === 'sprout' && !following && !anySpeaking && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>{!recording ? 'This is a family story. Try reading it together.' : hears ? `Tap I read to read out loud, or ${focus ? 'Hear sentence' : 'Read to me'} to listen.` : `Tap ${focus ? 'Hear sentence' : 'Read to me'} to hear it again.`}</Text>}
+                  {/* On a phone the buttons under the page already say how to hear it again, so the page keeps the room. */}
+                  {!canListen && chosenTurn === 'sprout' && !following && !anySpeaking && (!recording || !compact) && <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 23, color: palette.muted }}>{!recording ? 'This is a family story. Try reading it together.' : hears ? `Tap I read to read out loud, or ${focus ? 'Hear sentence' : 'Read to me'} to listen.` : `Tap ${focus ? 'Hear sentence' : 'Read to me'} to hear it again.`}</Text>}
                 </View>
               </View>
             </View>
@@ -537,10 +548,10 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
             <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>LET’S THINK ABOUT IT</Text>
             {recording && <ReaderControl icon={voice.speaking ? "pause" : "volume"} accessibilityLabel={voice.speaking ? 'Stop audio' : 'Hear this question and choices'} palette={palette} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(spokenQuestion(question), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>}
           </View>
-          {questionIndex === 0 && <LearningGoal id="questions" color={palette.accent} min={ROOM_OPEN} style={{ marginBottom: 12 }}/>}
+          {questionIndex === 0 && <LearningGoal id="questions" color={palette.accent} min={compact ? ROOM_OPEN : 760} style={{ marginBottom: 12 }}/>}
           <Text accessibilityRole="header" style={{ fontFamily, fontSize: compact ? Math.max(24, quizSize) : 32, lineHeight: compact ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{question.question}</Text>
           <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, marginTop: 8, marginBottom: 16 }}>Choose the answer that fits the story.</Text>
-          {questionIndex === 0 && <WorkedExample id="questions" color={palette.accent} min={ROOM_OPEN} style={{ marginBottom: 16 }}/>}
+          {questionIndex === 0 && <WorkedExample id="questions" color={palette.accent} min={compact ? ROOM_OPEN : 760} style={{ marginBottom: 16 }}/>}
           {(help === 'clue' || help === 'show') && <View key={help} accessibilityLiveRegion="polite"
             onLayout={event => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 12), animated: false })}
             style={{ marginBottom: 15, gap: 10, padding: 16, borderRadius: R.lg, backgroundColor: palette.soft }}>

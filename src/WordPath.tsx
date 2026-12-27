@@ -1,8 +1,10 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AppState, View, ScrollView, Pressable, Platform, useWindowDimensions } from 'react-native';
+import { AppState, View, ScrollView, Pressable, Platform } from 'react-native';
 import { Body, Button, C, F, Heading, IconButton, Label, Text, R } from './ui';
 import { coachFor, tryAgain, why } from './coach';
-import { CoachBubble } from './CoachBubble';
+import { CoachBubble, CoachFace } from './CoachBubble';
+import { Icon } from './Artwork';
+import { useRoom } from './useRoom';
 import { LearningGoal } from './LearningGoal';
 import { useOpeningLine, useReadingVoice, type ReadingVoice } from './useReadingVoice';
 import { recordedPrompt, recordedSound } from './spoken-library';
@@ -131,6 +133,26 @@ function Hear({ voice, line, rate, ...button }: { voice: ReadingVoice; line: str
   const playing = voice.speaking && clips.length > 0 && voice.now === clips[0];
   return <Button {...button} icon={playing ? 'pause' : 'volume'} accessibilityLabel={playing ? 'Stop audio' : button.accessibilityLabel ?? button.label}
     onPress={() => void (playing ? voice.stop() : voice.speak(line, rate))} />;
+}
+
+/** The same speaker as a round button, for a row with no room for its label. */
+function HearIcon({ voice, line, rate, label }: { voice: ReadingVoice; line: string | string[]; rate: number; label: string }) {
+  const text = JSON.stringify(line);
+  const clips = useMemo(() => recordedPrompt(JSON.parse(text)), [text]);
+  const playing = voice.speaking && clips.length > 0 && voice.now === clips[0];
+  return <IconButton name={playing ? 'pause' : 'volume'} label={playing ? 'Stop audio' : label} onPress={() => void (playing ? voice.stop() : voice.speak(line, rate))} style={roundSpeaker} />;
+}
+const roundSpeaker = { width: 44, height: 44, borderRadius: 22, backgroundColor: C.white, borderWidth: 0 } as const;
+
+/** A line of text that is its own speaker button, for a page with no room for a separate one. */
+function HearLine({ voice, line, rate, label }: { voice: ReadingVoice; line: string; rate: number; label: string }) {
+  const clips = useMemo(() => recordedPrompt(line), [line]);
+  const playing = voice.speaking && clips.length > 0 && voice.now === clips[0];
+  return <Pressable accessibilityRole="button" accessibilityLabel={playing ? 'Stop audio' : label + ': ' + line} onPress={() => void (playing ? voice.stop() : voice.speak(line, rate))}
+    style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, opacity: pressed ? .7 : 1 })}>
+    <View aria-hidden style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' }}><Icon name={playing ? 'pause' : 'volume'} size={18} color={C.greenDark} weight={2.4}/></View>
+    <Body style={{ flex: 1, color: C.forest }}>{line}</Body>
+  </Pressable>;
 }
 
 /** Every tile of the word, plus a few more, in one row where they fit and two even rows where they do not. */
@@ -299,10 +321,12 @@ export function WordPath({
     step = d.step;
   const key = l.id + '-' + d.form + '-' + step + '-' + !!finished + '-' + browse;
   const voice = useReadingVoice(key);
-  const { width, height, fontScale } = useWindowDimensions();
+  const { width, height, fontScale, snug } = useRoom();
   // The tiles and the main button stay on screen under the page. With very large text or a short screen they scroll with it.
   const pinned = height >= 560 && fontScale <= 1.3;
   const phone = width < 600;
+  // An iPhone SE or mini is narrower as well as shorter, so it is drawn tightest.
+  const tight = snug && height < 740;
   // The boxes and the line under them stay in sight while a word is built, also on a small phone.
   const page = useRef<React.ElementRef<typeof ScrollView>>(null);
   const spot = useRef({ panel: 0, boxes: 0, tall: 0, offset: 0, room: 0 });
@@ -416,12 +440,16 @@ export function WordPath({
   const index = ['model', 'build', 'spell', 'read'].indexOf(step);
   const directions = es ? esp[step] : instructions[step];
   const help = helpFor(tries);
+  const readClue = help === 'clue' ? tryAgain + ' ' + why.story + ' Listen once more.' : 'Try again. ' + againLines.tap(scene.choices[0]);
   useOpeningLine(voice, key + tries.missed.length, tries.missed.length ? [...(help === 'show' ? [againLines.show] : [tryAgain, why.story]), scene.passage] : step === 'read' || es ? instructions[step] : [instructions[step], word], rate, !finished && !browse && !(daily?.paused ?? false));
   useOpeningLine(voice, 'found ' + key, againLines.found, rate, !!finished && !browse);
   const spelled = step === 'build' || step === 'spell';
+  const language = <Button quiet small label={es ? (snug ? 'English' : 'English directions') : 'Español'} accessibilityLabel={es ? 'English directions' : 'Español'} onPress={() => spanish(!es)} style={snug ? { paddingHorizontal: 6 } : undefined} />;
   const full = d.tiles.length === target.split('.').length;
   /** What the child needs next. It stays in reach at the bottom of the screen. */
-  const controls = finished || browse || step === 'read' ? null
+  const controls = browse ? null
+    : finished ? (daily ? null : <Button sunny label="Finish lesson" onPress={close} />)
+    : step === 'read' ? null
     : step === 'model' ? <Button label="Build with me" onPress={() => advance({ ...d, step: 'build' })} />
     : built ? (
       <Button
@@ -439,8 +467,9 @@ export function WordPath({
       <View style={{ gap: 9 }}>
         <Tray bank={bank} width={pinned ? width : width - 36} disabled={edit === null && full} add={place} />
         <View style={{ flexDirection: 'row', gap: 9 }}>
-          <Button secondary label="Undo" disabled={!d.tiles.length} onPress={() => takeBack(d.tiles.slice(0, -1))} style={{ paddingHorizontal: 16 }} />
-          <Button label="Check my word" disabled={!full} onPress={check} style={{ flex: 1 }} />
+          <Button secondary label="Undo" disabled={!d.tiles.length} onPress={() => takeBack(d.tiles.slice(0, -1))} style={{ paddingHorizontal: 14 }} />
+          <Button secondary label="Clear" disabled={!d.tiles.length} onPress={() => takeBack([])} style={{ paddingHorizontal: 14 }} />
+          <Button label="Check my word" disabled={!full} onPress={check} style={{ flex: 1, paddingHorizontal: 10 }} />
         </View>
       </View>
     );
@@ -481,9 +510,9 @@ export function WordPath({
         scrollEventThrottle={64}
         onLayout={(event) => { spot.current.room = event.nativeEvent.layout.height; }}
         onScroll={(event) => { spot.current.offset = event.nativeEvent.contentOffset.y; }}
-        contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: 45, paddingTop: 6 }}
+        contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: browse ? 45 : tight ? 8 : snug ? 14 : 45, paddingTop: 6 }}
       >
-        <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: 16 }}>
+        <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: browse ? 16 : tight ? 8 : snug ? 12 : 16 }}>
           {saveError && <Body>Progress is temporary. Ask a grown-up to check storage.</Body>}
           {browse ? (
             replacement ? (
@@ -560,7 +589,7 @@ export function WordPath({
               )}
             </View>
           ) : finished ? (
-            <View style={panel}>
+            <View style={[panel, snug && { padding: 14, gap: 10 }]}>
               <Label>{againLines.found.toUpperCase()}</Label>
               <Heading style={title}>{scene.choices[0]}</Heading>
               <Body>{scene.why}</Body>
@@ -570,16 +599,19 @@ export function WordPath({
                 <Hear small secondary voice={voice} line={scene.passage} rate={rate} label="Hear the story again" />
               </View>
               <Body>Tell someone what happened in your own words. Which part helped you figure it out?</Body>
-              <Button sunny label="Finish lesson" onPress={close} />
+              {!pinned && <Button sunny label="Finish lesson" onPress={close} />}
               <Button
                 quiet
+                small={snug}
                 label="Try a different word"
                 onPress={() => advance(beginLesson(l.id, d.form === 0 ? 1 : 0))}
               />
             </View>
           ) : (
             <>
-              <View style={{ ...row, gap: 5 }}>
+              {/* On a phone the language switch sits beside the steps, so it takes no row of its own. */}
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View style={{ ...row, flexWrap: 'nowrap', gap: 5, flex: 1 }}>
                 {['Listen', 'Build', 'Try', 'Read'].map((v, i) => (
                   <View key={v} style={{ flex: 1, gap: 6 }}>
                     <View
@@ -602,11 +634,13 @@ export function WordPath({
                   </View>
                 ))}
               </View>
-              <View style={panel} onLayout={(event) => { spot.current.panel = event.nativeEvent.layout.y + 6; }}>
+              {snug && language}
+              </View>
+              <View style={[panel, snug && { padding: tight ? 12 : 14, gap: tight ? 8 : 10 }]} onLayout={(event) => { spot.current.panel = event.nativeEvent.layout.y + 6; }}>
                 {/* This step already fills a phone, so the line waits for a taller window. */}
                 {step === 'model' && <LearningGoal id="path" language={es ? 'es' : 'en'} min={900} />}
                 {/* On a short phone the coach's line says it, and the boxes need the room. */}
-                {!(step === 'spell' && phone && height < 700) && <Heading style={title}>
+                {!tight && <Heading style={title}>
                   {step === 'model'
                     ? 'One box, one sound'
                     : step === 'build'
@@ -615,10 +649,15 @@ export function WordPath({
                         ? 'Now try a new word'
                         : 'Find the clue'}
                 </Heading>}
-                <CoachBubble coach={coachFor.path} text={directions} voice={voice} rate={rate} language={es ? 'es-US' : 'en-US'} compact={phone} stopsAll />
+                {snug && step === 'read' && (help === 'clue' || help === 'show') ? (
+                  <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: R.md, backgroundColor: C.sunTint }}>
+                    <CoachFace coach={coachFor.path} size={44} />
+                    <Text style={{ flex: 1, fontSize: 17, lineHeight: 24, fontWeight: '700', color: C.greenDark }}>{readClue}</Text>
+                  </View>
+                ) : <CoachBubble coach={coachFor.path} text={directions} voice={voice} rate={rate} language={es ? 'es-US' : 'en-US'} compact={snug} stopsAll />}
                 {step === 'model' ? (
                   <>
-                    <View style={{ ...panel, backgroundColor: C.forest, padding: 12, gap: phone ? 10 : 14 }}>
+                    <View style={{ ...panel, backgroundColor: C.forest, padding: 12, gap: tight ? 8 : phone ? 10 : 14 }}>
                       <Boxes
                         word={target}
                         mark={l.focus}
@@ -645,42 +684,82 @@ export function WordPath({
                               ? 'Two letters, one sound'
                               : 'One letter, one sound')}
                       </Text>
-                      <Text style={{ fontFamily: F.display, textAlign: 'center', color: C.white, fontSize: phone ? 34 : 38 }}>
-                        {word}
-                      </Text>
-                      <Hear sunny voice={voice} line={word} rate={rate} label="Hear the word" />
+                      {snug ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                        <Text style={{ fontFamily: F.display, textAlign: 'center', color: C.white, fontSize: 34, lineHeight: 42, flex: 1 }}>{word}</Text>
+                        <Hear sunny small voice={voice} line={word} rate={rate} label="Hear the word" style={{ flex: 1.4 }} />
+                      </View> : <>
+                        <Text style={{ fontFamily: F.display, textAlign: 'center', color: C.white, fontSize: 38 }}>
+                          {word}
+                        </Text>
+                        <Hear sunny voice={voice} line={word} rate={rate} label="Hear the word" />
+                      </>}
                     </View>
-                    <Body style={{ color: C.forest }}>{l.tip}</Body>
-                    <Hear small secondary voice={voice} line={l.tip} rate={rate} label="Hear the tip" />
+                    {snug ? <HearLine voice={voice} line={l.tip} rate={rate} label="Hear the tip" /> : <>
+                      <Body style={{ color: C.forest }}>{l.tip}</Body>
+                      <Hear small secondary voice={voice} line={l.tip} rate={rate} label="Hear the tip" />
+                    </>}
                   </>
                 ) : step === 'read' ? (
                   <>
-                    <View style={{ ...panel, backgroundColor: C.mint }}>
-                      <Text
-                        style={{
-                          fontSize: Math.max(reader.comfort?.textSize ?? 23, 22),
-                          lineHeight: Math.ceil(Math.max(reader.comfort?.textSize ?? 23, 22) * 1.5),
-                          color: C.ink,
-                        }}
-                      >
-                        {scene.passage}
-                      </Text>
-                      <Button
-                        small
-                        secondary
-                        icon="volume"
-                        label="Read it with me"
-                        onPress={() => {
-                          change({ ...d, help: true });
-                          say(scene.passage);
-                        }}
-                      />
-                    </View>
-                    <Heading style={{ fontSize: 20, lineHeight: 28 }}>{scene.question}</Heading>
-                    <Hear small quiet voice={voice} line={[scene.question, ...order.map((i) => scene.choices[i])]} rate={rate} label="Hear the question" />
-                    {(help === 'clue' || help === 'show') && (
+                    {snug ? (
+                      <View style={{ ...panel, backgroundColor: C.mint, padding: 14, flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+                        <Text
+                          style={{
+                            flex: 1,
+                            fontSize: Math.max(reader.comfort?.textSize ?? 23, 22),
+                            lineHeight: Math.ceil(Math.max(reader.comfort?.textSize ?? 23, 22) * 1.5),
+                            color: C.ink,
+                          }}
+                        >
+                          {scene.passage}
+                        </Text>
+                        <IconButton
+                          name="volume"
+                          label="Read it with me"
+                          style={roundSpeaker}
+                          onPress={() => {
+                            change({ ...d, help: true });
+                            say(scene.passage);
+                          }}
+                        />
+                      </View>
+                    ) : (
+                      <View style={{ ...panel, backgroundColor: C.mint }}>
+                        <Text
+                          style={{
+                            fontSize: Math.max(reader.comfort?.textSize ?? 23, 22),
+                            lineHeight: Math.ceil(Math.max(reader.comfort?.textSize ?? 23, 22) * 1.5),
+                            color: C.ink,
+                          }}
+                        >
+                          {scene.passage}
+                        </Text>
+                        <Button
+                          small
+                          secondary
+                          icon="volume"
+                          label="Read it with me"
+                          onPress={() => {
+                            change({ ...d, help: true });
+                            say(scene.passage);
+                          }}
+                        />
+                      </View>
+                    )}
+                    {snug ? (
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Heading style={{ fontSize: 20, lineHeight: 27, flex: 1 }}>{scene.question}</Heading>
+                        <View style={{ borderRadius: 22, backgroundColor: C.mint }}><HearIcon voice={voice} line={[scene.question, ...order.map((i) => scene.choices[i])]} rate={rate} label="Hear the question" /></View>
+                      </View>
+                    ) : (
+                      <>
+                        <Heading style={{ fontSize: 20, lineHeight: 28 }}>{scene.question}</Heading>
+                        <Hear small quiet voice={voice} line={[scene.question, ...order.map((i) => scene.choices[i])]} rate={rate} label="Hear the question" />
+                      </>
+                    )}
+                    {!snug && (help === 'clue' || help === 'show') && (
                       <Text accessibilityLiveRegion="polite" style={{ fontSize: 18, lineHeight: 26, fontWeight: '700', color: C.greenDark }}>
-                        {help === 'clue' ? tryAgain + ' ' + why.story + ' Listen once more.' : 'Try again. ' + againLines.tap(scene.choices[0])}
+                        {readClue}
                       </Text>
                     )}
                     {order.map((i) => {
@@ -704,15 +783,29 @@ export function WordPath({
                         {scene.clue}
                       </Text>
                     )}
-                    <View style={row}>
-                      <Hear voice={voice} line={word} rate={rate} label="Hear word" small style={{ flexGrow: 1 }} />
+                    <View style={{ ...row, gap: 8 }}>
+                      <Hear voice={voice} line={word} rate={rate} label="Hear word" small style={{ flexGrow: 1, paddingHorizontal: 12 }} />
                       <Button
                         label="Slower"
                         small
                         secondary
-                        style={{ flexGrow: 1 }}
+                        style={{ flexGrow: 1, paddingHorizontal: 12 }}
                         onPress={() => say(word, Math.max(0.4, rate * 0.7))}
                       />
+                      {!built && !letters && (
+                        <Button
+                          small
+                          secondary
+                          label="Show me"
+                          style={{ flexGrow: 1, paddingHorizontal: 12 }}
+                          onPress={() => {
+                            change({ ...d, help: true });
+                            setNoteFor('together');
+                            showLetters(true);
+                            say([buildLines.together, word]);
+                          }}
+                        />
+                      )}
                     </View>
                     <View
                       onLayout={(event) => { spot.current.boxes = event.nativeEvent.layout.y; spot.current.tall = event.nativeEvent.layout.height - 8; }}
@@ -755,24 +848,6 @@ export function WordPath({
                                 : 'Tap a tile below for box ' + (d.tiles.length + 1) + '.'}
                       </Text>
                     </View>
-                    {!built && (
-                      <View style={{ ...row, justifyContent: 'center' }}>
-                        <Button small quiet label="Clear" disabled={!d.tiles.length} onPress={() => takeBack([])} />
-                        {!letters && (
-                          <Button
-                            small
-                            quiet
-                            label="Show me"
-                            onPress={() => {
-                              change({ ...d, help: true });
-                              setNoteFor('together');
-                              showLetters(true);
-                              say([buildLines.together, word]);
-                            }}
-                          />
-                        )}
-                      </View>
-                    )}
                   </>
                 )}
                 {!pinned && controls}
@@ -782,7 +857,7 @@ export function WordPath({
                   </Body>
                 )}
               </View>
-              <Button quiet small label={es ? 'English directions' : 'Español'} onPress={() => spanish(!es)} />
+              {!snug && language}
             </>
           )}
         </View>
