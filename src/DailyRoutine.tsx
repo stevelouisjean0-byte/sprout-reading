@@ -6,6 +6,7 @@ import { Body, Button, C, F, Heading, IconButton, Label, R, Text, shadow } from 
 import { coachFor, coachLines, guide } from './coach';
 import { CoachBubble } from './CoachBubble';
 import { useOpeningLine, useReadingVoice } from './useReadingVoice';
+import { useRoom } from './useRoom';
 import { Meadow } from './Garden';
 import { type DailyReading, paperPage } from './daily-reading';
 import { printLesson } from './print-lesson';
@@ -47,7 +48,7 @@ let greeted = false;
 export function RoutineCard({ run, lesson, name, width, storyTitle, resume, open, stars, rate, hush }: Props & {
   rate: number; hush: boolean; name: string; stars?: React.ReactNode; width: number; storyTitle: string; resume: boolean; open: () => void;
 }) {
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, height } = useRoom();
   const wide = width >= 740 && fontScale < 1.4;
   const done = run.step === 'done';
   const directs = !done && run.step !== 'paper';
@@ -59,7 +60,8 @@ export function RoutineCard({ run, lesson, name, width, storyTitle, resume, open
     : run.step === 'story' ? 'Your word lesson is done. Pick up ' + storyTitle + '.'
     : lesson.title + ' · ' + storyTitle;
   const title = done ? "You're done for today" : "Today's " + run.plan.limitMinutes + ' minutes';
-  const artHeight = Math.round(Math.min(245, width * .50));
+  // On a short phone the picture gives way, so the yellow button the coach names is on screen under a parent card.
+  const artHeight = Math.round(Math.min(245, width * .50, Math.max(110, height - 520)));
   return <View style={{ borderRadius: R.xl, overflow: 'hidden', backgroundColor: C.forest, boxShadow: shadow.lift }}>
     <View style={wide ? { position: 'absolute', top: 0, bottom: 0, right: 0, width: '57%' } : { height: artHeight }}>
       <TrioHomeBanner/>

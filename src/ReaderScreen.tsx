@@ -69,7 +69,7 @@ const shown = new Set<string>();
 
 export function ReaderScreen({ quiet, daily, story, readerId, settings, saveError, initialPage, initialSentence = 0, initialSeconds, paused, onExit, onBookmark, onFinish, onWord, onKeep, onUnkeep, onParent, onAskToListen, onComfortChange, withMe = false, online = false, onPracticeWords, star }: Props) {
   // The room the app draws in: a phone with a notch is shorter than its window says.
-  const { width, height, fontScale, tight } = useRoom();
+  const { width, height, fontScale, tight, snug } = useRoom();
   const palette = readerPalette(settings.theme);
   const fontFamily = readerFontFamily(settings.font);
   const [page, setPage] = useState(Math.max(0, Math.min(story.paragraphs.length - 1, initialPage)));
@@ -192,6 +192,8 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const wideToolbar = width >= 920 && fontScale < 1.25;
   const showSpread = spread;
   const opening = page === 0 && (!focus || focusedIndex === 0);
+  // A phone, or a tablet on its side: the questions and the finish page are drawn closer, so each state fits.
+  const close = compact || snug;
   const quizSize = Math.max(18, Math.min(28, settings.textSize - 5));
   const quizLine = Math.round(quizSize * Math.min(1.85, settings.lineSpacing ?? 1.7));
   const gutter = compact ? 18 : 36;
@@ -544,23 +546,31 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
         </>}
 
         {mode === 'quiz' && <View style={{ width: '100%', maxWidth: 720, alignSelf: 'center' }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 17 }}>
+          {/* On a phone the bar above already counts the questions, so the speaker sits beside the question. */}
+          {!close && <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 17 }}>
             <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent }}>LET’S THINK ABOUT IT</Text>
             {recording && <ReaderControl icon={voice.speaking ? "pause" : "volume"} accessibilityLabel={voice.speaking ? 'Stop audio' : 'Hear this question and choices'} palette={palette} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(spokenQuestion(question), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>}
+          </View>}
+          {/* Once an answer has been tried, the line, the helper and the example make room for the clue or the explanation. */}
+          {questionIndex === 0 && help === 'ask' && <LearningGoal id="questions" color={palette.accent} min={compact ? ROOM_OPEN : 760} style={{ marginBottom: 12 }}/>}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: help === 'ask' ? 0 : 14 }}>
+            <Text accessibilityRole="header" style={{ flex: 1, fontFamily, fontSize: close ? Math.max(24, quizSize) : 32, lineHeight: close ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{question.question}</Text>
+            {close && recording && <ReaderControl icon={voice.speaking ? "pause" : "volume"} accessibilityLabel={voice.speaking ? 'Stop audio' : 'Hear this question and choices'} palette={palette} onPress={() => voice.speaking ? void voice.stop() : void voice.speak(spokenQuestion(question), settings.speechRate)} style={{ paddingHorizontal: 0, width: 48, minHeight: 48, borderRadius: 24, backgroundColor: palette.soft }}/>}
           </View>
-          {questionIndex === 0 && <LearningGoal id="questions" color={palette.accent} min={compact ? ROOM_OPEN : 760} style={{ marginBottom: 12 }}/>}
-          <Text accessibilityRole="header" style={{ fontFamily, fontSize: compact ? Math.max(24, quizSize) : 32, lineHeight: compact ? Math.max(32, quizSize * 1.3) : 42, letterSpacing: -.45, color: palette.ink }}>{question.question}</Text>
-          <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, marginTop: 8, marginBottom: 16 }}>Choose the answer that fits the story.</Text>
-          {questionIndex === 0 && <WorkedExample id="questions" color={palette.accent} min={compact ? ROOM_OPEN : 760} style={{ marginBottom: 16 }}/>}
+          {help === 'ask' && <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, color: palette.muted, marginTop: 8, marginBottom: 16 }}>Choose the answer that fits the story.</Text>}
+          {questionIndex === 0 && help === 'ask' && <WorkedExample id="questions" color={palette.accent} min={compact ? ROOM_OPEN : 760} style={{ marginBottom: 16 }}/>}
           {(help === 'clue' || help === 'show') && <View key={help} accessibilityLiveRegion="polite"
             onLayout={event => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 12), animated: false })}
-            style={{ marginBottom: 15, gap: 10, padding: 16, borderRadius: R.lg, backgroundColor: palette.soft }}>
-            <Text style={{ fontFamily: F.display, fontSize: 23, lineHeight: 30, color: palette.ink }}>{againLines[help]}</Text>
+            style={{ marginBottom: close ? 12 : 15, gap: close ? 8 : 10, padding: close ? 14 : 16, borderRadius: R.lg, backgroundColor: palette.soft }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Text style={{ flex: 1, fontFamily: F.display, fontSize: close ? 21 : 23, lineHeight: close ? 27 : 30, color: palette.ink }}>{againLines[help]}</Text>
+              {close && recording && <ReaderControl icon="volume" accessibilityLabel="Hear this story clue" palette={palette} disabled={busy} onPress={() => hearClue()} style={{ paddingHorizontal: 0, width: 44, minHeight: 44, borderRadius: 22, backgroundColor: palette.surface }}/>}
+            </View>
             {help === 'clue' && <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{(question.options[lastTry] ?? '').replace(/[.!?]+$/u, '')}” doesn’t fit this part of the story:</Text>}
             {help === 'show' && <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{againLines.tap(question.options[question.correctIndex])}</Text>}
             <View style={{ borderLeftWidth: 4, borderColor: palette.accent, borderRadius: 2, paddingLeft: 16, gap: 4 }}>
               <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{question.evidence}”</Text>
-              {recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} disabled={busy} onPress={() => hearClue()} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
+              {!close && recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} disabled={busy} onPress={() => hearClue()} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
             </View>
           </View>}
           {cluePage>=0&&!tries.found&&<View style={{gap:12,marginBottom:15}}>
@@ -571,15 +581,17 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
               {recording && <ReaderControl small icon="volume" palette={palette} label="Hear this page again" onPress={()=>play(recording && storyRange(recording, cluePage, story.paragraphs[cluePage]))}/>}
             </View>}
           </View>}
-          <View style={{ gap: 10 }}>
+          <View style={{ gap: tight ? 8 : 10 }}>
             {question.options.map((option, i) => {
               const right = question.correctIndex === i, tried = tries.missed.includes(i);
               // The answer stands out once it is found, or once a second try has shown it.
               const shown = right && (tries.found || help === 'show');
               const note = right && tries.found ? 'You found it' : shown ? 'Tap this one' : tried ? againLines.tried : '';
               const rests = !tries.found && !canTry(tries, i, question.correctIndex), off = tries.found || rests || busy;
+              // On a phone a found answer stands alone over its explanation, so both fit with the way on.
+              if (close && tries.found && !right) return null;
               return <Pressable key={i} accessibilityRole="radio" accessibilityLabel={option + (note && ', ' + note.toLowerCase())} aria-checked={right && tries.found} accessibilityState={{ checked: right && tries.found, disabled: off }} disabled={off} onPress={() => chooseAnswer(i)}
-                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 64, paddingHorizontal: compact ? 14 : 20, paddingVertical: 12, borderRadius: 18, borderWidth: 2, borderBottomWidth: off ? 2 : 4, borderColor: shown ? palette.accent : palette.line, backgroundColor: shown || pressed ? palette.soft : tried || rests ? palette.canvas : palette.surface, transform: [{ translateY: pressed ? 2 : 0 }] })}>
+                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: tight ? 56 : 64, paddingHorizontal: compact ? 14 : 20, paddingVertical: tight ? 8 : 12, borderRadius: 18, borderWidth: 2, borderBottomWidth: off ? 2 : 4, borderColor: shown ? palette.accent : palette.line, backgroundColor: shown || pressed ? palette.soft : tried || rests ? palette.canvas : palette.surface, transform: [{ translateY: pressed ? 2 : 0 }] })}>
                 <View style={{ height: 36, width: 36, borderRadius: 18, backgroundColor: right && tries.found ? palette.accent : palette.soft, alignItems: 'center', justifyContent: 'center' }}>
                   {right && tries.found ? <Icon name="check" size={18} color={palette.surface} weight={3}/> : <Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 16, lineHeight: 21, color: tried || rests ? palette.muted : palette.accent }}>{String.fromCharCode(65 + i)}</Text>}
                 </View>
@@ -592,32 +604,38 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
           </View>
           {tries.found && <View accessibilityLiveRegion="polite"
             onLayout={event => scroll.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - 12), animated: false })}
-            style={{ marginTop: 18, gap: 12, padding: 18, borderRadius: R.lg, backgroundColor: palette.soft }}>
-            <Text style={{ fontFamily: F.display, fontSize: 25, lineHeight: 33, color: palette.ink }}>{againLines.found}</Text>
+            style={{ marginTop: close ? 12 : 18, gap: close ? 8 : 12, padding: close ? 14 : 18, borderRadius: R.lg, backgroundColor: palette.soft }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Text style={{ flex: 1, fontFamily: F.display, fontSize: close ? 23 : 25, lineHeight: close ? 30 : 33, color: palette.ink }}>{againLines.found}</Text>
+              {close && recording && <ReaderControl icon="volume" accessibilityLabel="Hear this story clue" palette={palette} disabled={busy} onPress={() => hearClue()} style={{ paddingHorizontal: 0, width: 44, minHeight: 44, borderRadius: 22, backgroundColor: palette.surface }}/>}
+            </View>
             <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>{question.explanation}</Text>
-            <View style={{ borderLeftWidth: 4, borderColor: palette.accent, borderRadius: 2, paddingLeft: 18, marginTop: 3, gap: 6 }}>
+            <View style={{ borderLeftWidth: 4, borderColor: palette.accent, borderRadius: 2, paddingLeft: close ? 14 : 18, marginTop: 3, gap: 6 }}>
               <Text style={{ fontFamily, fontSize: quizSize, lineHeight: quizLine, color: palette.ink }}>“{question.evidence}”</Text>
-              {recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} disabled={busy} onPress={() => hearClue()} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
+              {!close && recording && <ReaderControl label="Hear this story clue" icon="volume" small palette={palette} disabled={busy} onPress={() => hearClue()} style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}/>}
             </View>
           </View>}
         </View>}
 
-        {mode === 'result' && <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', alignItems: 'center', paddingTop: 8 }}>
-          <TrioBadge size={150} tint={palette.soft}/>
-          <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent, marginTop: 18 }}>{!firstReading(pass) ? 'READ AGAIN' : quiet || daily ? 'STORY COMPLETE' : 'ONE STEP FOR YOUR GARDEN'}</Text>
-          <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: compact ? 34 : 42, lineHeight: compact ? 42 : 51, color: palette.ink, textAlign: 'center', marginTop: 6 }}>{praise.story}</Text>
-          <Text style={{ fontFamily: F.ui, fontSize: 17, lineHeight: 26, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: 10 }}>{firstReading(pass) ? `You finished ${story.title} and found every answer.` : readAgainLine(story.title, pass)}</Text>
-          {star && firstReading(pass) && <View style={{ marginTop: 22 }}>{star}</View>}
-          <View style={{ flexDirection: 'row', width: '100%', maxWidth: 440, gap: 12, marginTop: 24 }}>
-            <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>1</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story finished</Text></View>
-            <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: 32, lineHeight: 39, color: palette.accent }}>{correct}/{story.questions.length}</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink, textAlign: 'center' }}>Right on the first try</Text></View>
+        {mode === 'result' && <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', alignItems: 'center', paddingTop: close ? 0 : 8 }}>
+          <TrioBadge size={tight ? 84 : close ? 104 : 150} tint={palette.soft}/>
+          <Text style={{ fontFamily: F.ui, fontSize: 13, lineHeight: 20, fontWeight: '800', letterSpacing: 1.1, color: palette.accent, marginTop: close ? 8 : 18 }}>{!firstReading(pass) ? 'READ AGAIN' : quiet || daily ? 'STORY COMPLETE' : 'ONE STEP FOR YOUR GARDEN'}</Text>
+          <Text accessibilityRole="header" style={{ fontFamily: F.display, fontWeight: '600', fontSize: close ? 30 : 42, lineHeight: close ? 37 : 51, color: palette.ink, textAlign: 'center', marginTop: close ? 2 : 6 }}>{praise.story}</Text>
+          <Text style={{ fontFamily: F.ui, fontSize: close ? 16 : 17, lineHeight: close ? 23 : 26, textAlign: 'center', maxWidth: 460, color: palette.muted, marginTop: close ? 4 : 10 }}>{firstReading(pass) ? `You finished ${story.title} and found every answer.` : readAgainLine(story.title, pass)}</Text>
+          {star && firstReading(pass) && <View style={{ marginTop: close ? 10 : 22 }}>{star}</View>}
+          <View style={{ flexDirection: 'row', width: '100%', maxWidth: 440, gap: 12, marginTop: close ? 12 : 24 }}>
+            <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: close ? 9 : 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: close ? 28 : 32, lineHeight: close ? 34 : 39, color: palette.accent }}>1</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink }}>Story finished</Text></View>
+            <View style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: close ? 9 : 16, borderRadius: R.lg, backgroundColor: palette.soft }}><Text style={{ fontFamily: F.display, fontWeight: '600', fontSize: close ? 28 : 32, lineHeight: close ? 34 : 39, color: palette.accent }}>{correct}/{story.questions.length}</Text><Text style={{ fontFamily: F.ui, fontSize: 14, lineHeight: 20, fontWeight: '700', color: palette.ink, textAlign: 'center' }}>Right on the first try</Text></View>
           </View>
-          <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, textAlign: 'center', color: palette.muted, marginTop: 20 }}>A little practice is something to be proud of.</Text>
-          {!daily && story.vocabulary.length > 0 && <View style={{ width: '100%', marginTop: 32, gap: 10 }}>
-            <Text style={{ fontFamily: F.display, fontSize: 23, lineHeight: 30, color: palette.ink, marginBottom: 4 }}>Words to take with you</Text>
-            {story.vocabulary.map(word => <Pressable key={word.word} accessibilityRole="button" accessibilityLabel={`Hear and explore ${word.word}`} onPress={() => onWord(word, story, true)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 58, paddingVertical: 12, paddingLeft: 18, paddingRight: 14, borderRadius: R.md, borderWidth: 1.5, borderColor: palette.line, backgroundColor: palette.surface, opacity: pressed ? .65 : 1 })}>
-              <Text style={{ fontFamily: F.display, fontSize: 21, lineHeight: 28, color: palette.ink, flex: 1 }}>{word.word}</Text><Icon name="volume" size={20} color={palette.accent} weight={2.3}/>
-            </Pressable>)}
+          {/* On a phone the words sit side by side, so the whole finish page fits over its two buttons. */}
+          {!close && <Text style={{ fontFamily: F.ui, fontSize: 16, lineHeight: 25, textAlign: 'center', color: palette.muted, marginTop: 20 }}>A little practice is something to be proud of.</Text>}
+          {!daily && story.vocabulary.length > 0 && <View style={{ width: '100%', marginTop: close ? 14 : 32, gap: close ? 8 : 10 }}>
+            <Text style={{ fontFamily: F.display, fontSize: close ? 20 : 23, lineHeight: close ? 26 : 30, color: palette.ink, marginBottom: close ? 0 : 4 }}>Words to take with you</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: close ? 'flex-start' : 'center', gap: close ? 8 : 10 }}>
+              {story.vocabulary.map(word => <Pressable key={word.word} accessibilityRole="button" accessibilityLabel={`Hear and explore ${word.word}`} onPress={() => onWord(word, story, true)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: close ? 8 : 12, minHeight: close ? 46 : 58, paddingVertical: close ? 8 : 12, paddingLeft: close ? 14 : 18, paddingRight: close ? 12 : 14, borderRadius: R.md, borderWidth: 1.5, borderColor: palette.line, backgroundColor: palette.surface, opacity: pressed ? .65 : 1 })}>
+                <Text style={{ fontFamily: F.display, fontSize: close ? 19 : 21, lineHeight: close ? 25 : 28, color: palette.ink, }}>{word.word}</Text><Icon name="volume" size={close ? 18 : 20} color={palette.accent} weight={2.3}/>
+              </Pressable>)}
+            </View>
           </View>}
         </View>}
       </View>
@@ -655,10 +673,10 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
           <Text style={{ fontFamily: F.ui, fontSize: 15, lineHeight: 22, fontWeight: '700', color: palette.muted, flex: 1 }}>{{ ask: 'Choose one answer.', clue: 'Try again with the clue.', show: 'Try again. Tap the answer.', found: againLines.found }[help]}</Text>
           <ReaderControl label={questionIndex === story.questions.length - 1 ? 'Finish my story' : 'Next question'} variant="primary" palette={palette} onPress={() => void nextQuestion()} disabled={!tries.found || busy} style={{ flexShrink: 1, maxWidth: compact ? 180 : 240, paddingHorizontal: 12 }}/>
         </View>}
-        {mode === 'result' && <View style={{ alignSelf: 'center', width: '100%', maxWidth: 440, gap: 10 }}>
-          {!daily && <ReaderControl label="Read it again" accessibilityLabel="Read it again from the first page" icon="refresh" variant="secondary" palette={palette} disabled={busy} onPress={() => void readAgain()}/>}
+        {mode === 'result' && <View style={{ alignSelf: 'center', width: '100%', maxWidth: 440, gap: 10, flexDirection: 'row' }}>
+          {!daily && <ReaderControl label="Read it again" accessibilityLabel="Read it again from the first page" icon="refresh" variant="secondary" palette={palette} disabled={busy} onPress={() => void readAgain()} style={{ flex: 1, paddingHorizontal: 8 }}/>}
           <ReaderControl label={daily ? 'Go to paper' : 'Close story'} icon="leaf" variant="primary" palette={palette} disabled={busy}
-            onPress={() => daily ? void transition(daily.onPaper) : void exit()}/>
+            onPress={() => daily ? void transition(daily.onPaper) : void exit()} style={{ flex: 1, paddingHorizontal: 8 }}/>
         </View>}
       </View>
     </View>

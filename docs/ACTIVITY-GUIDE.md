@@ -18,7 +18,7 @@ A line or an example shows only where the window has room for it. Where it does 
 | Word families, Sentence studio and Word detective, first page | The learning line above the worked example | 900 points |
 | Word lesson, first step | The learning line above the heading | 900 points |
 | Paper activity, **Reading beyond the screen** | The learning line under the heading | 600 points |
-| Grown-up area, **What each activity teaches** | All eighteen activities: the learning line and a next step at home | Always |
+| Grown-up area, **What each activity teaches** | All eighteen activities: the learning line and a next step at home | Always, behind **Show all 18 activities**, so the settings under it stay within reach |
 
 Story pages carry no line. A story page is the picture and the words, and a line there made the first page scroll on a 390 by 844 phone. The story line is in the grown-up area.
 

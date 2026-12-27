@@ -48,14 +48,24 @@ export function WorkedExample({ id, language = 'en', open: first = false, color 
   </View>;
 }
 
-/** For the grown-up area: what each activity teaches and one thing to do next, away from the screen. */
+/**
+ * For the grown-up area: what each activity teaches and one thing to do next, away from the screen. The list is
+ * eighteen cards long, so it opens when a grown-up asks for it and the settings under it stay within reach.
+ */
 export function ActivityGuide({ language = 'en' }: { language?: GuideLanguage }) {
+  const [open, setOpen] = useState(false);
   const rows = activityIds.flatMap(id => { const learning = learningLine(id, language), home = homeLine(id, language); return learning && home ? [{ id, title: activityGuide[id].title[language], learning, home }] : []; });
   if (!rows.length) return null;
+  const label = open ? 'Hide the list' : `Show all ${rows.length} activities`;
   return <View style={{ gap: 12 }}>
     <Heading style={{ fontSize: 22, lineHeight: 28 }}>What each activity teaches</Heading>
     <Body>One line for the reader and one next step for you, away from the screen.</Body>
-    {rows.map(({ id, title, learning, home }) => <View key={id} style={{ gap: 4, padding: 14, borderRadius: R.md, backgroundColor: C.paper }}>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)}
+      style={({ pressed }) => ({ minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingHorizontal: 16, borderRadius: R.md, borderWidth: 1.5, borderColor: C.lineDark, backgroundColor: C.white, opacity: pressed ? .75 : 1 })}>
+      <Text style={{ fontFamily: F.display, fontSize: 17, lineHeight: 23, fontWeight: '600', color: C.greenDark }}>{label}</Text>
+      <View aria-hidden style={{ transform: [{ rotate: open ? '-90deg' : '90deg' }] }}><Icon name="chevron-right" size={18} color={C.greenDark} weight={2.6}/></View>
+    </Pressable>
+    {open && rows.map(({ id, title, learning, home }) => <View key={id} style={{ gap: 4, padding: 14, borderRadius: R.md, backgroundColor: C.paper }}>
       <Text style={{ fontFamily: F.display, fontSize: 18, lineHeight: 24, color: C.forest }}>{title}</Text>
       <Text style={{ fontSize: 16, lineHeight: 23, color: C.ink }}>{learning}</Text>
       <Text style={{ fontSize: 16, lineHeight: 23, color: C.ink }}><Text style={{ fontWeight: '800' }}>Next step at home: </Text>{home}</Text>

@@ -264,8 +264,8 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
       <ScrollView ref={scroll} contentContainerStyle={{ padding: compact ? 16 : 30, paddingTop: short ? 10 : compact || height < 800 ? 16 : 30, paddingBottom: short ? 8 : height < 800 ? 16 : 24 }}>
         <View style={{ maxWidth: 640, width: '100%', alignSelf: 'center', gap: short ? 10 : 16 }}>
           {done ? (
-            <View style={{ gap: 18, alignItems: 'center', paddingTop: 18 }}>
-              <HappyBuddy still={quiet}><CoachFace coach={coach} size={124} /></HappyBuddy>
+            <View style={{ gap: short ? 12 : 18, alignItems: 'center', paddingTop: short ? 6 : 18 }}>
+              <HappyBuddy still={quiet}><CoachFace coach={coach} size={short ? 88 : 124} /></HappyBuddy>
               {!quiet&&<Text style={styles.body}>Your garden grew one step.</Text>}
               <Heading>{praise.round}</Heading>
               <View style={[styles.row, { gap: 8 }]}>
@@ -285,8 +285,6 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                   say={say}
                 />
               )}
-              <Button label="Play another round" onPress={replay} icon="play" />
-              <Button secondary label="Choose another game" onPress={back} />
             </View>
           ) : (
             <>
@@ -328,7 +326,8 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                   {/* The first card with its picture fills a phone, so the line waits for a taller window. */}
                   {i === 0 && !challenge && <LearningGoal id={game} language={spanish ? 'es' : 'en'} color={g.ink} min={820} />}
                   {/* One direction at a time, so every answer fits on a phone. */}
-                  {!(says && help === 'ask') && <CoachBubble coach={coach} {...line} voice={voice} rate={speechRate} compact={height < 660} />}
+                  {/* A clue is longer than a direction, so on a phone it is set closer and the answers keep their place. */}
+                  {!(says && help === 'ask') && <CoachBubble coach={coach} {...line} voice={voice} rate={speechRate} compact={height < 660 || (help !== 'ask' && height < 800)} />}
                   {help === 'ask' && <Pressable accessibilityRole="button" accessibilityLabel={'Hear what to do: ' + todo} onPress={() => say(says ? [todo, ...choices] : todo)}
                     style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, paddingHorizontal: 14, borderRadius: R.lg, backgroundColor: C.sunTint, borderWidth: 1.5, borderColor: C.sun, opacity: pressed ? .75 : 1 })}>
                     <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: C.sun, alignItems: 'center', justifyContent: 'center' }}><Icon name="volume" size={19} color={C.sunInk} weight={2.6}/></View>
@@ -376,7 +375,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                     )}
                   </View>
                   {challenge && (
-                    <View style={{ gap: 10, flexDirection: alphabet || counting ? 'row' : 'column' }}>
+                    <View style={{ gap: short ? 8 : 10, flexDirection: alphabet || counting ? 'row' : 'column' }}>
                       {choices.map((option) => {
                         const tried = tries.missed.includes(option), off = !canTry(tries, option, answer);
                         const shown = help === 'show' && option === answer;
@@ -401,10 +400,11 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                             borderBottomWidth: off ? 1.5 : 4,
                             borderColor: shown ? C.green : C.lineDark,
                             padding: 13,
+                            paddingVertical: short ? 8 : 13,
                             borderRadius: R.md,
                             transform: [{ translateY: pressed ? 2 : 0 }],
                             flex: alphabet || counting ? 1 : undefined,
-                            minHeight: 62,
+                            minHeight: short ? 56 : 62,
                             justifyContent: 'center',
                           })}
                         >
@@ -441,10 +441,14 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
         </View>
       </ScrollView>
       {/* The way forward stays at the foot of the screen, so no one scrolls to find it. */}
-      {!done && (!challenge || answered) && (
+      {(done || !challenge || answered) && (
         <View style={{ paddingHorizontal: compact ? 16 : 30, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderColor: C.line, backgroundColor: C.paper }}>
-          <View style={{ maxWidth: 640, width: '100%', alignSelf: 'center', gap: 10 }}>
-            {!challenge && (
+          <View style={{ maxWidth: 640, width: '100%', alignSelf: 'center', gap: 10, flexDirection: done ? 'row' : 'column' }}>
+            {done && <>
+              <Button secondary label="Choose another game" onPress={back} style={{ flex: 1, paddingHorizontal: 10 }} />
+              <Button label="Play another round" onPress={replay} icon="play" style={{ flex: 1, paddingHorizontal: 10 }} />
+            </>}
+            {!done && !challenge && (
               <Button
                 label="Try it"
                 icon="play"
@@ -455,7 +459,7 @@ export function LearningGame({ quiet,spanish,game, level, history, speechRate, c
                 }}
               />
             )}
-            {answered && (
+            {!done && answered && (
               <Button
                 label={i + 1 === round.length ? 'See my stars' : 'Next card'}
                 trailingIcon="chevron-right"
