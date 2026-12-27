@@ -83,7 +83,7 @@ The seven browser checks that were already in `tests/` pass on this build, and `
 | Little books, after an answer, on an iPhone SE | 91 points | The little story sits under the answer. **Next card** is on screen. It fits from an iPhone 14 up |
 | Paper activity with **Use any paper** opened, on an iPhone SE | 64 points | The three written steps open only when asked |
 | Today, Library, Practice and Progress | Several screens long | They are shelves to browse, not one task |
-| Family settings | About 8,000 points on a phone | A grown-up's settings list. Sections that open one at a time would be the next step |
+| Family settings | About 8,500 points long on an iPhone SE, down from about 11,500 | A grown-up's settings list. Sections that open one at a time would be the next step |
 | An iPhone turned on its side | Not designed for | The app allows it. A child's page there scrolls |
 | Android phones narrower or shorter than an iPhone SE | Up to 81 points on the practice pages at 360 by 616 | Not in this release |
 
