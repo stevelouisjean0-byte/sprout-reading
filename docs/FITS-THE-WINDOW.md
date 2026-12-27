@@ -66,7 +66,7 @@ Walked by hand-written scripts that are not in the repository, on the same build
 | Stretching, 20 stories, 117 pages | not run | not run | 13 fit. 104 are up to 174 points longer | not run | all fit |
 
 - Today's reading from the yellow button to the finish (word lesson, story, paper, done) on an iPhone SE, mini, 14, an iPad mini and an iPad on its side: every page fits, except the story's five-line first page on an iPhone SE (13 points).
-- The four games and three number rounds tapped through to their finish pages on an iPhone SE and 14: every state fits.
+- ABCs, Counting, Sight words and the three number rounds tapped through to their finish pages on an iPhone SE and 14: every state fits. Vocabulary builder was tapped through 60 states without reaching its finish page, and none scrolled.
 
 The seven browser checks that were already in `tests/` pass on this build, and `npm test` passes 363 of 363.
 
