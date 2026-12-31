@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { readWithMe } from '../src/read-with-me.ts';
-import { readerHint, readerMoment, REOPEN_MS, type Moment, afterLastPage, echoHint, firstReading, readAgainLine, readingLabel, ways } from '../src/reader-turn.ts';
+import { readerHint, readerMoment, REOPEN_MS, type Moment, afterLastPage, readingAction, echoHint, firstReading, readAgainLine, readingLabel, ways } from '../src/reader-turn.ts';
 
 const follow = readWithMe('The cat ran home.');
 follow.resume(0);
@@ -73,4 +73,21 @@ test('a story read again counts readings only: no second quiz, no second star li
   assert.equal(readingLabel(3), ' · Reading 3');
   assert.equal(readAgainLine('The Red Kite', 2), 'You read The Red Kite 2 times today.');
   assert.doesNotMatch(readAgainLine('The Red Kite', 4) + readingLabel(4), /faster|slow|seconds|minute|score|percent|star/i);
+});
+
+import { readingStep } from '../src/reading-flow.ts';
+
+test('Echo names the available action at sentence, page, quiz, repeat and paper boundaries', () => {
+  const pages = [['One.', 'Two.'], ['Three.']];
+  for (const [page, sentence, pass, expired, expected] of [
+    [0, 0, 1, false, 'Next sentence'],
+    [0, 1, 1, false, 'Next page'],
+    [1, 0, 1, false, 'Story questions'],
+    [1, 0, 2, false, 'Finish reading'],
+    [1, 0, 2, true, 'Go to paper'],
+  ] as const) {
+    const action = readingAction(readingStep(pages, page, sentence, true, 1), pass, expired);
+    assert.equal(action, expected);
+    assert.equal(echoHint('done', undefined, action), `You read the sentence. Tap ${expected}.`);
+  }
 });

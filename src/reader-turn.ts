@@ -58,11 +58,11 @@ export const ways: readonly { way: Way; label: string; says: string }[] = [
 ];
 
 /** One calm line for each moment of Echo Reading. None of them says a word was missed. */
-export function echoHint(moment: Moment, view?: FollowView): string {
+export function echoHint(moment: Moment, view?: FollowView, nextLabel = 'Next sentence'): string {
   switch (moment) {
     case 'opening': case 'helping': return 'Listen to the sentence. Then you read it.';
     case 'ready': return 'Your turn. Read the same sentence.';
-    case 'done': return 'You read the sentence. Tap Next sentence.';
+    case 'done': return `You read the sentence. Tap ${nextLabel}.`;
     default: return readerHint(moment, view);
   }
 }
@@ -79,3 +79,8 @@ export const readAgainLine = (title: string, reading: number) => `You read ${tit
 /** At the last page, a first reading goes to the questions and a later reading goes straight to the finish. */
 export const afterLastPage = (reading: number): 'quiz' | 'result' => firstReading(reading) ? 'quiz' : 'result';
 
+
+export function readingAction(step: { label: string; endsPage: boolean; quiz: boolean }, pass: number, timeUp: boolean) {
+  if (step.endsPage && timeUp) return 'Go to paper';
+  return step.quiz && afterLastPage(pass) === 'result' ? 'Finish reading' : step.label;
+}

@@ -7,7 +7,7 @@ import { askForMicrophone, microphoneAccess, useOpeningLine, useReadingVoice, ty
 import { useKeepInView } from './useKeepInView';
 import { readWithMe, storyNames, type Follow } from './read-with-me';
 import { followStyle, TurnSwitch, type Turn } from './ReadWithMe';
-import { afterLastPage, echoHint, firstReading, readAgainLine, readerHint, readerMoment, readingLabel, REOPEN_MS, micHelp, type Way } from './reader-turn';
+import { afterLastPage, readingAction, echoHint, firstReading, readAgainLine, readerHint, readerMoment, readingLabel, REOPEN_MS, micHelp, type Way } from './reader-turn';
 import type { Why } from './practice-words';
 import { STORY_NARRATION } from './story-audio';
 import { findRange, storyRange, type Clip } from './audio-plan';
@@ -123,7 +123,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const focusedIndex = Math.min(sentenceIndex, sentences.length - 1);
   const previous = readingStep(pages, page, focusedIndex, focus, -1);
   const nextStep = readingStep(pages, page, focusedIndex, focus, 1);
-  const nextLabel = nextStep.endsPage && daily?.timeUp() ? 'Go to paper' : nextStep.label;
+  const nextLabel = readingAction(nextStep, pass, !!(nextStep.endsPage && daily?.timeUp()));
   const readingText = focus ? sentences[focusedIndex] : pageText;
   const words = useMemo(() => [...readingText.matchAll(/\S+/gu)].map(word => ({ text: word[0], start: word.index ?? 0, end: (word.index ?? 0) + word[0].length })), [readingText]);
   const names = useMemo(() => storyNames(story.paragraphs), [story.paragraphs]);
@@ -180,7 +180,7 @@ export function ReaderScreen({ quiet, daily, story, readerId, settings, saveErro
   const matched = new Set(voice.highlights);
   const feedback = readerTurn ? 'following' : canListen ? voice.feedback : 'off';
   const cannotHear = together && chosenTurn === 'reader' && !anySpeaking ? (mic === 'blocked' || mic === 'ask' ? 'access' as const : moment === 'stopped' ? voice.trouble : undefined) : undefined;
-  const hint = cannotHear ? micHelp[cannotHear] : chosenTurn === 'reader' && !hears && !canListen && !anySpeaking ? 'Your turn. Tap a word for help.' : readerTurn ? (unrecorded ? 'That word has no recording yet. Try it together.' : (echo ? echoHint : readerHint)(moment, place)) : listeningMessage[feedback] || (voice.status === 'listening' ? 'Read at your own pace.' : readingAloud ? 'Tap a word to hear it from there.'
+  const hint = cannotHear ? micHelp[cannotHear] : chosenTurn === 'reader' && !hears && !canListen && !anySpeaking ? 'Your turn. Tap a word for help.' : readerTurn ? (unrecorded ? 'That word has no recording yet. Try it together.' : echo ? echoHint(moment, place, nextLabel) : readerHint(moment, place)) : listeningMessage[feedback] || (voice.status === 'listening' ? 'Read at your own pace.' : readingAloud ? 'Tap a word to hear it from there.'
     : voice.speaking ? (echo ? echoHint('helping') : 'Listen, then give it a try.') : 'Tap a word for help. Hold it to save it.');
   const narratedWord = currentWordIndex(words, anySpeaking ? voice.spokenCharIndex : null);
   const correct = storyScore(story.questions, answers);
