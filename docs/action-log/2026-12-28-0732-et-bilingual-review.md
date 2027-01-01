@@ -1,0 +1,7 @@
+# December 28, 2026, 07:32 ET | Sprout review
+
+Checked PR search and status #32–43. #32–34 and #37–41 remain merged. Reviewed #35 (102567f, draft), #36 (65f1f03, draft including prior review and build report), and new merged diffs #42 (f2eb41a, usable screen height, coach feedback and story image sizing) and #43 (3afe2bb, Family settings measurement correction). No duplicate log found. Claude's December 27 record reports TestFlight 1.0.1 (11) from a5331f3. No direct Apple or device verification. No duplicate assignment needed.
+
+Refreshed isolated sources and tests from release/testflight-v9. Node 24 passed 28/28 guide, language, profile and reading turn tests. #35 observer self-test passed with synthetic counts for a 40-task matrix. Checked pictureSize across 320 synthetic combinations with and without 48 points of extra header space. All preserved proportions within rounding, fit width and did not grow with less room. No failed attempts or new reproducible regression. No full build or browser rerun.
+
+All 18 guide entries covered. Spanish display still disabled pending fluent review. Browser record reports 111 points of scroll after two story misses on SE and about 8,500 points in Family settings. Check clue visibility, accessible next steps, Echo, repeat and speech declined/enabled on devices. Independent completion, tutoring accuracy and parent understanding in both languages remain unverified. No new corrective PR, merge, deployment, payment, price change or child data transfer. Only this log added.

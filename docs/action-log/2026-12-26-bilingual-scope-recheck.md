@@ -1,0 +1,3 @@
+# December 26 | Bilingual scope recheck
+
+ChatGPT checked drafts #32–37. #32 advanced to 3446543 and now records English and Spanish as active and eight deferred. Its acceptance matrix still reports 0/2 fully verified. Refreshed the language registry, saved-data schema, language tests and audit matrix in the isolated combined test workspace. Ran node --test tests/*.ts (25 passed, 0 failed) and node tools/sprout-observe.mjs --test (synthetic checks passed). No app files changed. Direct Claude chat unavailable this check. Latest queued integration handoff remains unconfirmed. Next evidence needed: Echo and Repeated Reading changes, full integration and physical device results, independent English and Spanish lesson completion. No merge or deployment.
